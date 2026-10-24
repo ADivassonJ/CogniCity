@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
 
-S_FOLDERS = ["s01", "s02", "s03", "s04", "s05"]
+S_FOLDERS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
 
 DISTRICTS = ["Kanaleneiland", "Oog in Al"]
 

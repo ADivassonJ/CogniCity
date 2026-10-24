@@ -95,7 +95,7 @@ def main():
     # Input
 
     WP3_active = False
-    scenarios = ["s0"]
+    scenarios = ["test"]
     days = {'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'}
     reduction = 10
 

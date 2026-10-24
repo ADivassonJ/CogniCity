@@ -1,0 +1,4 @@
+,peak_kw,peak_hour,max_cell_peak_kw,mean_kw,load_factor_pct,work_energy_share_pct,unmet_share
+home_only,45.51,12.2667,3.33,7.3726,16.2,0.0,0.0
+work_only,45.51,12.2667,3.33,7.3726,16.2,0.0,0.0
+optimized,45.51,12.2667,3.33,7.3726,16.2,0.0,0.0

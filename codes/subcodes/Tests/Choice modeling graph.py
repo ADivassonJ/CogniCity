@@ -1,6 +1,7 @@
 import os
 import pandas as pd
 import numpy as np
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 # -----------------------------
@@ -12,23 +13,16 @@ fig_height = 78 / 25.4
 # -----------------------------
 # RUTAS
 # -----------------------------
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (wp3 true)"
+BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
 DATA_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data"
 
-S_FOLDERS = [f"s{i}" for i in range(5)]
-SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
+# ✅ Ahora recorre de s01 a s010 (10 simulaciones) para sumarlas todas
+S_FOLDERS = [f"s0{i}" for i in range(1, 11)]  # s01, s02, ..., s010
+SCENARIOS = ["Oog in Al", "Kanaleneiland"]
 
 # -----------------------------
 # DICCIONARIOS DE RENOMBRADO
 # -----------------------------
-rename_scenarios = {
-    "s0": "Baseline Scenario",
-    "s1": "EU Trinity",
-    "s2": "NECP Essentials",
-    "s3": "REPowerEU",
-    "s4": "Go RES"
-}
-
 rename_archetypes = {
     "c_arch_0": "Adult male",
     "c_arch_1": "Adult female",
@@ -38,13 +32,12 @@ rename_archetypes = {
 }
 
 # -----------------------------
-# CONTENEDOR GLOBAL
+# CONTENEDOR: acumulamos todos los df_simplified por distrito
 # -----------------------------
-modal_clean = []
-modal_total = []      # distribución global
+raw_by_scenario = {scen: [] for scen in SCENARIOS}
 
 # -----------------------------
-# LOOP PRINCIPAL
+# LOOP PRINCIPAL — solo acumula datos crudos, sin calcular % todavía
 # -----------------------------
 for s in S_FOLDERS:
     for scen in SCENARIOS:
@@ -85,50 +78,38 @@ for s in S_FOLDERS:
 
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
-        # -----------------------------
-        # MATRIZ MODAL
-        # -----------------------------
-        modal_matrix = pd.crosstab(
-            df_simplified["citizen_archetype"],
-            df_simplified["archetype"],
-            normalize="index"
-        ) * 100
-
-        modal_matrix["Scenario"] = scen
-        modal_matrix["S"] = s
-
-        modal_clean.append(modal_matrix.reset_index())
-
-        # =====================================================
-        # ✅ 2️⃣ DISTRIBUCIÓN GLOBAL ← NUEVO
-        # =====================================================
-        modal_share = (
-            df_simplified["archetype"]
-            .value_counts(normalize=True) * 100
-        )
-
-        modal_share["Scenario"] = scen
-        modal_share["S"] = s
-
-        modal_total.append(modal_share)
+        # ✅ Guardamos los datos crudos de esta simulación para sumarlos luego
+        raw_by_scenario[scen].append(df_simplified)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDACIÓN: concatenamos las 10 simulaciones por distrito
+# y calculamos el crosstab UNA SOLA VEZ sobre el total acumulado
+# (esto es una suma real de conteos, no un promedio de porcentajes)
 # -----------------------------
-modal_df = pd.concat(modal_clean, ignore_index=True)
-modal_total_df = pd.DataFrame(modal_total).fillna(0)
+modal_combined = {}
+
+for scen in SCENARIOS:
+    if not raw_by_scenario[scen]:
+        print(f"[WARN] No data found for scenario {scen}")
+        continue
+
+    df_all = pd.concat(raw_by_scenario[scen], ignore_index=True)
+
+    modal_matrix = pd.crosstab(
+        df_all["citizen_archetype"],
+        df_all["archetype"],
+        normalize="index"
+    ) * 100
+
+    modal_matrix.index = [
+        rename_archetypes.get(x, x) for x in modal_matrix.index
+    ]
+
+    modal_combined[scen] = modal_matrix
 
 # -----------------------------
 # COLORES FIJOS PAPER-STYLE
 # -----------------------------
-colors_aradas = {
-    "walk": "#ffe599",
-    "UB_diesel": "#f1c232",
-    "PC_petrol": "#bf9000",
-    "PC_electric": "#574100",
-    "CS_electric": "#000000"
-}
-
 colors_annelinn = {
     "walk": "#d5a6bd",
     "UB_diesel": "#a64d79",
@@ -153,115 +134,88 @@ MOBILITY_LABELS = {
     "CS_electric": "Carsharing"
 }
 
-scenario_order = ["Annelinn", "Aradas", "Kanaleneiland"]
+scenario_order = ["Oog in Al", "Kanaleneiland"]
+scenario_colors = {
+    "Oog in Al": colors_annelinn,
+    "Kanaleneiland": colors_kanaleneiland,
+}
 
 # -----------------------------
 # CONFIGURACIÓN DE ESTÉTICA
 # -----------------------------
-# Puedes ajustar esto globalmente para que todo el documento sea igual
 plt.rcParams.update({
     'axes.grid': True,
-    'axes.axisbelow': True, # Para que el grid quede detrás de las barras
+    'axes.axisbelow': True,
     'grid.linestyle': '--',
     'grid.alpha': 0.7,
     'axes.spines.top': False,
     'axes.spines.right': False,
 })
 
-# ============================================================
-# ✅ FIGURA 1 → PROMEDIO SOBRE S (ESTÉTICA PAPER)
-# ============================================================
-modal_avg = (
-    modal_df
-    .groupby(["Scenario", "citizen_archetype"])
-    .mean(numeric_only=True)
-    .reset_index()
+mpl.rcParams.update(
+    {
+        "font.family": "serif",
+        "font.serif": [
+            "Times New Roman",
+            "Nimbus Roman",
+            "STIXGeneral",
+            "DejaVu Serif",
+        ],
+        "mathtext.fontset": "stix",
+        "font.size": 12,
+        "axes.labelsize": 12,
+        "xtick.labelsize": 12,
+        "ytick.labelsize": 12,
+        "legend.fontsize": 12,
+        "legend.title_fontsize": 12,
+    }
 )
 
-# 2. RENOMBRADO DE ARQUETIPOS
-modal_avg["citizen_archetype"] = modal_avg["citizen_archetype"].map(rename_archetypes).fillna(modal_avg["citizen_archetype"])
+# ============================================================
+# ✅ FIGURA ÚNICA → ambos distritos, uno junto al otro
+# (suma de las 10 simulaciones, sin comparación entre "s")
+# ============================================================
+fig, axes = plt.subplots(
+    1, len(scenario_order),
+    figsize=(fig_width, fig_height),
+    sharey=True,
+)
 
-for scen in scenario_order:
-    colors = colors_annelinn if scen == "Annelinn" else colors_aradas if scen == "Aradas" else colors_kanaleneiland
-    
-    scen_df = modal_avg[modal_avg["Scenario"] == scen]
-    pivot = (
-        scen_df
-        .set_index("citizen_archetype")
-        .drop(columns=["Scenario"])
-        .sort_index(axis=1) # Orden alfabético de transportes
-    )
+for ax, scen in zip(axes, scenario_order):
+    if scen not in modal_combined:
+        ax.set_visible(False)
+        continue
 
-    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
+    colors = scenario_colors[scen]
+    pivot = modal_combined[scen].sort_index(axis=1)
+
     bottom = np.zeros(len(pivot))
-
     for mode in pivot.columns:
         ax.bar(
-            pivot.index, 
-            pivot[mode], 
-            bottom=bottom, 
-            label=MOBILITY_LABELS.get(mode, mode), 
+            pivot.index,
+            pivot[mode],
+            bottom=bottom,
+            label=MOBILITY_LABELS.get(mode, mode),
             color=colors.get(mode),
-            zorder=3
+            zorder=3,
         )
         bottom += pivot[mode].values
 
-    # Estética estilo tu función
-    ax.set_ylabel("Modal share [%]")
+    ax.set_title(scen)
     ax.set_xlabel("Archetypes")
     ax.set_ylim(0, 100)
-    ax.grid(axis='y', linestyle='--', alpha=0.7) # Grid horizontal solicitado
-    
-    ax.legend(title="Mode", bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+    ax.grid(axis="y", linestyle="--", alpha=0.7, zorder=0)
+    ax.tick_params(axis="x", rotation=0)
 
-    plt.tight_layout()
-    # fig.savefig(f"path_a_tu_carpeta/{scen}_average.pdf", format='pdf', bbox_inches='tight')
-    plt.show()
+axes[0].set_ylabel("Modal share [%]")
 
-# ============================================================
-# ✅ FIGURA 2 → RESUMEN GLOBAL (CORREGIDA)
-# ============================================================
+# Leyenda combinada (usa los handles del último eje dibujado)
+handles, labels = axes[-1].get_legend_handles_labels()
+fig.legend(
+    handles, labels, title="Mode",
+    bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True
+)
 
-# 1. Mapeamos los nombres de S0, S1... a los nombres del Paper
-modal_total_df["S"] = modal_total_df["S"].map(rename_scenarios).fillna(modal_total_df["S"])
-
-# 2. DEFINIR EL ORDEN (Esto es lo que faltaba)
-s_order = ["Baseline Scenario", "EU Trinity", "NECP Essentials", "REPowerEU", "Go RES"]
-
-for scen in scenario_order:
-    colors = colors_annelinn if scen == "Annelinn" else colors_aradas if scen == "Aradas" else colors_kanaleneiland
-    
-    scen_df = modal_total_df[modal_total_df["Scenario"] == scen]
-
-    pivot = (
-        scen_df
-        .set_index("S")
-        .drop(columns=["Scenario"])
-        .reindex(s_order)   # <--- Ahora ya encontrará 's_order'
-        .sort_index(axis=1) # Orden alfabético de transportes
-    )
-
-    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
-    bottom = np.zeros(len(pivot))
-
-    for mode in pivot.columns:
-        ax.bar(
-            pivot.index, 
-            pivot[mode], 
-            bottom=bottom, 
-            label=MOBILITY_LABELS.get(mode, mode), 
-            color=colors.get(mode),
-            zorder=3
-        )
-        bottom += pivot[mode].values
-
-    # Estética estilo tu función
-    ax.set_ylabel("Modal share [%]")
-    ax.set_xlabel("Simulation Scenarios")
-    ax.set_ylim(0, 100)
-    ax.grid(axis='y', linestyle='--', alpha=0.7)
-    
-    ax.legend(title="Mode", bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
-
-    plt.tight_layout()
-    plt.show()
+plt.tight_layout()
+# fig.savefig("modal_share_combined.pdf", format='pdf', bbox_inches='tight')
+plt.show()

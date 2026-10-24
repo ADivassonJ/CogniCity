@@ -1,120 +1,92 @@
-import pandas as pd
-import numpy as np
-from scipy.spatial import cKDTree
 import matplotlib.pyplot as plt
+import geopandas as gpd
+import osmnx as ox
+from shapely.geometry import Polygon
+import rasterio
+from rasterio.plot import show
 
-from shapely.geometry import Point, Polygon, MultiPoint
-from shapely.ops import voronoi_diagram
-
-# --------------------------------------------------------
-# 1. Leer datos
-# --------------------------------------------------------
-path = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Kanaleneiland\population"
-
-nodes = pd.read_csv(f"{path}\\node_data_Kanaleneiland.csv")     # columnas: lat, lon, i
-edges = pd.read_csv(f"{path}\\Kanaleneiland_data.csv")          # columnas: i, j
-
-# --------------------------------------------------------
-# 2. Definir polígono de Kanaleneiland (lat, lon -> lon, lat)
-# --------------------------------------------------------
-boundary_latlon = [
-    (52.07904398, 5.081736117),
-    (52.07624318, 5.08308264),
-    (52.06046958, 5.09756737),
-    (52.06021839, 5.097758556),
-    (52.06008988, 5.11164107),
-    (52.06328398, 5.113065093),
-    (52.06860149, 5.111588679),
-    (52.07642504, 5.109425399),
-    (52.07861645, 5.108711591),
-    (52.08034774, 5.107271173),
-    (52.08592257, 5.097037869),
-    (52.08498639, 5.096460351),
-    (52.08309467, 5.094751129),
-    (52.0803543,  5.087985518),
-    (52.07904398, 5.081736117),
+# -----------------------------------------------------------------------------
+# 1. DEFINICIÓN DE GEOMETRÍAS (Distritos)
+# -----------------------------------------------------------------------------
+coords_kanaleneiland = [
+    (52.07893, 5.08148), (52.08112, 5.09062), (52.06719, 5.10358),
+    (52.06656, 5.10748), (52.06553, 5.10796), (52.06595, 5.10379),
+    (52.06308, 5.09525), (52.07663, 5.08268), (52.07893, 5.08148)
 ]
 
-# Convertir a (lon, lat)
-boundary_lonlat = [(lon, lat) for (lat, lon) in boundary_latlon]
-boundary_poly = Polygon(boundary_lonlat)
+coords_oog_in_al = [
+    (52.09245, 5.08429), (52.08747, 5.09429), (52.08267, 5.08766),
+    (52.08337, 5.08549), (52.08551, 5.08354), (52.09003, 5.08270),
+    (52.09245, 5.08429)
+]
 
-# --------------------------------------------------------
-# 3. Crear Voronoi (recortado al polígono)
-# --------------------------------------------------------
-points_geom = [Point(row["lon"], row["lat"]) for _, row in nodes.iterrows()]
-multi_points = MultiPoint(points_geom)
+# Convertir (Lat, Lon) a (Lon, Lat) para Shapely
+poly_kanaleneiland = Polygon([(lon, lat) for lat, lon in coords_kanaleneiland])
+poly_oog_in_al = Polygon([(lon, lat) for lat, lon in coords_oog_in_al])
 
-voronoi_multi = voronoi_diagram(multi_points, envelope=boundary_poly, edges=False)
+# Crear GeoDataFrame con los límites de los distritos (WGS84)
+distritos_gdf = gpd.GeoDataFrame(
+    {'Distrito': ['Kanaleneiland', 'Oog in Al']}, 
+    geometry=[poly_kanaleneiland, poly_oog_in_al], 
+    crs="EPSG:4326"
+)
 
-# --------------------------------------------------------
-# 4. Dibujar
-# --------------------------------------------------------
-plt.figure(figsize=(8, 8))
+# -----------------------------------------------------------------------------
+# 2. DESCARGA DE EDIFICIOS (OSM) Y CARGA DE LA RED (.TIF)
+# -----------------------------------------------------------------------------
+# Descargar edificios de OSM dentro del área de los distritos
+area_total = distritos_gdf.unary_union
+edificios_osm = ox.features_from_polygon(area_total, tags={'building': True})
+edificios_osm = edificios_osm[edificios_osm.geometry.type.isin(['Polygon', 'MultiPolygon'])]
 
-# 4.1 Dibujar bordes del Voronoi (sin relleno, gris claro, discontinuo)
-for poly in voronoi_multi.geoms:
-    clipped = poly.intersection(boundary_poly)
-    if not clipped.is_empty:
-        x, y = clipped.exterior.xy
-        plt.plot(x, y, linestyle="-", color="#AAAAAA", linewidth=1.2, dashes=(4, 7))
+# Cargar el archivo .tif de la red de celdas
+ruta_tif = r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
+src_tif = rasterio.open(ruta_tif)
 
-# 4.2 Dibujar el perímetro de Kanaleneiland
-bx, by = boundary_poly.exterior.xy
-plt.plot(bx, by, color="black", linewidth=1.2)
+# Proyectar las geometrías al CRS del raster para que coincidan perfectamente
+distritos_proj = distritos_gdf.to_crs(src_tif.crs)
+edificios_proj = edificios_osm.to_crs(src_tif.crs)
 
-# 4.3 Dibujar líneas eléctricas en gris oscuro
-node_dict = {row["i"]: (row["lon"], row["lat"]) for _, row in nodes.iterrows()}
-for _, row in edges.iterrows():
-    n1, n2 = row["i"], row["j"]
-    if n1 in node_dict and n2 in node_dict:
-        x1, y1 = node_dict[n1]
-        x2, y2 = node_dict[n2]
-        plt.plot([x1, x2], [y1, y2], color="#555555", linewidth=1.0)
+# -----------------------------------------------------------------------------
+# 3. VISUALIZACIÓN EN 3 PANELES SEPARADOS
+# -----------------------------------------------------------------------------
+fig, axes = plt.subplots(1, 3, figsize=(24, 8))
 
-# 4.4 Dibujar nodos en negro
-plt.scatter(nodes["lon"], nodes["lat"], s=25, color="black")
+# --- IMAGEN 1: GEOMETRÍA DE LAS DOS REGIONES ---
+distritos_proj.plot(ax=axes[0], facecolor='lightgray', edgecolor='black', linewidth=2, alpha=0.7)
+distritos_proj.apply(lambda x: axes[0].annotate(
+    text=x['Distrito'], 
+    xy=x.geometry.centroid.coords[0], 
+    ha='center', fontsize=11, fontweight='bold'
+), axis=1)
 
-plt.xlabel("Longitud")
-plt.ylabel("Latitud")
-plt.title("Red eléctrica + Voronoi en Kanaleneiland")
-plt.grid(True)
+axes[0].set_title("1. Geometría de los Distritos", fontsize=14)
+axes[0].set_axis_off()
+
+# --- IMAGEN 2: LA RED (GRID RASTER + EDIFICIOS) ---
+# Mostrar la malla del raster .tif y los edificios
+show(src_tif, ax=axes[1], cmap='Blues', alpha=0.6)
+edificios_proj.plot(ax=axes[1], color='darkgreen', alpha=0.7, markersize=5)
+
+# Ajustar vista de la red a la extensión de los distritos
+minx, miny, maxx, maxy = distritos_proj.total_bounds
+axes[1].set_xlim(minx - 100, maxx + 100)
+axes[1].set_ylim(miny - 100, maxy + 100)
+
+axes[1].set_title("2. Red de Celdas (Grid) y Edificios", fontsize=14)
+axes[1].set_axis_off()
+
+# --- IMAGEN 3: SOLAPE TOTAL ---
+# Dibujar Raster, Distritos y Edificios juntos
+show(src_tif, ax=axes[2], cmap='Blues', alpha=0.4)
+distritos_proj.boundary.plot(ax=axes[2], color='red', linewidth=2, label='Límite Distritos')
+edificios_proj.plot(ax=axes[2], color='darkgreen', alpha=0.6, label='Edificios')
+
+axes[2].set_xlim(minx - 100, maxx + 100)
+axes[2].set_ylim(miny - 100, maxy + 100)
+
+axes[2].set_title("3. Solape (Distritos + Red + Edificios)", fontsize=14)
+axes[2].set_axis_off()
 
 plt.tight_layout()
 plt.show()
-
-buildings = pd.read_parquet(f"{path}\\pop_building.parquet")     # columnas: lat, lon, node, ...
-
-# 3) KDTree con nodos
-node_coords = np.column_stack([nodes["lon"].values, nodes["lat"].values])
-tree = cKDTree(node_coords)
-
-# 4) Coordenadas de edificios
-building_coords = np.column_stack([buildings["lon"].values, buildings["lat"].values])
-
-# 5) Buscar nodo más cercano
-dist, idx = tree.query(building_coords, k=1)
-
-# 6) Crear columna con el nodo asignado por distancias
-nearest_nodes = nodes.iloc[idx]["i"].values
-
-# 7) Determinar si cada edificio está dentro del boundary
-inside = [
-    boundary_poly.contains(Point(lon, lat))
-    for lon, lat in building_coords
-]
-
-# 8) Asignar nodo si está dentro, 'unknown' si está fuera
-buildings["node"] = [
-    nearest_nodes[i] if inside[i] else "unknown"
-    for i in range(len(buildings))
-]
-
-# 9) Guardar resultado
-output_path = f"{path}\\pop_building_with_nodes.parquet"
-buildings.to_parquet(output_path, index=False)
-
-# Contar ocurrencias de cada nodo
-counts = buildings["node"].value_counts()
-
-print("Archivo guardado en:", output_path)

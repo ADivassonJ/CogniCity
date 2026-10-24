@@ -168,7 +168,7 @@ def assign_buildings_to_nodes(building_populations, electric_system, boundary_po
     buildings_proj = buildings_proj.to_crs("EPSG:4326")
 
     # Plot
-    #plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, building_populations)
+    plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, building_populations)
 
     return pd.DataFrame(buildings_proj.drop(columns='geometry'))
 
@@ -717,7 +717,6 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
     # En base al distrito de analisis, sacamos la ciudad a descargar
     city = city_district.get(study_area)
 
-    input(f"city:{city}")
     
     gdf = ox.geocode_to_gdf("Utrecht")
     #gdf = ox.geocode_to_gdf('Kanaleneiland')
