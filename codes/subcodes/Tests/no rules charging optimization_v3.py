@@ -30,7 +30,7 @@ tif_path = Path(
 )
 
 study_cases = ["Kanaleneiland", "Oog in Al"]
-scenarios = [f"s{i:02d}" for i in range(1, 11)]  # s01..s10
+scenarios = [f"s{i:02d}" for i in range(1, 10)] + ["s010"]  # s01..s09 + s010
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
@@ -415,7 +415,7 @@ def generate_academic_figures(results_dict, output_folder):
         ax.plot(h, o, color=C_DEL, lw=1.6, ls="--", label="Distributed delay (optimised for each district)")
         ax.set_xlim(0, 168); ax.set_ylim(bottom=0)
         ax.set_ylabel("Charging power, 15-min mean (kW)")
-        ax.set_title(f"{n}: {M['n_ev_effective']:.1f} EVs per run; optimum $\\mu$ = {M['optimizer']['mu_mins']/60:.1f} h, $\\sigma$ = {M['optimizer']['sigma_mins']/60:.1f} h", fontsize=10, loc="left")
+        ax.set_title(f"{n}: {M['n_ev_effective']:.0f} EVs; optimum $\\mu$ = {M['optimizer']['mu_mins']/60:.1f} h, $\\sigma$ = {M['optimizer']['sigma_mins']/60:.1f} h", fontsize=10, loc="left")
     hh, ll = axes[0].get_legend_handles_labels()
     fig.legend(hh, ll, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.02), fontsize=8.5)
     axes[1].set_xticks(np.arange(0, 169, 24)); axes[1].set_xticklabels(DAY_NAMES + [""])
@@ -499,7 +499,7 @@ def main():
         tables = prep_tables(daily, dep)
 
         n_scen = len(diag["scenarios_loaded"])
-        scale = 1.0 / n_scen
+        scale = 1.0
         n_ev = len(tables) * scale
         print(f"  [INFO] Escenarios cargados: {n_scen} {diag['scenarios_loaded']} | EV totales: {len(tables)} | EV por escenario: {n_ev:.1f}")
         print(f"  [INFO] Hogares contados: {households}")
