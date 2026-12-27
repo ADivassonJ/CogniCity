@@ -179,6 +179,18 @@ class TestModelo(unittest.TestCase):
                                'si_no_mu': 1, 'si_no_sigma': 0, 'si_no_max': 1, 'si_no_min': 0}])
         self.assertEqual(ArchetypeSampler(table, bernoulli=True).sample('x'), {'cierre': 1440, 'si_no': 1})
 
+    def test_colegio_de_lunes_a_viernes(self):
+        citizens = self.pops['citizen']
+        children = set(citizens.loc[citizens['archetype'] == 'c_arch_2', 'name'])
+        hours = {}
+        for day in ('Tu', 'Fr', 'Sa', 'Su'):
+            todo, _, _ = self.run_day(day)
+            school = todo[(todo['todo'] == 'WoS') & todo['agent'].isin(children)]
+            hours[day] = school.set_index('agent')['time2spend'].to_dict()
+        self.assertEqual(set(hours['Tu']), children)
+        self.assertEqual(hours['Fr'], hours['Tu'])
+        self.assertEqual((hours['Sa'], hours['Su']), ({}, {}))
+
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):

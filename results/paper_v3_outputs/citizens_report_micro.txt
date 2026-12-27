@@ -21,27 +21,27 @@ Correspondencia código -> etiqueta: c_arch_0 -> Adult male, c_arch_1 -> Adult f
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 0.03 | 1.81 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 297.26 | 99.88 | 0.05 |
 | Kanaleneiland | Adult female | 35700 | 15.85 | 37.53 | 0.00 | 0.00 | 0.00 | 19.18 | 79.06 | 476.46 | 68.07 | 1.10 |
-| Kanaleneiland | Children | 18830 | 41.41 | 38.50 | 0.00 | 18.03 | 25.81 | 42.69 | 134.78 | 213.33 | 0.08 | 1.11 |
+| Kanaleneiland | Children | 18830 | 40.18 | 38.24 | 0.00 | 17.09 | 24.68 | 41.53 | 133.96 | 213.33 | 0.15 | 0.91 |
 | Kanaleneiland | Elder | 9450 | 27.61 | 59.83 | 0.00 | 0.00 | 0.00 | 21.70 | 162.64 | 392.66 | 51.83 | 1.98 |
 | Kanaleneiland | Youth | 22540 | 1.87 | 15.78 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 418.27 | 96.20 | 0.53 |
 | Oog in Al | Adult male | 7560 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 100.00 | 0.00 |
 | Oog in Al | Adult female | 7490 | 3.50 | 20.73 | 0.00 | 0.00 | 0.00 | 0.00 | 16.70 | 377.32 | 91.96 | 1.03 |
-| Oog in Al | Children | 6510 | 38.88 | 36.19 | 0.00 | 16.68 | 24.11 | 42.86 | 130.10 | 221.35 | 0.23 | 1.53 |
+| Oog in Al | Children | 6510 | 38.89 | 36.49 | 0.00 | 16.38 | 23.87 | 42.70 | 130.29 | 221.35 | 0.25 | 1.56 |
 | Oog in Al | Elder | 3710 | 13.66 | 47.65 | 0.00 | 0.00 | 0.00 | 0.00 | 150.20 | 305.14 | 84.34 | 6.48 |
 | Oog in Al | Youth | 3290 | 0.73 | 9.76 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 274.03 | 98.69 | 0.85 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 13.35 | 34.17 | 0.00 | 0.00 | 0.00 | 14.32 | 78.20 | 476.46 | 71.13 |
-| Oog in Al | 28560 | 11.64 | 30.88 | 0.00 | 0.00 | 0.00 | 10.64 | 81.63 | 377.32 | 72.97 |
+| Kanaleneiland | 123550 | 13.17 | 33.97 | 0.00 | 0.00 | 0.00 | 13.78 | 77.15 | 476.46 | 71.14 |
+| Oog in Al | 28560 | 11.64 | 30.96 | 0.00 | 0.00 | 0.00 | 10.38 | 83.66 | 377.32 | 72.97 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 0.00 | 0.00 | nan | -100.00 | -0.03 |
 | Adult female | 0.00 | 0.00 | nan | -77.89 | -0.41 |
-| Children | 25.81 | 24.11 | -6.60 | -6.11 | -0.07 |
+| Children | 24.68 | 23.87 | -3.26 | -3.19 | -0.03 |
 | Elder | 0.00 | 0.00 | nan | -50.53 | -0.26 |
 | Youth | 0.00 | 0.00 | nan | -61.01 | -0.09 |
 
@@ -50,30 +50,30 @@ Correspondencia código -> etiqueta: c_arch_0 -> Adult male, c_arch_1 -> Adult f
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 0.00 | 297.26 | 0 | 0 | 100 | 127.52 | 19855.60 | 0.1 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | Kanaleneiland | Adult female | 0.00 | 476.46 | 0 | 17 | 63 | 4.22 | 23.95 | 9.5 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 0.14 | 0.01 |
-| Kanaleneiland | Children | 0.00 | 213.33 | 12 | 58 | 28 | 1.74 | 1.89 | 17.2 | 7.32 | 3 | 19.39(1.00); 90.50(0.12); 131.45(0.15) | 0.59 | 0.97 | 0.86 | 0.31 | 0.14 |
+| Kanaleneiland | Children | 0.00 | 213.33 | 12 | 58 | 28 | 1.76 | 1.98 | 17.1 | 7.37 | 3 | 19.39(1.00); 90.50(0.12); 131.45(0.14) | 0.58 | 0.98 | 0.86 | 0.30 | 0.13 |
 | Kanaleneiland | Elder | 0.00 | 392.66 | 0 | 41 | 28 | 3.09 | 9.41 | 11.6 | nan | 1 | 3.97(1.00) | 0.99 | 0.99 | 0.99 | 0.47 | 0.03 |
 | Kanaleneiland | Youth | 0.00 | 418.27 | 0 | 0 | 89 | 12.47 | 181.00 | 3.8 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | Oog in Al | Adult male | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - |
 | Oog in Al | Adult female | 0.00 | 377.32 | 0 | 4 | 75 | 10.85 | 148.69 | 8.0 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.03 |
-| Oog in Al | Children | 0.00 | 221.35 | 11 | 54 | 32 | 1.79 | 2.35 | 16.7 | 7.38 | 3 | 20.12(1.00); 89.43(0.16); 131.91(0.11) | 0.63 | 0.97 | 0.90 | 0.29 | 0.11 |
+| Oog in Al | Children | 0.00 | 221.35 | 11 | 55 | 32 | 1.75 | 2.16 | 17.1 | 7.34 | 3 | 17.89(1.00); 89.43(0.16); 129.68(0.11) | 0.63 | 0.97 | 0.90 | 0.29 | 0.11 |
 | Oog in Al | Elder | 0.00 | 305.14 | 0 | 49 | 15 | 4.00 | 15.77 | 15.7 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.03 |
 | Oog in Al | Youth | 0.00 | 274.03 | 0 | 0 | 98 | 17.71 | 361.33 | 1.3 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 
 #### Lectura verbal de cada violín
 - Kanaleneiland / Adult male: n=37030; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 100% de los valores son 0; mediana=0.00, rango dibujado [0.00, 297.26].
 - Kanaleneiland / Adult female: n=35700; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 17% de la altura); pico principal pegado a la base; 68% de los valores son 0; mediana=0.00, rango dibujado [0.00, 476.46].
-- Kanaleneiland / Children: n=18830; multimodal (3 picos); fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=25.81, rango dibujado [0.00, 213.33].
+- Kanaleneiland / Children: n=18830; multimodal (3 picos); fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=24.68, rango dibujado [0.00, 213.33].
 - Kanaleneiland / Elder: n=9450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 41% de la altura); pico principal pegado a la base; 52% de los valores son 0; mediana=0.00, rango dibujado [0.00, 392.66].
 - Kanaleneiland / Youth: n=22540; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 96% de los valores son 0; mediana=0.00, rango dibujado [0.00, 418.27].
 - Oog in Al / Adult male: n=7560; degenerado: todos los valores = 0.00 (se dibuja como línea horizontal, sin violín).
 - Oog in Al / Adult female: n=7490; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 4% de la altura); pico principal pegado a la base; 92% de los valores son 0; mediana=0.00, rango dibujado [0.00, 377.32].
-- Oog in Al / Children: n=6510; multimodal (3 picos); fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=24.11, rango dibujado [0.00, 221.35].
+- Oog in Al / Children: n=6510; multimodal (3 picos); fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=23.87, rango dibujado [0.00, 221.35].
 - Oog in Al / Elder: n=3710; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 49% de la altura); pico principal pegado a la base; 84% de los valores son 0; mediana=0.00, rango dibujado [0.00, 305.14].
 - Oog in Al / Youth: n=3290; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 99% de los valores son 0; mediana=0.00, rango dibujado [0.00, 274.03].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Adult male (0.00) < Adult female (0.00) < Elder (0.00) < Youth (0.00) < Children (25.81)
-- Oog in Al: Adult male (0.00) < Adult female (0.00) < Elder (0.00) < Youth (0.00) < Children (24.11)
+- Kanaleneiland: Adult male (0.00) < Adult female (0.00) < Elder (0.00) < Youth (0.00) < Children (24.68)
+- Oog in Al: Adult male (0.00) < Adult female (0.00) < Elder (0.00) < Youth (0.00) < Children (23.87)
 
 #### Eje Y resultante
 - Datos dibujados de 0.00 a 476.46. El mínimo lo marca Kanaleneiland / Adult male; el máximo lo marca Kanaleneiland / Adult female.
@@ -85,7 +85,7 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|
 | Adult male | nan | 0.00122 | 0.50 | yes | yes |
 | Adult female | 0.64 | 0.24 | 0.38 | yes | yes |
-| Children | 0.94 | 0.05 | 0.47 | yes | yes |
+| Children | 0.95 | 0.03 | 0.49 | yes | yes |
 | Elder | 0.73 | 0.33 | 0.34 | yes | yes |
 | Youth | 0.92 | 0.03 | 0.49 | yes | yes |
 
@@ -96,27 +96,27 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 78.12 | 17.57 | 0.00 | 65.53 | 76.37 | 88.34 | 109.27 | 188.26 | 0.0027 | 0.58 |
 | Kanaleneiland | Adult female | 35700 | 71.98 | 17.23 | 0.00 | 60.31 | 70.74 | 82.41 | 101.52 | 168.07 | 0.15 | 0.74 |
-| Kanaleneiland | Children | 18830 | 31.68 | 8.75 | 0.00 | 25.97 | 31.34 | 36.91 | 46.65 | 88.26 | 0.16 | 0.73 |
+| Kanaleneiland | Children | 18830 | 30.81 | 9.04 | 0.00 | 25.05 | 30.56 | 36.25 | 46.19 | 88.26 | 0.22 | 0.73 |
 | Kanaleneiland | Elder | 9450 | 44.27 | 15.64 | 0.00 | 35.00 | 44.50 | 53.86 | 69.51 | 103.15 | 3.51 | 1.54 |
 | Kanaleneiland | Youth | 22540 | 72.23 | 18.06 | 0.00 | 59.93 | 70.59 | 82.79 | 103.40 | 160.05 | 0.20 | 0.65 |
 | Oog in Al | Adult male | 7560 | 79.59 | 17.80 | 38.51 | 66.95 | 78.21 | 89.48 | 109.90 | 181.38 | 0.00 | 1.43 |
 | Oog in Al | Adult female | 7490 | 75.54 | 17.08 | 0.00 | 64.47 | 74.16 | 85.56 | 105.39 | 163.21 | 0.11 | 1.54 |
-| Oog in Al | Children | 6510 | 30.86 | 7.95 | 0.00 | 25.98 | 30.73 | 35.72 | 43.69 | 65.14 | 0.26 | 0.48 |
+| Oog in Al | Children | 6510 | 30.50 | 8.01 | 0.00 | 25.53 | 30.36 | 35.40 | 43.37 | 65.14 | 0.29 | 0.52 |
 | Oog in Al | Elder | 3710 | 47.30 | 14.57 | 0.00 | 40.71 | 48.37 | 55.85 | 68.89 | 88.30 | 2.16 | 2.25 |
 | Oog in Al | Youth | 3290 | 74.66 | 19.07 | 0.00 | 61.66 | 72.55 | 85.86 | 108.80 | 177.88 | 0.06 | 2.09 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 65.60 | 23.35 | 0.00 | 50.33 | 66.93 | 81.07 | 102.37 | 188.26 | 0.37 |
-| Oog in Al | 28560 | 62.66 | 25.32 | 0.00 | 41.53 | 64.33 | 80.55 | 103.36 | 181.38 | 0.37 |
+| Kanaleneiland | 123550 | 65.47 | 23.56 | 0.00 | 50.28 | 66.93 | 81.07 | 102.37 | 188.26 | 0.38 |
+| Oog in Al | 28560 | 62.58 | 25.43 | 0.00 | 41.41 | 64.33 | 80.55 | 103.36 | 181.38 | 0.38 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 76.37 | 78.21 | 2.41 | 1.89 | 0.08 |
 | Adult female | 70.74 | 74.16 | 4.83 | 4.94 | 0.21 |
-| Children | 31.34 | 30.73 | -1.94 | -2.56 | -0.10 |
+| Children | 30.56 | 30.36 | -0.66 | -1.00 | -0.04 |
 | Elder | 44.50 | 48.37 | 8.69 | 6.85 | 0.20 |
 | Youth | 70.59 | 72.55 | 2.79 | 3.36 | 0.13 |
 
@@ -125,34 +125,34 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 0.00 | 188.26 | 41 | 30 | 32 | 0.73 | 1.15 | 1.8 | 1.39 | 1 | 74.16(1.00) | 0.39 | 0.87 | 0.97 | 0.68 | 0.17 |
 | Kanaleneiland | Adult female | 0.00 | 168.07 | 42 | 33 | 29 | 0.44 | 1.10 | 1.5 | 1.25 | 1 | 66.21(1.00) | 0.31 | 0.86 | 0.98 | 0.72 | 0.19 |
-| Kanaleneiland | Children | 0.00 | 88.26 | 36 | 32 | 38 | 0.29 | 1.06 | 2.0 | 1.18 | 1 | 32.10(1.00) | 0.22 | 0.82 | 1.00 | 0.70 | 0.18 |
+| Kanaleneiland | Children | 0.00 | 88.26 | 35 | 34 | 39 | 0.22 | 0.95 | 2.0 | 1.10 | 1 | 31.20(1.00) | 0.20 | 0.82 | 0.99 | 0.71 | 0.19 |
 | Kanaleneiland | Elder | 0.00 | 103.15 | 43 | 46 | 21 | -0.28 | 1.16 | 4.3 | 1.13 | 2 | 0.00(0.19); 45.85(1.00) | 0.20 | 0.76 | 1.00 | 0.72 | 0.20 |
 | Kanaleneiland | Youth | 0.00 | 160.05 | 44 | 36 | 24 | 0.39 | 1.14 | 2.0 | 1.35 | 1 | 67.90(1.00) | 0.29 | 0.86 | 0.94 | 0.71 | 0.19 |
 | Oog in Al | Adult male | 38.51 | 181.38 | 28 | 39 | 32 | 0.81 | 1.55 | 1.7 | 1.29 | 1 | 74.59(1.00) | 0.41 | 0.88 | 0.98 | 0.76 | 0.23 |
 | Oog in Al | Adult female | 0.00 | 163.21 | 45 | 34 | 23 | 0.47 | 1.26 | 2.0 | 1.32 | 1 | 67.59(1.00) | 0.28 | 0.93 | 0.91 | 0.72 | 0.17 |
-| Oog in Al | Children | 0.00 | 65.14 | 47 | 39 | 20 | 0.17 | 1.05 | 2.0 | 1.02 | 1 | 30.27(1.00) | 0.22 | 0.74 | 1.00 | 0.71 | 0.21 |
+| Oog in Al | Children | 0.00 | 65.14 | 47 | 40 | 21 | 0.17 | 1.04 | 1.9 | 1.02 | 1 | 30.27(1.00) | 0.23 | 0.73 | 1.00 | 0.71 | 0.21 |
 | Oog in Al | Elder | 0.00 | 88.30 | 55 | 55 | 9 | -0.65 | 1.49 | 5.6 | 0.73 | 1 | 47.27(1.00) | 0.12 | 0.71 | 1.00 | 0.69 | 0.19 |
 | Oog in Al | Youth | 0.00 | 177.88 | 41 | 34 | 28 | 0.94 | 2.17 | 2.2 | 1.48 | 1 | 64.68(1.00) | 0.40 | 0.94 | 0.95 | 0.68 | 0.17 |
 
 #### Lectura verbal de cada violín
 - Kanaleneiland / Adult male: n=37030; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 30% de la altura); mediana=76.37, rango dibujado [0.00, 188.26].
 - Kanaleneiland / Adult female: n=35700; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 33% de la altura); mediana=70.74, rango dibujado [0.00, 168.07].
-- Kanaleneiland / Children: n=18830; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 32% de la altura); mediana=31.34, rango dibujado [0.00, 88.26].
+- Kanaleneiland / Children: n=18830; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 34% de la altura); mediana=30.56, rango dibujado [0.00, 88.26].
 - Kanaleneiland / Elder: n=9450; bimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 46% de la altura); mediana=44.50, rango dibujado [0.00, 103.15].
 - Kanaleneiland / Youth: n=22540; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 36% de la altura); mediana=70.59, rango dibujado [0.00, 160.05].
 - Oog in Al / Adult male: n=7560; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 39% de la altura); mediana=78.21, rango dibujado [38.51, 181.38].
 - Oog in Al / Adult female: n=7490; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 34% de la altura); mediana=74.16, rango dibujado [0.00, 163.21].
-- Oog in Al / Children: n=6510; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 39% de la altura); mediana=30.73, rango dibujado [0.00, 65.14].
+- Oog in Al / Children: n=6510; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 40% de la altura); mediana=30.36, rango dibujado [0.00, 65.14].
 - Oog in Al / Elder: n=3710; unimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); mediana=48.37, rango dibujado [0.00, 88.30].
 - Oog in Al / Youth: n=3290; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 34% de la altura); mediana=72.55, rango dibujado [0.00, 177.88].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Children (31.34) < Elder (44.50) < Youth (70.59) < Adult female (70.74) < Adult male (76.37)
-- Oog in Al: Children (30.73) < Elder (48.37) < Youth (72.55) < Adult female (74.16) < Adult male (78.21)
+- Kanaleneiland: Children (30.56) < Elder (44.50) < Youth (70.59) < Adult female (70.74) < Adult male (76.37)
+- Oog in Al: Children (30.36) < Elder (48.37) < Youth (72.55) < Adult female (74.16) < Adult male (78.21)
 
 #### Eje Y resultante
 - Datos dibujados de 0.00 a 188.26. El mínimo lo marca Kanaleneiland / Adult male; el máximo lo marca Kanaleneiland / Adult male.
-- El 90% central de todos los violines cabe entre 18.03 y 109.90, es decir, ocupa el 49% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- El 90% central de todos los violines cabe entre 16.40 y 109.90, es decir, ocupa el 50% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
@@ -160,7 +160,7 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|
 | Adult male | 0.95 | 0.05 | 0.52 | yes | yes |
 | Adult female | 0.91 | 0.10 | 0.56 | yes | yes |
-| Children | 0.95 | 0.05 | 0.48 | yes | yes |
+| Children | 0.94 | 0.04 | 0.49 | yes | yes |
 | Elder | 0.85 | 0.15 | 0.57 | yes | yes |
 | Youth | 0.95 | 0.05 | 0.53 | yes | yes |
 
@@ -171,27 +171,27 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 3.66 | 0.79 | 0.00 | 2.86 | 3.81 | 3.81 | 5.40 | 7.03 | 0.0027 | 0.01 |
 | Kanaleneiland | Adult female | 35700 | 4.37 | 0.62 | 0.00 | 3.81 | 4.76 | 4.76 | 5.17 | 6.96 | 0.15 | 0.01 |
-| Kanaleneiland | Children | 18830 | 3.65 | 0.38 | 0.00 | 3.81 | 3.81 | 3.81 | 3.81 | 3.81 | 0.16 | 0.00617 |
+| Kanaleneiland | Children | 18830 | 3.53 | 0.46 | 0.00 | 2.86 | 3.81 | 3.81 | 3.81 | 3.81 | 0.22 | 0.00502 |
 | Kanaleneiland | Elder | 9450 | 2.90 | 0.66 | 0.00 | 2.86 | 2.86 | 2.86 | 3.81 | 4.55 | 3.51 | 0.04 |
 | Kanaleneiland | Youth | 22540 | 3.50 | 0.65 | 0.00 | 2.86 | 3.81 | 3.81 | 4.52 | 6.91 | 0.20 | 0.03 |
 | Oog in Al | Adult male | 7560 | 3.88 | 0.91 | 1.95 | 2.86 | 3.81 | 4.16 | 5.71 | 7.12 | 0.00 | 0.05 |
 | Oog in Al | Adult female | 7490 | 4.46 | 0.73 | 0.00 | 3.81 | 4.76 | 4.76 | 5.57 | 7.38 | 0.11 | 0.04 |
-| Oog in Al | Children | 6510 | 3.57 | 0.45 | 0.00 | 3.81 | 3.81 | 3.81 | 3.81 | 3.81 | 0.26 | 0.01 |
+| Oog in Al | Children | 6510 | 3.53 | 0.47 | 0.00 | 2.86 | 3.81 | 3.81 | 3.81 | 3.81 | 0.29 | 0.00408 |
 | Oog in Al | Elder | 3710 | 2.88 | 0.53 | 0.00 | 2.86 | 2.86 | 2.86 | 3.59 | 4.36 | 2.16 | 0.05 |
 | Oog in Al | Youth | 3290 | 3.70 | 0.82 | 0.00 | 2.86 | 3.81 | 3.81 | 5.35 | 7.11 | 0.06 | 0.06 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 3.77 | 0.78 | 0.00 | 2.86 | 3.81 | 3.81 | 4.97 | 7.03 | 0.37 |
-| Oog in Al | 28560 | 3.81 | 0.87 | 0.00 | 2.86 | 3.81 | 4.30 | 5.38 | 7.38 | 0.37 |
+| Kanaleneiland | 123550 | 3.76 | 0.79 | 0.00 | 2.86 | 3.81 | 3.81 | 4.97 | 7.03 | 0.38 |
+| Oog in Al | 28560 | 3.80 | 0.88 | 0.00 | 2.86 | 3.81 | 4.30 | 5.38 | 7.38 | 0.38 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 3.81 | 3.81 | 0.00064 | 6.05 | 0.26 |
 | Adult female | 4.76 | 4.76 | 0.000642 | 2.04 | 0.13 |
-| Children | 3.81 | 3.81 | -2.3e-05 | -2.00 | -0.18 |
+| Children | 3.81 | 3.81 | 0.000123 | -0.05 | -0.00402 |
 | Elder | 2.86 | 2.86 | 2.34e-05 | -0.87 | -0.04 |
 | Youth | 3.81 | 3.81 | 0.000404 | 5.76 | 0.27 |
 
@@ -200,12 +200,12 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 0.00 | 7.03 | 54 | 36 | 13 | 1.04 | 1.18 | 6.1 | 1.67 | 2 | 2.84(0.80); 3.83(1.00) | 0.77 | 0.77 | 0.97 | 0.97 | 0.05 |
 | Kanaleneiland | Adult female | 0.00 | 6.96 | 68 | 19 | 15 | -0.71 | 3.87 | 1.0 | 0.42 | 2 | 3.80(0.78); 4.78(1.00) | 0.75 | 0.75 | 0.95 | 0.95 | 0.04 |
-| Kanaleneiland | Children | 0.00 | 3.81 | 100 | 25 | 0 | -2.83 | 13.74 | 16.5 | 7.81e-05 | 2 | 2.85(0.19); 3.81(1.00) | 0.19 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Kanaleneiland | Children | 0.00 | 3.81 | 100 | 25 | 0 | -1.73 | 6.01 | 0.2 | 8.51e-05 | 2 | 2.85(0.40); 3.81(1.00) | 0.39 | 0.39 | 1.00 | 1.00 | 1.00 |
 | Kanaleneiland | Elder | 0.00 | 4.55 | 63 | 25 | 13 | -2.62 | 10.94 | 24.7 | 4.86 | 2 | 2.85(1.00); 3.82(0.16) | 0.19 | 0.99 | 0.99 | 0.99 | 0.16 |
 | Kanaleneiland | Youth | 0.00 | 6.91 | 55 | 24 | 17 | 0.66 | 3.52 | 2.4 | 0.74 | 2 | 2.86(0.83); 3.84(1.00) | 0.81 | 0.81 | 0.99 | 0.99 | 0.02 |
 | Oog in Al | Adult male | 1.95 | 7.12 | 36 | 55 | 17 | 0.76 | 0.15 | 1.7 | 1.99 | 2 | 2.83(0.57); 3.83(1.00) | 0.57 | 0.57 | 0.99 | 0.16 | 0.09 |
 | Oog in Al | Adult female | 0.00 | 7.38 | 65 | 32 | 17 | -0.60 | 2.10 | 2.0 | 0.51 | 2 | 3.80(0.57); 4.77(1.00) | 0.03 | 0.56 | 0.99 | 0.99 | 0.08 |
-| Oog in Al | Children | 0.00 | 3.81 | 100 | 25 | 0 | -2.27 | 9.63 | 23.8 | 7.74e-05 | 2 | 2.85(0.30); 3.81(1.00) | 0.30 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Oog in Al | Children | 0.00 | 3.81 | 100 | 25 | 0 | -1.91 | 7.47 | 0.3 | 7.89e-05 | 2 | 2.85(0.39); 3.81(1.00) | 0.39 | 0.39 | 1.00 | 1.00 | 1.00 |
 | Oog in Al | Elder | 0.00 | 4.36 | 66 | 24 | 6 | -3.13 | 17.08 | 28.0 | 2.44 | 1 | 2.86(1.00) | 0.04 | 0.99 | 0.99 | 0.99 | 0.05 |
 | Oog in Al | Youth | 0.00 | 7.11 | 54 | 35 | 12 | 0.91 | 1.28 | 6.1 | 1.61 | 2 | 2.87(0.73); 3.81(1.00) | 0.72 | 0.72 | 1.00 | 1.00 | 0.07 |
 
@@ -235,7 +235,7 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|
 | Adult male | 0.75 | 0.11 | 0.57 | yes | yes |
 | Adult female | 0.74 | 0.09 | 0.55 | yes | yes |
-| Children | 0.81 | 0.08 | 0.48 | yes | yes |
+| Children | 0.89 | 0.05 | 0.51 | yes | yes |
 | Elder | 0.91 | 0.10 | 0.48 | yes | yes |
 | Youth | 0.65 | 0.14 | 0.56 | yes | yes |
 
@@ -246,27 +246,27 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 2336.24 | 2916.85 | 0.00 | 745.70 | 1032.22 | 1532.95 | 9050.46 | 14382.40 | 1.79 | 54.68 |
 | Kanaleneiland | Adult female | 35700 | 2245.78 | 2867.83 | 0.00 | 662.99 | 943.22 | 1433.34 | 8689.66 | 12654.73 | 2.34 | 105.34 |
-| Kanaleneiland | Children | 18830 | 387.51 | 160.73 | 0.00 | 276.56 | 378.38 | 488.12 | 671.84 | 1023.97 | 0.50 | 8.67 |
+| Kanaleneiland | Children | 18830 | 376.82 | 161.14 | 0.00 | 265.77 | 367.96 | 477.58 | 661.06 | 1006.18 | 0.56 | 8.56 |
 | Kanaleneiland | Elder | 9450 | 973.07 | 1506.62 | 0.00 | 338.83 | 528.44 | 754.43 | 5307.93 | 8065.19 | 4.03 | 106.00 |
 | Kanaleneiland | Youth | 22540 | 1536.36 | 2075.99 | 0.00 | 650.33 | 902.08 | 1236.33 | 7375.30 | 12147.75 | 0.83 | 81.24 |
 | Oog in Al | Adult male | 7560 | 3130.28 | 3445.65 | 0.00 | 756.16 | 1167.89 | 6589.32 | 9570.63 | 12442.66 | 5.63 | 149.64 |
 | Oog in Al | Adult female | 7490 | 3261.13 | 3502.28 | 0.00 | 716.70 | 1105.42 | 6836.19 | 9589.39 | 13168.01 | 5.58 | 190.63 |
-| Oog in Al | Children | 6510 | 381.31 | 160.69 | 0.00 | 269.99 | 367.14 | 484.58 | 668.64 | 1093.72 | 0.48 | 32.72 |
+| Oog in Al | Children | 6510 | 376.75 | 160.13 | 0.00 | 265.63 | 362.32 | 478.88 | 663.68 | 1093.72 | 0.51 | 32.77 |
 | Oog in Al | Elder | 3710 | 1681.13 | 2161.40 | 0.00 | 376.04 | 616.42 | 1068.13 | 6264.74 | 7907.87 | 4.39 | 188.70 |
 | Oog in Al | Youth | 3290 | 2649.13 | 3135.83 | 0.00 | 714.39 | 1020.86 | 5242.16 | 9101.40 | 13165.76 | 3.98 | 315.29 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 1762.91 | 2530.10 | 0.00 | 508.58 | 824.30 | 1238.44 | 8278.85 | 14382.40 | 1.75 |
-| Oog in Al | 28560 | 2294.32 | 3071.10 | 0.00 | 423.52 | 799.60 | 1648.71 | 8968.83 | 13168.01 | 4.09 |
+| Kanaleneiland | 123550 | 1761.28 | 2531.00 | 0.00 | 505.68 | 823.94 | 1238.44 | 8278.85 | 14382.40 | 1.75 |
+| Oog in Al | 28560 | 2293.28 | 3071.74 | 0.00 | 420.23 | 799.09 | 1648.71 | 8968.83 | 13168.01 | 4.10 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 1032.22 | 1167.89 | 13.14 | 33.99 | 0.25 |
 | Adult female | 943.22 | 1105.42 | 17.20 | 45.21 | 0.32 |
-| Children | 378.38 | 367.14 | -2.97 | -1.60 | -0.04 |
+| Children | 367.96 | 362.32 | -1.53 | -0.02 | -0.00041 |
 | Elder | 528.44 | 616.42 | 16.65 | 72.76 | 0.38 |
 | Youth | 902.08 | 1020.86 | 13.17 | 72.43 | 0.42 |
 
@@ -275,30 +275,30 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 0.00 | 14382.40 | 7 | 60 | 25 | 1.66 | 1.22 | 20.2 | 11.93 | 1 | 871.66(1.00) | 0.55 | 0.95 | 0.97 | 0.49 | 0.06 |
 | Kanaleneiland | Adult female | 0.00 | 12654.73 | 7 | 66 | 19 | 1.61 | 1.03 | 20.7 | 11.75 | 1 | 766.95(1.00) | 0.55 | 0.95 | 0.97 | 0.49 | 0.07 |
-| Kanaleneiland | Children | 0.00 | 1023.97 | 37 | 53 | 23 | 0.30 | 0.06 | 0.8 | 1.20 | 1 | 362.01(1.00) | 0.28 | 0.82 | 0.99 | 0.72 | 0.22 |
+| Kanaleneiland | Children | 0.00 | 1006.18 | 37 | 54 | 22 | 0.32 | 0.03 | 0.9 | 1.18 | 1 | 345.56(1.00) | 0.30 | 0.83 | 0.99 | 0.72 | 0.22 |
 | Kanaleneiland | Elder | 0.00 | 8065.19 | 7 | 65 | 14 | 2.88 | 7.15 | 9.6 | 10.46 | 1 | 488.80(1.00) | 0.49 | 0.91 | 0.99 | 0.75 | 0.03 |
 | Kanaleneiland | Youth | 0.00 | 12147.75 | 7 | 58 | 21 | 2.82 | 6.92 | 10.1 | 11.08 | 1 | 858.93(1.00) | 0.50 | 0.92 | 0.98 | 0.69 | 0.03 |
 | Oog in Al | Adult male | 0.00 | 12442.66 | 9 | 77 | 10 | 0.98 | -0.69 | 0.0 | 7.19 | 2 | 879.78(1.00); 7918.06(0.19) | 0.48 | 0.98 | 0.94 | 0.15 | 0.12 |
 | Oog in Al | Adult female | 0.00 | 13168.01 | 8 | 73 | 17 | 0.84 | -0.96 | 0.0 | 7.67 | 2 | 798.06(1.00); 7448.57(0.22) | 0.53 | 0.98 | 0.93 | 0.21 | 0.13 |
-| Oog in Al | Children | 0.00 | 1093.72 | 34 | 49 | 27 | 0.43 | 0.21 | 0.9 | 1.30 | 1 | 320.38(1.00) | 0.34 | 0.89 | 0.95 | 0.67 | 0.22 |
+| Oog in Al | Children | 0.00 | 1093.72 | 33 | 48 | 27 | 0.45 | 0.22 | 1.0 | 1.32 | 1 | 320.38(1.00) | 0.35 | 0.89 | 0.95 | 0.66 | 0.21 |
 | Oog in Al | Elder | 0.00 | 7907.87 | 8 | 78 | 6 | 1.36 | 0.18 | 24.0 | 10.74 | 2 | 479.26(1.00); 5351.79(0.15) | 0.71 | 0.97 | 0.97 | 0.53 | 0.09 |
 | Oog in Al | Youth | 0.00 | 13165.76 | 8 | 68 | 19 | 1.28 | 0.10 | 0.2 | 9.49 | 2 | 797.92(1.00); 7181.32(0.15) | 0.65 | 0.98 | 0.98 | 0.07 | 0.10 |
 
 #### Lectura verbal de cada violín
 - Kanaleneiland / Adult male: n=37030; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=1032.22, rango dibujado [0.00, 14382.40].
 - Kanaleneiland / Adult female: n=35700; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=943.22, rango dibujado [0.00, 12654.73].
-- Kanaleneiland / Children: n=18830; unimodal; aprox. simétrica; mediana=378.38, rango dibujado [0.00, 1023.97].
+- Kanaleneiland / Children: n=18830; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); mediana=367.96, rango dibujado [0.00, 1006.18].
 - Kanaleneiland / Elder: n=9450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=528.44, rango dibujado [0.00, 8065.19].
 - Kanaleneiland / Youth: n=22540; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=902.08, rango dibujado [0.00, 12147.75].
 - Oog in Al / Adult male: n=7560; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); 6% de los valores son 0; mediana=1167.89, rango dibujado [0.00, 12442.66].
 - Oog in Al / Adult female: n=7490; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); 6% de los valores son 0; mediana=1105.42, rango dibujado [0.00, 13168.01].
-- Oog in Al / Children: n=6510; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 49% de la altura); mediana=367.14, rango dibujado [0.00, 1093.72].
+- Oog in Al / Children: n=6510; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 48% de la altura); mediana=362.32, rango dibujado [0.00, 1093.72].
 - Oog in Al / Elder: n=3710; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=616.42, rango dibujado [0.00, 7907.87].
 - Oog in Al / Youth: n=3290; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=1020.86, rango dibujado [0.00, 13165.76].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Children (378.38) < Elder (528.44) < Youth (902.08) < Adult female (943.22) < Adult male (1032.22)
-- Oog in Al: Children (367.14) < Elder (616.42) < Youth (1020.86) < Adult female (1105.42) < Adult male (1167.89)
+- Kanaleneiland: Children (367.96) < Elder (528.44) < Youth (902.08) < Adult female (943.22) < Adult male (1032.22)
+- Oog in Al: Children (362.32) < Elder (616.42) < Youth (1020.86) < Adult female (1105.42) < Adult male (1167.89)
 
 #### Eje Y resultante
 - Datos dibujados de 0.00 a 14382.40. El mínimo lo marca Kanaleneiland / Adult male; el máximo lo marca Kanaleneiland / Adult male.
@@ -310,7 +310,7 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|
 | Adult male | 0.81 | 0.12 | 0.55 | yes | yes |
 | Adult female | 0.79 | 0.15 | 0.57 | yes | yes |
-| Children | 0.96 | 0.04 | 0.49 | yes | yes |
+| Children | 0.97 | 0.02 | 0.50 | yes | yes |
 | Elder | 0.77 | 0.15 | 0.58 | yes | yes |
 | Youth | 0.73 | 0.17 | 0.58 | yes | yes |
 
@@ -321,27 +321,27 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 78.15 | 17.58 | 34.85 | 65.54 | 76.39 | 88.35 | 109.27 | 297.26 | 0.00 | 0.59 |
 | Kanaleneiland | Adult female | 35700 | 87.83 | 35.84 | 22.28 | 68.55 | 79.73 | 94.23 | 147.06 | 476.46 | 0.00 | 1.02 |
-| Kanaleneiland | Children | 18830 | 73.09 | 36.55 | 19.05 | 49.68 | 60.87 | 78.81 | 159.76 | 232.89 | 0.00 | 1.74 |
+| Kanaleneiland | Children | 18830 | 70.99 | 36.20 | 18.82 | 47.77 | 58.92 | 77.61 | 157.09 | 232.89 | 0.00 | 1.42 |
 | Kanaleneiland | Elder | 9450 | 71.88 | 52.05 | 25.24 | 47.08 | 55.07 | 68.31 | 198.99 | 392.66 | 0.00 | 1.72 |
 | Kanaleneiland | Youth | 22540 | 74.09 | 20.92 | 30.53 | 60.57 | 71.32 | 83.68 | 105.64 | 418.27 | 0.00 | 0.71 |
 | Oog in Al | Adult male | 7560 | 79.59 | 17.80 | 38.51 | 66.95 | 78.21 | 89.48 | 109.90 | 181.38 | 0.00 | 1.43 |
 | Oog in Al | Adult female | 7490 | 79.04 | 22.92 | 43.36 | 65.87 | 75.61 | 87.32 | 111.18 | 377.32 | 0.00 | 1.70 |
-| Oog in Al | Children | 6510 | 69.74 | 34.56 | 21.34 | 47.74 | 57.70 | 76.85 | 153.51 | 243.54 | 0.00 | 1.63 |
+| Oog in Al | Children | 6510 | 69.39 | 34.79 | 21.34 | 47.07 | 57.19 | 76.66 | 152.78 | 243.54 | 0.00 | 1.61 |
 | Oog in Al | Elder | 3710 | 60.96 | 39.37 | 27.63 | 44.74 | 50.46 | 59.78 | 166.97 | 305.14 | 0.00 | 4.83 |
 | Oog in Al | Youth | 3290 | 75.39 | 20.26 | 32.40 | 61.99 | 72.79 | 86.15 | 110.15 | 274.03 | 0.00 | 2.13 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 78.96 | 31.48 | 19.05 | 60.92 | 73.53 | 88.02 | 129.32 | 476.46 | 0.00 |
-| Oog in Al | 28560 | 74.30 | 27.99 | 21.34 | 56.38 | 69.91 | 85.05 | 120.49 | 377.32 | 0.00 |
+| Kanaleneiland | 123550 | 78.64 | 31.48 | 18.82 | 60.61 | 73.39 | 87.97 | 128.44 | 476.46 | 0.00 |
+| Oog in Al | 28560 | 74.22 | 28.07 | 21.34 | 56.13 | 69.84 | 85.10 | 120.53 | 377.32 | 0.00 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 76.39 | 78.21 | 2.38 | 1.85 | 0.08 |
 | Adult female | 79.73 | 75.61 | -5.16 | -10.00 | -0.29 |
-| Children | 60.87 | 57.70 | -5.22 | -4.57 | -0.09 |
+| Children | 58.92 | 57.19 | -2.94 | -2.24 | -0.04 |
 | Elder | 55.07 | 50.46 | -8.38 | -15.19 | -0.24 |
 | Youth | 71.32 | 72.79 | 2.06 | 1.74 | 0.06 |
 
@@ -350,34 +350,34 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 34.85 | 297.26 | 16 | 22 | 64 | 0.79 | 1.78 | 1.7 | 1.39 | 1 | 74.61(1.00) | 0.40 | 0.87 | 0.97 | 0.68 | 0.17 |
 | Kanaleneiland | Adult female | 22.28 | 476.46 | 13 | 20 | 51 | 3.52 | 17.70 | 6.3 | 2.91 | 1 | 72.74(1.00) | 0.45 | 0.95 | 0.95 | 0.57 | 0.03 |
-| Kanaleneiland | Children | 19.05 | 232.89 | 20 | 57 | 25 | 1.54 | 1.53 | 13.0 | 4.24 | 2 | 53.61(1.00); 157.29(0.15) | 0.44 | 0.95 | 0.90 | 0.39 | 0.14 |
+| Kanaleneiland | Children | 18.82 | 232.89 | 19 | 57 | 25 | 1.54 | 1.62 | 12.3 | 4.13 | 2 | 51.26(1.00); 155.04(0.14) | 0.44 | 0.95 | 0.90 | 0.37 | 0.14 |
 | Kanaleneiland | Elder | 25.24 | 392.66 | 8 | 44 | 29 | 2.92 | 8.48 | 11.3 | 8.91 | 1 | 51.22(1.00) | 0.61 | 0.95 | 0.96 | 0.51 | 0.03 |
 | Kanaleneiland | Youth | 30.53 | 418.27 | 11 | 15 | 74 | 2.67 | 18.59 | 2.3 | 1.50 | 1 | 65.78(1.00) | 0.41 | 0.89 | 0.95 | 0.69 | 0.17 |
 | Oog in Al | Adult male | 38.51 | 181.38 | 28 | 39 | 32 | 0.81 | 1.55 | 1.7 | 1.29 | 1 | 74.59(1.00) | 0.41 | 0.88 | 0.98 | 0.76 | 0.23 |
 | Oog in Al | Adult female | 43.36 | 377.32 | 10 | 17 | 68 | 4.58 | 42.34 | 3.1 | 1.70 | 1 | 66.97(1.00) | 0.40 | 0.96 | 0.93 | 0.69 | 0.13 |
-| Oog in Al | Children | 21.34 | 243.54 | 16 | 53 | 30 | 1.62 | 2.05 | 11.0 | 4.55 | 2 | 50.52(1.00); 115.61(0.13) | 0.48 | 0.95 | 0.90 | 0.35 | 0.10 |
+| Oog in Al | Children | 21.34 | 243.54 | 16 | 53 | 30 | 1.59 | 1.90 | 11.0 | 4.53 | 1 | 50.52(1.00) | 0.50 | 0.95 | 0.90 | 0.34 | 0.10 |
 | Oog in Al | Elder | 27.63 | 305.14 | 8 | 47 | 17 | 3.74 | 14.61 | 7.3 | 9.17 | 1 | 50.06(1.00) | 0.61 | 0.94 | 0.99 | 0.69 | 0.04 |
 | Oog in Al | Youth | 32.40 | 274.03 | 17 | 26 | 57 | 1.60 | 6.97 | 2.2 | 1.52 | 1 | 66.57(1.00) | 0.40 | 0.95 | 0.96 | 0.69 | 0.16 |
 
 #### Lectura verbal de cada violín
 - Kanaleneiland / Adult male: n=37030; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 22% de la altura); mediana=76.39, rango dibujado [34.85, 297.26].
 - Kanaleneiland / Adult female: n=35700; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 20% de la altura); mediana=79.73, rango dibujado [22.28, 476.46].
-- Kanaleneiland / Children: n=18830; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=60.87, rango dibujado [19.05, 232.89].
+- Kanaleneiland / Children: n=18830; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=58.92, rango dibujado [18.82, 232.89].
 - Kanaleneiland / Elder: n=9450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 44% de la altura); mediana=55.07, rango dibujado [25.24, 392.66].
 - Kanaleneiland / Youth: n=22540; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 15% de la altura); mediana=71.32, rango dibujado [30.53, 418.27].
 - Oog in Al / Adult male: n=7560; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 39% de la altura); mediana=78.21, rango dibujado [38.51, 181.38].
 - Oog in Al / Adult female: n=7490; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 17% de la altura); mediana=75.61, rango dibujado [43.36, 377.32].
-- Oog in Al / Children: n=6510; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=57.70, rango dibujado [21.34, 243.54].
+- Oog in Al / Children: n=6510; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=57.19, rango dibujado [21.34, 243.54].
 - Oog in Al / Elder: n=3710; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 47% de la altura); mediana=50.46, rango dibujado [27.63, 305.14].
 - Oog in Al / Youth: n=3290; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 26% de la altura); mediana=72.79, rango dibujado [32.40, 274.03].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Elder (55.07) < Children (60.87) < Youth (71.32) < Adult male (76.39) < Adult female (79.73)
-- Oog in Al: Elder (50.46) < Children (57.70) < Youth (72.79) < Adult female (75.61) < Adult male (78.21)
+- Kanaleneiland: Elder (55.07) < Children (58.92) < Youth (71.32) < Adult male (76.39) < Adult female (79.73)
+- Oog in Al: Elder (50.46) < Children (57.19) < Youth (72.79) < Adult female (75.61) < Adult male (78.21)
 
 #### Eje Y resultante
-- Datos dibujados de 19.05 a 476.46. El mínimo lo marca Kanaleneiland / Children; el máximo lo marca Kanaleneiland / Adult female.
-- El 90% central de todos los violines cabe entre 36.62 y 198.99, es decir, ocupa el 35% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- Datos dibujados de 18.82 a 476.46. El mínimo lo marca Kanaleneiland / Children; el máximo lo marca Kanaleneiland / Adult female.
+- El 90% central de todos los violines cabe entre 35.17 y 198.99, es decir, ocupa el 36% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
@@ -385,6 +385,6 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 |---|---|---|---|---|---|
 | Adult male | 0.95 | 0.05 | 0.52 | yes | yes |
 | Adult female | 0.89 | 0.11 | 0.43 | yes | yes |
-| Children | 0.92 | 0.07 | 0.46 | yes | yes |
+| Children | 0.95 | 0.04 | 0.48 | yes | yes |
 | Elder | 0.86 | 0.15 | 0.41 | yes | yes |
 | Youth | 0.96 | 0.04 | 0.52 | yes | yes |

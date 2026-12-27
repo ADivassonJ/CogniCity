@@ -13,6 +13,7 @@ distintas. Aquí hay una sola clase y la regla se elige al crearla:
 import math
 import random
 import zlib
+from contextlib import contextmanager
 
 import numpy as np
 
@@ -97,3 +98,19 @@ def seed_everything(seed, *keys):
     state = int(np.random.SeedSequence([seed, key]).generate_state(1)[0])
     random.seed(state)
     np.random.seed(state)
+
+
+@contextmanager
+def own_random_stream(seed, *keys):
+    """
+    Sortea con números propios y deja el azar global como estaba, para que un
+    cambio en un ciudadano no altere las actividades de los demás.
+    """
+    state = random.getstate(), np.random.get_state()
+    if seed is not None:
+        seed_everything(seed, *keys)
+    try:
+        yield
+    finally:
+        random.setstate(state[0])
+        np.random.set_state(state[1])

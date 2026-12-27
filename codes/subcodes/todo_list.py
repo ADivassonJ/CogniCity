@@ -10,14 +10,15 @@ from haversine import Unit, haversine
 try:
     from subcodes.tools_parallel import run_by_family
     from subcodes.tools_spatial import ROUTE_FACTOR, BuildingIndex, pick_in_ring
-    from subcodes.tools_stats import ArchetypeSampler, seed_everything, to_log_scale
+    from subcodes.tools_stats import ArchetypeSampler, own_random_stream, seed_everything, to_log_scale
 except ImportError:
     from tools_parallel import run_by_family
     from tools_spatial import ROUTE_FACTOR, BuildingIndex, pick_in_ring
-    from tools_stats import ArchetypeSampler, seed_everything, to_log_scale
+    from tools_stats import ArchetypeSampler, own_random_stream, seed_everything, to_log_scale
 
 DAY_MINUTES = 24 * 60
 WEEKEND = ('Sa', 'Su')
+CHILD = 'c_arch_2'
 
 
 class DayRules:
@@ -111,6 +112,11 @@ def create_family_todolist(ctx, item):
 
         agent_rows += duty_rows(ctx, citizen, agent_rows)
 
+        if ctx.rules.is_weekend and citizen['archetype'] == CHILD and any(r['todo'] == 'WoS' for r in agent_rows):
+            # Los niños no tienen colegio en fin de semana: solo recados, desde casa
+            with own_random_stream(ctx.seed, ctx.rules.day, citizen['name']):
+                agent_rows = duty_rows(ctx, citizen, [])
+
         home = citizen['Home']
         home_args = (home, buildings.node[home], 0, DAY_MINUTES, False, 0)
         if agent_rows:
@@ -135,7 +141,7 @@ def work_row(ctx, citizen):
         opening, closing = (service_open, service_close) if fixed else (wos_open, wos_close)
 
     time2spend = int(citizen['WoS_time'])
-    if ctx.rules.half_day:
+    if ctx.rules.half_day and citizen['archetype'] != CHILD:     # el colegio es completo de lunes a viernes
         time2spend = time2spend / 2
 
     return build_row(citizen, 'WoS', osm_id, ctx.buildings.node.get(osm_id, 'unknown'), opening, closing,
