@@ -433,6 +433,14 @@ class FamilyBuilder:
 
     Plain lists and dictionaries are used because appending rows to a DataFrame
     copies it entirely every time.
+
+    FUTURE WORK: more flexible family archetypes. The number of people of each age and
+    the shares of family types come from different tables, and with the current archetypes
+    they cannot both be met: young people never live with their parents, and there are no
+    families with one child. When the children run out, the remaining adults end up alone
+    or as couples, so there are more one-person households than in the table (71 % instead
+    of 54 % in Kanaleneiland) and more households in total. Letting young people count as
+    children and allowing one-child families would make both tables compatible there.
     """
 
     def __init__(self, family_archetypes, distribution, stats_synpop, pop_archetypes, ind_arch):

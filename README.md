@@ -127,6 +127,10 @@ Common options: several areas (`--area A B`), another results folder (`--results
 - Only the municipality of the district is downloaded, up to 15 km. People who work or shop further away leave the map.
 - The quality of the map depends on OpenStreetMap. Where most buildings have no use assigned, those of the district are treated as homes.
 
+## Future work
+
+- **More flexible family archetypes.** The model creates more one-person households than the input tables ask for (71 % instead of 54 % in Kanaleneiland), and more households in total. The numbers of people by age and the shares of family types cannot both be met with the current archetypes, because young people never live with their parents and there are no families with one child. As vehicles are assigned by household, this may also affect the number of cars.
+
 ## Citation
 
 The paper that describes the model is in preparation. Until it is published, please cite this repository.
