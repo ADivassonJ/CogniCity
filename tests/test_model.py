@@ -372,6 +372,30 @@ class TestBaseCase(unittest.TestCase):
         self.assertIn('DOI', printed)
 
 
+class TestDownloads(unittest.TestCase):
+
+    def test_downloads_are_deleted_only_when_the_map_is_saved(self):
+        town = pd.DataFrame({'building_type': 'x', 'osm_id': ['W1', 'W2'], 'lat': 43.26, 'lon': -2.9,
+                             'archetype': ['Home', 'charging_station'], 'node': 'unknown'})
+        with tempfile.TemporaryDirectory() as folder, mock.patch('builtins.print'):
+            maps = Path(folder) / 'maps'
+            paths = {'maps': maps, 'new_POIs': maps / 'new_POIs', 'population': Path(folder)}
+            for name in ('cache', 'new_POIs'):
+                (maps / name).mkdir(parents=True)
+            (maps / 'cache' / 'shop.pkl').write_text('download')
+
+            def run(result):
+                with mock.patch.object(initialisation, 'load_or_download_buildings', side_effect=[result]):
+                    initialisation.Geodata_initialization('Otxarkoaga', paths, {'building': None}, {})
+
+            with self.assertRaises(study_area.StudyAreaError):
+                run(study_area.StudyAreaError('the servers do not answer'))
+            self.assertTrue((maps / 'cache' / 'shop.pkl').exists())
+            run(town)
+            self.assertFalse((maps / 'cache').exists())
+            self.assertEqual(len(pd.read_parquet(Path(folder) / 'pop_building.parquet')), 2)
+
+
 class TestServers(unittest.TestCase):
     """Overloaded servers: the program waits, tries the other one and never keeps partial data."""
 

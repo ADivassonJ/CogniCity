@@ -346,6 +346,8 @@ def Geodata_initialization(study_area, paths, pop_archetypes, area_options, map_
         write_excel(buildings[buildings['archetype'] == 'charging_station'].reset_index(drop=True), hubs_file)
 
     buildings.to_parquet(paths['population'] / 'pop_building.parquet', index=False)
+    # The map is complete and saved: the downloads that allowed to continue are not needed
+    shutil.rmtree(paths['maps'] / 'cache', ignore_errors=True)
     return {'building': buildings}
 
 
