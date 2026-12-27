@@ -59,8 +59,8 @@ def options(job):
 
 
 class Model:
-    def __init__(self, work):
-        so = Path(work) / "engine.so"
+    def __init__(self, work, data=None):
+        os.makedirs(work, exist_ok=True); so = Path(work) / "engine.so"; work = data or work
         subprocess.run(["gcc", "-O3", "-shared", "-fPIC", "-o", str(so), str(HERE / "engine.c")], check=True)
         self.f = ctypes.CDLL(str(so)).run; Ds, Os, off, foff = [], [], 0, 0
         for c in CASES:
@@ -74,6 +74,7 @@ class Model:
         cut = lambda x: np.r_[np.flatnonzero(np.r_[True, np.diff(x) != 0]), len(x)].astype(np.int32)
         self.a = [cut(D.fam.values), cut(O.k.values), a.astype(np.int32), O.t.values.astype(np.int8), O.vid.values.astype(np.int32),
                   O.sd.values.astype(float), O.nr.values.astype(np.int32)]
+        self.is_ev = O.ev.values.astype(bool)
         self.tt, self.ty = O.tt.values.astype(float), O.t.values; self.long = ((self.ty == 0) & (self.tt > 180)).astype(float)
 
     def run(self, T, seed):

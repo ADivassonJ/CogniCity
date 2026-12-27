@@ -5,7 +5,7 @@ Works on the schedules already stored in results/<results>; the simulation is no
   2) Cycling: electric-car days are converted into cycling days with a probability that
      depends on the mean trip distance of the day (the variable used by the mode choice).
   3) Charging access: vehicles without home charging, and chargers shared within a 100 m cell.
-Usage: python sensitivity_cycling_access.py [--root REPO] [--out FOLDER] [--results 100] [--charging JSON]
+Usage: python sensitivity_cycling_access.py [--root REPO] [--out FOLDER] [--results paper_v3] [--charging JSON]
 """
 import argparse, heapq, json, math
 from pathlib import Path
@@ -17,8 +17,8 @@ from shapely.geometry import box
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
 ap.add_argument("--out", default=None)
-ap.add_argument("--results", default="100")
-ap.add_argument("--charging", default="results/figures_academic/charging_optimization/grid_results_summary_min.json",
+ap.add_argument("--results", default="paper_v3")
+ap.add_argument("--charging", default="results/paper_v3_outputs/grid_results_summary_min.json",
                 help="output of the charging optimisation, relative to the repository")
 A = ap.parse_args()
 ROOT = Path(A.root); OUT = Path(A.out) if A.out else ROOT / "results" / "sensitivity_cycling_access"
@@ -32,6 +32,7 @@ N_DRAWS = 20
 
 # ---- charging script of the paper: same loaders, battery draws and arrival tables ----
 src = (ROOT / "codes/subcodes/Tests/no rules charging optimization_v3.py").read_text(encoding="utf-8")
+import sys; sys.path.insert(0, str(ROOT / "codes/subcodes/Tests"))
 src = src.split("# GENERACIÓN DE FIGURAS")[0].replace("output_dir.mkdir(parents=True, exist_ok=True)", "")
 v3 = {}; exec(compile(src, "charging_v3", "exec"), v3); v3["project_root"] = ROOT
 
@@ -62,42 +63,46 @@ v3["extract_tif_grid_cells"] = census_grid; v3["read_schedules"] = ev_schedules
 
 # ---- charging model with a limited number of chargers per cell (first come, first served) ----
 def simulate(tables, mu, sg, seed, per_charger=None, hold=False):
-    """per_charger=None: one charger per vehicle. hold=True: the charger is occupied until departure."""
+    """per_charger=None: one charger per vehicle. hold=True: the charger is occupied until departure.
+    Each session takes place in the cell where the vehicle parks that day."""
     rng = np.random.default_rng(seed); load = np.zeros(H + 1); n = skip = dep = below = 0
-    cells = {}
-    for t in tables: cells.setdefault(t["cell"], []).append(t)
-    for ts in cells.values():
-        k = len(ts) if per_charger is None else math.ceil(len(ts) / per_charger)
-        free = [0] * k; heapq.heapify(free); q = []; soc = [t["soc0"] for t in ts]
+    free = None
+    if per_charger is not None:
+        users = {}
+        for i, t in enumerate(tables):
+            for c in {c for c in t["cells"] if c}: users.setdefault(c, set()).add(i)
+        free = {c: [0] * math.ceil(len(u) / per_charger) for c, u in users.items()}
+    q = []; soc = [t["soc0"] for t in tables]
 
-        def request(i, d0):
-            nonlocal n, dep, below
-            t = ts[i]
-            for d in range(d0, 7):
-                if t["arr"][d] < 0: continue
-                soc[i] = max(soc[i] - t["e"][d] / t["batt"], 0.0)
-                nx = next((x for x in range(d + 1, 7) if t["dep"][x] >= 0), None)
-                td = H if nx is None else nx * 1440 + t["dep"][nx]
-                if soc[i] >= TARGET:
-                    dep += nx is not None; continue
-                n += 1; ta = d * 1440 + t["arr"][d]
-                delay = 0 if (soc[i] < PRIORITY or (mu == 0 and sg == 0)) else int(max(0, rng.normal(mu, sg)))
-                heapq.heappush(q, (ta + delay, i, d, td, nx is not None)); return
+    def request(i, d0):
+        nonlocal n, dep, below
+        t = tables[i]
+        for d in range(d0, 7):
+            if t["arr"][d] < 0: continue
+            soc[i] = max(soc[i] - t["e"][d] / t["batt"], 0.0)
+            nx = next((x for x in range(d + 1, 7) if t["dep"][x] >= 0), None)
+            td = H if nx is None else nx * 1440 + t["dep"][nx]
+            if soc[i] >= TARGET:
+                dep += nx is not None; continue
+            n += 1; ta = d * 1440 + t["arr"][d]
+            delay = 0 if (soc[i] < PRIORITY or (mu == 0 and sg == 0)) else int(max(0, rng.normal(mu, sg)))
+            heapq.heappush(q, (ta + delay, i, d, td, nx is not None)); return
 
-        for i in range(len(ts)): request(i, 0)
-        while q:
-            t0, i, d, td, nxt = heapq.heappop(q); need = (TARGET - soc[i]) * ts[i]["batt"]
-            s = max(t0, free[0])
-            if s >= td: skip += 1
-            else:
-                e = min(s + math.ceil(need / (P_KW / 60)), td)
-                load[s:e] += P_KW
-                over = (e - s) * P_KW / 60 - need          # last minute only partly used
-                if over > 0: load[e - 1] -= over * 60
-                soc[i] = min(soc[i] + min(need, (e - s) * P_KW / 60) / ts[i]["batt"], TARGET)
-                heapq.heapreplace(free, td if hold else e)
-            if nxt: dep += 1; below += soc[i] < TARGET - 1e-6
-            request(i, d + 1)
+    for i in range(len(tables)): request(i, 0)
+    while q:
+        t0, i, d, td, nxt = heapq.heappop(q); need = (TARGET - soc[i]) * tables[i]["batt"]
+        f = None if free is None else free[tables[i]["cells"][d]]
+        s = t0 if f is None else max(t0, f[0])
+        if s >= td: skip += 1
+        else:
+            e = min(s + math.ceil(need / (P_KW / 60)), td)
+            load[s:e] += P_KW
+            over = (e - s) * P_KW / 60 - need          # last minute only partly used
+            if over > 0: load[e - 1] -= over * 60
+            soc[i] = min(soc[i] + min(need, (e - s) * P_KW / 60) / tables[i]["batt"], TARGET)
+            if f is not None: heapq.heapreplace(f, td if hold else e)
+        if nxt: dep += 1; below += soc[i] < TARGET - 1e-6
+        request(i, d + 1)
     w = load[WARM:H]
     return w.max(), 100 * skip / max(n, 1), 100 * below / max(dep, 1), w.sum() / 60
 
