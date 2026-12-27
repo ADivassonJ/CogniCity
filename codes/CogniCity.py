@@ -41,7 +41,7 @@ def ensure_packages():
 
 def CogniCity(population: int, study_area: str, WP3_active: bool = False, scenario: str = None,
               days=WEEK, n_jobs: int = None, seed: int = None, results_folder: str = None,
-              city: str = None, boundary: str = None, radius_m: float = None):
+              city: str = None, boundary: str = None, radius_m: float = None, map_server: str = None):
     """
     Complete simulation of a district, from the input data to the statistics.
     The first time, the district is looked up and downloaded from OpenStreetMap.
@@ -57,6 +57,7 @@ def CogniCity(population: int, study_area: str, WP3_active: bool = False, scenar
     city:        city of the district, to choose between places with the same name
     boundary:    GeoJSON file with the limits of the district, if OpenStreetMap does not have them
     radius_m:    use a circle of this radius around the place instead of its limits
+    map_server:  address of your own Overpass server, instead of the public ones
 
     Return the folder with the results.
     """
@@ -74,7 +75,7 @@ def CogniCity(population: int, study_area: str, WP3_active: bool = False, scenar
 
     # 1. Paths, archetypes, buildings and population
     paths, system_management, pop_archetypes, agent_populations = Documents_initialisation(
-        population, study_area, scenario, city, boundary, radius_m)
+        population, study_area, scenario, city, boundary, radius_m, map_server)
     if results_folder is not None:
         paths['results'] = Path(results_folder)
     paths['results'].mkdir(parents=True, exist_ok=True)
@@ -101,6 +102,7 @@ def read_options(arguments=None):
     parser.add_argument('--results-folder', help="where to save the results")
     parser.add_argument('--boundary', help="GeoJSON file with the limits, if OpenStreetMap does not have them")
     parser.add_argument('--radius', type=float, metavar='METRES', help="use a circle around the place instead")
+    parser.add_argument('--map-server', metavar='URL', help="your own Overpass server, instead of the public ones")
     parser.add_argument('--v2g', action='store_true', help="enable the module on switching to V2G")
     parser.add_argument('--jobs', type=int, help="parallel processes (default: decided by the program)")
     options = parser.parse_args(arguments)
@@ -122,9 +124,11 @@ def main():
     try:
         folder = CogniCity(options.population, options.study_area, options.v2g, options.scenario, options.days,
                            options.jobs, options.seed, options.results_folder, options.city, options.boundary,
-                           options.radius)
+                           options.radius, options.map_server)
     except StudyAreaError as error:
         sys.exit(f"\n[ERROR] {error}")
+    except KeyboardInterrupt:
+        sys.exit("\nStopped. Run the same command again to continue: the downloads and the finished days are kept.")
     print(f"\nFinished. Results in {folder}")
 
 

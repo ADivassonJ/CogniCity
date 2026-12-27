@@ -13,12 +13,13 @@ from unittest import mock
 
 import numpy as np
 import pandas as pd
+import requests
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'codes'))
 
-from subcodes import osm_buildings, study_area  # noqa: E402
+from subcodes import osm_buildings, osm_server, study_area  # noqa: E402
 from subcodes.results_clean import quantify_schedule_keep_all_columns  # noqa: E402
 from subcodes.todo_list import todolist_family_creation  # noqa: E402
 from subcodes.tools_excel import read_excel  # noqa: E402
@@ -273,6 +274,59 @@ class TestStudyArea(unittest.TestCase):
         index = BuildingIndex(places)
         self.assertEqual(index.nearest('W1', 'private_transportation'), 'W1')
         self.assertEqual(len(index.poi_set('Dutties')), 0)
+
+
+class TestServers(unittest.TestCase):
+    """Overloaded servers: the program waits, tries the other one and never keeps partial data."""
+
+    def ask(self, plan, waits=(30, 60)):
+        """plan: {server: [exception or answer, ...]}. Return the answer, the waits and the final order."""
+        servers, slept = list(plan), []
+
+        def request(server):
+            result = plan[server].pop(0)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        with mock.patch('builtins.print'):
+            return osm_server.ask(servers, request, 'shop', waits, slept.append), slept, servers
+
+    def test_the_other_server_is_used_without_waiting(self):
+        answer, slept, servers = self.ask({'a': [requests.ConnectTimeout()], 'b': ['data']})
+        self.assertEqual((answer, slept, servers), ('data', [], ['b', 'a']))
+
+    def test_waits_and_asks_again(self):
+        busy = osm_server.ServerBusy
+        answer, slept, _ = self.ask({'a': [busy('504'), busy('429', wait=90), 'data']})
+        self.assertEqual((answer, slept), ('data', [30, 90]))         # 90 s were asked by the server
+
+    def test_gives_up_in_the_end(self):
+        with self.assertRaises(requests.ConnectionError):
+            self.ask({'a': [requests.ConnectionError()] * 3})
+
+    def test_a_server_that_refuses_is_not_asked_again(self):
+        busy = osm_server.ServerBusy('504')
+        answer, _, servers = self.ask({'a': [osm_server.ServerRefused('403')], 'b': [busy, 'data']})
+        self.assertEqual((answer, servers), ('data', ['b']))
+
+    def test_partial_answers_are_rejected(self):
+        def answer(status, body, **headers):
+            response = requests.Response()
+            response.status_code, response._content = status, body.encode()
+            response.headers.update(headers)
+            return response
+
+        for bad in (answer(200, '{"elements": [], "remark": "runtime error: Query timed out"}'),
+                    answer(200, '<html>'), answer(504, '')):
+            with self.assertRaises(osm_server.ServerBusy):
+                osm_server.check_answer(bad)
+        with self.assertRaises(osm_server.ServerBusy) as caught:
+            osm_server.check_answer(answer(429, '', **{'Retry-After': '40'}))
+        self.assertEqual(caught.exception.wait, 40)
+        with self.assertRaises(osm_server.ServerRefused):
+            osm_server.check_answer(answer(403, ''))
+        osm_server.check_answer(answer(200, '{"elements": []}'))
 
 
 if __name__ == '__main__':

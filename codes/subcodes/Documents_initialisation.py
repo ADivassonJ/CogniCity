@@ -277,7 +277,7 @@ def load_or_find_area(paths, study_area, city=None, boundary=None, radius_m=None
     return area
 
 
-def load_or_download_buildings(paths, study_area, building_archetypes, area_options):
+def load_or_download_buildings(paths, study_area, building_archetypes, area_options, map_server=None):
     print('Loading buildings ...')
     file = paths['population'] / 'pop_building.parquet'
     if file.exists():
@@ -288,7 +288,7 @@ def load_or_download_buildings(paths, study_area, building_archetypes, area_opti
         area.save(paths['maps'] / 'area.geojson')
     own_matrix = paths[study_area] / CLASS_MATRIX
     matrix = read_excel(own_matrix if own_matrix.exists() else paths['defaults'] / CLASS_MATRIX)
-    buildings = download_buildings(area, matrix, building_archetypes, paths['maps'] / 'cache')
+    buildings = download_buildings(area, matrix, building_archetypes, paths['maps'] / 'cache', map_server)
     return add_electrical_nodes(buildings, paths['maps'] / 'electric_system.xlsx')
 
 
@@ -307,9 +307,9 @@ def add_electrical_nodes(buildings, grid_file):
     return buildings.assign(node=nodes.iloc[:, 0].to_numpy()[nearest])
 
 
-def Geodata_initialization(study_area, paths, pop_archetypes, area_options):
+def Geodata_initialization(study_area, paths, pop_archetypes, area_options, map_server=None):
     """Buildings of the area, with the charging stations and hubs that the user has edited."""
-    buildings = load_or_download_buildings(paths, study_area, pop_archetypes['building'], area_options)
+    buildings = load_or_download_buildings(paths, study_area, pop_archetypes['building'], area_options, map_server)
 
     # The charging stations can be edited by the user in this file
     stations_file = paths['new_POIs'] / 'charging_station.xlsx'
@@ -738,7 +738,7 @@ def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, st
 # MAIN ENTRY POINT
 # =============================================================================
 def Documents_initialisation(population: int, study_area: str, scenario: str = None, city: str = None,
-                             boundary: str = None, radius_m: float = None):
+                             boundary: str = None, radius_m: float = None, map_server: str = None):
     """
     Load the data of the study area or, the first time, create them.
     Return the paths, the weekly activity rules, the archetypes and the populations.
@@ -754,7 +754,7 @@ def Documents_initialisation(population: int, study_area: str, scenario: str = N
     prepare_area_folder(paths, study_area)
 
     pop_archetypes, stats = Archetype_documentation_initialization(paths)
-    agent_populations = Geodata_initialization(study_area, paths, pop_archetypes, area_options)
+    agent_populations = Geodata_initialization(study_area, paths, pop_archetypes, area_options, map_server)
     agent_populations = Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats,
                                                             paths, study_area, area_options)
 

@@ -22,12 +22,14 @@ import shapely
 from shapely.geometry import MultiPolygon, Point, Polygon, mapping, shape
 
 try:
+    from subcodes import osm_server
     from subcodes.tools_spatial import local_crs, transformer
 except ImportError:
+    import osm_server
     from tools_spatial import local_crs, transformer
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-HEADERS = {"User-Agent": "CogniCity (https://github.com/ADivassonJ/CogniCity)"}
+NOMINATIM_WAITS = [5, 15, 30, 60]
 MAX_DISTANCE_KM = 15              # places further away are not downloaded
 FALLBACK_DISTANCE_KM = 10         # when the municipality has no boundary in OpenStreetMap
 MAX_AREA_KM2 = 1000               # larger than this is not a district
@@ -118,11 +120,18 @@ def search(query):
 
     params = {"q": query, "format": "jsonv2", "addressdetails": 1, "polygon_geojson": 1, "limit": 20,
               "accept-language": "en"}
+
+    def request(url):
+        response = requests.get(url, params=params, headers={"User-Agent": osm_server.USER_AGENT}, timeout=(15, 60))
+        if response.status_code == 429 or response.status_code >= 500:
+            raise osm_server.ServerBusy(f"error {response.status_code}")
+        if response.status_code >= 400:
+            raise osm_server.ServerRefused(f"error {response.status_code}")
+        return response.json()
+
     try:
-        response = requests.get(NOMINATIM_URL, params=params, headers=HEADERS, timeout=60)
-        response.raise_for_status()
-        results = response.json()
-    except (requests.RequestException, ValueError) as error:
+        results = osm_server.ask([NOMINATIM_URL], request, "Search", waits=NOMINATIM_WAITS)
+    except (requests.RequestException, osm_server.ServerBusy, osm_server.ServerRefused, ValueError) as error:
         raise StudyAreaError("OpenStreetMap (Nominatim) did not answer. Check the internet connection "
                              f"and try again in a few minutes.\n    Details: {error}") from error
     time.sleep(1)                 # Nominatim allows one request per second
@@ -175,9 +184,9 @@ def similar_names(name, city):
     """Districts of the city with a name similar to 'name'. Empty if it cannot be checked."""
     import osmnx as ox
 
-    ox.settings.use_cache = False
     try:
         town = next(r for r in search(city) if has_polygon(r) and is_area(r))
+        osm_server.configure(osm_server.SERVERS[0])
         found = ox.features_from_polygon(shape(town["geojson"]), {"place": SMALLER_PLACES,
                                                                  "boundary": "administrative"})
     except Exception:             # this is only a hint: any problem means no suggestions

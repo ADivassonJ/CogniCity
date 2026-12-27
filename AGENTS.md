@@ -16,6 +16,7 @@ python codes/CogniCity.py "Oog in Al" --scenario s01 --results-folder /tmp/x  # 
 | File | Role |
 |---|---|
 | `study_area.py` | Name of a district -> boundary and surroundings (Nominatim), saved in `maps/area.geojson` |
+| `osm_server.py` | Requests to the Overpass servers: retries, waits, rejection of partial answers |
 | `osm_buildings.py` | Download of the buildings and services, and their types |
 | `Documents_initialisation.py` | Paths, archetypes, buildings, synthetic population |
 | `Daily_schedule_definition.py` | Day loop, `.pkl` checkpoint per day, weekly Excel files |
@@ -66,5 +67,6 @@ Flow: `CogniCity()` -> `Documents_initialisation` -> `Daily_schedule_definition`
 - When you fix a bug, add a test that fails without the fix.
 - No study area, city or path may be written in the code: they are options.
 - The model must never wait for an answer or open a window. Figures belong in `Tests/`.
+- Every request to Overpass goes through `osm_server.ask`, one at a time. The servers are shared: do not call them in tests or in parallel.
 - Problems that the user can solve raise `StudyAreaError` with a message that says what to do.
 - Compare before and after with the same seed when a change should not alter results.

@@ -5,20 +5,26 @@ Buildings and services of the study area, downloaded from OpenStreetMap.
 type of building (Home, study, work, Dutties, ...). A building can have several types
 and then has one row for each of them.
 """
+import hashlib
+from pathlib import Path
+
 import pandas as pd
 import shapely
 
 try:
+    from subcodes import osm_server
     from subcodes.study_area import StudyAreaError
     from subcodes.tools_spatial import local_crs
     from subcodes.tools_stats import ArchetypeSampler
 except ImportError:
+    import osm_server
     from study_area import StudyAreaError
     from tools_spatial import local_crs
     from tools_stats import ArchetypeSampler
 
 COLUMNS = ['building_type', 'osm_id', 'lat', 'lon', 'archetype']
 MIN_HOME_M2 = 40                  # smaller unclassified buildings are sheds, not homes
+MAX_VALUES = 8
 
 
 def tags_by_type(matrix, building_types):
@@ -30,27 +36,50 @@ def tags_by_type(matrix, building_types):
     return tags
 
 
-def download_elements(polygon, keys, cache_folder):
-    """Every OpenStreetMap element inside the polygon with any of the keys. One row each."""
+def download_key(polygon, key, values, columns, cache_folder, servers):
+    """Elements with one OpenStreetMap key, from the disk if they are already downloaded."""
     import osmnx as ox
     from osmnx._errors import InsufficientResponseError
 
-    ox.settings.use_cache = True              # an interrupted download continues where it stopped
-    ox.settings.cache_folder = str(cache_folder)
+    zone = hashlib.sha1(polygon.wkb).hexdigest()[:10]
+    file = Path(cache_folder) / f"{key}_{zone}.pkl"
+    if file.exists():
+        return pd.read_pickle(file), True
 
+    # Keys with few useful values are asked for one by one: there may be thousands of trees
+    wanted = values if len(values) <= MAX_VALUES else True
+
+    def request(server):
+        osm_server.configure(server, cache_folder)
+        try:
+            return ox.features_from_polygon(polygon, {key: wanted})
+        except InsufficientResponseError:
+            return pd.DataFrame()             # the answer is complete: there is nothing
+
+    table = osm_server.ask(servers, request, key)
+    table = table[[c for c in ('geometry', *columns) if c in table.columns]]
+    file.parent.mkdir(parents=True, exist_ok=True)
+    unfinished = file.with_suffix('.tmp')
+    table.to_pickle(unfinished)
+    unfinished.replace(file)
+    return table, False
+
+
+def download_elements(polygon, wanted, cache_folder, servers):
+    """Every OpenStreetMap element inside the polygon with any of the keys. One row each."""
     polygon = polygon.simplify(0.0002)        # about 20 m: shorter requests
     tables = []
-    for key in keys:
+    for key, values in wanted.items():
         try:
-            table = ox.features_from_polygon(polygon, {key: True})
-        except InsufficientResponseError:
-            print(f"            {key}: nothing found")
-            continue
+            table, saved = download_key(polygon, key, values, list(wanted), cache_folder, servers)
         except Exception as error:
-            raise StudyAreaError(f"The download of '{key}' from OpenStreetMap failed. Run it again in a few minutes: "
-                                 f"what is already downloaded is kept.\n    Details: {error}") from error
-        print(f"            {key}: {len(table)} elements")
-        tables.append(table[[c for c in ('geometry', *keys) if c in table.columns]])
+            raise StudyAreaError(
+                f"The OpenStreetMap servers do not answer, and '{key}' could not be downloaded.\n"
+                "    Run the same command later: it continues from here, because the rest is already saved.\n"
+                f"    Details: {osm_server.reason(error)}") from error
+        print(f"            {key}: {len(table)} elements" + (" (already downloaded)" if saved else ""))
+        if len(table):
+            tables.append(table)
     if not tables:
         raise StudyAreaError("OpenStreetMap has no buildings or services in this area.")
 
@@ -115,14 +144,17 @@ def add_opening_hours(buildings, building_archetypes, round_to=30):
     return buildings.join(pd.DataFrame(rows, columns=sampler.variables, index=buildings.index))
 
 
-def download_buildings(area, matrix, building_archetypes, cache_folder):
+def download_buildings(area, matrix, building_archetypes, cache_folder, map_server=None):
     """Buildings of the municipality, with their type, coordinates and opening hours."""
-    print("    [NOTE] Downloading the buildings from OpenStreetMap (it may take several minutes) ...")
+    print("    [NOTE] Downloading the buildings from OpenStreetMap (it may take several minutes, or longer if its servers are busy) ...")
     building_types = building_archetypes['name'].dropna().astype(str).str.strip().unique().tolist()
     tags = tags_by_type(matrix, building_types)
-    keys = list(dict.fromkeys(key for wanted in tags.values() for key in wanted))
+    wanted = {}                               # {key: every value that is useful for some type}
+    for by_key in tags.values():
+        for key, values in by_key.items():
+            wanted[key] = list(dict.fromkeys(wanted.get(key, []) + values))
 
-    elements = download_elements(area.surroundings, keys, cache_folder)
+    elements = download_elements(area.surroundings, wanted, cache_folder, osm_server.server_list(map_server))
     buildings = add_unclassified_homes(classify(elements, tags), elements, area.boundary)
 
     counts = buildings['archetype'].value_counts()

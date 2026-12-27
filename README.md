@@ -15,7 +15,9 @@ pip install -r requirements.txt
 python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000
 ```
 
-Without arguments, `python codes/CogniCity.py` asks for the district. The Excel files are saved in `results/Otxarkoaga/`. The first run downloads the map of the city, which can take several minutes; later runs do not need the internet.
+Without arguments, `python codes/CogniCity.py` asks for the district. The Excel files are saved in `results/Otxarkoaga/`. The first run downloads the map of the city; later runs do not need the internet.
+
+The OpenStreetMap servers are free and often overloaded. The program tries a second server, waits and asks again for about an hour, and saves every answer. If they still do not respond, run the same command later: it continues where it stopped. If you have your own Overpass server, use `--map-server URL`.
 
 If the place cannot be used, the program says why:
 
