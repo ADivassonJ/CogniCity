@@ -4,7 +4,8 @@
 2. `python codes/calibration/calibrate.py options --results paper_v3_survey --work WORK`, then `de --free 1|3|14`, `profile`, `compare` and `cv`: calibration.
 3. `python codes/run_paper.py --thresholds calibrated --results paper_v3`: complete model with the calibrated thresholds.
 4. `python codes/paper_outputs.py --results paper_v3 --out results/paper_v3_outputs`: charging optimisation and figures.
+   The mobility figures of the paper use the survey averages: `--results paper_v3_survey --out results/paper_v3_survey_outputs --only violins`. The vehicle schedules, and therefore the charging results and maps, are identical in both runs.
 5. `python codes/subcodes/Tests/sensitivity_cycling_access.py --out results/paper_v3_outputs/sensitivity`: comparison with the survey, cycling and charging access.
 6. `python codes/calibration/replications.py --work WORK --n 100`: repeated mode choices, base thresholds and +-20 %.
 
-Thresholds: `system/mode_choice_thresholds.csv`. `results/100` was obtained with an earlier version of the code and is superseded by `results/paper_v3`.
+The paper reports the results of `paper_v3_survey` (no calibration); `paper_v3` is the calibrated reference. Thresholds: `system/mode_choice_thresholds.csv`. `results/100` was obtained with an earlier version of the code and is superseded by `results/paper_v3`.
