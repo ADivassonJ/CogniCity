@@ -1136,15 +1136,15 @@ def vehicle_chosing(vehicle_score_matrix, archetype, study_area, simplified: boo
         elif study_area == "Annelinn":
             D1, D2, D3 = 3.920, 4.210, 4.485
         elif archetype == 'c_arch_0':
-            D1, D2, D3 = 1.893, 6.323, 21.313
+            D1, D2, D3 = 1.893, 8.697, 21.313
         elif archetype == 'c_arch_1':
-            D1, D2, D3 = 1.75, 4.688, 13.938
+            D1, D2, D3 = 1.75, 7.688, 13.938
         elif archetype == 'c_arch_2':
-            D1, D2, D3 = 1.255, 5.995, 0.00
+            D1, D2, D3 = 1.255, 4.00, 0.00
         elif archetype == 'c_arch_3':
-            D1, D2, D3 = 1.965, 2.730, 15.48
+            D1, D2, D3 = 1.965, 5.00, 7.70
         elif archetype == 'c_arch_4':
-            D1, D2, D3 = 1.345, 9.410, 18.865
+            D1, D2, D3 = 1.345, 8.410, 18.865
         else:
             D1, D2, D3 = 1.65, 8.48, 17.46
 
