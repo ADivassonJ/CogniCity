@@ -16,6 +16,7 @@ import rasterio
 from rasterio.mask import mask
 from scipy.optimize import differential_evolution
 from shapely.geometry import Polygon, box
+from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS, home_departures
 
 DAY_MAP = {"Mo": 0, "Tu": 1, "To": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 6}
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -24,13 +25,11 @@ DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 # CONFIGURACIÓN GENERAL Y RUTAS
 # ========================================================
 
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
-tif_path = Path(
-    r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
-)
+project_root = REPO
+tif_path = CENSUS_TIF
 
 study_cases = ["Oog in Al"]
-scenarios = [f"s{i:02d}" for i in range(1, 11)]  # s01..s10
+scenarios = PARTS  # partes de la población del barrio
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
@@ -82,7 +81,7 @@ MODES = {
         real_departure=True,
         credit_partial_soc=True,
         fix_last_hour=True,
-        scenario_agg="mean",
+        scenario_agg="sum",
         feasibility_constraint=True,
     ),
 }
@@ -195,7 +194,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     excel_filename = f"{study_case}_schedule_vehicle.xlsx"
     dfs, loaded = [], []
     for scenario in scenarios:
-        excel_path = project_root / "results" / scenario / excel_filename
+        excel_path = SIM_RESULTS / scenario / excel_filename
         if not excel_path.exists():
             continue
         df_sc = pd.read_excel(excel_path)
@@ -235,9 +234,8 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     daily["agent"] = daily["scenario"].astype(str) + "_" + daily["agent"].astype(str)
     daily["cell_id"] = daily["building_norm"].map(building_to_cell).fillna("cell_unassigned")
 
-    # 2. Salidas (minuto in de la próxima actividad fuera de casa)
-    away = df[~df["todo"].isin(["Home_out", "Home_in", "Home"])]
-    dep = away.groupby(keys, as_index=False)["minute_in"].min().rename(columns={"minute_in": "dep_minute"})
+    # 2. Salidas de casa (minuto out de "Home_out")
+    dep = home_departures(df, keys)
     dep["agent"] = dep["scenario"].astype(str) + "_" + dep["agent"].astype(str)
 
     diag["n_nan_energy_rows"] = int(daily["e_daily_kwh"].isna().sum())

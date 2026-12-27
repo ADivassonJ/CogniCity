@@ -5,14 +5,15 @@ import matplotlib.pyplot as plt
 
 from shapely.geometry import Point, Polygon, MultiPoint
 from shapely.ops import voronoi_diagram
+from comun import population_dir
 
 # --------------------------------------------------------
 # 1. Leer datos
 # --------------------------------------------------------
-path = r"C:\Users\asier.divasson\Downloads\V2G_Area_datapaper"
+path = str(population_dir("Kanaleneiland"))
 
-nodes = pd.read_csv(f"{path}\\node_data_Kanaleneiland.csv")     # columnas: lat, lon, i
-edges = pd.read_csv(f"{path}\\Kanaleneiland_line_data.csv")          # columnas: i, j
+nodes = pd.read_csv(f"{path}/node_data_Kanaleneiland.csv")     # columnas: lat, lon, i
+edges = pd.read_csv(f"{path}/Kanaleneiland_line_data.csv")          # columnas: i, j
 
 # --------------------------------------------------------
 # 2. Definir polígono de Kanaleneiland (lat, lon -> lon, lat)

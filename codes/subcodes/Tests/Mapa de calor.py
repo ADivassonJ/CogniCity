@@ -8,6 +8,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import RESULTS
 
 
 # ============================================================
@@ -32,7 +33,7 @@ SAVE_FIGS = False
 # CONFIG MOVILIDAD (transporte)
 # ============================================================
 # Tu ruta (la que has puesto tú)
-TRANSPORT_BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+TRANSPORT_BASE_PATH = str(RESULTS)
 
 # Ajusta si la movilidad necesita reescalar (p.ej. si está en W -> kW sería 1/1000)
 MOBILITY_SCALE = 1.0
@@ -215,9 +216,9 @@ def load_hourly_demand(pDemand_df: pd.DataFrame):
 # MOVILIDAD: cargar *_schedule_vehicle_quantified_24*.xlsx
 # ============================================================
 def _find_transport_files(base_path: str, s: str, scen: str) -> list[str]:
-    folder = os.path.join(base_path, s, scen)
-    pattern = os.path.join(folder, TRANSPORT_PATTERN.format(scen=scen))
-    return sorted(glob.glob(pattern))
+    name = TRANSPORT_PATTERN.format(scen=scen)
+    return sorted(glob.glob(os.path.join(base_path, s, name)) + glob.glob(os.path.join(base_path, s, scen, name)))
+
 
 def _normalize_transport_df(df: pd.DataFrame) -> pd.DataFrame:
     """

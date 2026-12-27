@@ -36,6 +36,7 @@ import rasterio
 from rasterio.mask import mask
 from scipy.optimize import differential_evolution
 from shapely.geometry import Polygon, box
+from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS
 
 MJ_TO_KWH = 1.0 / 3.6
 
@@ -46,13 +47,11 @@ DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 # CONFIGURACIÓN GENERAL Y RUTAS
 # ========================================================
 
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
-tif_path = Path(
-    r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
-)
+project_root = REPO
+tif_path = CENSUS_TIF
 
 study_cases = ["Kanaleneiland", "Oog in Al"]
-scenarios = [f"s{i:02d}" for i in range(1, 11)]  # s01..s10
+scenarios = PARTS  # partes de la población del barrio
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
@@ -99,8 +98,7 @@ SWEEP_SIGMA = [0, 3, 6, 9, 12]
 #  credit_partial_soc      : [FIX-2] una sesión parcial suma la energía realmente entregada al SoC
 #                            (el original solo actualizaba el SoC si la sesión se completaba -> energía "perdida")
 #  fix_last_hour           : [FIX-3] corrige el recorte de la última hora también cuando termina en el horizonte
-#  scenario_agg            : "sum" = suma de s01..s10 (original); "mean" = media por réplica
-#                            CONFIRMAR qué representan s01..s10 (réplicas -> mean; si no, revisar)
+#  scenario_agg            : "sum" = las carpetas sXX son partes de la población y se suman
 #  feasibility_constraint  : penaliza retrasos que dejen vehículos sin batería a la salida
 MODES = {
     "legacy": dict(
@@ -114,7 +112,7 @@ MODES = {
         real_departure=True,
         credit_partial_soc=True,
         fix_last_hour=True,
-        scenario_agg="mean",
+        scenario_agg="sum",
         feasibility_constraint=True,
     ),
 }
@@ -268,7 +266,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     excel_filename = f"{study_case}_schedule_vehicle_quantified_24.xlsx"
     dfs, loaded = [], []
     for scenario in scenarios:
-        excel_path = project_root / "results" / scenario / excel_filename
+        excel_path = SIM_RESULTS / scenario / excel_filename
         if not excel_path.exists():
             continue
         df_sc = pd.read_excel(excel_path)

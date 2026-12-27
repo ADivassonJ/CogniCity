@@ -19,18 +19,17 @@ import rasterio
 from rasterio.mask import mask
 from scipy.optimize import differential_evolution
 from shapely.geometry import Polygon, box
+from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS, home_departures
 
 # ========================================================
 # CONFIGURACIÓN GENERAL Y RUTAS
 # ========================================================
 
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
-tif_path = Path(
-    r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
-)
+project_root = REPO
+tif_path = CENSUS_TIF
 
 study_cases = ["Kanaleneiland", "Oog in Al"]
-scenarios = [f"s{i:02d}" for i in range(1, 10)] + ["s010"]  # s01..s09 + s010
+scenarios = PARTS  # partes de la población del barrio
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
@@ -69,7 +68,7 @@ RUN_SWEEP = True
 SWEEP_MU = list(range(0, 24 * 60, 30))
 SWEEP_SIGMA = list(range(0, 12 * 60 + 1, 30))
 # --- NUEVO: parametros anadidos ---
-HOUSEHOLD_COL = None   # p.ej. "family" si es el id de hogar. Mira el [DIAG] que imprime read_schedules y decide.
+HOUSEHOLD_COL = "family"   # identificador del hogar en los horarios de vehículos
 OPT_CASES = {"unconstrained": None, "skipped_le_3pct": 0.03, "skipped_le_1pct": 0.01}  # limite de sesiones omitidas
 
 MODES = {
@@ -151,7 +150,7 @@ def read_schedules(study_case):
     """Lee los Excel de cada escenario que EXISTA. Devuelve (df concatenado, escenarios cargados, n de hogares)."""
     dfs, loaded, hh_counts, missing = [], [], [], []
     for sc in scenarios:
-        p = project_root / "results" / sc / f"{study_case}_schedule_vehicle.xlsx"
+        p = SIM_RESULTS / sc / f"{study_case}_schedule_vehicle.xlsx"
         if not p.exists():
             missing.append(sc)
             continue
@@ -172,7 +171,7 @@ def read_schedules(study_case):
         raise FileNotFoundError(f"No hay ningun Excel para {study_case} en {project_root / 'results'}")
     if missing:
         print(f"  [AVISO] escenarios sin archivo (no se usan ni cuentan en 'scale'): {missing}")
-    households = int(round(np.mean(hh_counts))) if hh_counts else 0
+    households = int(sum(hh_counts))       # cada hogar está en una sola parte
     return pd.concat(dfs, ignore_index=True), loaded, households
 
 
@@ -200,8 +199,7 @@ def load_agents(study_case):
         columns={"minute_in": "start_minute", "TEA [kWh]": "e_daily_kwh"}
     )
     
-    away = df[~df["todo"].isin(["Home_out", "Home_in", "Home"])]
-    dep = away.groupby(keys, as_index=False)["minute_in"].min().rename(columns={"minute_in": "dep_minute"})
+    dep = home_departures(df, keys)
     dep["agent"] = dep["scenario"] + "_" + dep["agent"].astype(str)
     
     diag = {"scenarios_loaded": loaded, "n_grid_cells": len(grid_gdf), "households_counted": households}

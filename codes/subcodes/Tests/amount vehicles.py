@@ -2,8 +2,9 @@ import os
 import glob
 import pandas as pd
 import numpy as np
+from comun import RESULTS
 
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+BASE_PATH = str(RESULTS)
 
 S_FOLDERS = [f"s{i}" for i in range(5)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
@@ -14,7 +15,9 @@ coverage = []
 for s in S_FOLDERS:
     for scen in SCENARIOS:
         folder = os.path.join(BASE_PATH, s, scen)
-        pattern = os.path.join(folder, f"*{scen}_schedule_vehicle*.xlsx")
+        if not os.path.isdir(folder):          # estructura actual, sin carpeta de barrio
+            folder = os.path.join(BASE_PATH, s)
+        pattern = os.path.join(folder, f"*{scen}_schedule_vehicle.xlsx")
         files = glob.glob(pattern)
 
         coverage.append({
@@ -74,6 +77,9 @@ for s in S_FOLDERS:
                     "TodoEmpty": ne,
                     "PctTodoEmpty": pct
                 })
+
+if not results:
+    raise SystemExit(f"No hay archivos *_schedule_vehicle*.xlsx en {BASE_PATH}/{{{','.join(S_FOLDERS)}}}")
 
 out = pd.DataFrame(results).sort_values(["S", "Scenario", "File", "Archetype"]).reset_index(drop=True)
 cov = pd.DataFrame(coverage).sort_values(["S", "Scenario"]).reset_index(drop=True)

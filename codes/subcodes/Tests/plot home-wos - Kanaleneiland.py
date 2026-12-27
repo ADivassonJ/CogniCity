@@ -4,11 +4,12 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 from shapely.geometry import Polygon, Point
 import osmnx as ox
+from comun import DATA
 
 # -----------------------------
 # 0. Configuración y rutas
 # -----------------------------
-base_dir = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\s01\Kanaleneiland\population"
+base_dir = str(DATA / "s01/Kanaleneiland/population")
 
 citizen_parquet_path = os.path.join(base_dir, "pop_citizen.parquet")
 building_parquet_path = os.path.join(base_dir, "pop_building.parquet")

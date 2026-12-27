@@ -4,6 +4,7 @@ import osmnx as ox
 from shapely.geometry import Polygon
 import rasterio
 from rasterio.plot import show
+from comun import CENSUS_TIF
 
 # -----------------------------------------------------------------------------
 # 1. DEFINICIÓN DE GEOMETRÍAS (Distritos)
@@ -40,7 +41,7 @@ edificios_osm = ox.features_from_polygon(area_total, tags={'building': True})
 edificios_osm = edificios_osm[edificios_osm.geometry.type.isin(['Polygon', 'MultiPolygon'])]
 
 # Cargar el archivo .tif de la red de celdas
-ruta_tif = r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
+ruta_tif = str(CENSUS_TIF)
 src_tif = rasterio.open(ruta_tif)
 
 # Proyectar las geometrías al CRS del raster para que coincidan perfectamente

@@ -2,15 +2,16 @@ import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import DOWNLOADS, PARTS, RESULTS, SIM_RESULTS
 
 
 # ============================================================
 # CONFIGURACIÓN
 # ============================================================
 
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+BASE_PATH = str(SIM_RESULTS)
 
-S_FOLDERS = ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s10"]
+S_FOLDERS = PARTS
 
 DISTRICTS = ["Kanaleneiland", "Oog in Al"]
 
@@ -25,7 +26,8 @@ ARQUETIPOS = [
     "DINK"
 ]
 
-path = "C:/Users/asier.divasson/Downloads/responses/"
+path = f"{DOWNLOADS.as_posix()}/responses/"
+(DOWNLOADS / "responses").mkdir(parents=True, exist_ok=True)
 
 # Tamaño de figura en pulgadas
 fig_width = 368 / 25.4

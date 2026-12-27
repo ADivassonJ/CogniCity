@@ -1,11 +1,12 @@
 import re
 import pandas as pd
 from pathlib import Path
+from comun import REPO, RESULTS
 
 # ── CONFIGURACIÓN ──────────────────────────────────────────────────────────────
 PATHS = [
-    r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (1)",
-    r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (2)",
+    str(REPO / "results (1)"),
+    str(REPO / "results (2)"),
 ]
 
 SCENARIOS  = [f"s{i}" for i in range(5)]
@@ -16,7 +17,7 @@ FILES      = [
 ]
 
 N_COPIES   = 10
-OUTPUT_ROOT = Path(r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results")
+OUTPUT_ROOT = RESULTS
 
 # ── Prefijos a renumerar y en qué columnas aparecen ───────────────────────────
 # Ajusta si el schedule_citizen tiene columnas distintas

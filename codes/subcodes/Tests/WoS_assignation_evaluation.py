@@ -1,9 +1,10 @@
 import pandas as pd
 import numpy as np
 from pathlib import Path
+from comun import PARTS, population_dir
 
 # --- RUTAS ---
-path_citizens = Path(r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Kanaleneiland\population\pop_citizen.parquet")
+path_citizens = population_dir("Kanaleneiland", PARTS[0]) / "pop_citizen.parquet"
 
 # --- SALIDAS ---
 out_perpoint_csv = Path("dist_wos_real_por_citizen.csv")
@@ -49,15 +50,15 @@ p25, p50, p75 = np.percentile(pts["dist_wos_real"], [25, 50, 75])
 print(f"N citizens originales: {before}  → tras filtro: {after}")
 print(f"N con dist_wos_real válido: {len(pts)}")
 print("—— Normal (no log) parameters ——")
-print(f"μ_norm = {mu_norm*1000:.5f}")
-print(f"σ_norm = {sigma_norm*1000:.5f}")
+print(f"μ_norm = {mu_norm:.1f} m")
+print(f"σ_norm = {sigma_norm:.1f} m")
 
 # =========================
 #   EXPORTACIÓN
 # =========================
-cols_out = ["Citizen_id", "archetype", "WoS_subgroup", "dist_wos_real"]
+cols_out = ["name", "archetype", "WoS_subgroup", "dist_wos_real"]
 if not all(col in pts.columns for col in cols_out):
-    cols_out = [c for c in cols_out if c in pts.columns] + ["dist_wos_real"]
+    cols_out = [c for c in cols_out if c in pts.columns]
 pts[cols_out].to_csv(out_perpoint_csv, index=False, encoding="utf-8")
 
 summary_df = pd.DataFrame([{

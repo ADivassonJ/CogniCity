@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt
+from comun import find_result
 
 # -------------------------------
 # CONSTANTES
@@ -51,6 +52,8 @@ def compute_agents_markers(xlsx_path: str):
     df.columns = [c.strip() for c in df.columns]
 
     df = df[df["archetype"] == "PC_electric"].copy()
+    if "day" in df.columns:             # archivo semanal: la figura es de un martes
+        df = df[df["day"] == "Tu"].copy()
 
     df["hour"] = df["time_slot"].apply(parse_hour)
     df = df.sort_values(["agent", "hour"])
@@ -185,7 +188,7 @@ def plot_tuesday_curves_for_powers(agents_markers, powers_kw):
 
 if __name__ == "__main__":
 
-    xlsx = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results\Kanaleneiland_schedule_vehicle_quantified_24.xlsx"
+    xlsx = find_result("Kanaleneiland_schedule_vehicle_quantified_24.xlsx")
 
     agents_markers = compute_agents_markers(xlsx)
 

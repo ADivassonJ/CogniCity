@@ -14,6 +14,7 @@ import argparse
 import glob
 import os
 import pandas as pd
+from comun import REPO
 
 EXCLUDED_ARCH   = {'walk', 'UB_diesel'}
 EXCLUDED_AGENTS = {'Public_transport', 'walk'}
@@ -51,17 +52,17 @@ def analyze_file(path: str) -> pd.DataFrame:
 
     home_out = (
         home_events[home_events['todo'] == 'Home_out']
-        [['agent', 'archetype', 'node', 'out', 'day']]
+        [['agent', 'day', 'archetype', 'node', 'out']]
         .rename(columns={'node': 'home_node', 'out': 'departure'})
     )
 
     home_in = (
         home_events[home_events['todo'] == 'Home_in']
-        [['agent', 'in']]
+        [['agent', 'day', 'in']]
         .rename(columns={'in': 'arrival'})
     )
 
-    merged = home_out.merge(home_in, on='agent', how='inner')
+    merged = home_out.merge(home_in, on=['agent', 'day'], how='inner')
 
     cs_nodes = merged[merged['archetype'] == 'CS_electric']['home_node'].unique()
 
@@ -74,6 +75,7 @@ def analyze_file(path: str) -> pd.DataFrame:
             # Otros agentes en el mismo nodo que ya llegaron antes de que el CS salga
             already_home = node_df[
                 (node_df['agent'] != cs_row['agent']) &
+                (node_df['day'] == cs_row['day']) &
                 (node_df['arrival'] <= cs_row['departure'])
             ]
             for _, ah in already_home.iterrows():
@@ -110,16 +112,16 @@ def hourly_occupancy(path: str) -> pd.DataFrame:
 
     home_out = (
         home_events[home_events['todo'] == 'Home_out']
-        [['agent', 'archetype', 'node', 'out']]
+        [['agent', 'day', 'archetype', 'node', 'out']]
         .rename(columns={'node': 'home_node', 'out': 'departure'})
     )
     home_in = (
         home_events[home_events['todo'] == 'Home_in']
-        [['agent', 'in']]
+        [['agent', 'day', 'in']]
         .rename(columns={'in': 'arrival'})
     )
 
-    merged = home_out.merge(home_in, on='agent', how='inner')
+    merged = home_out.merge(home_in, on=['agent', 'day'], how='inner')
     cs_nodes = set(merged[merged['archetype'] == 'CS_electric']['home_node'].unique())
 
     records = []
@@ -128,7 +130,8 @@ def hourly_occupancy(path: str) -> pd.DataFrame:
         for node in cs_nodes:
             node_df = merged[merged['home_node'] == node]
             # En casa = ya volvió Y aún no ha salido de nuevo
-            at_home = node_df[(node_df['arrival'] <= t) & (node_df['departure'] > t)]
+            # En casa antes de salir o después de volver, en el mismo día
+            at_home = node_df[(t < node_df['departure']) | (t >= node_df['arrival'])]
             cs_at_home = at_home[at_home['archetype'] == 'CS_electric']
             records.append({
                 'node': node,
@@ -192,7 +195,7 @@ if __name__ == '__main__':
         main()
     else:
         # Modo demo con el fichero de ejemplo
-        TEST_FILE = r'C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (0)\s0\Aradas_schedule_vehicle.xlsx'
+        TEST_FILE = str(REPO / "results (0)/s0/Aradas_schedule_vehicle.xlsx")
         print(f"=== CONFLICTOS ===")
         conflicts = analyze_file(TEST_FILE)
 

@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 import pandas as pd
+from comun import DOWNLOADS, REPO, RESULTS
 
 # ==========================================
 # CONFIGURACIÓN
@@ -15,7 +16,8 @@ n_escenarios = len(escenarios)
 x = np.arange(len(arquetipos))
 width = 0.15
 
-path = "C:/Users/asier.divasson/Downloads/responses/"
+path = f"{DOWNLOADS.as_posix()}/responses/"
+(DOWNLOADS / "responses").mkdir(parents=True, exist_ok=True)
 
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
@@ -39,8 +41,8 @@ zone_colors = {
 # RUTAS — WP3 TRUE (nuevo) y WP3 FALSE (baseline/original)
 # ==========================================
 
-BASE_PATH_TRUE  = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
-BASE_PATH_FALSE = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (wp3 false)"
+BASE_PATH_TRUE  = str(RESULTS)
+BASE_PATH_FALSE = str(REPO / "results (wp3 false)")
 
 S_FOLDERS = ["s01", "s02", "s03", "s04", "s05"]
 SCENARIOS = ["Kanaleneiland"]
@@ -153,7 +155,7 @@ def crear_grafico_lineas_zonas_pct(valores_pct, colores, nombre_pdf, description
             x_esc,
             valores_pct[:, i],
             yerr=barras_error_pct[i],
-            label=zonas[i],
+            label=SCENARIOS[i],
             color=colores[i],
             marker=marcadores[i],
             linewidth=1.5,
@@ -212,16 +214,12 @@ comparative_metrics = {
 for metric_key, ylabel in comparative_metrics.items():
 
     base = np.array([
-        [veh_false[(s, "Annelinn")][metric_key],
-         veh_false[(s, "Aradas")][metric_key],
-         veh_false[(s, "Kanaleneiland")][metric_key]]
+        [veh_false[(s, z)][metric_key] for z in SCENARIOS]
         for s in S_FOLDERS
     ])  # shape (5 scen, 3 zonas)
 
     new = np.array([
-        [veh_true[(s, "Annelinn")][metric_key],
-         veh_true[(s, "Aradas")][metric_key],
-         veh_true[(s, "Kanaleneiland")][metric_key]]
+        [veh_true[(s, z)][metric_key] for z in SCENARIOS]
         for s in S_FOLDERS
     ])
 

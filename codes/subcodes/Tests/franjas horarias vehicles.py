@@ -4,12 +4,13 @@ import matplotlib.pyplot as plt
 import os
 # NUEVO: Importamos la herramienta para crear PDFs multi-página
 from matplotlib.backends.backend_pdf import PdfPages
+from comun import DOWNLOADS
 
 # --------------------------------------------------------
 # 1. Cargar datos y configurar ruta de guardado
 # --------------------------------------------------------
 
-download_dir = r"C:\Users\asier.divasson\Downloads"
+download_dir = str(DOWNLOADS)
 file_path = os.path.join(download_dir, "s0_Kanaleneiland_schedule_vehicle.csv")
 
 df = pd.read_csv(file_path)

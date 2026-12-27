@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import folium
 import requests
+from comun import PARTS, population_dir
 
 # === Parámetros visuales ===
 RADIUS_PX    = 6          # tamaño del punto en píxeles
@@ -34,8 +35,8 @@ AREAS = {
 }
 
 # --- RUTAS ---
-path_buildings = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Kanaleneiland\population\pop_building.parquet"
-path_citizens  = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Kanaleneiland\population\pop_citizen.parquet"
+path_buildings = population_dir("Kanaleneiland") / "pop_building.parquet"
+path_citizens  = population_dir("Kanaleneiland", PARTS[0]) / "pop_citizen.parquet"
 
 # --- LEER PARQUET ---
 buildings = pd.read_parquet(path_buildings)

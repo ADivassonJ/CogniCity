@@ -28,18 +28,17 @@ import rasterio
 from rasterio.mask import mask
 from scipy.optimize import differential_evolution
 from shapely.geometry import Polygon, box
+from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS, home_departures
 
 # ========================================================
 # CONFIGURACIÓN GENERAL Y RUTAS
 # ========================================================
 
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
-tif_path = Path(
-    r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
-)
+project_root = REPO
+tif_path = CENSUS_TIF
 
 study_cases = ["Oog in Al"]
-scenarios = [f"s{i:02d}" for i in range(1, 11)]  # s01..s10
+scenarios = PARTS  # partes de la población del barrio
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
@@ -175,19 +174,21 @@ def load_agents(study_case):
     b_gdf = gpd.GeoDataFrame(pop, geometry=gpd.points_from_xy(pop["lon"], pop["lat"]), crs=CRS_WGS84).to_crs(crs)
     b_to_c = gpd.sjoin(b_gdf, grid_gdf, how="left").groupby("osm_id")["cell_id"].first().to_dict()
 
-    dfs, hh_counts = [], []
+    dfs, hh_counts, loaded = [], [], []
     for sc in scenarios:
-        p = project_root / "results" / sc / f"{study_case}_schedule_vehicle.xlsx"
+        p = SIM_RESULTS / sc / f"{study_case}_schedule_vehicle.xlsx"
         if not p.exists():
+            print(f"  [AVISO] falta {p}")
             continue
+        loaded.append(sc)
         df = pd.read_excel(p)
         df.columns = [c.strip() for c in df.columns]
-        hh_counts.append(df["Home"].nunique() if "Home" in df.columns else df["agent"].nunique())
+        hh_counts.append(df["family"].nunique())
         df = df[df["archetype"] == archetype_folder].copy()
         df["scenario"] = sc
         dfs.append(df)
 
-    households = int(np.mean(hh_counts)) if hh_counts else 0
+    households = int(sum(hh_counts))          # cada hogar está en una sola parte
 
     df = pd.concat(dfs, ignore_index=True)
     df["minute_in"] = df["in"].astype(int)
@@ -210,8 +211,7 @@ def load_agents(study_case):
     )
 
     # --- Primera salida del día (para la ventana de carga en casa) ---
-    away = df[~df["todo"].isin(["Home_out", "Home_in", "Home"])]
-    dep = away.groupby(keys, as_index=False)["minute_in"].min().rename(columns={"minute_in": "dep_minute"})
+    dep = home_departures(df, keys)
     dep["agent"] = dep["scenario"] + "_" + dep["agent"].astype(str)
 
     # --- Sesiones de trabajo DENTRO del distrito ---
@@ -232,7 +232,7 @@ def load_agents(study_case):
     work = w[["agent", "day_idx", "minute_in", "minute_out", "w_cell"]].copy()
 
     diag = {
-        "scenarios_loaded": scenarios,
+        "scenarios_loaded": loaded,
         "n_grid_cells": len(grid_gdf),
         "households_counted": households,
         "work_sessions_total": int(n_w_total),
@@ -562,11 +562,11 @@ if __name__ == "__main__":
 
         flex = [t for t in tables if t["has_work"]]
         fixed = [t for t in tables if not t["has_work"]]
-        scale = 1.0 / len(diag["scenarios_loaded"])
+        scale = 1.0      # las partes sXX se suman: cada vehículo está en una sola
         n_ev = len(tables) * scale
         n_ev_work = len(flex) * scale
 
-        print(f"  [INFO] Hogares: {households} | EVs/escenario: {n_ev:.1f} | con trabajo en distrito: {n_ev_work:.1f}")
+        print(f"  [INFO] Hogares: {households} | EVs del barrio: {n_ev:.1f} | con trabajo en distrito: {n_ev_work:.1f}")
         print(f"  [INFO] Sesiones WoS totales: {diag['work_sessions_total']} | "
               f"dentro del distrito: {diag['work_sessions_in_district']} "
               f"({diag['work_share_in_district_pct']:.1f}%)")

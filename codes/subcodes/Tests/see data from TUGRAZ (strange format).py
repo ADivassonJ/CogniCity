@@ -1,7 +1,8 @@
 import sqlite3
 import os
+from comun import DESKTOP
 
-ruta_archivo = r"C:\Users\asier.divasson\Desktop\result_Annelinn_SOCP_rMIP_t1000.sqlite"
+ruta_archivo = str(DESKTOP / "result_Annelinn_SOCP_rMIP_t1000.sqlite")
 
 if not os.path.exists(ruta_archivo):
     print(f"Error: El archivo no existe en la ruta {ruta_archivo}")
@@ -35,7 +36,7 @@ import sqlite3
 import pandas as pd
 
 # Ruta al archivo SQLite (ajusta según tu ruta)
-ruta_archivo = r"C:\Users\asier.divasson\Desktop\result_Kanaleneiland_SOCP_rMIP_t1000.sqlite"
+ruta_archivo = str(DESKTOP / "result_Kanaleneiland_SOCP_rMIP_t1000.sqlite")
 
 # Conectar a la base de datos
 conn = sqlite3.connect(ruta_archivo)
@@ -52,7 +53,7 @@ except Exception as e:
 conn.close()
 
 # Guardar en Excel con dos hojas
-ruta_excel = r"C:\Users\asier.divasson\Desktop\datos_extraidos.xlsx"
+ruta_excel = str(DESKTOP / "datos_extraidos.xlsx")
 with pd.ExcelWriter(ruta_excel, engine='openpyxl') as writer:
     df_pDemand.to_excel(writer, sheet_name='pDemand', index=False)
     df_pPmax_line.to_excel(writer, sheet_name='pPmax_line', index=False)

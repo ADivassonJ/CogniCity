@@ -19,9 +19,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import RESULTS, find_result, population_dir
 
 # ===================== CONFIG =====================
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+BASE_PATH = str(RESULTS)
 S_FOLDERS = [f"s{i}" for i in range(5)]
 STUDY_CASES = ["Annelinn", "Aradas", "Kanaleneiland"]
 
@@ -69,21 +70,10 @@ def haversine_km(lon1, lat1, lon2, lat2):
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 def find_mobility_excel(base_path: str, s_folder: str, study_case: str) -> str:
-    """
-    Locate the mobility schedule Excel for a given (scenario folder, study_case).
-    Uses a filename pattern and picks the most recently modified file if multiple match.
-    """
-    folder = os.path.join(base_path, s_folder, study_case)
-    pattern = os.path.join(folder, f"*{study_case}_schedule_vehicle_quantified_24*.xlsx")
-    files = glob.glob(pattern)
-    if len(files) == 0:
-        raise FileNotFoundError(f"No Excel (quantified_24) found in: {folder}\nPattern: {pattern}")
-    files = sorted(files, key=lambda f: os.path.getmtime(f), reverse=True)
-    if len(files) > 1:
-        print(f"[WARN] Multiple Excels in {folder}. Using most recent:\n  {files[0]}")
-    return files[0]
+    """Excel de movilidad del escenario, con o sin subcarpeta de barrio."""
+    return str(find_result(f"{study_case}_schedule_vehicle_quantified_24.xlsx", s_folder, study_case, base_path))
 
-# ===================== 1) Home-arrival markers per agent and day =====================
+
 def compute_agents_home_markers_by_day(xlsx_path: str, sheet_name=0) -> pd.DataFrame:
     """
     Read mobility schedule and extract, for each (agent, day), the FIRST 'Home_in' event.
@@ -544,9 +534,9 @@ def run_one_study_case(study_case: str):
     root = root_map[study_case]  # ✅ root depends on study_case
 
     # --- Load network ---
-    net_path = rf"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\{study_case}\population"
-    nodes_csv = rf"{net_path}\node_data_{study_case}.csv"
-    edges_csv = rf"{net_path}\{study_case}_line_data.csv"
+    net_path = population_dir(study_case)
+    nodes_csv = net_path / f"node_data_{study_case}.csv"
+    edges_csv = net_path / f"{study_case}_line_data.csv"
     nodes = pd.read_csv(nodes_csv)
     edges = pd.read_csv(edges_csv)
 
