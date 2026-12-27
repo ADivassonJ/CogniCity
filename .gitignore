@@ -1,4 +1,7 @@
-/data/Kanaleneiland/maps/cache
-/data/Kanaleneiland/_maps/cache
 __pycache__/
 *.pyc
+# Downloads, kept only to continue an interrupted one
+cache/
+# Files made by the program
+results/figures/
+results/replications/

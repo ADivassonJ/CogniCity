@@ -2,17 +2,18 @@
 pandas>=2.0
 numpy
 scipy
-shapely
+shapely>=2.0
 pyproj
 haversine
+requests
 tqdm
 pyarrow
 openpyxl
 xlsxwriter
 python-calamine
-# Download new areas and draw maps
+# Download new areas
 geopandas
-osmnx
+osmnx>=2.0
+# Figures and maps in codes/subcodes/Tests
 matplotlib
-# Charging and map scripts in codes/subcodes/Tests
-rasterio
+folium

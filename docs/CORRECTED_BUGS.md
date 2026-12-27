@@ -1,6 +1,6 @@
 # Corrected bugs
 
-Results in `results/100` were obtained before these corrections. Each model bug marked with * has a test in `tests/test_modelo.py`.
+Results in `results/100` were obtained before these corrections. Each model bug marked with * has a test in `tests/test_model.py`.
 
 ## Model
 
@@ -16,6 +16,8 @@ Results in `results/100` were obtained before these corrections. Each model bug 
 | B12 On Linux, parallel processes shared the same random sequence | Families with identical draws | Independent draws |
 
 ## Analysis scripts (`codes/subcodes/Tests/`)
+
+Names of the scripts at the time. They have since been merged into a few general ones (see `README.md`).
 
 | Script | Bug |
 |---|---|

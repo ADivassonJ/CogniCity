@@ -6,7 +6,6 @@ All the spatial operations of the model in one place.
   without going through the 112,000 buildings for every question.
 - pick_in_ring: picks a building in a ring of distances around a point.
   It is used both for workplaces and for errands.
-
 """
 import math
 
@@ -21,8 +20,8 @@ ROUTE_FACTOR = 1.293          # street distance / straight-line distance
 
 def local_crs(lat, lon):
     """Metric coordinate system suitable for the area."""
-    if 50 <= lat <= 54 and -1 <= lon <= 8:
-        return "EPSG:28992"   # Netherlands and surroundings
+    if 50.7 <= lat <= 53.7 and 3.2 <= lon <= 7.3:
+        return "EPSG:28992"   # Netherlands
     zone = int((lon + 180) // 6) + 1
     return f"EPSG:{'326' if lat >= 0 else '327'}{zone:02d}"
 
@@ -79,18 +78,23 @@ class BuildingIndex:
             ))
 
         self._groups = {name: df[['osm_id', 'lat', 'lon']] for name, df in pop_building.groupby('archetype')}
+        self._none = pop_building.iloc[:0][['osm_id', 'lat', 'lon']]
         self._poi_sets = {}
         self._nearest = {}
 
     def poi_set(self, archetype):
+        """All the buildings of one type (it can be empty)."""
         if archetype not in self._poi_sets:
-            if archetype not in self._groups:
-                raise ValueError(f"There are no buildings of type '{archetype}'")
-            self._poi_sets[archetype] = PoiSet(self._groups[archetype])
+            self._poi_sets[archetype] = PoiSet(self._groups.get(archetype, self._none))
         return self._poi_sets[archetype]
 
     def nearest(self, osm_id, archetype):
-        """osm_id of the nearest building of type 'archetype'. The answer is remembered."""
+        """
+        osm_id of the nearest building of type 'archetype'. The answer is remembered.
+        If the map has none (no car parks, for example), the place itself.
+        """
+        if archetype not in self._groups:
+            return osm_id
         key = (osm_id, archetype)
         if key not in self._nearest:
             lat, lon = self.coords[osm_id]
@@ -103,10 +107,14 @@ class BuildingIndex:
 _TRANSFORMERS = {}
 
 
+def transformer(source, target):
+    if (source, target) not in _TRANSFORMERS:
+        _TRANSFORMERS[source, target] = Transformer.from_crs(source, target, always_xy=True)
+    return _TRANSFORMERS[source, target]
+
+
 def _to_local(crs):
-    if crs not in _TRANSFORMERS:
-        _TRANSFORMERS[crs] = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
-    return _TRANSFORMERS[crs]
+    return transformer("EPSG:4326", crs)
 
 
 # --- Rings -------------------------------------------------------------------

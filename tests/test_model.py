@@ -1,0 +1,279 @@
+"""
+Quick checks of the model (less than a minute). Run with:
+    python -m unittest discover tests
+They use the data in data/s01 and write nothing to results/.
+"""
+import json
+import random
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+import pandas as pd
+from shapely.geometry import shape
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'codes'))
+
+from subcodes import osm_buildings, study_area  # noqa: E402
+from subcodes.results_clean import quantify_schedule_keep_all_columns  # noqa: E402
+from subcodes.todo_list import todolist_family_creation  # noqa: E402
+from subcodes.tools_excel import read_excel  # noqa: E402
+from subcodes.tools_spatial import BuildingIndex, haversine_m  # noqa: E402
+from subcodes.tools_stats import ArchetypeSampler  # noqa: E402
+from subcodes.vehicle_choice_model import TripCalculator, vehicle_choice_model  # noqa: E402
+from subcodes.wp3_model import WP3Model  # noqa: E402
+
+AREA = 'Oog in Al'
+DATA = ROOT / 'data' / 's01' / AREA
+
+
+class TestModel(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pops = {k: pd.read_parquet(DATA / 'population' / f'pop_{k}.parquet')
+                    for k in ('citizen', 'building', 'transport')}
+        cls.arch = {k: read_excel(DATA / 'archetypes' / f'pop_archetypes_{k}.xlsx').query("state != 'inactive'")
+                    for k in ('citizen', 'building', 'transport')}
+        cls.system = read_excel(ROOT / 'system' / 'system_management.xlsx')
+        cls.paths = {'archetypes': DATA / 'archetypes', 'new_POIs': DATA / 'maps' / 'new_POIs'}
+        cls.buildings = BuildingIndex(cls.pops['building'])
+
+    def run_day(self, day='Tu', wp3=False, n_jobs=1, seed=7):
+        todo = todolist_family_creation(self.pops['citizen'], self.buildings, self.system, day,
+                                        self.arch['citizen'], self.arch['building'], n_jobs, seed)
+        vehicles, citizens = vehicle_choice_model(todo, self.pops, self.paths, AREA, self.arch, day, wp3,
+                                                  self.buildings, n_jobs, seed)
+        return todo, vehicles, citizens
+
+    def assert_same(self, a, b):
+        for x, y in zip(a, b):
+            pd.testing.assert_frame_equal(x, y)
+
+    def test_same_seed_same_result(self):
+        self.assert_same(self.run_day(), self.run_day())
+
+    def test_parallel_equals_serial(self):
+        self.assert_same(self.run_day(wp3=True), self.run_day(wp3=True, n_jobs=2))
+
+    def test_different_seeds_differ(self):
+        self.assertFalse(self.run_day(seed=1)[2].equals(self.run_day(seed=2)[2]))
+
+    def test_every_citizen_appears(self):
+        for day in ('Mo', 'Fr', 'Sa', 'Su'):
+            todo, _, _ = self.run_day(day)
+            self.assertEqual(set(todo['agent']), set(self.pops['citizen']['name']))
+
+    def test_nearest_building(self):
+        b = self.pops['building']
+        parking = b[b['archetype'] == 'private_transportation']
+        for home in self.pops['citizen']['Home'].head(20):
+            lat, lon = self.buildings.coords[home]
+            found = self.buildings.coords[self.buildings.nearest(home, 'private_transportation')]
+            best = haversine_m(lat, lon, parking['lat'].to_numpy(), parking['lon'].to_numpy()).min()
+            self.assertAlmostEqual(haversine_m(lat, lon, *found), best, places=6)
+
+    def test_hourly_slots(self):
+        df = pd.DataFrame({'agent': 'a', 'day': 'Mo', 'in': [0, 90], 'out': [120, 200], 'todo': ['x', 'y']})
+        out = quantify_schedule_keep_all_columns(df, 24)
+        self.assertEqual(out['time_slot'].tolist(), ['00:00', '01:00', '02:00', '03:00'])
+        self.assertEqual(out['todo'].tolist(), ['x', 'x', 'y', 'y'])
+
+    # --- One test for each corrected bug (see docs/CORRECTED_BUGS.md) ---
+    def test_B1_east_west_distances(self):
+        """0.01 degrees of longitude in Utrecht are about 683 m, not 1,112."""
+        b = pd.DataFrame({'osm_id': ['a', 'b', 'c'], 'archetype': 'x', 'node': 0,
+                          'lat': [52.08, 52.08, 52.09], 'lon': [5.10, 5.11, 5.10]})
+        calc = TripCalculator(BuildingIndex(b), self.arch['transport'])
+        self.assertAlmostEqual(calc.km('a', 'b') / 1.293, 0.683, places=3)    # east-west
+        self.assertAlmostEqual(calc.km('a', 'c') / 1.293, 1.112, places=3)    # north-south
+
+    def test_B1_matches_the_haversine_library(self):
+        from haversine import haversine
+        calc = TripCalculator(self.buildings, self.arch['transport'])
+        homes = self.pops['citizen']['Home'].drop_duplicates().tolist()[:40]
+        for a, b in zip(homes, homes[1:]):
+            real = haversine(self.buildings.coords[a], self.buildings.coords[b]) * 1.293
+            self.assertAlmostEqual(calc.km(a, b), real, places=4)
+
+    def wp3_probabilities(self, method, *args):
+        """Call a WP3 decision and return the weights used for the draw."""
+        wp3 = WP3Model(self.paths, self.arch['transport'], self.buildings)
+        with mock.patch.object(random, 'choices', side_effect=lambda options, weights: [weights]):
+            return getattr(wp3, method)(*args)
+
+    def test_B2_owning_an_ev_counts_for_all_classes(self):
+        trip = {'cost': 1, 'conmu_time': 20, 'walk_time': 5}
+        offer = (None, 15, 5, 1)
+        for income in ('Salariat', 'Intermediate', 'Working'):
+            for three_modes in (True, False):
+                base = dict(pt=True, ev=False, gaso=False, kids=False, older=1, income=income)
+                without = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': False}, trip, offer, offer)
+                with_ev = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': True}, trip, offer, offer)
+                # shared/current ratio: exp(coefficient of owning an EV)
+                b = 0.481 if three_modes else 0.594
+                self.assertAlmostEqual(with_ev[2] / with_ev[0] / (without[2] / without[0]), np.exp(b), places=6)
+
+    def test_B2_plugging_in_uses_the_whole_formula(self):
+        activity = {'todo': 'WoS', 'in': 480, 'out': 960}
+        common = 0.7327 - 0.2127 + 0.0731 * 8 + 0.1287 * 2 + 0.004 * 50 - 0.048 - 0.0076 * 70
+        for income, extra in (('Working', 0.1735), ('Intermediate', 0), ('Salariat', 0.2687)):
+            plug, _ = self.wp3_probabilities('choose_plug', {'older': 1, 'income': income}, activity, 2)
+            self.assertAlmostEqual(plug, 1 / (1 + np.exp(-(common + extra))), places=9)
+
+    def test_B4_errands_at_the_errand_distance(self):
+        """The distance of errands follows dist_poi and does not change with dist_wos."""
+        def duties(**changes):
+            citizens = self.pops['citizen'].assign(**changes)
+            todo = todolist_family_creation(citizens, self.buildings, self.system, 'Su', self.arch['citizen'],
+                                            self.arch['building'], 1, 7)
+            return todo[todo['todo'] == 'Dutties'].reset_index(drop=True)
+        base = duties()
+        pd.testing.assert_frame_equal(base, duties(dist_wos=1000.0))
+        near = pd.to_numeric(duties(dist_poi=3000.0)['dist'], errors='coerce').mean()
+        far = pd.to_numeric(base['dist'], errors='coerce').mean()
+        self.assertLess(near, far)
+
+    def test_B6_work_distance_from_home(self):
+        from haversine import Unit, haversine
+        todo, _, _ = self.run_day('Tu')
+        self.assertFalse((todo['dist'].astype(str) == 'Error').any())
+        work = todo[(todo['todo'] == 'WoS') & (todo['dist'].astype(str) != 'virtual')]
+        homes = self.pops['citizen'].set_index('name')['Home']
+        for agent, place, dist in zip(work['agent'], work['osm_id'], work['dist']):
+            self.assertAlmostEqual(
+                dist, haversine(self.buildings.coords[homes[agent]], self.buildings.coords[place], unit=Unit.METERS))
+
+    def test_B7_virtual_errand_same_distance_both_ways(self):
+        calc = TripCalculator(self.buildings, self.arch['transport'])
+        citizen = self.pops['citizen'].iloc[0].to_dict()
+        walk = {'name': 'walk', 'archetype': 'walk', 'v': 80}
+        home, duty = citizen['Home'], 'virtual_Dutties_citizen_0_0'
+        there = calc.evaluate((home, duty), walk, citizen)['distance']
+        back = calc.evaluate((duty, home), walk, citizen)['distance']
+        self.assertEqual(there, back)
+        self.assertAlmostEqual(there, citizen['dist_poi'] / 1000)
+
+    def test_B10_a_fixed_time_is_not_a_probability(self):
+        table = pd.DataFrame([{'name': 'x', 'cierre_mu': 1440, 'cierre_sigma': 0, 'cierre_max': 1440, 'cierre_min': 0,
+                               'si_no_mu': 1, 'si_no_sigma': 0, 'si_no_max': 1, 'si_no_min': 0}])
+        self.assertEqual(ArchetypeSampler(table, bernoulli=True).sample('x'), {'cierre': 1440, 'si_no': 1})
+
+    def test_charging_in_the_cell_where_the_car_is_parked(self):
+        try:
+            sys.path.insert(0, str(ROOT / 'codes' / 'subcodes' / 'Tests'))
+            import charging_optimization as charging
+        except ImportError as error:
+            self.skipTest(str(error))
+        car = {'agent': 'a', 'cells': ['A', 'B'] + [None] * 5, 'batt': 60.0, 'soc0': 0.8,
+               'arr': np.array([1080, 1080] + [-1] * 5), 'e': np.array([3.7, 7.4] + [0.0] * 5),
+               'dep': np.array([480, 480] + [-1] * 5)}
+        r = charging.run_fleet([car], charging.RULES, 0, 0, 1, collect=True)
+        kwh = {c: p.sum() / 60 for c, p in r['cell_power'].items()}
+        self.assertAlmostEqual(kwh['A'], 3.7, places=6)
+        self.assertAlmostEqual(kwh['B'], 7.4, places=6)
+        np.testing.assert_allclose(sum(r['cell_power'].values()), r['fleet'], atol=1e-9)
+
+
+# --- Study areas ---------------------------------------------------------------
+def place(name, category, kind, address_type, geometry, city='Bilbao', **more):
+    """A result with the format of Nominatim."""
+    return {'name': name, 'display_name': f'{name}, {city}, Spain', 'category': category, 'type': kind,
+            'addresstype': address_type, 'lat': '43.259', 'lon': '-2.898', 'geojson': geometry,
+            'address': {'city': city, 'country': 'Spain'}, **more}
+
+
+def square(west, south, east, north):
+    return {'type': 'Polygon', 'coordinates': [[[west, south], [east, south], [east, north], [west, north],
+                                                [west, south]]]}
+
+
+POINT = {'type': 'Point', 'coordinates': [-2.898, 43.259]}
+BILBAO = place('Bilbao', 'boundary', 'administrative', 'city', square(-2.99, 43.21, -2.88, 43.29))
+STATION = place('Otxarkoaga', 'railway', 'station', 'railway', POINT)
+DISTRICT = place('Otxarkoaga', 'boundary', 'administrative', 'quarter', square(-2.904, 43.254, -2.893, 43.265))
+OTHER = place('Otxarkoaga', 'boundary', 'administrative', 'quarter', square(1, 41, 1.01, 41.01), city='Elsewhere')
+
+
+class TestStudyArea(unittest.TestCase):
+
+    def find(self, answers, *args, **options):
+        """Look for a place with the given answers of Nominatim, one per request."""
+        self.asked = []
+
+        def search(query):
+            self.asked.append(query)
+            return answers[len(self.asked) - 1]
+
+        with mock.patch.object(study_area, 'search', search), mock.patch('builtins.print') as self.printed:
+            return study_area.find_study_area(*args, **options)
+
+    def assert_message(self, text, *args, **options):
+        with self.assertRaises(study_area.StudyAreaError) as caught:
+            self.find(*args, **options)
+        self.assertIn(text, str(caught.exception))
+
+    def test_the_district_is_chosen_not_the_station(self):
+        area = self.find([[STATION, DISTRICT], [BILBAO]], 'Otxarkoaga')
+        self.assertTrue(area.boundary.equals(shape(DISTRICT['geojson'])))
+        self.assertEqual(self.asked, ['Otxarkoaga', 'Bilbao, Spain'])
+        self.assertTrue(area.surroundings.covers(area.boundary))
+
+    def test_other_places_with_the_same_name_are_reported(self):
+        self.find([[DISTRICT, OTHER], [BILBAO]], 'Otxarkoaga')
+        self.assertIn('Elsewhere', str(self.printed.call_args_list))
+
+    def test_clear_messages(self):
+        self.assert_message('was not found', [[]], 'Ocharcoaga')
+        self.assert_message('without a district boundary', [[STATION]], 'Otxarkoaga')
+        huge = place('Spain', 'boundary', 'administrative', 'country', square(-9, 36, 3, 43))
+        self.assert_message('too large', [[huge]], 'Spain')
+
+    def test_circle_around_a_place_without_boundary(self):
+        area = self.find([[STATION], [BILBAO]], 'Otxarkoaga', radius_m=500)
+        self.assertAlmostEqual(area.km2, 0.785, places=1)
+
+    def test_without_municipality_a_distance_is_used(self):
+        area = self.find([[DISTRICT], []], 'Otxarkoaga')
+        self.assertGreater(study_area.to_metres(area.surroundings, area.boundary).area / 1e6, 300)
+
+    def test_boundary_file_and_saved_area(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / 'limits.geojson'
+            file.write_text(json.dumps(DISTRICT['geojson']))
+            area = self.find([[BILBAO]], 'My area', city='Bilbao, Spain', boundary=file)
+            area.save(Path(folder) / 'area.geojson')
+            saved = study_area.StudyArea.load(Path(folder) / 'area.geojson')
+            self.assertTrue(saved.boundary.equals(area.boundary))
+            self.assertTrue(saved.surroundings.equals(area.surroundings))
+            file.write_text('not a map')
+            self.assert_message('could not be read', [], 'My area', city='Bilbao', boundary=file)
+
+    def test_folder_name(self):
+        self.assertEqual(study_area.folder_name('Centre/North: "old" '), 'Centre_North_ _old_')
+
+    def test_unclassified_buildings_become_homes_when_they_are_the_majority(self):
+        elements = pd.DataFrame({'osm_id': ['W1', 'W2', 'W3', 'W4', 'W5'], 'lat': 43.26, 'lon': -2.9,
+                                 'building': ['yes', 'yes', 'yes', 'apartments', 'yes'],
+                                 'shop': [None, None, None, None, 'bakery'], 'm2': [200, 150, 10, 300, 90]})
+        tags = {'Home': {'building': ['apartments']}, 'work': {'shop': ['bakery']}}
+        boundary = shape(DISTRICT['geojson'])
+        with mock.patch('builtins.print'):
+            classified = osm_buildings.classify(elements, tags)
+            result = osm_buildings.add_unclassified_homes(classified, elements, boundary)
+        homes = result.loc[result['archetype'] == 'Home', 'osm_id']
+        self.assertEqual(sorted(homes), ['W1', 'W2', 'W4'])       # W3 is a shed and W5 a shop
+
+    def test_a_town_without_car_parks_does_not_stop_the_model(self):
+        places = pd.DataFrame({'osm_id': ['W1'], 'lat': [43.26], 'lon': [-2.9], 'archetype': ['Home']})
+        index = BuildingIndex(places)
+        self.assertEqual(index.nearest('W1', 'private_transportation'), 'W1')
+        self.assertEqual(len(index.poi_set('Dutties')), 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,15 +1,14 @@
 """
-Initialisation: paths, archetypes, buildings, networks and synthetic population.
+Initialisation: paths, archetypes, buildings and synthetic population.
 
-Existing population files are loaded; missing ones are created.
-The heavy libraries (osmnx, geopandas, matplotlib) are imported inside the
-functions that use them: they are only needed to download data or draw maps.
+Existing files are loaded; missing ones are created. For a new study area, the
+boundary (study_area.py) and the buildings (osm_buildings.py) are downloaded.
 """
 from __future__ import annotations
 
 import itertools
-import os
 import random
+import shutil
 import sys
 from itertools import cycle
 from pathlib import Path
@@ -18,21 +17,24 @@ import numpy as np
 import pandas as pd
 import shapely
 from haversine import Unit, haversine
+from scipy.spatial import cKDTree
 from scipy.special import ndtr, ndtri
-from shapely.geometry import MultiPolygon, Polygon
 from tqdm import tqdm
 
 try:
-    from subcodes.study_areas import CITY_DISTRICT, SPECIAL_AREAS_COORDS
+    from subcodes.osm_buildings import download_buildings
+    from subcodes.study_area import StudyArea, StudyAreaError, find_study_area, find_surroundings, plain
     from subcodes.tools_excel import read_excel, write_excel
-    from subcodes.tools_spatial import ROUTE_FACTOR, PoiSet, pick_in_ring
+    from subcodes.tools_spatial import ROUTE_FACTOR, PoiSet, local_crs, pick_in_ring, transformer
     from subcodes.tools_stats import ArchetypeSampler, assign_data, to_log_scale
 except ImportError:
-    from study_areas import CITY_DISTRICT, SPECIAL_AREAS_COORDS
+    from osm_buildings import download_buildings
+    from study_area import StudyArea, StudyAreaError, find_study_area, find_surroundings, plain
     from tools_excel import read_excel, write_excel
-    from tools_spatial import ROUTE_FACTOR, PoiSet, pick_in_ring
+    from tools_spatial import ROUTE_FACTOR, PoiSet, local_crs, pick_in_ring, transformer
     from tools_stats import ArchetypeSampler, assign_data, to_log_scale
 
+CLASS_MATRIX = 'Class matrix for ESeC 2008 rev.xlsx'
 
 # =============================================================================
 # PATHS
@@ -43,20 +45,19 @@ def paths_initialization(study_area, scenario):
 
     paths['main'] = Path(__file__).resolve().parent.parent.parent
     paths['system'] = paths['main'] / 'system'
-    paths['desktop'] = Path.home() / "Desktop"
+    paths['defaults'] = paths['system'] / 'defaults'      # tables for areas without their own
     paths['codes'] = paths['main'] / 'codes'
 
     # Base folders
     paths['data'] = paths['main'] / 'data'
     paths['results'] = paths['main'] / 'results'
-    paths['base_scenario'] =  paths['data'] / 'base_scenario'
 
     # With a scenario, data and results get their own subfolder
     if scenario is not None:
         paths['data'] =     paths['data'] / scenario
         paths['results'] =  paths['results'] / scenario
-
-    os.makedirs(paths['results'], exist_ok=True)
+    else:
+        paths['results'] =  paths['results'] / study_area
 
     paths[study_area] =   paths['data'] / study_area
 
@@ -65,8 +66,6 @@ def paths_initialization(study_area, scenario):
     paths["maps"] =       paths[study_area] / "maps"
 
     paths["new_POIs"] =   paths['maps'] / "new_POIs"
-
-    paths["subcodes"] =   paths["codes"] / "subcodes"
 
     system_management = read_excel(paths['system'] / 'system_management.xlsx')
     return paths, system_management
@@ -91,7 +90,7 @@ def Archetype_documentation_initialization(paths):
     system_management = read_excel(paths['system']/'system_management.xlsx')
     
     try:
-        print(f'Loading archetypes data ...')
+        print('Loading archetypes data ...')
         
         archetypes_folder = Path(paths['archetypes'])
         file_names = system_management['archetypes'].dropna().tolist()
@@ -247,602 +246,95 @@ def create_stats_class(archetypes_path, _, family_archetypes):
 
 
 # =============================================================================
-# BUILDINGS AND NETWORKS
+# STUDY AREA AND BUILDINGS
 # =============================================================================
-def Geodata_initialization(study_area, paths, pop_archetypes, special_areas_coords, city_district):
-    agent_populations = {}
-    # Get the active networks from transport_archetypes
-    networks = get_active_networks(pop_archetypes['transport'])
+def prepare_area_folder(paths, study_area):
+    """Create the folders of the area and copy the default tables that are missing."""
+    for key in ('archetypes', 'population', 'maps', 'new_POIs'):
+        paths[key].mkdir(parents=True, exist_ok=True)
+    copied = [f for f in sorted((paths['defaults'] / 'archetypes').glob('*.xlsx'))
+              if not (paths['archetypes'] / f.name).exists()]
+    for file in copied:
+        shutil.copy(file, paths['archetypes'] / file.name)
+    if copied:
+        print(f"    [NOTE] {study_area} has no tables of its own for {', '.join(f.stem for f in copied)}.")
+        print("           The default ones have been copied. They describe Kanaleneiland (Utrecht): for results that")
+        print(f"           represent {study_area}, edit them with local data in {paths['archetypes']}")
 
-    # Step 1: load or download the POIs
-    agent_populations['building'] = load_or_download_pois(study_area, paths, pop_archetypes['building'], special_areas_coords, city_district)
-    pop_building = agent_populations['building']
-    
-    paths['new_POIs'] = os.path.join(paths['maps'], 'new_POIs')
-    
-    ## Save the charging points (if any) in paths['maps']
-    # Create it if it does not exist
-    if not os.path.isdir(paths['new_POIs']):
-        os.makedirs(paths['new_POIs'], exist_ok=True)
-        
-    if not os.path.isfile(f"{paths['new_POIs']}/charging_station.xlsx"):
-        charging_station = pop_building[pop_building['archetype'] == 'charging_station'].reset_index(drop=True)
-        write_excel(charging_station, f"{paths['new_POIs']}/charging_station.xlsx")
-        print(f"    [WARNING] No document relating to “charging_station” has been detected in the “new_POIs” folder.")
-        print(f"    Unless the user modifies this file, the system will only consider the current quantity and")
-        print(f"    distribution of “charging_station”, with a total of {len(charging_station)} for the current case.")
+
+def load_or_find_area(paths, study_area, city=None, boundary=None, radius_m=None):
+    """Boundary of the study area: the saved one or, the first time, the one in OpenStreetMap."""
+    file = paths['maps'] / 'area.geojson'
+    if not file.exists():
+        print(f"Looking for {study_area} ...")
+        area = find_study_area(study_area, city, boundary, radius_m)
+        area.save(file)
+        return area
+    area = StudyArea.load(file)
+    if city and plain(city.split(',')[0]) not in plain(f"{area.place} {area.city}"):
+        raise StudyAreaError(f"{paths['maps'].parent} already holds another place: {area.place}.\n"
+                             "    Use a different scenario name to keep both.")
+    return area
+
+
+def load_or_download_buildings(paths, study_area, building_archetypes, area_options):
+    print('Loading buildings ...')
+    file = paths['population'] / 'pop_building.parquet'
+    if file.exists():
+        return pd.read_parquet(file)
+    area = load_or_find_area(paths, study_area, **area_options)
+    if area.surroundings is None:
+        area.surroundings = find_surroundings(area.boundary, area.city)
+        area.save(paths['maps'] / 'area.geojson')
+    own_matrix = paths[study_area] / CLASS_MATRIX
+    matrix = read_excel(own_matrix if own_matrix.exists() else paths['defaults'] / CLASS_MATRIX)
+    buildings = download_buildings(area, matrix, building_archetypes, paths['maps'] / 'cache')
+    return add_electrical_nodes(buildings, paths['maps'] / 'electric_system.xlsx')
+
+
+def add_electrical_nodes(buildings, grid_file):
+    """
+    Optional: node of the electrical grid nearest to each building. grid_file is an Excel
+    file with the name of the node in the first column, and the columns 'lat' and 'long'.
+    """
+    if not grid_file.exists():
+        return buildings.assign(node='unknown')
+    nodes = read_excel(grid_file)
+    to_local = transformer("EPSG:4326", local_crs(nodes['lat'].mean(), nodes['long'].mean()))
+    x, y = to_local.transform(buildings['lon'].to_numpy(), buildings['lat'].to_numpy())
+    px, py = to_local.transform(nodes['long'].to_numpy(), nodes['lat'].to_numpy())
+    _, nearest = cKDTree(np.column_stack([px, py])).query(np.column_stack([x, y]))
+    return buildings.assign(node=nodes.iloc[:, 0].to_numpy()[nearest])
+
+
+def Geodata_initialization(study_area, paths, pop_archetypes, area_options):
+    """Buildings of the area, with the charging stations and hubs that the user has edited."""
+    buildings = load_or_download_buildings(paths, study_area, pop_archetypes['building'], area_options)
+
+    # The charging stations can be edited by the user in this file
+    stations_file = paths['new_POIs'] / 'charging_station.xlsx'
+    is_station = buildings['archetype'] == 'charging_station'
+    if stations_file.is_file():
+        stations = read_excel(stations_file)
+        buildings = pd.concat([d for d in (buildings[~is_station], stations) if len(d)], ignore_index=True)
+        print(f"    [NOTE] {len(stations)} charging stations read from {stations_file.name}.")
     else:
-        pop_building_simp = pop_building[pop_building['archetype'] != 'charging_station']
-        charging_station = read_excel(f"{paths['new_POIs']}/charging_station.xlsx")
-        agent_populations['building'] = pd.concat([pop_building_simp, charging_station], ignore_index=True).reset_index(drop=True)
-        print(f"    [NOTE] Document relating to “charging_station” detected [Data copied].")
-    
-    if not os.path.isfile(f"{paths['new_POIs']}/share_mob_hubs.xlsx"):
-        charging_station = pop_building[pop_building['archetype'] == 'charging_station'].reset_index(drop=True)
-        write_excel(charging_station, f"{paths['new_POIs']}/share_mob_hubs.xlsx")
-
-        print(f"    [WARNING] No document relating to “share_mob_hubs” has been detected in the “new_POIs” folder.")
-        print(f"    Unless the user modifies this file, the system will only consider the current quantity and")
-        print(f"    distribution of “charging_station” as mobility hubs, with a total of {len(charging_station)}")
-        print(f"    for the current case.")
-       
-    # Save the results
-    agent_populations['building'].to_parquet(f"{paths['population']}/pop_building.parquet", index=False)
-    
-    # Step 2: load or download the networks
-    networks_map = load_or_download_networks(study_area, paths['maps'], networks, city_district)
-
-    return agent_populations, networks_map
-
-
-def get_active_networks(transport_archetypes_df):
-    active_maps = transport_archetypes_df.loc[
-        transport_archetypes_df['state'] == 'active', 'map'
-    ].dropna().unique().tolist()
-    
-    # Make sure that 'walk' is included
-    if 'walk' not in active_maps:
-        active_maps.append('walk')
-    
-    return active_maps
-
-
-def load_or_download_pois(study_area, paths, pop_archetypes_building, special_areas_coords, city_district):
-    print(f'Loading POIs data ...')
-    
-    pop_path = paths['population']
-    # List of the services that the document should contain
-    building_types = (pop_archetypes_building['name']
-        .dropna()
-        .astype(str).str.strip()
-        .unique().tolist()
-    )
-    try:
-        # Try to read the document
-        pop_building = pd.read_parquet(os.path.join(pop_path, 'pop_building.parquet'))
-    except Exception:
-        # It could not be read, so create the DataFrame
-        pop_building = download_pois(study_area, paths, pop_archetypes_building, special_areas_coords, city_district, building_types)
-    # Return the complete DataFrame
-    return pop_building
-
-
-def download_pois(study_area, paths, building_archetypes_df, special_areas_coords, city_district, building_types):
-    import geopandas as gpd
-    import osmnx as ox
-
-    # User Interface
-    print(f'    [WARNING] Data is missing, it needs to be downloaded.')
-    
-    # Unpack the paths
-    study_area_path = paths[study_area]
-    cache_path = os.path.join(paths['maps'], "cache")
-    
-    # Make sure that the essential documents are available
-    try:
-        print(f"        Reading 'Class matrix for ESeC 2008 rev.xlsx' ...")
-        Services_Group_relationship = read_excel(f'{study_area_path}/Class matrix for ESeC 2008 rev.xlsx')
-    except Exception:
-        print(f"    [ERROR] File 'Class matrix for ESeC 2008 rev.xlsx' is not found in the data folder ({study_area_path}).")
-        sys.exit()
-        
-    # User Interface
-    print(f'        Processing data (it might take a while)...')
-    # The whole city is downloaded: people work and shop outside the district
-    gdf = ox.geocode_to_gdf(city_district[study_area])
-
-    polygon = gdf.iloc[0].geometry
-    # Create it if it does not exist
-    if not os.path.isdir(cache_path):
-        os.makedirs(cache_path, exist_ok=True)
-    # List the .geojson files
-    geojson_files = [f.replace(".geojson", "") for f in os.listdir(cache_path) if f.endswith(".geojson")]
-    missing_files = [b for b in building_types if b not in geojson_files]
-    not_missing_files = [b for b in building_types if b in geojson_files]
-    
-    # User Interface
-    for not_miss in not_missing_files:
-        print(f"            {not_miss}: retrieved from cache.")
-    
-    # Dictionary with the tags to consider
-    services_groups = services_groups_creation(Services_Group_relationship, missing_files)
-
-    for group_name, group_ref in services_groups.items():
-        
-        if not group_name in ['work', 'Entertainment', 'Salariat', 'Intermediate', 'Working', 'Home']:
-            try:
-                # Download the data
-                df_group = get_osm_elements(polygon, group_ref)
-                df_group['archetype'] = group_name
-                # Save the results
-                df_group.to_file(f"{cache_path}/{group_name}.geojson", driver="GeoJSON")
-                # UserInterface
-                print(f"            {group_name}: {len(df_group)} elements found")
-            except Exception as e:
-                print(f"            [ERROR] Failed to get data for {group_name}: {e}")
-        else:
-            
-            if not os.path.isdir(f"{cache_path}/{group_name}"):
-                    os.makedirs(f"{cache_path}/{group_name}", exist_ok=True)
-                
-            # List the .geojson files
-            geojson_files_2 = [f.replace(".geojson", "") for f in os.listdir(f"{cache_path}/{group_name}") if f.endswith(".geojson")]
-            missing_files_2 = [b for b in group_ref if b not in geojson_files_2]
-            not_missing_files_2 = [b for b in group_ref if b in geojson_files_2]
-            
-            # User Interface
-            for not_miss in not_missing_files_2:
-                print(f"            {group_name}_{not_miss}: retrieved from cache.")
-            
-            for key in missing_files_2:
-                
-                smaller = {key: group_ref[key]}
-                
-                try:
-                    # Download the data
-                    df_group = get_osm_elements(polygon, smaller)
-                    df_group['archetype'] = group_name
-                    # Save the results
-                    df_group.to_file(f"{cache_path}/{group_name}/{key}.geojson", driver="GeoJSON")
-                    # UserInterface
-                    print(f"            {group_name}_{key}: {len(df_group)} elements found")
-                except Exception as e:
-                    print(f"            [ERROR] Failed to get data for {group_name}_{key}: {e}")
-            # Concatenate all the DataFrames
-            # Read every .geojson file in the path
-            geojson_files_2 = [os.path.join(f"{cache_path}/{group_name}", f) for f in os.listdir(f"{cache_path}/{group_name}") if f.endswith(".geojson")]
-            
-            # Load and merge into a single GeoDataFrame
-            gdfs_2 = [gpd.read_file(f) for f in geojson_files_2]
-            osm_elements_df_2 = gpd.GeoDataFrame(pd.concat(gdfs_2, ignore_index=True), crs=gdfs_2[0].crs)
-            osm_elements_df_2.to_file(f"{cache_path}/{group_name}.geojson", driver="GeoJSON")
-            
-    # Concatenate all the DataFrames
-    # Read every .geojson file in the path
-    geojson_files = [os.path.join(cache_path, f) for f in os.listdir(cache_path) if f.endswith(".geojson")]
-
-    # Load and merge into a single GeoDataFrame
-    gdfs = [gpd.read_file(f) for f in geojson_files]
-    osm_elements_df = gpd.GeoDataFrame(pd.concat(gdfs, ignore_index=True), crs=gdfs[0].crs)
-    
-    SG_relationship = building_schedule_adding(osm_elements_df, building_archetypes_df)
-    
-    coords = special_areas_coords[study_area]
-    # Swap lat, lon to lon, lat
-    coords_corrected = [(lon, lat) for lat, lon in coords]
-    distric_polygon = Polygon(coords_corrected)
-    
-    # Add electric bus data here
-    buildings_populations = add_ebus(paths, distric_polygon, SG_relationship, study_area)
-    
-    return buildings_populations
-
-
-def services_groups_creation(df, to_keep):
-
-    # Output dictionaries, one per group
-    group_dicts = {}
-    
-    # For each group, keep the rows with 'x' and build its dictionary
-    for group in to_keep:
-        group_df = df[df[group] == 'x'][['name', 'surname']].dropna()
-        group_ref = {}
-        
-        for _, row in group_df.iterrows():
-            name = row['name']
-            surname = row['surname']
-            
-            if name not in group_ref:
-                group_ref[name] = []
-            
-            if surname not in group_ref[name]:
-                group_ref[name].append(surname)
-        
-        group_dicts[group] = group_ref
-    
-    return group_dicts
-
-
-def get_osm_elements(polygon, poss_ref):
-    """
-    Download and filter the OSM elements inside a polygon for ONE service (poss_ref).
-    Compute centroids in a projected CRS and return standardised columns.
-
-    Returns:
-    - GeoDataFrame with columns: ['building_type','osm_id','geometry','lat','lon'] (CRS EPSG:4326).
-    """
-
-    import geopandas as gpd
-    import osmnx as ox
-
-    if not poss_ref or not isinstance(poss_ref, dict):
-        return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
-
-    tags = {key: True for key in poss_ref.keys()}
-
-    try:
-        gdf = ox.features_from_polygon(polygon, tags)
-    except Exception:
-        return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
-
-    if gdf.empty:
-        return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
-
-    # --- KEY: recover the OSM ID from the index ---
-    # In OSMnx it is usually a MultiIndex: (element_type, osmid)
-    gdf = gdf.reset_index()  # do NOT use drop=True
-
-    # Normalise the id columns
-    if "osmid" in gdf.columns:
-        gdf["osm_id"] = pd.to_numeric(gdf["osmid"], errors="coerce")
-    elif "id" in gdf.columns:
-        gdf["osm_id"] = pd.to_numeric(gdf["id"], errors="coerce")
-    else:
-        # last resort: it comes as the second level of the index, already reset
-        # (it is normally called 'osmid' after reset_index; this is for robustness)
-        possible = [c for c in gdf.columns if str(c).lower() in ("osm_id", "osmid", "osmids")]
-        if possible:
-            gdf["osm_id"] = pd.to_numeric(gdf[possible[0]], errors="coerce")
-        else:
-            gdf["osm_id"] = pd.NA
-
-    # optional: keep the type (node/way/relation) if it exists
-    if "element_type" in gdf.columns:
-        gdf["osm_type"] = gdf["element_type"]
-
-    # 3) Filter by poss_ref (OR between keys/values)
-    mask = pd.Series(False, index=gdf.index)
-    for key, values in poss_ref.items():
-        if key not in gdf.columns:
-            continue
-        if isinstance(values, list):
-            mask |= gdf[key].isin(values)
-        else:
-            mask |= (gdf[key] == values)
-
-    filtered = gdf.loc[mask].copy()
-    if filtered.empty:
-        return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
-
-    # 4) Correct centroids (projected)
-    gdf_geo = gpd.GeoDataFrame(filtered, geometry='geometry', crs="EPSG:4326")
-    try:
-        target_crs = gpd.GeoSeries([polygon], crs="EPSG:4326").estimate_utm_crs()
-    except Exception:
-        target_crs = gdf_geo.estimate_utm_crs()
-
-    gdf_proj = gdf_geo.to_crs(target_crs)
-    centroids_proj = gdf_proj.geometry.centroid
-    centroids_geo = gpd.GeoSeries(centroids_proj, crs=target_crs).to_crs(epsg=4326)
-
-    gdf_geo['lat'] = centroids_geo.y
-    gdf_geo['lon'] = centroids_geo.x
-
-    # 5) Derived fields
-    gdf_geo['building_type'] = gdf_geo.apply(lambda row: building_type(row, poss_ref), axis=1)
-
-    # possible improvement
-    gdf_geo["osm_id"] = gdf_geo.apply(osmid_reform, axis=1)
-
-    # 6) Standard output
-    out = gdf_geo[['building_type', 'osm_id', 'geometry', 'lat', 'lon']].copy()
-
-    return out
-
-
-def building_type(row, poss_ref):
-    # Check each category in order of priority
-    for category, values in poss_ref.items():
-        actor = row[category] if category in row and pd.notna(row[category]) else False
-        
-        # Check whether the value of the category is in the defined priorities
-        if actor:
-            if isinstance(values, list):  # The priorities are a list
-                if actor in values:
-                    return f'{category}_{actor}'
-            elif actor == values:  # The priority is a single value
-                return f'{category}_{actor}'
-
-    # No match was found
-    return 'unknown'
-
-
-def osmid_reform(row):
-
-    osmid = row.get('id')
-    element_type = row.get('element')
-    
-    if pd.isna(osmid) or pd.isna(element_type):
-        return None  # Missing data
-    
-    # Set the prefix according to the type of the element
-    if element_type.lower() == 'node':
-        return f'N{osmid}'
-    elif element_type.lower() == 'relation':
-        return f'R{osmid}'
-    elif element_type.lower() == 'way':
-        return f'W{osmid}'
-
-    # Not a valid type
-    return None
-
-
-def building_schedule_adding(osm_elements_df, building_archetypes_df, round_to=30, clamp_minutes=(0, 24*60)):
-    """
-    Draw the opening hours of each building according to its type, rounded to
-    multiples of 'round_to' minutes. Buildings without a type are discarded.
-    """
-    sampler = ArchetypeSampler(building_archetypes_df, bernoulli=True)
-    out = osm_elements_df[osm_elements_df['archetype'].notna()].reset_index(drop=True)
-    low, high = clamp_minutes
-
-    rows = []
-    for archetype in out['archetype']:
-        values = sampler.sample(archetype)
-        values['Service_opening'] = values.get('WoS_opening', 0) + values.get('Service_opening', 0)
-        values['Service_closing'] = values.get('WoS_closing', 0) + values.get('Service_closing', 0)
-        rows.append({k: max(low, min(high, int(round(v / float(round_to)) * round_to))) for k, v in values.items()})
-
-    hours = pd.DataFrame(rows, columns=sampler.variables)
-    for column in sampler.variables:
-        out[column] = hours[column]
-    return out
-
-
-class LazyNetworks(dict):
-    """
-    Street networks that are loaded only when requested.
-    The model currently measures straight-line distances and does not use them,
-    so loading them by default would be wasted time and memory.
-    """
-
-    def __init__(self, files):
-        super().__init__()
-        self.files = files
-
-    def __missing__(self, key):
-        import osmnx as ox
-        self[key] = ox.load_graphml(self.files[key])
-        return self[key]
-
-
-def load_or_download_networks(study_area, maps_path, networks, city_district):
-    print('Loading maps ...')
-    files = {f"{net}_map": Path(maps_path) / f"{net}.graphml" for net in networks}
-    for net in networks:
-        if not files[f"{net}_map"].is_file():
-            print(f'    [WARNING] {net} map is missing. Downloading ...')
-            download_network(net, files[f"{net}_map"], f"{study_area}, {city_district[study_area]}")
-    return LazyNetworks(files)
-
-
-def download_network(net_type, filepath, place):
-    import geopandas as gpd
-    import osmnx as ox
-
-    area = ox.geocode_to_gdf(place).geometry.iloc[0]
-    margin = 300 if net_type == 'walk' else 1000
-    buffered = gpd.GeoSeries([area], crs="EPSG:4326").to_crs(3857).buffer(margin).to_crs(4326).iloc[0]
-    ox.save_graphml(ox.graph_from_polygon(buffered, network_type=net_type), filepath)
-
-
-# =============================================================================
-# ELECTRICAL GRID
-# =============================================================================
-def add_ebus(paths, polygon, building_populations, study_area, buffer_m=500, proj_epsg=3857):
-    """
-    Assign e-buses to buildings using Voronoi cells clipped to a buffered polygon.
-    
-    - paths: dict with file paths, including 'population' to save the results
-    - polygon: shapely Polygon or MultiPolygon that defines the study area (EPSG:4326)
-    - building_populations: DataFrame of buildings with lon/lat columns
-    - study_area: used to load the electrical system
-    - buffer_m: buffer around the polygon, in metres
-    - proj_epsg: metric CRS for computations in metres
-    """
-    
-    # Load the electrical system
-    electric_system = e_sys_loading(paths, study_area)
-
-    # Assign buildings to nodes with the Voronoi cells
-    building_populations_with_node = assign_buildings_to_nodes(building_populations, electric_system, polygon)
-    
-    return building_populations_with_node
-
-
-def e_sys_loading(paths, study_area):
-    try:
-        electric_system = read_excel(paths['maps'] / 'electric_system.xlsx')
-    except Exception:
-        try:
-            electric_system = read_excel(paths['desktop'] / f'electric_system_{study_area}.xlsx')
-            electric_system.to_parquet(f"{paths['maps']}/electric_system.parquet", index=False)
-        except Exception:
-            print(f"    [WARNING] The file relating to the electrical network for the “{study_area}” case has not been found.\n       Please locate the .xlsx file on your computer desktop with the following name:")
-            print(f"            electric_system_{study_area}.xlsx")
-            code = 'NOT_DONE'
-            while code != 'DONE':
-                code = input(f"        Once you have completed the requested action, enter “DONE”.\n")
-                if code != 'DONE':
-                    print(f'        Incorrect continuation code.')
-                else:
-                    try:
-                        electric_system = read_excel(paths['desktop'] / f'electric_system_{study_area}.xlsx')
-                        electric_system.to_parquet(f"{paths['maps']}/electric_system.parquet", index=False)
-                    except Exception:
-                        print(f'        [ERROR] File not found in the requested location.')
-                        print(f"        ({paths['desktop'] / f'electric_system_{study_area}.xlsx'})")
-                        code = 'NOT_DONE'
-    return electric_system
-
-
-def nearest_point(x, y, px, py, block=20000):
-    """For each (x, y), position of the nearest point (px, py). Done in blocks to limit memory use."""
-    out = np.empty(len(x), dtype=int)
-    for i in range(0, len(x), block):
-        s = slice(i, i + block)
-        out[s] = ((x[s, None] - px)**2 + (y[s, None] - py)**2).argmin(axis=1)
-    return out
-
-
-def assign_buildings_to_nodes(building_populations, electric_system, boundary_polygon):
-    import geopandas as gpd
-
-    # GeoDataFrame of buildings
-    buildings_gdf = gpd.GeoDataFrame(
-        building_populations.copy(),
-        geometry=gpd.points_from_xy(building_populations['lon'], building_populations['lat']),
-        crs="EPSG:4326"
-    )
-
-    # Voronoi cells for visualisation
-    nodes_gdf_proj, vor_gdf, boundary_proj = voronoi_from_nodes(electric_system, boundary_polygon)
-    buildings_proj = buildings_gdf.to_crs(vor_gdf.crs)
-
-    # Nodes as a GeoDataFrame
-    nodes_gdf = nodes_gdf_proj[['node', 'geometry']].copy()
-
-    # Nearest node to each building
-    nearest = nearest_point(buildings_proj.geometry.x.to_numpy(), buildings_proj.geometry.y.to_numpy(),
-                            nodes_gdf.geometry.x.to_numpy(), nodes_gdf.geometry.y.to_numpy())
-    buildings_proj['node'] = nodes_gdf['node'].to_numpy()[nearest]
-    buildings_proj = buildings_proj.to_crs("EPSG:4326")
-
-    # Plot
-    plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, building_populations)
-
-    return pd.DataFrame(buildings_proj.drop(columns='geometry'))
-
-
-def voronoi_from_nodes(electric_system: pd.DataFrame, boundary_polygon: Polygon):
-    """
-    Create a Voronoi diagram clipped to a boundary polygon.
-
-    Parameters:
-    -----------
-    electric_system : pd.DataFrame
-        DataFrame of nodes. The first (unnamed) column holds the names.
-        It must have the columns 'long' and 'lat'.
-    boundary_polygon : shapely.geometry.Polygon
-        Boundary polygon.
-
-    Returns:
-    --------
-    nodes_gdf_proj : gpd.GeoDataFrame
-        GeoDataFrame of projected nodes.
-    vor_gdf : gpd.GeoDataFrame
-        Voronoi polygons clipped to the boundary.
-    boundary_proj : shapely.geometry.Polygon
-        Projected and unified boundary polygon.
-    """
-    
-    import geopandas as gpd
-    from shapely.ops import voronoi_diagram
-
-    # Rename the first column to 'node'
-    df = electric_system.rename(columns={electric_system.columns[0]: "node"}).copy()
-
-    # Create the GeoDataFrame of nodes
-    nodes_gdf = gpd.GeoDataFrame(
-        df,
-        geometry=gpd.points_from_xy(df["long"], df["lat"]),
-        crs="EPSG:4326"
-    )
-
-    # Project to a metric CRS (automatic UTM)
-    utm_crs = nodes_gdf.estimate_utm_crs()
-    nodes_gdf_proj = nodes_gdf.to_crs(utm_crs)
-    boundary_proj = (
-        gpd.GeoSeries([boundary_polygon], crs="EPSG:4326")
-        .to_crs(utm_crs)
-        .union_all()
-    )
-
-    # Create the Voronoi cells
-    multipoint = nodes_gdf_proj.union_all()
-    voronoi = voronoi_diagram(multipoint, envelope=boundary_proj)
-
-    # Convert the Voronoi polygons to a GeoDataFrame
-    vor_polys = []
-    node_ids = []
-    for idx, point in enumerate(nodes_gdf_proj.geometry):
-        poly = [cell for cell in voronoi.geoms if cell.contains(point)]
-        if poly:
-            clipped = poly[0].intersection(boundary_proj)
-            vor_polys.append(clipped)
-            node_ids.append(nodes_gdf_proj.iloc[idx]["node"])
-
-    vor_gdf = gpd.GeoDataFrame({"node": node_ids, "geometry": vor_polys}, crs=utm_crs)
-    
-    return nodes_gdf_proj, vor_gdf, boundary_proj
-
-
-def plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, buildings_df, lon_col='lon', lat_col='lat'):
-    """
-    Draw the nodes, the boundary polygon, the Voronoi cells and the buildings.
-    
-    nodes_gdf_proj : GeoDataFrame of nodes (already projected)
-    vor_gdf : GeoDataFrame of Voronoi polygons
-    boundary_proj : boundary Polygon or MultiPolygon (already projected)
-    buildings_df : DataFrame of buildings, with lon/lat columns
-    """
-    import geopandas as gpd
-    import matplotlib.pyplot as plt
-
-    fig, ax = plt.subplots(figsize=(10, 10))
-    
-    # Boundary polygon
-    if isinstance(boundary_proj, (Polygon, MultiPolygon)):
-        boundary_gs = gpd.GeoSeries([boundary_proj], crs=nodes_gdf_proj.crs)
-    else:
-        boundary_gs = boundary_proj
-    boundary_gs.boundary.plot(ax=ax, color="black", linewidth=2, label="Boundary")
-    
-    # Voronoi
-    vor_gdf.plot(ax=ax, alpha=0.3, edgecolor="blue", facecolor="lightblue", label="Voronoi")
-    
-    # Nodes
-    nodes_gdf_proj.plot(ax=ax, color="red", markersize=50, label="Nodes")
-    
-    # Buildings: convert to a GeoDataFrame in the same CRS
-    buildings_gdf = gpd.GeoDataFrame(
-        buildings_df,
-        geometry=gpd.points_from_xy(buildings_df[lon_col], buildings_df[lat_col]),
-        crs="EPSG:4326"
-    ).to_crs(nodes_gdf_proj.crs)
-    buildings_gdf.plot(ax=ax, color="green", markersize=20, alpha=0.6, label="Buildings")
-    
-    plt.legend()
-    plt.title("Voronoi diagram with nodes and buildings")
-    plt.xlabel("X (m)")
-    plt.ylabel("Y (m)")
-    plt.show()
+        write_excel(buildings[is_station].reset_index(drop=True), stations_file)
+        print(f"    [NOTE] {is_station.sum()} charging stations saved in {stations_file}. Edit that file to change them.")
+
+    # By default, the shared mobility hubs are at the charging stations
+    hubs_file = paths['new_POIs'] / 'share_mob_hubs.xlsx'
+    if not hubs_file.is_file():
+        write_excel(buildings[buildings['archetype'] == 'charging_station'].reset_index(drop=True), hubs_file)
+
+    buildings.to_parquet(paths['population'] / 'pop_building.parquet', index=False)
+    return {'building': buildings}
 
 
 # =============================================================================
 # SYNTHETIC POPULATION
 # =============================================================================
-def Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats, paths, study_area, special_areas_coords, city_district):
+def Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats, paths, study_area, area_options):
     system_management = read_excel(paths['system'] / 'system_management.xlsx')
     stats_synpop = stats['stats_synpop']
     stats_trans = stats['stats_trans']
@@ -850,14 +342,16 @@ def Synthetic_population_initialization(agent_populations, pop_archetypes, popul
     SG_relationship = agent_populations['building']
     
     try:
-        print(f"Loading synthetic population data ...") 
+        print("Loading synthetic population data ...") 
         
         for type_population in system_management['archetypes'].dropna():
             agent_populations[type_population] = pd.read_parquet(f"{paths['population']}/pop_{type_population}.parquet")
             
     except FileNotFoundError:
-        print('    [WARNING] Data is missing.') 
-        print(f'        Creating synthetic population (it might take a while) ...')
+        if population < 1:
+            raise StudyAreaError(f"{study_area} has no population yet: say how many inhabitants to create.")
+        print(f'    [NOTE] Creating a synthetic population of {population} inhabitants (it might take a while) ...')
+        district = load_or_find_area(paths, study_area, **area_options).boundary
 
         ## Synthetic population generation
         # Section added just in case in the future we want to optimize the error of the synthetic population
@@ -874,9 +368,9 @@ def Synthetic_population_initialization(agent_populations, pop_archetypes, popul
         agent_populations['family'] = social_class_assingment(agent_populations['family'], stats_class)
         
         print("            Utilities assignment ...")
-        agent_populations['family'], agent_populations['citizen'], agent_populations['transport'] = Utilities_assignment(agent_populations['citizen'], agent_populations['family'], pop_archetypes, SG_relationship, stats_trans, special_areas_coords[study_area])
+        agent_populations['family'], agent_populations['citizen'], agent_populations['transport'] = Utilities_assignment(agent_populations['citizen'], agent_populations['family'], pop_archetypes, SG_relationship, stats_trans, district)
 
-        print(f"        Saving data ...")
+        print("        Saving data ...")
 
         for type_population in system_management['archetypes'].dropna():
             agent_populations[type_population].to_parquet(
@@ -1098,9 +592,8 @@ def social_class_assingment(families, stats_class):
     return families
 
 
-def only_inside_district(home_ids, geometry_latlon, pop_building):
-    """osm_id of the buildings in 'home_ids' strictly inside the district."""
-    district = Polygon([(lon, lat) for lat, lon in geometry_latlon])
+def only_inside_district(home_ids, district, pop_building):
+    """osm_id of the buildings in 'home_ids' strictly inside the district (polygon)."""
     homes = pop_building[pop_building['osm_id'].isin(home_ids)].dropna(subset=['lat', 'lon'])
     return homes.loc[shapely.contains_xy(district, homes['lon'], homes['lat']), 'osm_id'].tolist()
 
@@ -1244,35 +737,31 @@ def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, st
 # =============================================================================
 # MAIN ENTRY POINT
 # =============================================================================
-def Documents_initialisation(population: int, study_area: str, scenario: str = None):
+def Documents_initialisation(population: int, study_area: str, scenario: str = None, city: str = None,
+                             boundary: str = None, radius_m: float = None):
     """
-    Coordinates the initialization of all required data structures, 
-    geodata, and synthetic populations for the simulation.
+    Load the data of the study area or, the first time, create them.
+    Return the paths, the weekly activity rules, the archetypes and the populations.
     """
-
     print(f"{'#'*20} System Initialization {'#'*20}")
-    
-    # 1. Path & System Management Setup
-    # Initializes directory structures and configuration handlers
+    area_options = {'city': city, 'boundary': boundary, 'radius_m': radius_m}
+
     paths, system_management = paths_initialization(study_area, scenario)
-    
-    # 2. Archetype Documentation
-    # Loads and structures demographic and behavioral archetypes
+    is_new = not (paths['population'] / 'pop_building.parquet').exists()
+    if is_new:
+        # The place is checked before creating any folder
+        load_or_find_area(paths, study_area, **area_options)
+    prepare_area_folder(paths, study_area)
+
     pop_archetypes, stats = Archetype_documentation_initialization(paths)
-    
-    # 3. Geodata & Network Infrastructure
-    # Processes spatial data and builds the physical network maps
-    agent_populations, networks_map = Geodata_initialization(study_area, paths, pop_archetypes, SPECIAL_AREAS_COORDS, CITY_DISTRICT)
-    
-    # 4. Synthetic Population Generation
-    # Generates the virtual agents based on statistical distributions and geodata
-    agent_populations = Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats, paths, study_area, SPECIAL_AREAS_COORDS, CITY_DISTRICT)
-    
-    print('#'*20, ' Initialization finalized ','#'*20)
-    
-    # Return generated or loaded data
-    return paths, system_management, pop_archetypes, agent_populations, networks_map
+    agent_populations = Geodata_initialization(study_area, paths, pop_archetypes, area_options)
+    agent_populations = Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats,
+                                                            paths, study_area, area_options)
 
+    created = len(agent_populations['citizen'])
+    if population and abs(created - population) > max(10, 0.05 * population):
+        print(f"    [NOTE] The saved population of {study_area} has {created} inhabitants, not {population}. To create")
+        print(f"           another one, delete the pop_*.parquet files (except pop_building) in {paths['population']}")
 
-if __name__ == '__main__':
-    Documents_initialisation(500, 'Kanaleneiland')
+    print('#'*20, ' Initialization finalized ', '#'*20)
+    return paths, system_management, pop_archetypes, agent_populations

@@ -4,7 +4,7 @@ CogniCity simulates what every inhabitant of a district does during a week: wher
 
 **What you get:** daily activity schedules, transport mode choice, travel time, cost, energy use and CO2 emissions per person and vehicle, and EV charging demand at 100 m resolution.
 
-**Study areas included:** Kanaleneiland and Oog in Al (Utrecht, the Netherlands).
+**Any district.** Write its name and how many people live there: the boundary and the buildings are downloaded from OpenStreetMap, a synthetic population is created and a week of their life is simulated.
 
 ## Quick start
 
@@ -12,11 +12,20 @@ CogniCity simulates what every inhabitant of a district does during a week: wher
 git clone --depth 1 https://github.com/ADivassonJ/CogniCity.git
 cd CogniCity
 pip install -r requirements.txt
-cd codes
-python -c "from CogniCity import CogniCity; CogniCity(0, 'Oog in Al', False, scenario='s01', n_jobs=1, seed=1, results_folder='../results/my_first_run')"
+python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000
 ```
 
-This simulates one week of an existing synthetic population (about 400 people) and writes Excel files to `results/my_first_run/`. It takes less than a minute. The repository is large; `--depth 1` skips the history.
+Without arguments, `python codes/CogniCity.py` asks for the district. The Excel files are saved in `results/Otxarkoaga/`. The first run downloads the map of the city, which can take several minutes; later runs do not need the internet.
+
+If the place cannot be used, the program says why:
+
+| Message | What to do |
+|---|---|
+| Not found in OpenStreetMap | Use the local spelling. With `--city`, it suggests similar names |
+| No district boundary | Give one with `--boundary limits.geojson --city Name` (draw it at [geojson.io](https://geojson.io)), or use a circle: `--radius 500` |
+| Other places have the same name | Add `--city` |
+
+**Before trusting the numbers of a new area,** edit the tables in `data/<area>/archetypes/` with local data: age groups, family types, vehicles, distances and habits. A new area starts with the values of Kanaleneiland (Utrecht, the Netherlands). Delete its `data/<area>/population/pop_*.parquet` files, except `pop_building`, to create the population again.
 
 ## How it works
 
@@ -37,23 +46,25 @@ flowchart LR
 4. **Results.** Arrival and departure times, energy, cost and CO2 for each trip, plus hourly tables and daily statistics.
 5. **Optional V2G module (WP3).** Decides who would switch to an electric vehicle with vehicle-to-grid and plug it in.
 
-The charging scripts in `codes/subcodes/Tests/` turn the schedules into charging power per minute and per 100 m cell, with and without delayed (optimised) charging.
+The scripts in `codes/subcodes/Tests/` draw maps and figures from the results, and study the charging of the electric cars per minute and per 100 m cell.
 
-## Using it
+## Using it from Python
 
 ```python
 from CogniCity import CogniCity          # run from the codes/ folder
 
 CogniCity(
-    population=400,          # citizens to create (ignored if the population already exists)
-    study_area="Oog in Al",  # see codes/subcodes/study_areas.py
-    WP3_active=False,        # V2G adoption module
-    scenario="s01",          # reads data/s01/, writes results/s01/
+    population=1000,         # inhabitants to create (ignored if the area already has a population)
+    study_area="Otxarkoaga",
+    city="Bilbao",           # optional: to choose between places with the same name
     days=("Mo", "Tu"),       # default: the whole week
-    n_jobs=1,                # parallel processes (None = automatic)
     seed=42,                 # same seed, same results
+    WP3_active=False,        # V2G adoption module
+    scenario=None,           # optional: a name, to keep several versions of the same area
 )
 ```
+
+`python codes/CogniCity.py --help` lists the same options for the command line.
 
 If the results already exist in the output folder, nothing is recomputed: choose another `results_folder` or delete them first.
 
@@ -65,34 +76,54 @@ If the results already exist in the output folder, nothing is recomputed: choose
 | `<area>_schedule_*_quantified_24.xlsx` | agent, day and hour (values accumulated through the day) |
 | `<area>_daily_total_stats_inferred_24.xlsx` | statistics of the daily totals, by archetype, family type and social class |
 
+## Figures and analysis
+
+The scripts are in `codes/subcodes/Tests/`. All of them work with any area and save PDF, PNG and tables in `results/figures/`:
+
+```bash
+python codes/subcodes/Tests/mode_share.py --area Otxarkoaga
+```
+
+| Script | What it shows |
+|---|---|
+| `mode_share.py` | Transport mode by type of citizen |
+| `activity_by_hour.py` | What people or vehicles do at each hour |
+| `travel_violins.py` | Distribution of time, cost and CO2, by citizen or family type |
+| `study_area_map.py` | Buildings of the city, and where the inhabitants work or study |
+| `hourly_map.py` | Interactive map of where people are at each hour |
+| `energy_map.py` | Energy of the electric cars in each 100 m cell |
+| `charging_optimization.py` | Charging power per minute, with immediate and with optimised charging |
+| `charging_home_vs_work.py` | Charging at home, at work, and the best mix |
+| `travel_time_validation.py` | Travel times against a travel survey |
+| `compare_results.py` | Change between two simulations |
+| `replications.py` | How much the results vary by chance |
+| `electrical_grid_map.py` | Optional: area supplied by each node, if you have the electrical grid |
+
+Common options: several areas (`--area A B`), another results folder (`--results`), another output folder (`--out`) and opening the figures (`--show`).
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `codes/CogniCity.py` | Entry point |
-| `codes/subcodes/` | The model: population, to-do list, transport choice, V2G, results |
-| `codes/subcodes/Tests/` | Analysis and figure scripts (charging, maps, validation). They are not unit tests |
-| `data/<scenario>/<area>/` | Archetypes, maps and synthetic population |
-| `system/system_management.xlsx` | Which activities each social class does on each day |
-| `results/` | Simulation results |
+| `codes/CogniCity.py` | The program |
+| `codes/subcodes/` | The model |
+| `codes/subcodes/Tests/` | Figures and analysis |
+| `system/defaults/` | Tables copied to each new area |
+| `system/system_management.xlsx` | Which activities take place on each day |
+| `data/<area>/` | Tables, map and population of each area |
+| `results/<area>/` | Results |
 | `tests/` | Automatic checks: `python -m unittest discover tests` |
 | `AGENTS.md` | Guide for AI coding assistants, also useful for people |
 
-In this repository, `s01` to `s010` are **ten parts of the same population**, not ten scenarios: add them up to get the whole district. The last one is `s010`, not `s10`.
-
-## Adapting it to another area
-
-1. Add the boundary and the city to `codes/subcodes/study_areas.py`.
-2. Copy an existing `data/<scenario>/<area>/` folder without `population/`, and edit the Excel files in `archetypes/` with your demographics, vehicles and habits.
-3. Run `CogniCity(...)` with an internet connection: buildings are downloaded from OpenStreetMap and the population is created.
-
-Working with an AI assistant? Point it to `AGENTS.md` first.
+`data/s01` to `data/s010` are **ten parts of the same population** of two districts of Utrecht (Kanaleneiland and Oog in Al), not ten scenarios: add them up to get the whole district. The scripts do it when `--results` is a folder with the parts inside.
 
 ## Limits
 
 - Distances are straight lines multiplied by a street factor (1.293); there is no traffic or congestion.
 - Charging results are demand in kW and kWh. The model does not compute voltages or tell whether the local grid is overloaded.
-- Transport thresholds and habits are set for the study areas. Review them before using the model elsewhere.
+- Habits, vehicles and the distance thresholds of the transport choice come from Dutch data. Review them before drawing conclusions about other countries.
+- Only the municipality of the district is downloaded, up to 15 km. People who work or shop further away leave the map.
+- The quality of the map depends on OpenStreetMap. Where most buildings have no use assigned, those of the district are treated as homes.
 
 ## Citation
 
