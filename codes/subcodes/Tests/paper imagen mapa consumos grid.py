@@ -47,6 +47,10 @@ population_scenario = "s01"
 # Raíz de la red
 root = "Node_20"
 
+# Figura 03 (perfil de la red). Apagada: la red no se usa en el análisis y los archivos de
+# red de Oog in Al son una copia de los de Kanaleneiland.
+DIBUJAR_PERFIL_RED = False
+
 
 # ========================================================
 # ESTÉTICA "ACADÉMICA" (estilo paper / MIT)
@@ -355,31 +359,18 @@ def process_study_case(study_case):
     pop_building["osm_id"] = pop_building["osm_id"].astype(str)
 
     # ----------------------------------------------------
-    # I) NODE -> kWh
+    # I) ENERGÍA POR EDIFICIO (media diaria)
     # ----------------------------------------------------
+    # La energía de cada coche va al edificio donde queda aparcado al acabar el día. No se
+    # usa la red eléctrica: solo hay datos de Kanaleneiland, y repartirla entre todos los
+    # edificios de un nodo la sacaba de su celda. Mismo criterio que la rama paper-v2.
 
-    # The energy of each car is placed at its home building (osm_id), as in the charging model.
-    # Splitting it over all the buildings of an electrical node is not valid where the node is
-    # unknown (98 % of the buildings of Oog in Al), as it spreads the energy over the whole city.
     n_days = df_last_per_agent["day"].nunique()
     kwh_by_building = (
-        df_last_per_agent.assign(osm_id=df_last_per_agent["osm_id"].astype(str))
-        .groupby("osm_id", as_index=False)["mjkm"].sum()
-    )
-    kwh_by_building["kWh_total"] = kwh_by_building["mjkm"] / 3.6 / n_days  # mean daily energy
-
-    # ----------------------------------------------------
-    # J) NODE -> EDIFICIOS
-    # ----------------------------------------------------
-
-    poi_df = kwh_by_building.merge(
-        pop_building.drop_duplicates("osm_id"), on="osm_id", how="inner"
-    )
-
-    # ----------------------------------------------------
-    # K) REPARTIR KWH ENTRE EDIFICIOS
-    # ----------------------------------------------------
-
+        df_last_per_agent.groupby(df_last_per_agent["osm_id"].astype(str))["mjkm"].sum() / 3.6 / n_days
+    ).rename("kWh_total")
+    poi_df = pop_building.drop_duplicates("osm_id").merge(
+        kwh_by_building, left_on="osm_id", right_index=True, how="inner")
 
     # ----------------------------------------------------
     # L) CONVERTIR A GEODATAFRAME
@@ -395,16 +386,15 @@ def process_study_case(study_case):
         pop_building,
         geometry=gpd.points_from_xy(pop_building["lon"], pop_building["lat"]),
         crs=CRS_WGS84,
-    ).to_crs(CRS_METRIC)
+    ).to_crs(CRS_METRIC).drop_duplicates("osm_id")
 
-    # Dwellings: homes of the synthetic households of all population parts
-    homes = pd.concat([
+    # Viviendas = hogares simulados en cada edificio, sumando todas las partes. Antes se
+    # contaban filas de la tabla de edificios (también oficinas, aparcamientos, etc.).
+    hogares = pd.concat([
         pd.read_parquet(project_root / "data" / sc / study_case / "population" / "pop_family.parquet")
         for sc in scenarios
-    ])["Home"].astype(str)
-    n_homes = homes.value_counts()
-    buildings_gdf = buildings_gdf.drop_duplicates("osm_id")
-    buildings_gdf["n_dwellings"] = buildings_gdf["osm_id"].map(n_homes).fillna(0)
+    ])["Home"].astype(str).value_counts()
+    buildings_gdf["n_viviendas"] = buildings_gdf["osm_id"].map(hogares).fillna(0)
 
     # ----------------------------------------------------
     # M) OBTENER MALLA DESDE EL ARCHIVO TIF
@@ -493,21 +483,22 @@ def process_study_case(study_case):
     )
 
     kwh_by_cell = join.groupby("cell_id")["kWh_total"].sum()
-    print(f"[CHECK] {study_case}: {total_kwh / n_days:.0f} kWh/day, of which {kwh_by_cell.sum():.0f} within the grid")
     grid_gdf["kWh_total"] = grid_gdf["cell_id"].map(kwh_by_cell).fillna(0.0)
+    print(f"[COMPROBACIÓN] {study_case}: {total_kwh / n_days:.0f} kWh/día, de los que "
+          f"{kwh_by_cell.sum():.0f} caen dentro de la malla.")
 
     # ----------------------------------------------------
     # N-bis) AGREGAR Nº DE VIVIENDAS A CADA CELDA
     # ----------------------------------------------------
 
     join_viviendas = gpd.sjoin(
-        buildings_gdf[["osm_id", "n_dwellings", "geometry"]],
+        buildings_gdf[["n_viviendas", "geometry"]],
         grid_gdf[["cell_id", "geometry"]],
         predicate="within",
         how="left",
     )
 
-    viviendas_by_cell = join_viviendas.groupby("cell_id")["n_dwellings"].sum()
+    viviendas_by_cell = join_viviendas.groupby("cell_id")["n_viviendas"].sum()
     grid_gdf["num_viviendas"] = grid_gdf["cell_id"].map(viviendas_by_cell).fillna(0).astype(int)
 
     # ----------------------------------------------------
@@ -515,7 +506,7 @@ def process_study_case(study_case):
     # ----------------------------------------------------
 
     dentro = sum(boundary_poly.contains(Point(x, y)) for x, y in zip(nodes["lon"], nodes["lat"]))
-    if dentro == 0:
+    if dentro == 0 and DIBUJAR_PERFIL_RED:
         print(f"[AVISO] {study_case}: ningún nodo de node_data_{study_case}.csv está dentro del barrio. "
               "El archivo parece ser de otra zona: el perfil de red de este barrio no es válido.")
 
@@ -634,8 +625,8 @@ print("RESUMEN")
 print("=" * 70)
 
 for study_case in study_cases:
-    _g = results[study_case]["grid"]
-    _g[["cell_id", "ix", "iy", "kWh_total", "num_viviendas"]].to_csv(output_dir / f"cells_{study_case.replace(' ', '_')}.csv", index=False)
+    results[study_case]["grid"][["cell_id", "ix", "iy", "kWh_total", "num_viviendas"]].to_csv(
+        output_dir / f"cells_energy_{study_case.replace(' ', '_')}.csv", index=False)
     total = results[study_case]["total_kwh"]
     print(f"{study_case}: {total:,.2f} kWh")
 
@@ -866,7 +857,7 @@ def plot_district_map_3d(
     sm = mpl.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
 
-    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.12, shrink=0.6)
+    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.08, shrink=0.6)
     cbar.outline.set_edgecolor("#4d4d4d")
     cbar.outline.set_linewidth(0.6)
     cbar.set_label("Number of dwellings per cell", fontsize=9.5)
@@ -1017,8 +1008,9 @@ def plot_district_network_profile(study_case, result, save=True):
     plt.show()
 
 
-for study_case in study_cases:
-    plot_district_network_profile(study_case, results[study_case])
+if DIBUJAR_PERFIL_RED:
+    for study_case in study_cases:
+        plot_district_network_profile(study_case, results[study_case])
 
 
 # ========================================================

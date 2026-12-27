@@ -218,19 +218,21 @@ def prep_tables(daily, dep):
     tables = []
     for agent, g in valid.groupby("agent"):
         arr, e, d_arr = np.full(N_DAYS, -1), np.zeros(N_DAYS), np.full(N_DAYS, -1)
-        for d, m_in, ek in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"]):
+        cells = [None] * N_DAYS              # celda donde queda aparcado cada día
+        for d, m_in, ek, cell in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"], g["cell_id"]):
             d = int(d)
             if 0 <= d < N_DAYS and arr[d] < 0:
                 arr[d], e[d] = min(int(m_in), 1439), 0.0 if pd.isna(ek) else float(ek)
+                cells[d] = cell
         for d in range(N_DAYS): d_arr[d] = dep_l.get((agent, d), -1)
         tables.append({
-            "agent": agent, "scenario": str(g.iloc[0]["scenario"]), "cell": g.iloc[0]["cell_id"],
+            "agent": agent, "scenario": str(g.iloc[0]["scenario"]), "cells": cells,
             "batt": float(g.iloc[0]["batt"]), "soc0": float(g.iloc[0]["soc0"]),
             "arr": arr, "e": e, "dep": d_arr
         })
     return tables
 
-def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng):
+def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power=None):
     horizon = TOTAL_MINUTES
     power = np.zeros(horizon)
     batt, soc = tb["batt"], tb["soc0"]
@@ -273,11 +275,15 @@ def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng):
                 t_end = min(t_start + dur, min(t_dep, horizon))
                 if t_end > t_start:
                     steps = t_end - t_start
+                    before = power[t_start:t_end].copy()
                     add = min(e_need, steps * E_CHARGE_PER_MIN)
                     power[t_start:t_end] += P_CHARGE_KW
                     over = steps * E_CHARGE_PER_MIN - add
                     if over > 0 and (t_end < horizon or cfg["fix_last_hour"]):
                         power[t_end - 1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)
+                    if cell_power is not None:   # cada carga, en la celda donde aparca ESE día
+                        cell = cell_power.setdefault(tb["cells"][d], np.zeros(horizon))
+                        cell[t_start:t_end] += power[t_start:t_end] - before
             if add < e_need - 1e-9:
                 cnt[4] += 1
                 if t_dep >= horizon: eng[4] += e_need - add   # no servida por fin del horizonte
@@ -300,11 +306,7 @@ def run_fleet(tables, cfg, mu, sigma, seed, collect=False):
     cnt, eng = np.zeros(8), np.zeros(6)
     cell_power = {}
     for tb in tables:
-        p = sim_agent(tb, cfg, mu, sigma, rng, cnt, eng)
-        fleet += p
-        if collect:
-            cell_power.setdefault(tb["cell"], np.zeros(TOTAL_MINUTES))
-            cell_power[tb["cell"]] += p
+        fleet += sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power if collect else None)
     return {"fleet": fleet, "cnt": cnt, "eng": eng, "cell_power": cell_power}
 
 def delay_sweep(tables, cfg, scale, base_peak):
@@ -476,6 +478,24 @@ def block_mean(x, w):
     return x.reshape(-1, w).mean(axis=1)
 
 
+def save_cell_table(case, tables, runs, scale):
+    """
+    Una fila por celda de 100 m: energía al día, potencia media y potencia máxima, sin control
+    y con cada optimización. Es demanda de carga en kW; no hay tensiones ni límites de la red.
+    """
+    grid, crs = extract_tif_grid_cells(tif_path, get_boundary(case))
+    center = gpd.GeoSeries(grid.geometry.centroid, crs=crs).to_crs(CRS_WGS84)
+    out = pd.DataFrame({"cell_id": grid["cell_id"], "lat": center.y, "lon": center.x})
+    parked = pd.DataFrame([(c, tb["agent"]) for tb in tables for c in tb["cells"] if c], columns=["cell_id", "agent"])
+    out["n_ev"] = out["cell_id"].map(parked.groupby("cell_id")["agent"].nunique()).fillna(0).astype(int)
+    for name, r in runs.items():
+        kw = {c: p[WARMUP_MINUTES:] * scale for c, p in r["cell_power"].items()}
+        out[f"{name}_kwh_per_day"] = out["cell_id"].map({c: p.sum() / STEPS_PER_HOUR / WINDOW_DAYS for c, p in kw.items()})
+        out[f"{name}_mean_kw"] = out["cell_id"].map({c: p.mean() for c, p in kw.items()})
+        out[f"{name}_peak_kw"] = out["cell_id"].map({c: p.max() for c, p in kw.items()})
+    out.fillna(0.0).round(4).to_csv(output_dir / f"cells_charging_{case.replace(' ', '_')}.csv", index=False)
+
+
 def main():
     out_results = {
         "config": {
@@ -525,12 +545,13 @@ def main():
             max_unmet = max(MAX_UNMET_SHARE, float(rb["cnt"][6] / max(rb["cnt"][5], 1)))
             sb = summarize(rb, scale, n_ev, households)
 
-            optima = {}
+            optima, cell_runs = {}, {"uncontrolled": rb}
             for name, lim in OPT_CASES.items():
                 print(f"[INFO] Modo {mode}: optimizacion '{name}' (limite sesiones omitidas = {lim})...")
                 res = optimize(tables, cfg, max_unmet, lim)
                 mu, sigma = float(res.x[0]), float(res.x[1])
                 ro = run_fleet(tables, cfg, mu, sigma, SIM_SEED, collect=True)
+                cell_runs[name] = ro
                 optima[name] = {
                     "limit": lim, "mu_mins": mu, "sigma_mins": sigma, "obj": float(res.fun),
                     "nfev": int(res.nfev), "success": bool(res.success),
@@ -542,6 +563,7 @@ def main():
                 print(f"    mu={mu/60:.1f} h, sigma={sigma/60:.1f} h | pico {o_['peak_kw']:.1f} kW "
                       f"(20 semillas: {s_['peak_kw']['mean']:.1f} +- {s_['peak_kw']['std']:.1f}) | omitidas {o_['share_sessions_skipped']*100:.1f} %")
 
+            save_cell_table(case, tables, cell_runs, scale)
             sweep = delay_sweep(tables, cfg, scale, sb["peak_kw"]) if RUN_SWEEP else []
             unc = optima["unconstrained"]
             out_results["districts"][case]["modes"][mode] = {

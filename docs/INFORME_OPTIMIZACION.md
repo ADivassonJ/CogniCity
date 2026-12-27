@@ -151,7 +151,8 @@ Los días se pasan en memoria. Cada día terminado se guarda en un `.pkl` tempor
 
 | Script | Qué pasaba | Efecto |
 |---|---|---|
-| `paper imagen mapa consumos grid` | En Oog in Al, la energía se repartía entre los 106.000 edificios sin nodo eléctrico de toda la ciudad | **El mapa publicado marca un máximo de 8,5 kWh por celda; el correcto, 800** |
+| `paper imagen mapa consumos grid` | En Oog in Al, la energía se repartía entre los 106.000 edificios sin nodo eléctrico de toda la ciudad | **El mapa publicado marca un máximo de 8,5 kWh por celda y semana; el correcto, 800 (114 al día)**. Desde el 27-12 el mapa no usa la red en ningún barrio y da medias diarias |
+| `no rules charging optimization_v3` y `charging_mix` | Todas las cargas de un coche iban a la celda del primer día | Cada una, a la celda donde aparca ese día. El total del barrio no cambia |
 | `no rules charging optimization_v3` (y v2) | Tomaba como hora de salida la llegada al primer destino, y contaba los días sin usar el coche como salidas a medianoche | Con un máximo del 3 % de sesiones omitidas, el pico de Kanaleneiland baja de 701 a 281 kW (antes, de 702 a 359) |
 | `charging_mix_home_vs_work` | Comparaba "WOS" con "WoS" y nunca encontraba a nadie trabajando. Además, dividía entre 10 y perdía `s010` | El pico pasa de 45,5 a 488 kW. Ver nota |
 | `no rules charging optimization` (v1, v2) | Buscaban `s10` (es `s010`) y promediaban las partes en vez de sumarlas | Perdían una décima parte de la población |
@@ -199,7 +200,7 @@ Para poder comparar, en la copia del original solo se cambió la semilla y el or
 
 Las cifras de la sección 5 se han calculado con tus resultados de `results/100`. Para las de carga, la malla de 100 m se ha reconstruido (los scripts solo usan la posición de las celdas).
 
-Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segundos, 15 pruebas).
+Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segundos, 16 pruebas).
 
 **Sin comprobar:** la descarga desde OpenStreetMap (sin acceso desde aquí), Aradas y Annelinn (no hay datos en la rama) y la ejecución en Windows.
 
@@ -214,9 +215,9 @@ Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segun
 ## 8. Pendiente
 
 **Necesita algo tuyo**
-- [ ] **Red eléctrica de Oog in Al.** `node_data_Oog in Al.csv` y `Oog in Al_line_data.csv` son copias exactas de los de Kanaleneiland, y ningún nodo cae en el barrio. La figura `03_perfil_red_Oog_in_Al` no es válida hasta poner los buenos.
+- [x] Red eléctrica: no se usa en ningún barrio (solo hay datos de Kanaleneiland). El análisis va por celdas de 100 m y la figura 03 está desactivada.
+- [ ] **Unir con `paper-v2`**, que se calibró sin estos arreglos. Detalle en `FALLOS_CORREGIDOS.md`.
 - [ ] **Volver a lanzar los escenarios** y regenerar figuras y tablas del paper. No he tocado `results/`.
-- [ ] Nodo raíz de Kanaleneiland: el script del paper usa `Node_20` y los mapas de calor `Node_67`. ¿Cuál es el bueno?
 - [ ] B11: tiempos de WP3.
 
 **Mejoras posibles**
