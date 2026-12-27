@@ -2,7 +2,7 @@
 CogniCity: simulation of the daily mobility of the inhabitants of a district.
 
     python CogniCity.py                                          (asks for the district)
-    python CogniCity.py "Otxarkoaga" --city Bilbao --population 1000
+    python CogniCity.py "Kanaleneiland" --city Utrecht --population 1000
     python CogniCity.py --help                                   (all the options)
 """
 import argparse

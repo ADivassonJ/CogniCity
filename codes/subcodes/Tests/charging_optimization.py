@@ -2,7 +2,7 @@
 Charging of the electric cars at home, minute by minute: immediate charging against a
 random delay optimised to lower the peak of the district.
 
-    python charging_optimization.py --area Otxarkoaga Txurdinaga
+    python charging_optimization.py --area Kanaleneiland "Oog in Al"
 
 Each car arrives home, waits a delay drawn from a normal(mu, sigma) and charges until
 its target or until it leaves. mu and sigma are optimised three times: without limits,

@@ -1,7 +1,7 @@
 """
 Transport mode of the first trip of the day, by type of citizen.
 
-    python mode_share.py --area Otxarkoaga Txurdinaga
+    python mode_share.py --area Kanaleneiland "Oog in Al"
 """
 import matplotlib.pyplot as plt
 import pandas as pd

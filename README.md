@@ -12,10 +12,10 @@ CogniCity simulates what every inhabitant of a district does during a week: wher
 git clone https://github.com/ADivassonJ/CogniCity.git
 cd CogniCity
 pip install -r requirements.txt
-python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000
+python codes/CogniCity.py "Kanaleneiland" --city Utrecht --population 1000
 ```
 
-Without arguments, `python codes/CogniCity.py` asks for the district. The Excel files are saved in `results/Otxarkoaga/`. The first run downloads the map of the city; later runs do not need the internet.
+Without arguments, `python codes/CogniCity.py` asks for the district. The Excel files are saved in `results/Kanaleneiland/`. The first run downloads the map of the city; later runs do not need the internet.
 
 The OpenStreetMap servers are free and often overloaded. The program tries a second server, waits and asks again for about an hour, and saves every answer. If they still do not respond, run the same command later: it continues where it stopped. If you have your own Overpass server, use `--map-server URL`.
 
@@ -32,11 +32,11 @@ If the place cannot be used, the program says why:
 A new district has a map but no data about its people. The program says so and asks:
 
 ```
-No data has been found for Otxarkoaga. Missing tables: ...
+No data has been found for Kanaleneiland. Missing tables: ...
 Do you want to use the base case? (yes/no):
 ```
 
-The base case is Kanaleneiland (Utrecht, the Netherlands), the case study for which the model was developed (paper: [DOI TO BE ADDED HERE]). If you accept, its ages, families, vehicles, habits and distances are copied to `data/<area>/archetypes/`. **The results then show how the model works, but they do not represent your district** until you edit those tables with local data. In every run, the program lists the tables that are still those of the base case.
+The base case is Kanaleneiland (Utrecht, the Netherlands), the case study for which the model was developed (paper: [DOI TO BE ADDED HERE]). If you accept, its ages, families, vehicles, habits and distances are copied to `data/<area>/archetypes/`. In the example above they are the data of the district itself. **In any other district, the results show how the model works, but they do not represent it** until you edit those tables with local data. In every run, the program lists the tables that are still those of the base case.
 
 After editing the tables, delete the `pop_*.parquet` files in `data/<area>/population/`, except `pop_building`, and the old results, so that both are created again.
 
@@ -70,8 +70,8 @@ from CogniCity import CogniCity          # run from the codes/ folder
 
 CogniCity(
     population=1000,         # inhabitants to create (ignored if the area already has a population)
-    study_area="Otxarkoaga",
-    city="Bilbao",           # optional: to choose between places with the same name
+    study_area="Kanaleneiland",
+    city="Utrecht",          # optional: to choose between places with the same name
     days=("Mo", "Tu"),       # default: the whole week
     seed=42,                 # same seed, same results
     WP3_active=False,        # V2G adoption module
@@ -97,7 +97,7 @@ If the results already exist in the output folder, nothing is recomputed: choose
 The scripts are in `codes/subcodes/Tests/`. All of them work with any area and save PDF, PNG and tables in `results/figures/`:
 
 ```bash
-python codes/subcodes/Tests/mode_share.py --area Otxarkoaga
+python codes/subcodes/Tests/mode_share.py --area Kanaleneiland
 ```
 
 | Script | What it shows |
@@ -142,7 +142,7 @@ Common options: several areas (`--area A B`), another results folder (`--results
 ## Future work
 
 - **More flexible family archetypes.** The model creates more one-person households than the input tables ask for (71 % instead of 54 % in Kanaleneiland), and more households in total. The numbers of people by age and the shares of family types cannot both be met with the current archetypes, because young people never live with their parents and there are no families with one child. As vehicles are assigned by household, this may also affect the number of cars.
-- **Download area based on travel distances.** The model now downloads the municipality of the district, whose limits have little to do with where people go. In small municipalities, most destinations are left outside the map and become "virtual" places without coordinates: 87 % of the errands in a test with a district of Bilbao. A buffer around the district would make more sense, with a radius calculated from the distances in the input tables, so that only exceptionally long trips are virtual. With the base case it would be about 14 km. That is roughly 14 times the area of Bilbao, so it also needs a lighter source of map data than the public servers, such as regional OpenStreetMap extracts.
+- **Download area based on travel distances.** The model now downloads the municipality of the district, whose limits have little to do with where people go. In small municipalities, most destinations are left outside the map and become "virtual" places without coordinates: 87 % of the errands in a test with a district of a municipality of about 40 km². A buffer around the district would make more sense, with a radius calculated from the distances in the input tables, so that only exceptionally long trips are virtual. With the base case it would be about 14 km. That is an area of almost 600 km², about six times the municipality of Utrecht, so it also needs a lighter source of map data than the public servers, such as regional OpenStreetMap extracts.
 
 ## Citation
 

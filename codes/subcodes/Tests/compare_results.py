@@ -1,7 +1,7 @@
 """
 Change (%) between two simulations of the same area: another year, prices, vehicles...
 
-    python compare_results.py --area Otxarkoaga --results results/before --other results/after
+    python compare_results.py --area Kanaleneiland --results results/before --other results/after
 """
 from pathlib import Path
 

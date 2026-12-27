@@ -2,8 +2,8 @@
 Shared by all the scripts of this folder: options, results, colours and maps.
 
 Every script works with any study area:
-    python mode_share.py --area Otxarkoaga
-    python mode_share.py --area Otxarkoaga Txurdinaga
+    python mode_share.py --area Kanaleneiland
+    python mode_share.py --area Kanaleneiland "Oog in Al"
 
 --results can be the folder of one simulation, or a folder with the parts of a
 population in subfolders (part1, part2...). In that case the parts are added up.

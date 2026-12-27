@@ -7,7 +7,7 @@ CogniCity is an agent-based model of the weekly mobility of a district. Start wi
 ```bash
 pip install -r requirements.txt
 python -m unittest discover tests        # under a minute; offline, with an imaginary town
-python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000 --base-case
+python codes/CogniCity.py "Kanaleneiland" --city Utrecht --population 1000 --base-case
 ```
 
 ## Code map (`codes/subcodes/`)

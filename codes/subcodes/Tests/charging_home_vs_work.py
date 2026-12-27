@@ -1,7 +1,7 @@
 """
 Charging of the electric cars at home against charging at work, and the best mix of both.
 
-    python charging_home_vs_work.py --area Otxarkoaga
+    python charging_home_vs_work.py --area Kanaleneiland
 
 Study:
   1) home_only : everyone charges on arrival at home (Home_in), nothing at work.

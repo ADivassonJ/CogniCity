@@ -2,8 +2,8 @@
 Distribution of the daily time, cost and emissions of each person, by type of citizen
 or of family.
 
-    python travel_violins.py --area Otxarkoaga Txurdinaga
-    python travel_violins.py --area Otxarkoaga --group families
+    python travel_violins.py --area Kanaleneiland "Oog in Al"
+    python travel_violins.py --area Kanaleneiland --group families
 """
 import matplotlib.pyplot as plt
 import numpy as np

@@ -1,7 +1,7 @@
 """
 Optional: map of the nodes of an electrical grid and of the area that each one supplies.
 
-    python electrical_grid_map.py --area Otxarkoaga --nodes my_grid.xlsx
+    python electrical_grid_map.py --area Kanaleneiland --nodes my_grid.xlsx
 
 The model does not need the grid. If electric_system.xlsx is in the maps folder of the
 area when its buildings are downloaded, each building gets the name of its nearest node.

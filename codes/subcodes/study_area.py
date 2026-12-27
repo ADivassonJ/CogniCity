@@ -209,7 +209,7 @@ def not_found(name, city):
     if similar:
         lines.append(f"Did you mean: {', '.join(similar)}?")
     else:
-        lines.append("Check the spelling: the local spelling usually works best (Otxarkoaga, not Ocharcoaga).")
+        lines.append("Check the spelling: the local spelling usually works best (Kanaleneiland, not Canal Island).")
         if not city:
             lines.append("Add the city as well: with it, similar names can be suggested.")
     lines.append("You can look for the name at https://www.openstreetmap.org")

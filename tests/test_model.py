@@ -217,11 +217,11 @@ class TestModel(unittest.TestCase):
 
 
 # --- Study areas ---------------------------------------------------------------
-def place(name, category, kind, address_type, geometry, city='Bilbao', **more):
+def place(name, category, kind, address_type, geometry, city='Utrecht', **more):
     """A result with the format of Nominatim."""
-    return {'name': name, 'display_name': f'{name}, {city}, Spain', 'category': category, 'type': kind,
-            'addresstype': address_type, 'lat': '43.259', 'lon': '-2.898', 'geojson': geometry,
-            'address': {'city': city, 'country': 'Spain'}, **more}
+    return {'name': name, 'display_name': f'{name}, {city}, Netherlands', 'category': category, 'type': kind,
+            'addresstype': address_type, 'lat': '52.074', 'lon': '5.097', 'geojson': geometry,
+            'address': {'city': city, 'country': 'Netherlands'}, **more}
 
 
 def square(west, south, east, north):
@@ -229,11 +229,11 @@ def square(west, south, east, north):
                                                 [west, south]]]}
 
 
-POINT = {'type': 'Point', 'coordinates': [-2.898, 43.259]}
-BILBAO = place('Bilbao', 'boundary', 'administrative', 'city', square(-2.99, 43.21, -2.88, 43.29))
-STATION = place('Otxarkoaga', 'railway', 'station', 'railway', POINT)
-DISTRICT = place('Otxarkoaga', 'boundary', 'administrative', 'quarter', square(-2.904, 43.254, -2.893, 43.265))
-OTHER = place('Otxarkoaga', 'boundary', 'administrative', 'quarter', square(1, 41, 1.01, 41.01), city='Elsewhere')
+POINT = {'type': 'Point', 'coordinates': [5.097, 52.074]}
+UTRECHT = place('Utrecht', 'boundary', 'administrative', 'city', square(4.97, 52.02, 5.20, 52.15))
+STATION = place('Kanaleneiland', 'railway', 'station', 'railway', POINT)
+DISTRICT = place('Kanaleneiland', 'boundary', 'administrative', 'quarter', square(5.087, 52.067, 5.107, 52.081))
+OTHER = place('Kanaleneiland', 'boundary', 'administrative', 'quarter', square(6, 53, 6.01, 53.01), city='Elsewhere')
 
 
 class TestStudyArea(unittest.TestCase):
@@ -255,46 +255,46 @@ class TestStudyArea(unittest.TestCase):
         self.assertIn(text, str(caught.exception))
 
     def test_the_district_is_chosen_not_the_station(self):
-        area = self.find([[STATION, DISTRICT], [BILBAO]], 'Otxarkoaga')
+        area = self.find([[STATION, DISTRICT], [UTRECHT]], 'Kanaleneiland')
         self.assertTrue(area.boundary.equals(shape(DISTRICT['geojson'])))
-        self.assertEqual(self.asked, ['Otxarkoaga', 'Bilbao, Spain'])
+        self.assertEqual(self.asked, ['Kanaleneiland', 'Utrecht, Netherlands'])
         self.assertTrue(area.surroundings.covers(area.boundary))
 
     def test_other_places_with_the_same_name_are_reported(self):
-        self.find([[DISTRICT, OTHER], [BILBAO]], 'Otxarkoaga')
+        self.find([[DISTRICT, OTHER], [UTRECHT]], 'Kanaleneiland')
         self.assertIn('Elsewhere', str(self.printed.call_args_list))
 
     def test_clear_messages(self):
-        self.assert_message('was not found', [[]], 'Ocharcoaga')
-        self.assert_message('without a district boundary', [[STATION]], 'Otxarkoaga')
-        huge = place('Spain', 'boundary', 'administrative', 'country', square(-9, 36, 3, 43))
-        self.assert_message('too large', [[huge]], 'Spain')
+        self.assert_message('was not found', [[]], 'Canal Island')
+        self.assert_message('without a district boundary', [[STATION]], 'Kanaleneiland')
+        huge = place('Netherlands', 'boundary', 'administrative', 'country', square(3.3, 50.7, 7.2, 53.6))
+        self.assert_message('too large', [[huge]], 'Netherlands')
 
     def test_circle_around_a_place_without_boundary(self):
-        area = self.find([[STATION], [BILBAO]], 'Otxarkoaga', radius_m=500)
+        area = self.find([[STATION], [UTRECHT]], 'Kanaleneiland', radius_m=500)
         self.assertAlmostEqual(area.km2, 0.785, places=1)
 
     def test_without_municipality_a_distance_is_used(self):
-        area = self.find([[DISTRICT], []], 'Otxarkoaga')
+        area = self.find([[DISTRICT], []], 'Kanaleneiland')
         self.assertGreater(study_area.to_metres(area.surroundings, area.boundary).area / 1e6, 300)
 
     def test_boundary_file_and_saved_area(self):
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder) / 'limits.geojson'
             file.write_text(json.dumps(DISTRICT['geojson']))
-            area = self.find([[BILBAO]], 'My area', city='Bilbao, Spain', boundary=file)
+            area = self.find([[UTRECHT]], 'My area', city='Utrecht, Netherlands', boundary=file)
             area.save(Path(folder) / 'area.geojson')
             saved = study_area.StudyArea.load(Path(folder) / 'area.geojson')
             self.assertTrue(saved.boundary.equals(area.boundary))
             self.assertTrue(saved.surroundings.equals(area.surroundings))
             file.write_text('not a map')
-            self.assert_message('could not be read', [], 'My area', city='Bilbao', boundary=file)
+            self.assert_message('could not be read', [], 'My area', city='Utrecht', boundary=file)
 
     def test_folder_name(self):
         self.assertEqual(study_area.folder_name('Centre/North: "old" '), 'Centre_North_ _old_')
 
     def test_unclassified_buildings_become_homes_when_they_are_the_majority(self):
-        elements = pd.DataFrame({'osm_id': ['W1', 'W2', 'W3', 'W4', 'W5'], 'lat': 43.26, 'lon': -2.9,
+        elements = pd.DataFrame({'osm_id': ['W1', 'W2', 'W3', 'W4', 'W5'], 'lat': 52.074, 'lon': 5.097,
                                  'building': ['yes', 'yes', 'yes', 'apartments', 'yes'],
                                  'shop': [None, None, None, None, 'bakery'], 'm2': [200, 150, 10, 300, 90]})
         tags = {'Home': {'building': ['apartments']}, 'work': {'shop': ['bakery']}}
@@ -306,8 +306,8 @@ class TestStudyArea(unittest.TestCase):
         self.assertEqual(sorted(homes), ['W1', 'W2', 'W4'])       # W3 is a shed and W5 a shop
 
     def test_a_bay_that_touches_the_city_is_left_out(self):
-        elements = pd.DataFrame({'osm_id': ['W1', 'R7156290'], 'lat': [43.26, 45.23], 'lon': [-2.93, -3.97]})
-        kept = osm_buildings.near(elements, shape(BILBAO['geojson']))
+        elements = pd.DataFrame({'osm_id': ['W1', 'R7156290'], 'lat': [52.09, 54.06], 'lon': [5.12, 4.08]})
+        kept = osm_buildings.near(elements, shape(UTRECHT['geojson']))
         self.assertEqual(kept['osm_id'].tolist(), ['W1'])
 
     def test_a_table_too_long_for_excel_is_split_and_joined(self):
@@ -320,7 +320,7 @@ class TestStudyArea(unittest.TestCase):
             pd.testing.assert_frame_equal(tools_excel.read_table(file, 'quantified'), table)
 
     def test_a_town_without_car_parks_does_not_stop_the_model(self):
-        places = pd.DataFrame({'osm_id': ['W1'], 'lat': [43.26], 'lon': [-2.9], 'archetype': ['Home']})
+        places = pd.DataFrame({'osm_id': ['W1'], 'lat': [52.074], 'lon': [5.097], 'archetype': ['Home']})
         index = BuildingIndex(places)
         self.assertEqual(index.nearest('W1', 'private_transportation'), 'W1')
         self.assertEqual(len(index.poi_set('Dutties')), 0)
@@ -332,18 +332,18 @@ class TestBaseCase(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        area = Path(folder.name) / 'data' / 'Otxarkoaga'
+        area = Path(folder.name) / 'data' / 'Oog in Al'
         self.paths = {'base_case': BASE_CASE, 'archetypes': area / 'archetypes', 'population': area / 'population',
                       'maps': area / 'maps', 'new_POIs': area / 'maps' / 'new_POIs'}
 
     def prepare(self, base_case):
         with mock.patch('builtins.print') as printed:
-            initialisation.prepare_area_folder(self.paths, 'Otxarkoaga', base_case)
+            initialisation.prepare_area_folder(self.paths, 'Oog in Al', base_case)
         return str(printed.call_args_list)
 
     def ask(self, *answers):
         with mock.patch('builtins.input', side_effect=answers) as asked, mock.patch('builtins.print') as printed:
-            return program.ask_base_case('Otxarkoaga', ['stats_class']), asked.call_count, str(printed.call_args_list)
+            return program.ask_base_case('Oog in Al', ['stats_class']), asked.call_count, str(printed.call_args_list)
 
     def test_without_permission_nothing_is_copied(self):
         for refuse in (False, lambda *_: False):
@@ -375,7 +375,7 @@ class TestBaseCase(unittest.TestCase):
 class TestDownloads(unittest.TestCase):
 
     def test_downloads_are_deleted_only_when_the_map_is_saved(self):
-        town = pd.DataFrame({'building_type': 'x', 'osm_id': ['W1', 'W2'], 'lat': 43.26, 'lon': -2.9,
+        town = pd.DataFrame({'building_type': 'x', 'osm_id': ['W1', 'W2'], 'lat': 52.074, 'lon': 5.097,
                              'archetype': ['Home', 'charging_station'], 'node': 'unknown'})
         with tempfile.TemporaryDirectory() as folder, mock.patch('builtins.print'):
             maps = Path(folder) / 'maps'
@@ -386,7 +386,7 @@ class TestDownloads(unittest.TestCase):
 
             def run(result):
                 with mock.patch.object(initialisation, 'load_or_download_buildings', side_effect=[result]):
-                    initialisation.Geodata_initialization('Otxarkoaga', paths, {'building': None}, {})
+                    initialisation.Geodata_initialization('Kanaleneiland', paths, {'building': None}, {})
 
             with self.assertRaises(study_area.StudyAreaError):
                 run(study_area.StudyAreaError('the servers do not answer'))
