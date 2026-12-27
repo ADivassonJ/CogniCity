@@ -1,1 +1,1 @@
-pip install geopandas osmnx folium pyproj shapely scipy scikit-learn tqdm haversine pyarrow fastparquet openpyxl matplotlib
+pip install pandas numpy scipy shapely pyproj haversine tqdm pyarrow openpyxl xlsxwriter python-calamine geopandas osmnx matplotlib

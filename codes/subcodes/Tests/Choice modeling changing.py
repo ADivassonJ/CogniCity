@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from comun import DATA, REPO, first_trip
 
 # -----------------------------
 # TAMAÑO FIGURA
@@ -13,9 +14,9 @@ fig_height = 78 / 25.4
 # -----------------------------
 # RUTAS
 # -----------------------------
-BASE_PATH_1 = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (wp3 true)"
-BASE_PATH_2 = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (wp3 false)"
-DATA_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data"
+BASE_PATH_1 = str(REPO / "results (wp3 true)")
+BASE_PATH_2 = str(REPO / "results (wp3 false)")
+DATA_PATH = str(DATA)
 
 S_FOLDERS = [f"s{i}" for i in range(5)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
@@ -61,7 +62,7 @@ cs_flows = []
 # FUNCION AUXILIAR
 # -----------------------------
 def simplify(df):
-    return df.loc[df.groupby("user")["in"].idxmin()].reset_index(drop=True)
+    return first_trip(df)
 
 # -----------------------------
 # LOOP PRINCIPAL
@@ -124,13 +125,14 @@ for s in S_FOLDERS:
         # =====================================================
         # 🔥 TRANSICIÓN 4 → 5
         # =====================================================
-        transition_df = df_old_s[["user", "archetype"]].rename(
+        keys = [k for k in ("user", "day") if k in df_new_s and k in df_old_s]
+        transition_df = df_old_s[keys + ["archetype"]].rename(
             columns={"archetype": "mode_old"}
         ).merge(
-            df_new_s[["user", "archetype"]].rename(
+            df_new_s[keys + ["archetype"]].rename(
                 columns={"archetype": "mode_new"}
             ),
-            on="user",
+            on=keys,
             how="inner"
         )
 

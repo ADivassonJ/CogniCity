@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from shapely.geometry import Point, Polygon, MultiPoint
 from shapely.ops import voronoi_diagram
 from matplotlib.patches import Patch
+from comun import DATA, REPO
 
 # --------------------------------------------------------
 # A) Cargar datos y FILTRAR solo PC_electric
@@ -43,7 +44,7 @@ elif study_case == "Aradas":
             "base": "#434343",
         }
 
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
+project_root = REPO
 
 # Estructura: data/results/<scenario>/<archetype>/<archivo>
 results_dir = project_root / "results" / scenario
@@ -107,7 +108,7 @@ kwh_map = dict(zip(df_mj_by_node["node"], df_mj_by_node["kWh_total"]))
 # --------------------------------------------------------
 # 1) Leer nodos y edges
 # --------------------------------------------------------
-path = f"C:/Users/asier.divasson/Documents/GitHub/CogniCity/data/{scenario}/{study_case}/population"
+path = str(DATA / f"{scenario}/{study_case}/population")
 nodes = pd.read_csv(f"{path}/node_data_{study_case}.csv")   # lat, lon, i
 edges = pd.read_csv(f"{path}/{study_case}_line_data.csv")   # i, j
 

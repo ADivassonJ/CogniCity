@@ -15,11 +15,12 @@ to guarantee no collisions across merged blocks.
 import pandas as pd
 import re
 from pathlib import Path
+from comun import REPO, RESULTS
 
 # ── CONFIGURACIÓN ─────────────────────────────────────────────────────────────
 PATHS = [
-    r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (1)",
-    r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (2)",
+    str(REPO / "results (1)"),
+    str(REPO / "results (2)"),
 ]
 
 
@@ -30,7 +31,7 @@ FILES = [
     "Kanaleneiland_schedule_citizen.xlsx",
 ]
 N_COPIES = 20          
-OUTPUT_ROOT = Path(r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results")   # Carpeta de salida (relativa al script)
+OUTPUT_ROOT = RESULTS   # Carpeta de salida (relativa al script)
 # ──────────────────────────────────────────────────────────────────────────────
 
 

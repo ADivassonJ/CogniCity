@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from comun import DATA, RESULTS, first_trip
 
 # -----------------------------
 # TAMAÑO PAPER (mm → pulgadas)
@@ -12,8 +13,8 @@ fig_height = 78 / 25.4
 # -----------------------------
 # RUTAS
 # -----------------------------
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
-DATA_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data"
+BASE_PATH = str(RESULTS)
+DATA_PATH = str(DATA)
 
 S_FOLDERS = [f"s{i}" for i in range(1)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
@@ -72,10 +73,7 @@ for s in S_FOLDERS:
         # -----------------------------
         # SIMPLIFICACIÓN POR USUARIO
         # -----------------------------
-        df_simplified = (
-            df.loc[df.groupby("user")["in"].idxmin()]
-            .reset_index(drop=True)
-        )
+        df_simplified = first_trip(df)
 
         # -----------------------------
         # MERGE citizen archetype

@@ -4,11 +4,11 @@ Step 1 (options)  uses the functions of vehicle_choice_model.py to compute, for 
                   every vehicle available, the travel time, trip distance and EV use. No choice is made.
 Step 2 (engine.c) repeats only the mode choice: random order of the household members, piecewise-linear
                   rule, cars used by one member per day. One run of the 21 730 agents x 7 days takes ms.
-Step 3            de: differential evolution, 3 thresholds or all 14.
+Step 3            de: differential evolution, 1, 3 or all 14 thresholds.
                   profile: error against each calibrated threshold.
-                  compare: 300 independent replications of survey, previous and calibrated thresholds.
+                  compare: 300 independent replications of survey and calibrated thresholds.
                   cv: calibration on five random population parts, evaluation on the other five.
-Usage: python calibrate.py options --results 100 --work DIR ; python calibrate.py {de,profile,compare,cv} --work DIR
+Usage: python calibrate.py options --results paper_v3_survey --work DIR ; python calibrate.py {de,profile,compare,cv} --work DIR
 """
 import argparse, ctypes, json, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -19,41 +19,39 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parent.parent
 CASES = ["Kanaleneiland", "Oog in Al"]; PARTS = [f"s0{i}" for i in range(1, 11)]
 OBS = np.array([86.12, 87.84, 61.335, 66.54, 84.435])        # min/day: men, women, child, elderly, youth
 CAR = np.array([.45, .35, 0, .32, .26])                      # car-driver share of trips (same survey averages)
-SURVEY = np.array([[1.893, 8.697, 21.313], [1.75, 7.688, 13.938], [1.255, 8.725, 0], [1.965, 7.63, 15.48], [1.345, 8.41, 18.865]])
-PREVIOUS = np.array([[1.893, 6.323, 21.313], [1.75, 4.688, 13.938], [1.255, 5.995, 0], [1.965, 2.73, 15.48], [1.345, 9.41, 18.865]])
-FINAL = SURVEY.copy(); FINAL[2, 1] = 4.0; FINAL[3] = [1.965, 5.0, 7.7]
+_T = pd.read_csv(ROOT / "system" / "mode_choice_thresholds.csv")
+SURVEY, FINAL = (_T[_T["set"] == k].sort_values("archetype")[["D1", "D2", "D3"]].values.astype(float) for k in ("survey", "calibrated"))
 
 
 def options(job):
     case, part, results, work = job
     sys.path.insert(0, str(ROOT / "codes"))
     from subcodes import vehicle_choice_model as VC
-    from run_paper import add_caches
-    add_caches(VC)
+    from subcodes.tools_spatial import BuildingIndex
     P = ROOT / "data" / part / case
-    bl, ci, tr = (pd.read_parquet(P / f"population/pop_{k}.parquet") for k in ("building", "citizen", "transport"))
-    ar = pd.read_excel(P / "archetypes/pop_archetypes_transport.xlsx")
+    pops = {k: pd.read_parquet(P / f"population/pop_{k}.parquet") for k in ("building", "citizen", "transport")}
+    ar = pd.read_excel(P / "archetypes/pop_archetypes_transport.xlsx").query("state != 'inactive'")
+    ctx = VC.ChoiceContext(pops, {"transport": ar}, BuildingIndex(pops["building"]), case, "Mo")
     td = pd.read_excel(ROOT / "results" / results / part / f"{case}_todolist.xlsx")
-    cd = {r["name"]: r for r in ci.to_dict("records")}; fv = {f: g.to_dict("records") for f, g in tr.groupby("family")}
     md, op, fi = [], [], -1
     for (day, f), g in td.groupby(["day", "family"], sort=False):
         by = {}
         for r in g.to_dict("records"): by.setdefault(r["agent"], []).append(r)
-        by = {c: l for c, l in by.items() if len(l) > 1}
+        by = {c: sorted(l, key=lambda r: r["trip"]) for c, l in by.items() if len(l) > 1}
         if not by: continue
-        fi += 1; vid = {}
+        fi += 1; cars = sorted(ctx.vehicles.get(f, []), key=lambda v: v["name"])
+        if not any(v["name"] == "walk" for v in cars): VC.add_walk(cars, ctx.citizens[next(iter(by))], ctx.transport_stats)
+        vid = {}
         for c, l in by.items():
-            m = VC.VSM_calculation(VC.route_creation(l), list(fv.get(f, [])), cd[c], ar, bl, None)
-            v = {}
-            for x in m: v.setdefault(x["vehicle"], []).append(x)
-            r = cd[c]; k = len(md); md.append((fi, r["archetype"], r["WoS_subgroup"], r["WoS_time"]))
-            for n in ["walk", "Public_transport"] + sorted(n for n in v if "priv" in n):
-                if n not in v: continue
-                s = sorted(VC.create_citizen_schedule(v[n], c, l), key=lambda q: q["trip"])
-                tt = sum(max(0, b["in"] - a["out"]) for a, b in zip(s, s[1:]))
-                t = 0 if n == "walk" else 1 if n == "Public_transport" else 2
-                op.append((k, t, -1 if t < 2 else vid.setdefault(n, len(vid)), sum(x["distance"] for x in v[n]), len(v[n]), tt,
-                           v[n][0]["archetype"] == "PC_electric"))
+            z = ctx.citizens[c]; places = [t["osm_id"] for t in l]; route = list(zip(places, places[1:]))
+            k = len(md); md.append((fi, z["archetype"], z["WoS_subgroup"], z["WoS_time"]))
+            for t, vs in ((0, [v for v in cars if v["name"] == "walk"]), (1, [v for v in cars if v["name"] == "Public_transport"]),
+                          (2, [v for v in cars if v["name"] not in VC.SHARED_MODES] if z["independent_type"] != 0 else [])):
+                for v in vs:
+                    v = dict(v, v=z["walk_speed"]) if t == 0 else v
+                    e = [ctx.calculator.evaluate(q, v, z) for q in route]; s = VC.create_citizen_schedule(e, l)
+                    op.append((k, t, -1 if t < 2 else vid.setdefault(v["name"], len(vid)), sum(x["distance"] for x in e), len(e),
+                               sum(max(0, b["in"] - a["out"]) for a, b in zip(s, s[1:])), v["archetype"] == "PC_electric"))
     D = pd.DataFrame(md, columns=["fam", "arch", "WoS_subgroup", "WoS_time"]); O = pd.DataFrame(op, columns=["k", "t", "vid", "sd", "nr", "tt", "ev"])
     D["case"], D["scenario"] = case, part
     D.to_parquet(f"{work}/D_{case[:3]}_{part}.parquet"); O.to_parquet(f"{work}/O_{case[:3]}_{part}.parquet")
@@ -92,7 +90,8 @@ class Model:
         k = len(seeds); return m / k, c / k / N, c.sum(0) / k / N.sum(0), l / k / N, np.array(E)
 
 
-def T3(x): T = SURVEY.copy(); T[2, 1] = x[0]; T[3, 1:] = x[1], x[1] + x[2]; return T
+def T1(x): T = SURVEY.copy(); T[2, 1] = x[0]; return T                                # beta of children
+def T3(x): T = SURVEY.copy(); T[2, 1] = x[0]; T[3, 1:] = x[1], x[1] + x[2]; return T   # and beta, gamma of the elderly
 def T14(x):
     T, i = np.zeros((5, 3)), 0
     for a in range(5):
@@ -108,22 +107,15 @@ def objective(x, M, f, seeds):
 
 
 def select(M, seeds, mask=None):
-    """Among the values within one point of the lowest error and without all-day walking, the closest to the survey."""
-    from scipy.optimize import brentq
+    """Children: among the values within one point of the lowest error and without all-day walking, the closest to the survey."""
     r = np.array([(b, 100 * abs(m[:, 2] / OBS[2] - 1).mean(), 100 * l[:, 2].max()) for b in np.arange(1.5, 6.01, .25)
-                  for m, _, _, l, _ in [M.stats(T3([b, 5, 2.7]), seeds, mask)]])
-    child = r[(r[:, 1] < r[:, 1].min() + 1) & (r[:, 2] < .05), 0].max(); r = []
-    for b in np.arange(2.5, 6.51, .5):
-        try: G = brentq(lambda x: M.stats(T3([child, b, x - b]), seeds, mask)[2][3] - CAR[3], b + .02, 14, xtol=.03)
-        except ValueError: continue
-        m, _, _, l, _ = M.stats(T3([child, b, G - b]), seeds, mask); r.append((b, G, 100 * abs(m[:, 3] / OBS[3] - 1).mean(), 100 * l[:, 3].max()))
-    r = np.array(r); q = r[(r[:, 2] < r[:, 2].min() + 1) & (r[:, 3] < .05)][-1]
-    return child, q[0], round(q[1], 1)
+                  for m, _, _, l, _ in [M.stats(T1([b]), seeds, mask)]])
+    return r[(r[:, 1] < r[:, 1].min() + 1) & (r[:, 2] < .05), 0].max()
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("step", choices=["options", "de", "profile", "compare", "cv"])
-    ap.add_argument("--results", default="100"); ap.add_argument("--work", required=True); ap.add_argument("--free", type=int, default=3, choices=[3, 14])
+    ap.add_argument("--results", default="100"); ap.add_argument("--work", required=True); ap.add_argument("--free", type=int, default=1, choices=[1, 3, 14])
     ap.add_argument("--n", type=int, default=300); A = ap.parse_args(); os.makedirs(A.work, exist_ok=True)
     if A.step == "options":
         with ProcessPoolExecutor(2) as ex:
@@ -132,17 +124,18 @@ if __name__ == "__main__":
     M = Model(A.work)
     if A.step == "de":
         from scipy.optimize import differential_evolution
-        f, B, kw = (T3, [(1.3, 16), (2, 15), (.05, 15)], dict(popsize=12, maxiter=40)) if A.free == 3 else \
-                   (T14, sum([[(.3, 4), (.05, 14)] + ([] if a == 2 else [(.05, 20)]) for a in range(5)], []), dict(popsize=7, maxiter=110))
-        for s in range(1, 6 if A.free == 3 else 2):
-            r = differential_evolution(objective, B, args=(M, f, range(70000 + 100 * s, 70000 + 100 * s + (8 if A.free == 3 else 4))), seed=s, polish=False, tol=1e-4, **kw)
+        f, B, kw = {1: (T1, [(1.3, 16)], dict(popsize=15, maxiter=20)),
+                    3: (T3, [(1.3, 16), (2, 15), (.05, 15)], dict(popsize=10, maxiter=30)),
+                    14: (T14, sum([[(.3, 4), (.05, 14)] + ([] if a == 2 else [(.05, 20)]) for a in range(5)], []), dict(popsize=7, maxiter=90))}[A.free]
+        for s in range(1, {1: 6, 3: 4, 14: 2}[A.free]):
+            r = differential_evolution(objective, B, args=(M, f, range(70000 + 100 * s, 70000 + 100 * s + (4 if A.free == 14 else 8))), seed=s, polish=False, tol=1e-4, **kw)
             print(s, np.round(f(r.x), 2).tolist(), "MAPE", M.stats(f(r.x), range(50000, 50000 + A.n))[4].mean(0).round(2), flush=True)
-    elif A.step == "profile": print("child beta, elderly beta, elderly gamma:", select(M, range(80000, 80040)))
+    elif A.step == "profile": print("beta of children:", select(M, range(80000, 80040)))
     elif A.step == "compare":
-        for k, T in dict(survey=SURVEY, previous=PREVIOUS, calibrated=FINAL).items():
+        for k, T in dict(survey=SURVEY, calibrated=FINAL).items():
             m, c, p, l, E = M.stats(T, range(200000, 200000 + A.n)); print(k, "MAPE", E.mean(0).round(2), "sd", E.std(0, ddof=1).round(2), "range", E.min(0).round(1), E.max(0).round(1)); print("  error %", (100 * (m / OBS - 1)).round(1).tolist())
     else:
         rng = np.random.default_rng(11)
         for k in range(10):
-            mk = np.isin(M.part, rng.permutation(10)[:5]); x = select(M, range(300000, 300012), mk); T = T3([x[0], x[1], x[2] - x[1]])
+            mk = np.isin(M.part, rng.permutation(10)[:5]); x = select(M, range(300000, 300012), mk); T = T1([x])
             print(k, x, "fit", M.stats(T, range(310000, 310040), mk)[4].mean(0).round(1), "held out", M.stats(T, range(310000, 310040), ~mk)[4].mean(0).round(1), flush=True)

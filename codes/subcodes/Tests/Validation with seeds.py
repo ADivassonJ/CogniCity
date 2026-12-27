@@ -1,10 +1,9 @@
-import os
 import glob
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from scipy.stats import norm
 import matplotlib.pyplot as plt
+from comun import RESULTS
 
 # ============================================================
 # VALIDACIÓN (OdIN: mean + CI95) vs SIMULACIÓN (archivada)
@@ -30,16 +29,7 @@ import matplotlib.pyplot as plt
 # -----------------------------
 STUDY_AREA = "Kanaleneiland"
 
-# Raíz del repo (ajusta si lo ejecutas desde otro sitio):
-# - por defecto asume que el script vive dentro del repo y sube niveles si hace falta
-# - si lo prefieres fijo, pon: REPO_ROOT = Path("C:/.../tu_repo")
-REPO_ROOT = Path(__file__).resolve()
-for _ in range(6):
-    if (REPO_ROOT / "results").exists():
-        break
-    REPO_ROOT = REPO_ROOT.parent
-
-RESULTS_DIR = REPO_ROOT / "results"
+RESULTS_DIR = RESULTS
 REPLICATES_ROOT = RESULTS_DIR / "replicates" / STUDY_AREA
 
 # Patrón a los excels archivados por iteración
@@ -110,8 +100,11 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
     else:
         raise ValueError("No existen columnas 'in' y 'out' necesarias para calcular spended.")
 
+    # Una fila por persona y DÍA. Los horarios son semanales: sumar los 7 días y
+    # restarlos de 1440 daba negativos y se descartaba a casi todo el mundo.
+    keys = ["agent", "day"] if "day" in df_activities.columns else ["agent"]
     df_agent = (
-        df_activities.groupby("agent", observed=True)
+        df_activities.groupby(keys, observed=True)
         .agg(
             archetype=("archetype", "first"),
             suma_spended=("spended", "sum")
@@ -132,52 +125,8 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
 
     return df_agent[["agent", "archetype", "value"]].dropna()
 
-def load_vehicle_data_with_citizen_archetype(vehicle_path: str, citizen_path: str):
-
-    df_vehicle = pd.read_excel(vehicle_path, engine="openpyxl")
-    df_citizen = pd.read_excel(citizen_path, engine="openpyxl")
-
-    # Tabla de correspondencia ciudadano → arquetipo
-    citizen_arch = (
-        df_citizen[["agent", "archetype"]]
-        .drop_duplicates()
-        .rename(columns={
-            "agent": "user",
-            "archetype": "citizen_archetype"
-        })
-    )
-
-    # Añadir arquetipo ciudadano a cada uso de vehículo
-    df_vehicle = df_vehicle.merge(
-        citizen_arch,
-        on="user",
-        how="left"
-    )
-
-    # limpieza básica
-    df_vehicle["citizen_archetype"] = df_vehicle["citizen_archetype"].astype(str).str.strip()
-    df_vehicle["archetype"] = df_vehicle["archetype"].astype(str).str.strip()
-
-    return df_vehicle
-
-def get_vehicle_replicates(vehicle_glob: str, citizen_glob: str):
-
-    veh_paths = sorted(glob.glob(vehicle_glob))
-    cit_paths = sorted(glob.glob(citizen_glob))
-
-    if len(veh_paths) != len(cit_paths):
-        raise ValueError("Número distinto de réplicas citizen y vehicle")
-
-    vehicle_reps = []
-
-    for v, c in zip(veh_paths, cit_paths):
-        df = load_vehicle_data_with_citizen_archetype(v, c)
-        vehicle_reps.append(df)
-
-    return vehicle_reps
-
 def load_sim_from_excel(path: str, target: str) -> pd.DataFrame:
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     if "archetype" not in df.columns or "agent" not in df.columns:
         raise ValueError(f"El Excel {path} debe tener columnas 'agent' y 'archetype'.")
     return compute_target_per_agent(df, target=target)
@@ -189,7 +138,7 @@ def get_sim_replicates_from_archives(glob_pattern: str):
         raise FileNotFoundError(
             "No se encontraron réplicas archivadas.\n"
             f"Patrón buscado:\n  {glob_pattern}\n"
-            "Revisa STUDY_AREA, REPO_ROOT o si el pipeline archivó las iteraciones."
+            "Ejecuta antes reiterated_WoS_assignation_v2.py para generarlas."
         )
     reps = [load_sim_from_excel(p, target=TARGET) for p in paths]
     return reps, paths
@@ -414,27 +363,21 @@ print("\nGuardado:", out_xlsx.resolve())
 
 def compute_extra_metrics_per_agent(df_activities: pd.DataFrame) -> pd.DataFrame:
     """
-    Extrae para cada agente el valor de cost, emissions y mjkm 
-    correspondiente al momento del valor máximo de 'in'.
+    Total diario de cost, emissions y mjkm de cada persona. En schedule_citizen cada
+    fila es UN trayecto: hay que sumarlos (antes solo se cogía el último del día).
     """
-    # Asegurar que las columnas son numéricas
-    cols = ["in", "cost", "emissions", "mjkm"]
-    for c in cols:
-        if c in df_activities.columns:
-            df_activities[c] = pd.to_numeric(df_activities[c], errors="coerce")
-    
-    # Encontrar el índice del valor máximo de 'in' por cada agente
-    # idxmax devuelve el índice de la primera aparición del máximo
-    idx_max_in = df_activities.groupby("agent")["in"].idxmax()
-    
-    # Filtrar el dataframe original con esos índices
-    df_agent_extra = df_activities.loc[idx_max_in, ["agent", "archetype", "cost", "emissions", "mjkm"]]
-    
+    metrics = ["cost", "emissions", "mjkm"]
+    for c in metrics:
+        df_activities[c] = pd.to_numeric(df_activities[c], errors="coerce")
+
+    keys = ["agent", "day"] if "day" in df_activities.columns else ["agent"]
+    df_agent_extra = df_activities.groupby(keys, as_index=False).agg(
+        archetype=("archetype", "first"), **{c: (c, "sum") for c in metrics})
     df_agent_extra["archetype"] = df_agent_extra["archetype"].astype(str).str.strip()
     return df_agent_extra.dropna(subset=["agent", "archetype"])
 
 def load_sim_all_data(path: str, target: str):
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     # Datos para Tabla 1 y 2
     df_target = compute_target_per_agent(df, target=target)
     # Datos para Tabla 3
@@ -516,61 +459,6 @@ def get_vehicle_replicates(vehicle_glob, citizen_glob):
 
     return reps
 
-def load_vehicle_rep(vehicle_path: str, citizen_path: str):
-
-    df_vehicle = pd.read_excel(vehicle_path, engine="openpyxl")
-    df_citizen = pd.read_excel(citizen_path, engine="openpyxl")
-
-    # calcular distancia diaria por usuario
-    df_vehicle_user = compute_vehicle_distance_per_user(df_vehicle)
-
-    # añadir arquetipo ciudadano
-    df_vehicle_user = add_citizen_archetype(df_vehicle_user, df_citizen)
-
-    return df_vehicle_user
-
-def add_citizen_archetype(df_vehicle_user: pd.DataFrame, df_citizen: pd.DataFrame):
-
-    citizen_arch = (
-        df_citizen[["agent", "archetype"]]
-        .drop_duplicates()
-        .rename(columns={
-            "agent": "user",
-            "archetype": "citizen_archetype"
-        })
-    )
-
-    df_vehicle_user = df_vehicle_user.merge(
-        citizen_arch,
-        on="user",
-        how="left"
-    )
-
-    df_vehicle_user["citizen_archetype"] = (
-        df_vehicle_user["citizen_archetype"]
-        .astype(str)
-        .str.strip()
-    )
-
-    return df_vehicle_user
-
-def compute_vehicle_distance_per_user(df_vehicle: pd.DataFrame):
-
-    # asegurar numéricos
-    df_vehicle["dist_real"] = pd.to_numeric(df_vehicle["dist_real"], errors="coerce")
-
-    df_user = (
-        df_vehicle.groupby(["user", "archetype"], observed=True)
-        .agg(
-            total_distance=("dist_real", "sum")
-        )
-        .reset_index()
-    )
-
-    df_user["archetype"] = df_user["archetype"].astype(str).str.strip()
-
-    return df_user
-
 df_extra_se = pd.DataFrame(rows_extra).set_index("Archetype")
 
 # Formateo para impresión
@@ -579,7 +467,7 @@ for c in df_extra_fmt.columns:
     df_extra_fmt[c] = df_extra_fmt[c].map(lambda v: fmt(v, 4))
 
 print("\n====================")
-print("TABLA 3: SE y Medias (Cost, Emissions, MJKM) - Basado en MAX(in)")
+print("TABLA 3: SE y Medias (Cost, Emissions, MJKM) - totales por persona y día")
 print("====================")
 print(df_extra_fmt)
 
@@ -655,7 +543,7 @@ def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
 
     # sumar por usuario y arquetipo de movilidad
     df_user = (
-        df_vehicle.groupby(["user", "archetype"], observed=True)
+        df_vehicle.groupby([k for k in ("user", "day", "archetype") if k in df_vehicle], observed=True)
         .agg(
             suma_spended=("spended", "sum")
         )
@@ -676,8 +564,8 @@ def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
 
 def load_vehicle_rep(vehicle_path: str, citizen_path: str):
 
-    df_vehicle = pd.read_excel(vehicle_path, engine="openpyxl")
-    df_citizen = pd.read_excel(citizen_path, engine="openpyxl")
+    df_vehicle = pd.read_excel(vehicle_path)
+    df_citizen = pd.read_excel(citizen_path)
 
     # calcular tiempo por usuario
     df_vehicle_user = compute_vehicle_time_per_user(df_vehicle)
@@ -752,7 +640,7 @@ for arch in ARCH_ORDER:
             label=mob
         )
 
-    plt.title(f"{arch} - Distancia diaria por movilidad")
+    plt.title(f"{arch} - Tiempo diario por movilidad")
     plt.xlabel("Tiempo diario total de conmutación (min)")
     plt.ylabel("Frecuencia")
 

@@ -1,12 +1,13 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from comun import find_result
 
 # --------------------------------------------------------
 # 1. Cargar datos
 # --------------------------------------------------------
 
-file_path = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results\Kanaleneiland_schedule_citizen.xlsx"
+file_path = find_result("Kanaleneiland_schedule_citizen.xlsx")
 df = pd.read_excel(file_path)
 df.columns = df.columns.str.strip()
 
@@ -39,7 +40,8 @@ archetypes = sorted(df["archetype"].unique())
 
 for arch in archetypes:
     df_arch = df[df["archetype"] == arch].copy()
-    n_agents = df_arch["agent"].nunique()
+    # personas-día: los horarios son semanales
+    n_agents = df_arch.groupby(["agent", "day"]).ngroups if "day" in df_arch else df_arch["agent"].nunique()
     if n_agents == 0:
         continue
 

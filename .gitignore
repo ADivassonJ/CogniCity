@@ -1,5 +1,6 @@
 /data/Kanaleneiland/maps/cache
 /data/Kanaleneiland/_maps/cache
-/results/paper_v2/*/*_schedule_citizen_quantified_24.xlsx
-/results/paper_v2/logs
+/results/paper_v*/*/*_schedule_citizen_quantified_24.xlsx
+/results/paper_v*/logs
 __pycache__/
+*.pyc

@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from comun import DATA, REPO
 
 # -----------------------------
 # TAMAÑO PAPER (mm → pulgadas)
@@ -12,8 +13,8 @@ fig_height = 78 / 25.4
 # -----------------------------
 # RUTAS
 # -----------------------------
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results (0)"
-DATA_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data"
+BASE_PATH = str(REPO / "results (0)")
+DATA_PATH = str(DATA)
 
 S_FOLDERS = [f"s{i}" for i in range(5)]
 S_FOLDERS = [f"s{i}" for i in range(1)]

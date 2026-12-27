@@ -1,116 +1,96 @@
-# === Importaciones estándar ===================================================
-import importlib
+"""
+CogniCity: simulación de movilidad diaria de los habitantes de un barrio.
+
+Uso: ajustar los valores de main() y ejecutar
+    python CogniCity.py
+"""
 import subprocess
 import sys
+from importlib.util import find_spec
+from pathlib import Path
 
-def ensure_package(package_name, import_name=None):
+# nombre para pip -> nombre para import
+PACKAGES = {
+    "pandas": "pandas",
+    "numpy": "numpy",
+    "scipy": "scipy",
+    "shapely": "shapely",
+    "pyproj": "pyproj",
+    "haversine": "haversine",
+    "tqdm": "tqdm",
+    "pyarrow": "pyarrow",
+    "openpyxl": "openpyxl",
+    "xlsxwriter": "xlsxwriter",              # escribir Excel rápido
+    "python-calamine": "python_calamine",    # leer Excel rápido
+    "geopandas": "geopandas",                # solo al descargar datos nuevos
+    "osmnx": "osmnx",                        # solo al descargar datos nuevos
+    "matplotlib": "matplotlib",              # solo al dibujar mapas
+}
+
+
+def ensure_packages():
+    """Instala lo que falte. find_spec solo mira si existe: no carga la librería."""
+    missing = [pip_name for pip_name, module in PACKAGES.items() if find_spec(module) is None]
+    if missing:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", *missing])
+
+
+def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str = None,
+              days=('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'), n_jobs: int = None, seed: int = None,
+              results_folder: str = None, thresholds: str = 'survey'):
     """
-    package_name → nombre para pip
-    import_name → nombre real del módulo (si difiere)
+    Simulación completa de un barrio, desde los datos hasta los estadísticos.
+
+    population:  número de ciudadanos (solo se usa si hay que crear la población)
+    study_area:  barrio (ver subcodes/study_areas.py)
+    WP3_active:  activa el módulo de cambio a V2G
+    scenario:    carpeta dentro de data/ y results/
+    days:        días que se simulan
+    n_jobs:      procesos en paralelo (None = lo decide el programa)
+    seed:        número entero para que la simulación sea repetible (None = al azar)
+    results_folder: carpeta de resultados (None = results/<scenario>)
+    thresholds:  umbrales de elección de modo ('survey' o 'calibrated')
     """
-    if import_name is None:
-        import_name = package_name
+    # Aquí dentro para que los procesos paralelos no carguen todo de nuevo
+    from subcodes.Daily_schedule_definition import Daily_schedule_definition
+    from subcodes.Documents_initialisation import Documents_initialisation
+    from subcodes.results_clean import build_quantified_outputs_per_excel
+    from subcodes.results_scenario import build_daily_total_stats_from_constructed_outputs
+    from subcodes.tools_stats import seed_everything
 
-    try:
-        importlib.import_module(import_name)
-    except ImportError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", package_name])
+    if seed is not None:
+        seed_everything(seed, study_area, 'population')
 
-# Lista de paquetes
-packages = [
-    ("geopandas", None),
-    ("osmnx", None),
-    ("folium", None),
-    ("pyproj", None),
-    ("shapely", None),
-    ("scipy", None),
-    ("scikit-learn", "sklearn"),  # pip vs import
-    ("tqdm", None),
-    ("haversine", None),
-    ("pyarrow", None),
-    ("fastparquet", None),
-    ("openpyxl", None),
-    ("matplotlib", None),
-]
+    # 1. Rutas, arquetipos, edificios y población
+    paths, system_management, pop_archetypes, agent_populations, _ = Documents_initialisation(
+        population, study_area, scenario)
+    if results_folder is not None:
+        paths['results'] = Path(results_folder)
+        paths['results'].mkdir(parents=True, exist_ok=True)
 
-for package_name, import_name in packages:
-    ensure_package(package_name, import_name)
+    # 2. Simulación de cada día
+    already_done = Daily_schedule_definition(study_area, paths, system_management, pop_archetypes,
+                                             agent_populations, WP3_active, days, n_jobs, seed, thresholds)
 
-import os
-import sys
-import pandas as pd
-
-# === Librerías externas =======================================================
-import folium
-import geopandas as gpd
-import matplotlib.pyplot as plt
-import numpy as np
-import osmnx as ox
-import pyproj
-from haversine import haversine
-from scipy import stats
-from shapely.geometry import Point, Polygon
-from tqdm import tqdm
-from sklearn.cluster import KMeans
-
-# === Módulos locales ==========================================================
-from subcodes.Documents_initialisation import Documents_initialisation
-from subcodes.Daily_schedule_definition import Daily_schedule_definition
-from subcodes.results_clean import build_quantified_outputs_per_excel
-from subcodes.results_scenario import build_daily_total_stats_from_constructed_outputs
-
-def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str = None, days: dict = {'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'}):
-    """
-    Orchestrates the CogniCity simulation workflow, from environment initialization 
-    to data quantification and statistical analysis.
-    
-    Args:
-        population (int): Total number of agents in the simulation.
-        study_area (str): Geographic or administrative boundary for the study.
-        WP3_active (bool): Flag to enable/disable Work Package 3 modules.
-        scenario (str, optional): Specific simulation setup or climate scenario.
-    """
-
-    # Initialize core components: file paths, management systems, and agent networks
-    paths, system_management, pop_archetypes, agent_populations, networks_map = Documents_initialisation(population, study_area, scenario)
-    
-    # Define and execute the daily activity schedules for the agent population
-    # Returns a boolean indicating if the simulation results are already quantified and basic stats calculated
-    already_done = Daily_schedule_definition(study_area, paths, system_management, pop_archetypes, networks_map, agent_populations, WP3_active, days)
-
-    # If quantification and basic stats need to be calculated, the following functions are called
+    # 3. Resultados por hora y estadísticos
     if not already_done:
-        # Generate quantified Excel reports from raw simulation data
         build_quantified_outputs_per_excel(paths=paths, study_area=study_area)
-
-        # Calculate all basic stats from the simulation
-        build_daily_total_stats_from_constructed_outputs(
-            paths=paths,
-            study_area=study_area,
-        )
+        build_daily_total_stats_from_constructed_outputs(paths=paths, study_area=study_area)
 
 
-### Main
 def main():
-    # Input
-
     WP3_active = False
     scenarios = ["test"]
-    days = {'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'}
+    days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
     reduction = 10
 
-    population = 4108//reduction
-    study_area = 'Oog in Al'
+    areas = {'Oog in Al': 4108, 'Kanaleneiland': 17649}
 
-    for scenario in scenarios:
-        CogniCity(population, study_area, WP3_active, scenario, days)
+    for study_area, inhabitants in areas.items():
+        for scenario in scenarios:
+            CogniCity(inhabitants // reduction, study_area, WP3_active, scenario, days)
 
-    population = 17649//reduction
-    study_area = 'Kanaleneiland'
-
-    for scenario in scenarios:
-        CogniCity(population, study_area, WP3_active, scenario, days)
 
 if __name__ == '__main__':
+    ensure_packages()
     main()
-

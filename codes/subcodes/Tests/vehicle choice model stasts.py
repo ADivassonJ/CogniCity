@@ -1,13 +1,13 @@
 import pandas as pd
+from comun import PARTS, find_result, first_trip, population_dir
 
 # -----------------------------
 # RUTAS
 # -----------------------------
-results_path = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
-data_path = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\s0\Annelinn\population"
+study_case = "Kanaleneiland"
 
-excel_file = f"{results_path}\\Annelinn_schedule_vehicle.xlsx"
-parquet_file = f"{data_path}\\pop_citizen.parquet"
+excel_file = find_result(f"{study_case}_schedule_vehicle.xlsx")
+parquet_file = population_dir(study_case, PARTS[0]) / "pop_citizen.parquet"
 
 # -----------------------------
 # 1. CARGAR DATOS
@@ -20,10 +20,7 @@ pop = pd.read_parquet(parquet_file)
 #    por cada user quedarse con la fila
 #    con el menor valor de "in"
 # -----------------------------
-df_simplified = (
-    df.loc[df.groupby("user")["in"].idxmin()]
-    .reset_index(drop=True)
-)
+df_simplified = first_trip(df)
 
 # -----------------------------
 # 3. AÑADIR ARCHETYPE DESDE pop_citizen

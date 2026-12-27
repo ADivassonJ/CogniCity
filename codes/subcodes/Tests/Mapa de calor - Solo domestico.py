@@ -368,24 +368,7 @@ def run_one_case(case_name: str, out_dir: Path):
     mats = {}
     text_anoms = {}
 
-    # >>> PROMEDIOS: iremos acumulando un resumen por sistema
-    avg_rows = []  # lista de dicts para DataFrame
-
-    for s in S_FOLDERS:
-        line_names, satM, anomalies = compute_line_flows_and_saturation(
-            hours=hours,
-            demand_by_time=demand_by_time,
-            universe=universe,
-            parent=parent,
-            root=root,
-            pmax_map=pmax_map,
-        )
-        mats[s] = {"M": satM, "y_labels": line_names}
-        text_anoms[s] = anomalies
-
-        # >>> PROMEDIOS
-        avg_global = mean_saturation_overall(satM)
-        stats_rows = []
+    stats_rows = []
 
     for s in S_FOLDERS:
         line_names, satM, anomalies = compute_line_flows_and_saturation(
@@ -429,7 +412,7 @@ def run_one_case(case_name: str, out_dir: Path):
     # >>> (Opcional) guarda CSV por caso
     if SAVE_FIGS:
         avg_out = out_dir / f"avg_line_saturation_{case_name}_root{root}.csv"
-        avg_df.to_csv(avg_out, index=False)
+        stats_df.to_csv(avg_out, index=False)
 
     # TEXTO anomalías (como ya lo tenías)
     anomalies = text_anoms["s0"]

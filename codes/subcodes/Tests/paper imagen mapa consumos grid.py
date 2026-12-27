@@ -6,7 +6,7 @@ import matplotlib as mpl
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (necesario para projection="3d")
 
 import geopandas as gpd
-from shapely.geometry import Polygon, box
+from shapely.geometry import Polygon, box, Point
 
 from collections import deque, defaultdict
 import math
@@ -15,20 +15,17 @@ from matplotlib.ticker import MaxNLocator
 from scipy.ndimage import gaussian_filter
 
 import rasterio
+from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS
 
 
 # ========================================================
 # CONFIGURACIÓN GENERAL
 # ========================================================
 
-project_root = Path(
-    r"C:/Users/asier.divasson/Documents/GitHub/CogniCity"
-)
+project_root = REPO
 
 # Ruta al archivo TIF de población
-tif_path = Path(
-    r"C:\Users\asier.divasson\Documents\GitHub\SUMODO\planet_data\JRC-ESTAT_Census_Population_2021_100m.tif"
-)
+tif_path = CENSUS_TIF
 
 # Distritos que queremos analizar
 study_cases = [
@@ -37,10 +34,7 @@ study_cases = [
 ]
 
 # Escenarios que se suman
-scenarios = [
-    f"s0{i}"
-    for i in range(1, 11)
-]
+scenarios = PARTS  # partes de la población del barrio
 
 # Arquetipo
 archetype_folder = "PC_electric"
@@ -250,7 +244,7 @@ def process_study_case(study_case):
     dfs = []
 
     for scenario in scenarios:
-        results_dir = project_root / "results" / scenario
+        results_dir = SIM_RESULTS / scenario
         excel_path = results_dir / excel_filename
 
         if not excel_path.exists():
@@ -519,6 +513,11 @@ def process_study_case(study_case):
     # ----------------------------------------------------
     # O) TOPOLOGÍA DE RED
     # ----------------------------------------------------
+
+    dentro = sum(boundary_poly.contains(Point(x, y)) for x, y in zip(nodes["lon"], nodes["lat"]))
+    if dentro == 0:
+        print(f"[AVISO] {study_case}: ningún nodo de node_data_{study_case}.csv está dentro del barrio. "
+              "El archivo parece ser de otra zona: el perfil de red de este barrio no es válido.")
 
     adj = defaultdict(list)
     for _, row in edges.iterrows():

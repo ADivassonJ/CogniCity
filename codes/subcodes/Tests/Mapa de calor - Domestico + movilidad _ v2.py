@@ -21,6 +21,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import RESULTS, find_result
 
 
 # ============================================================
@@ -46,7 +47,7 @@ DEMAND_SCALE_BASE = 1.0
 MOB_KW_TO_MW = 1.0 / 1000.0
 
 # --- Mobility schedule input (results folder)
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+BASE_PATH = str(RESULTS)
 
 # Mobility simulation parameters (as in your script 2)
 DAY_NAMES_7 = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
@@ -231,15 +232,9 @@ def parse_time_slot_to_minutes(series: pd.Series) -> pd.Series:
     return (ts.dt.hour * 60 + ts.dt.minute).astype("float")
 
 def find_mobility_excel(base_path: str, s_folder: str, study_case: str) -> str:
-    folder = os.path.join(base_path, s_folder, study_case)
-    pattern = os.path.join(folder, f"*{study_case}_schedule_vehicle_quantified_24*.xlsx")
-    files = glob.glob(pattern)
-    if len(files) == 0:
-        raise FileNotFoundError(f"No mobility Excel found in: {folder}\nPattern: {pattern}")
-    files = sorted(files, key=lambda f: os.path.getmtime(f), reverse=True)
-    if len(files) > 1:
-        print(f"[WARN] Multiple mobility Excels in {folder}. Using most recent:\n  {files[0]}")
-    return files[0]
+    """Excel de movilidad del escenario, con o sin subcarpeta de barrio."""
+    return str(find_result(f"{study_case}_schedule_vehicle_quantified_24.xlsx", s_folder, study_case, base_path))
+
 
 def compute_agents_home_markers_by_day(xlsx_path: str, sheet_name=0) -> pd.DataFrame:
     df = pd.read_excel(xlsx_path, sheet_name=sheet_name)
@@ -578,8 +573,8 @@ def run_one_case(case_name: str, out_dir: Path, colors):
                 study_case=case_name,
                 day_index=DAY_TO_SHOW_INDEX,
             )
-        except Exception as e:
-            print(f"[WARN] Mobility failed for {case_name}/{s}: {e}")
+        except FileNotFoundError as e:
+            print(f"[AVISO] {case_name}/{s}: SIN DATOS DE MOVILIDAD, la figura solo tendrá demanda doméstica.\n{e}")
             mob_by_time = {h: {} for h in range(24)}
 
         demand_total = add_demands(demand_by_time_base, mob_by_time)

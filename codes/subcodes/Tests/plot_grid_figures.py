@@ -13,10 +13,11 @@ from pathlib import Path
 import json, sys
 import numpy as np
 import matplotlib as mpl
+from comun import RESULTS
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 
-DEFAULT_DIR = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity/results/figures_academic/charging_optimization")
+DEFAULT_DIR = (RESULTS / "figures_academic/charging_optimization")
 J = sys.argv[1] if len(sys.argv) > 1 else str(DEFAULT_DIR / "grid_results_summary.json")
 OUT = sys.argv[2] if len(sys.argv) > 2 else str(DEFAULT_DIR)
 Path(OUT).mkdir(parents=True, exist_ok=True)

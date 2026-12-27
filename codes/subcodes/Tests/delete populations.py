@@ -39,6 +39,10 @@ for study_area in study_areas:
 data_dir = paths['data']
 # Si tu base_dir ya apunta dentro de un escenario concreto, ajusta data_dir a la ruta raíz que contiene s0..s4
 
+print(f"Se van a BORRAR las poblaciones (pop_*, menos pop_building) de s0 a s4 en:\n  {data_dir}")
+if input("Escribe BORRAR para continuar: ").strip() != "BORRAR":
+    sys.exit("Cancelado: no se ha borrado nada.")
+
 deleted_files = []
 
 for s in range(5):  # s0 a s4

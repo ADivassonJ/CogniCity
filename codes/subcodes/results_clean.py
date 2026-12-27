@@ -1,72 +1,15 @@
+"""Pasa los horarios (minutos de entrada y salida) a franjas horarias."""
 from __future__ import annotations
 
-# estándar
-import os
-import shutil
-import sys
 from pathlib import Path
 
-# terceros
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-
-# =============================================================================
-# PATHS
-# =============================================================================
-def paths_initialization(study_area: str):
-    """
-    Inicializa paths a partir de 'system_management.xlsx'.
-
-    Requisitos esperados (según tu implementación):
-    - Existe: <main>/system/system_management.xlsx
-    - system_management.xlsx contiene columnas: file_1, file_2, pre
-    - Si pre == 'y' y falta el path -> aborta
-    - Si pre == 'p' y falta -> pregunta copiar base_scenario o crear carpeta
-    """
-    paths = {}
-
-    paths["main"] = Path(__file__).resolve().parent.parent.parent
-    paths["system"] = paths["main"] / "system"
-    paths["desktop"] = Path.home() / "Desktop"
-
-    system_management = pd.read_excel(paths["system"] / "system_management.xlsx")
-
-    file_management = system_management[["file_1", "file_2", "pre"]]
-
-    for _, row in file_management.iterrows():
-        file_1 = paths[study_area] if row["file_1"] == "study_area" else paths[row["file_1"]]
-        file_2 = study_area if row["file_2"] == "study_area" else row["file_2"]
-
-        paths[file_2] = file_1 / file_2
-
-        if not paths[file_2].exists():
-            if row["pre"] == "y":
-                print("[Error] Critical file not detected:")
-                print(f"{paths[file_2]}")
-                print("Please solve the mentioned issue and reestart the model.")
-                sys.exit()
-
-            elif row["pre"] == "p":
-                user_is_stupid = True
-                while user_is_stupid:
-                    response = input(
-                        f"Data for the case study '{study_area}' was not found.\n"
-                        "Do you want to copy data from standar scenario or do you want to create your own? [Y/N]\n"
-                    )
-                    if response == "Y":
-                        user_is_stupid = False
-                        shutil.copytree(paths["base_scenario"], paths[file_2])
-                    elif response == "N":
-                        user_is_stupid = False
-                        os.makedirs(paths[file_2], exist_ok=True)
-                    else:
-                        print("Your response was not valid, please respond Y (yes) or N (no).")
-
-            else:
-                os.makedirs(paths[file_2], exist_ok=True)
-
-    return paths, system_management
+try:
+    from subcodes.tools_excel import read_excel, write_sheets
+except ImportError:
+    from tools_excel import read_excel, write_sheets
 
 
 # =============================================================================
@@ -229,58 +172,28 @@ def quantify_schedule_keep_all_columns(
             out_cols.insert(0, slot_col)
         return pd.DataFrame(columns=out_cols)
 
-    slot_starts = build_slot_starts(resolution)
-    slot_labels = [minutes_to_hhmm(m) for m in slot_starts]
-    label_to_min = dict(zip(slot_labels, slot_starts))
+    # Orden de preferencia cuando varias filas están activas a la vez.
+    # Se ordena una vez, y en cada franja vale la primera fila de cada agente.
+    df = df.sort_values(["in", "out"], kind="stable")
+    if rule == "last_started":
+        df = df.sort_values("in", ascending=False, kind="stable")
+    elif rule == "longest_remaining":
+        df = df.sort_values("out", ascending=False, kind="stable")
+    elif rule != "first_started":
+        raise ValueError("rule no válida. Usa: last_started, first_started, longest_remaining")
 
-    out_records = []
+    start = df["in"].to_numpy(dtype=float)
+    end = df["out"].to_numpy(dtype=float)
 
-    for (agent, day), g in df.groupby(["agent", "day"], sort=True):
-        g = g.sort_values(["in", "out"], ascending=[True, True]).reset_index(drop=True)
+    slots = []
+    for minute in build_slot_starts(resolution):
+        active = df[(start <= minute) & (minute < end)].drop_duplicates(["agent", "day"])
+        slots.append(active.assign(**{slot_col: minutes_to_hhmm(minute)}))
 
-        in_arr = g["in"].to_numpy(dtype=float)
-        out_arr = g["out"].to_numpy(dtype=float)
-        g_records = g.to_dict(orient="records")
-
-        for T, label in zip(slot_starts, slot_labels):
-            mask = (in_arr <= T) & (T < out_arr)
-            if not np.any(mask):
-                continue
-
-            idxs = np.where(mask)[0]
-
-            if rule == "last_started":
-                best_idx = idxs[np.argmax(in_arr[idxs])]
-            elif rule == "first_started":
-                best_idx = idxs[np.argmin(in_arr[idxs])]
-            elif rule == "longest_remaining":
-                remaining = out_arr[idxs] - T
-                best_idx = idxs[np.argmax(remaining)]
-            else:
-                raise ValueError("rule no válida. Usa: last_started, first_started, longest_remaining")
-
-            rec = dict(g_records[best_idx])   # copia TODAS las columnas originales
-            rec[slot_col] = label
-            out_records.append(rec)
-
-    out_df = pd.DataFrame(out_records)
-
-    # Orden final
-    if not out_df.empty:
-        out_df["_tmin"] = out_df[slot_col].map(label_to_min).astype(int)
-        out_df = (
-            out_df
-            .sort_values(["day", "agent", "_tmin"])
-            .drop(columns=["_tmin"])
-            .reset_index(drop=True)
-        )
-
-        # poner time_slot al principio
-        cols = list(out_df.columns)
-        cols = [slot_col] + [c for c in cols if c != slot_col]
-        out_df = out_df[cols]
-
-    return out_df
+    out_df = pd.concat(slots, ignore_index=True)
+    # HH:MM con ceros delante: el orden alfabético es el orden horario
+    out_df = out_df.sort_values(["day", "agent", slot_col], ignore_index=True)
+    return out_df[[slot_col] + [c for c in out_df.columns if c != slot_col]]
 
 
 # =============================================================================
@@ -303,7 +216,7 @@ def quantify_one_excel_to_xlsx(
     5) elimina columnas irrelevantes (COLUMNS_TO_DROP)
     6) exporta a xlsx
     """
-    df = pd.read_excel(input_path)
+    df = read_excel(input_path)
 
     # Excluir agentes no deseados (a nivel fila de input)
     if "agent" in df.columns:
@@ -330,18 +243,11 @@ def quantify_one_excel_to_xlsx(
     if cols_to_drop:
         quantified = quantified.drop(columns=cols_to_drop)
 
-    with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
-        quantified.to_excel(writer, index=False, sheet_name="quantified")
-
-        # Resumen opcional
-        if write_summary and not quantified.empty:
-            # Si existe todo en el resultado final NO (lo eliminamos), entonces resumimos por slots totales
-            # (Si quieres summary por actividad, no elimines 'todo' en COLUMNS_TO_DROP)
-            summary = (
-                quantified.groupby(["day", "agent"], as_index=False)
-                .agg(slots=(slot_col, "count"))
-            )
-            summary.to_excel(writer, index=False, sheet_name="summary")
+    sheets = {"quantified": quantified}
+    if write_summary and not quantified.empty:
+        # Número de franjas ocupadas por agente y día
+        sheets["summary"] = quantified.groupby(["day", "agent"], as_index=False).agg(slots=(slot_col, "count"))
+    write_sheets(output_path, sheets)
 
     return output_path
 
@@ -394,32 +300,3 @@ def build_quantified_outputs_per_excel(
     print(f" - Vehicle: {vehicle_out}")
 
     return {"citizen": citizen_out, "vehicle": vehicle_out}
-
-
-# =============================================================================
-# MAIN
-# =============================================================================
-if __name__ == "__main__":
-    # Inputs
-    population = 450
-    study_area = "Aradas"
-
-    # Paths
-    paths, system_management = paths_initialization(study_area)
-
-    # Resolución: 24=1h, 48=30min, 12=2h...
-    resolution = 24
-
-    # Selección de fila si hay solapes
-    rule = "last_started"
-
-    outputs = build_quantified_outputs_per_excel(
-        paths=paths,
-        study_area=study_area,
-        resolution=resolution,
-        rule=rule,
-    )
-
-    print("[OK] Outputs generados:")
-    print(f" - Citizen: {outputs['citizen']}")
-    print(f" - Vehicle: {outputs['vehicle']}")

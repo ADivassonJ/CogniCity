@@ -9,13 +9,13 @@ from matplotlib.patches import Patch
 from collections import deque, defaultdict
 import math
 from matplotlib.ticker import MaxNLocator
+from comun import DATA, RESULTS, boundary_latlon as boundary_latlon_of
 
 # -----------------------------
 # CONFIG
 # -----------------------------
-PROJECT_ROOT = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
-DATA_ROOT = PROJECT_ROOT / "data"
-RESULTS_ROOT = PROJECT_ROOT / "results"
+DATA_ROOT = DATA
+RESULTS_ROOT = RESULTS
 
 STUDY_CASES = ["Oog in Al", "Kanaleneiland"]
 S_FOLDERS = ["s0"]
@@ -111,12 +111,8 @@ for study_case in STUDY_CASES:
         coords = nodes[["lon","lat"]].to_numpy()
         tree = cKDTree(coords)
 
-        # 3) Polígono de boundary (ejemplo Aradas, ajustar según estudio)
-        if study_case=="Aradas":
-            boundary_latlon = [(40.6260277,-8.6691095),(40.6242125,-8.666836), ...]  # mantener completo
-        # elif study_case=="Annelinn": ...
-        # elif study_case=="Kanaleneiland": ...
-
+        # 3) Límite del barrio
+        boundary_latlon = boundary_latlon_of(study_case)
         boundary_lonlat = [(lon,lat) for lat,lon in boundary_latlon]
         boundary_poly = Polygon(boundary_lonlat)
 

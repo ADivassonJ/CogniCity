@@ -26,16 +26,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from comun import PARTS, REPO, SIM_RESULTS
 
 # ========================================================
 # CONFIGURACIÓN
 # ========================================================
-project_root = Path(r"C:/Users/asier.divasson/Documents/GitHub/CogniCity")
+project_root = REPO
 results_dir = project_root / "results"
 output_dir = results_dir / "validation_outputs"
 
 STUDY_CASES = ["Kanaleneiland", "Oog in Al"]
-PARTS = [f"s0{i}" for i in range(1, 11)]  # partes de la población (las mismas que el análisis de carga)
 
 INCLUDE_ZERO_TRAVEL_DAYS = True   # True: media por persona y día (incluye días sin viajes).
                                   # Debe coincidir con la definición de OdiN usada en ODIN_TIME.
@@ -59,11 +59,11 @@ ARCH_ORDER = list(ODIN_TIME)
 # LECTURA
 # ========================================================
 def schedule_path(part, case, kind):
-    return results_dir / part / f"{case}_schedule_{kind}.xlsx"
+    return SIM_RESULTS / part / f"{case}_schedule_{kind}.xlsx"
 
 
 def read_schedule(path, part):
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     df.columns = [str(c).strip() for c in df.columns]
     for c in ("in", "out"):
         df[c] = pd.to_numeric(df[c], errors="coerce")

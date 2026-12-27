@@ -1,3 +1,4 @@
+from comun import boundary_latlon as boundary_latlon_of, population_dir
 import pandas as pd
 import numpy as np
 from scipy.spatial import cKDTree
@@ -9,15 +10,15 @@ from shapely.ops import voronoi_diagram
 # --------------------------------------------------------
 # 1. Leer datos
 # --------------------------------------------------------
-path = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Aradas\population"
+path = str(population_dir("Kanaleneiland"))
 
-nodes = pd.read_excel(f"{path}\\electric_system_Aradas.xlsx")     # columnas: lat, lon, i
-edges = pd.read_excel(f"{path}\\electric_system_Aradas.xlsx")          # columnas: i, j
+nodes = pd.read_csv(f"{path}/node_data_Kanaleneiland.csv")     # columnas: lat, lon, i
+edges = pd.read_csv(f"{path}/Kanaleneiland_line_data.csv")          # columnas: i, j
 
 # --------------------------------------------------------
 # 2. Definir polígono de Kanaleneiland (lat, lon -> lon, lat)
 # --------------------------------------------------------
-boundary_latlon = 
+boundary_latlon = boundary_latlon_of("Kanaleneiland")
 
 # Convertir a (lon, lat)
 boundary_lonlat = [(lon, lat) for (lat, lon) in boundary_latlon]
@@ -31,7 +32,7 @@ multi_points = MultiPoint(points_geom)
 
 voronoi_multi = voronoi_diagram(multi_points, envelope=boundary_poly, edges=False)
 
-buildings = pd.read_parquet(f"{path}\\pop_building.parquet")     # columnas: lat, lon, node, ...
+buildings = pd.read_parquet(f"{path}/pop_building.parquet")     # columnas: lat, lon, node, ...
 
 # 3) KDTree con nodos
 node_coords = np.column_stack([nodes["lon"].values, nodes["lat"].values])
@@ -59,7 +60,7 @@ buildings["node"] = [
 ]
 
 # 9) Guardar resultado
-output_path = f"{path}\\pop_building_with_nodes.parquet"
+output_path = f"{path}/pop_building_with_nodes.parquet"
 buildings.to_parquet(output_path, index=False)
 
 # Contar ocurrencias de cada nodo

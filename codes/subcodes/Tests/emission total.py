@@ -1,7 +1,8 @@
 import os
 import pandas as pd
+from comun import RESULTS
 
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+BASE_PATH = str(RESULTS)
 
 S_FOLDERS = [f"s{i}" for i in range(5)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
@@ -14,12 +15,9 @@ for s in S_FOLDERS:
     for scen in SCENARIOS:
 
         # Construcción correcta del nombre del Excel
-        excel_file = os.path.join(
-            BASE_PATH,
-            s,
-            scen,
-            f"{scen}_daily_total_stats_inferred_24.xlsx"
-        )
+        excel_file = os.path.join(BASE_PATH, s, f"{scen}_daily_total_stats_inferred_24.xlsx")
+        if not os.path.exists(excel_file):      # estructura antigua, con carpeta de barrio
+            excel_file = os.path.join(BASE_PATH, s, scen, f"{scen}_daily_total_stats_inferred_24.xlsx")
 
         if not os.path.exists(excel_file):
             print(f"[SKIP] Missing Excel -> {excel_file}")

@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from comun import DATA, PARTS, RESULTS, SIM_RESULTS, first_trip
 
 # -----------------------------
 # TAMAÑO PAPER (mm → pulgadas)
@@ -13,11 +14,11 @@ fig_height = 78 / 25.4
 # -----------------------------
 # RUTAS
 # -----------------------------
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
-DATA_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data"
+BASE_PATH = str(SIM_RESULTS)
+DATA_PATH = str(DATA)
 
 # ✅ Ahora recorre de s01 a s010 (10 simulaciones) para sumarlas todas
-S_FOLDERS = [f"s0{i}" for i in range(1, 11)]  # s01, s02, ..., s010
+S_FOLDERS = PARTS
 SCENARIOS = ["Oog in Al", "Kanaleneiland"]
 
 # -----------------------------
@@ -64,10 +65,7 @@ for s in S_FOLDERS:
         # -----------------------------
         # SIMPLIFICACIÓN POR USUARIO
         # -----------------------------
-        df_simplified = (
-            df.loc[df.groupby("user")["in"].idxmin()]
-            .reset_index(drop=True)
-        )
+        df_simplified = first_trip(df)
 
         # -----------------------------
         # MERGE citizen archetype
@@ -86,6 +84,9 @@ for s in S_FOLDERS:
 # y calculamos el crosstab UNA SOLA VEZ sobre el total acumulado
 # (esto es una suma real de conteos, no un promedio de porcentajes)
 # -----------------------------
+if not any(raw_by_scenario.values()):
+    raise SystemExit(f"No hay resultados que dibujar en {BASE_PATH}")
+
 modal_combined = {}
 
 for scen in SCENARIOS:

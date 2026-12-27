@@ -2,6 +2,7 @@ import os
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import DOWNLOADS, RESULTS
 
 # Datos comunes
 arquetipos = ["Adult male (c_arch_0)", "Adult female (c_arch_1)", "Children (c_arch_2)", "Elder (c_arch_3)", "Youth (c_arch_4)"]
@@ -11,8 +12,9 @@ zonas = ["Annelinn", "Aradas", "Kanaleneiland"]
 # Escenarios futuros para el eje X
 escenarios_futuros = escenarios[1:] 
 
-path = "C:/Users/asier.divasson/Downloads/responses/"
-BASE_PATH = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results"
+path = f"{DOWNLOADS.as_posix()}/responses/"
+(DOWNLOADS / "responses").mkdir(parents=True, exist_ok=True)
+BASE_PATH = str(RESULTS)
 
 S_FOLDERS = [f"s{i}" for i in range(5)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]

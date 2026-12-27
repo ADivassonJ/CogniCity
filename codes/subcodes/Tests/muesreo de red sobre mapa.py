@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from comun import find_result, population_dir
 
 # ------------------ Constantes ------------------
 MJ_TO_KWH = 1.0 / 3.6
@@ -404,12 +405,12 @@ def plot_heatmap(M: np.ndarray, y_labels: list[str], title: str, cbar_label: str
 # ============================================================
 if __name__ == "__main__":
     # --------- INPUTS ----------
-    xlsx = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\results\Kanaleneiland_schedule_vehicle_quantified_24.xlsx"
+    xlsx = str(find_result("Kanaleneiland_schedule_vehicle_quantified_24.xlsx"))
 
     study_case = "Kanaleneiland"
-    path = rf"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\{study_case}\population"
-    nodes_csv = rf"{path}\node_data_{study_case}.csv"
-    edges_csv = rf"{path}\{study_case}_line_data.csv"
+    path = population_dir(study_case)
+    nodes_csv = path / f"node_data_{study_case}.csv"
+    edges_csv = path / f"{study_case}_line_data.csv"
 
     root = "Node_67"  # <- ajusta
 

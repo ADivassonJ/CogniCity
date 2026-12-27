@@ -4,11 +4,12 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 from shapely.geometry import Polygon, Point
 import osmnx as ox
+from comun import population_dir
 
 # -----------------------------
 # 0. Configuración y rutas
 # -----------------------------
-base_dir = r"C:\Users\asier.divasson\Documents\GitHub\CogniCity\data\Aradas\population"
+base_dir = str(population_dir("Aradas"))
 building_parquet_path = os.path.join(base_dir, "pop_building.parquet")
 
 # Nombre de las columnas de coordenadas en pop_building

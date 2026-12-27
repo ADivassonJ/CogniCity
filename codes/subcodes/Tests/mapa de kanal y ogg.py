@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import osmnx as ox
 from shapely.geometry import LineString, Point, Polygon
 from shapely.prepared import prep
+from comun import DOWNLOADS
 
 ox.settings.log_console = True
 
@@ -309,8 +310,8 @@ buffer_4326 = (
 # ---------------------------------------------------------------------
 # 3. CARGAR Y RECORTAR LAS REDES DESDE ARCHIVOS LOCALES (.graphml)
 # ---------------------------------------------------------------------
-path_drive = r"C:\Users\asier.divasson\Downloads\drive.graphml"
-path_walk = r"C:\Users\asier.divasson\Downloads\walk.graphml"
+path_drive = str(DOWNLOADS / "drive.graphml")
+path_walk = str(DOWNLOADS / "walk.graphml")
 
 print("Cargando red de conducción local...")
 G_drive = ox.load_graphml(path_drive)

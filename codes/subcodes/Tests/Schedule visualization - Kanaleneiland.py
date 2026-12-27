@@ -11,6 +11,7 @@ from tqdm import tqdm
 import folium
 from folium.plugins import TimestampedGeoJson
 import osmnx as ox
+from comun import RESULTS, find_result, population_dir
 
 
 # ==========================
@@ -249,28 +250,18 @@ def build_animated_dots(g: gpd.GeoDataFrame, out_html: str, zoom_start=14, tiles
 
 def main():
     study_area = 'Kanaleneiland'
-    paths = {}
-    paths['main'] = Path(__file__).resolve().parent.parent.parent.parent
-    paths['system'] = paths['main'] / 'system'
+    day = 'We'                 # los horarios son semanales: se dibuja un solo día
 
-    system_management = pd.read_excel(paths['system'] / 'system_management.xlsx')
-    file_management = system_management[['file_1', 'file_2', 'pre']]
+    pop_building = (pd.read_parquet(population_dir(study_area) / "pop_building.parquet")
+                    .drop_duplicates("osm_id"))      # un punto por edificio
+    df_veh = pd.read_excel(find_result(f"{study_area}_schedule_vehicle.xlsx"))
+    df_lvl1 = pd.read_excel(find_result(f"{study_area}_schedule_citizen.xlsx"))
+    df_veh, df_lvl1 = (d[d["day"] == day] if "day" in d else d for d in (df_veh, df_lvl1))
 
-    for _, row in file_management.iterrows():
-        file_1 = paths[study_area] if row['file_1'] == 'study_area' else paths[row['file_1']]
-        file_2 = study_area if row['file_2'] == 'study_area' else row['file_2']
-        paths[file_2] = file_1 / file_2
-        if not paths[file_2].exists():
-            os.makedirs(paths[file_2], exist_ok=True)
-
-    pop_building = pd.read_parquet(f"{paths['population']}/pop_building.parquet")
-    df_veh = pd.read_excel(paths['results'] / f"{study_area}_schedule_vehicle.xlsx")
-    df_lvl1 = pd.read_excel(paths['results'] / f"{study_area}_schedule_citizen.xlsx")
-
-    out_folder = paths['results'] / f"{study_area}_hourly_maps"
+    out_folder = RESULTS / f"{study_area}_{day}_hourly_maps"
     g = build_maps_by_hour(df_veh, df_lvl1, pop_building, out_folder=out_folder, max_points_per_hour=3000)
 
-    out_html = str(paths['results'] / f"{study_area}_We_animated_citizens.html")
+    out_html = str(RESULTS / f"{study_area}_{day}_animated_citizens.html")
     build_animated_dots(g, out_html=out_html)
 
 
