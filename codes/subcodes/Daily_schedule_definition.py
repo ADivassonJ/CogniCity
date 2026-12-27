@@ -1,8 +1,8 @@
 """
-Simulación día a día: lista de tareas -> elección de transporte -> Excel semanal.
+Day-by-day simulation: to-do list -> transport choice -> weekly Excel file.
 
-Cada día terminado se guarda en un archivo intermedio (.pkl). Si la simulación
-se interrumpe, al relanzarla solo se calculan los días que faltan.
+Each finished day is saved to an intermediate file (.pkl). If the simulation
+is interrupted, the next run only computes the missing days.
 """
 from pathlib import Path
 
@@ -25,7 +25,7 @@ OUTPUTS = ['todolist', 'schedule_vehicle', 'schedule_citizen']
 
 def simulate_day(day, buildings, study_area, paths, system_management, pop_archetypes, agent_populations,
                  WP3_active, n_jobs, seed):
-    """Devuelve {'todolist': df, 'schedule_vehicle': df, 'schedule_citizen': df}."""
+    """Return {'todolist': df, 'schedule_vehicle': df, 'schedule_citizen': df}."""
     todolist = todolist_family_creation(agent_populations['citizen'], buildings, system_management, day,
                                         pop_archetypes['citizen'], pop_archetypes['building'], n_jobs, seed)
     vehicles, citizens = vehicle_choice_model(todolist, agent_populations, paths, study_area, pop_archetypes, day,
@@ -36,8 +36,8 @@ def simulate_day(day, buildings, study_area, paths, system_management, pop_arche
 def Daily_schedule_definition(study_area, paths, system_management, pop_archetypes, agent_populations,
                               WP3_active, days, n_jobs=None, seed=None):
     """
-    Simula los días pedidos y escribe un Excel semanal por tipo de resultado.
-    Devuelve True si los resultados ya existían y no se ha calculado nada.
+    Simulate the requested days and write one weekly Excel file per type of result.
+    Return True if the results already existed and nothing was computed.
     """
     print('#'*20, ' System running ', '#'*20)
     results = Path(paths['results'])
@@ -49,7 +49,7 @@ def Daily_schedule_definition(study_area, paths, system_management, pop_archetyp
         print('#'*20, ' Simulation Completed ', '#'*20)
         return True
 
-    buildings = BuildingIndex(agent_populations['building'])      # una vez para toda la semana
+    buildings = BuildingIndex(agent_populations['building'])      # once for the whole week
     day_files = {day: results / f"{study_area}_{day}_partial.pkl" for day in WEEK if day in days}
 
     week = {}
@@ -62,11 +62,11 @@ def Daily_schedule_definition(study_area, paths, system_management, pop_archetyp
                                      agent_populations, WP3_active, n_jobs, seed)
             unfinished = file.with_suffix('.tmp')
             pd.to_pickle(week[day], unfinished)
-            unfinished.replace(file)          # así nunca queda un archivo a medias
+            unfinished.replace(file)          # so a half-written file is never left behind
 
     print('#'*20, ' Simulation Completed ', '#'*20)
     for kind, final_file in final_files.items():
-        print(f"All weekdays modelated: Generating {final_file.name} ...")
+        print(f"All days modelled. Writing {final_file.name} ...")
         write_excel(pd.concat([week[day][kind].assign(day=day) for day in week], ignore_index=True), final_file)
     for file in day_files.values():
         file.unlink()

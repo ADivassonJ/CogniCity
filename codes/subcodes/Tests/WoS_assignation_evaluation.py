@@ -3,15 +3,15 @@ import numpy as np
 from pathlib import Path
 from comun import PARTS, population_dir
 
-# --- RUTAS ---
+# --- PATHS ---
 path_citizens = population_dir("Kanaleneiland", PARTS[0]) / "pop_citizen.parquet"
 
-# --- SALIDAS ---
+# --- OUTPUTS ---
 out_perpoint_csv = Path("dist_wos_real_por_citizen.csv")
 out_summary_csv  = Path("resumen_dist_wos_real_lognormal.csv")
 
 # =========================
-#   LECTURA Y FILTRO
+#   READING AND FILTERING
 # =========================
 citizens = pd.read_parquet(path_citizens)
 
@@ -23,38 +23,38 @@ citizens_f = citizens.loc[mask_ind & mask_home].copy()
 after = len(citizens_f)
 
 if citizens_f.empty:
-    raise ValueError("Tras filtrar (independent_type==1 y excluir Home), no quedan citizens.")
+    raise ValueError("No citizens left after filtering (independent_type==1 and excluding Home).")
 
 # =========================
-#   LIMPIEZA Y LOGARITMOS
+#   CLEANING AND LOGARITHMS
 # =========================
 pts = citizens_f.dropna(subset=["dist_wos_real"]).copy()
-pts = pts[pts["dist_wos_real"] > 0]  # solo distancias positivas
+pts = pts[pts["dist_wos_real"] > 0]  # positive distances only
 if pts.empty:
-    raise ValueError("No hay ciudadanos con 'dist_wos_real' válido y positivo.")
+    raise ValueError("There are no citizens with a valid, positive 'dist_wos_real'.")
 
 # =========================
-#   PARÁMETROS NORMALES (MU Y SIGMA SOBRE ESCALA ORIGINAL)
+#   NORMAL PARAMETERS (MU AND SIGMA ON THE ORIGINAL SCALE)
 # =========================
 mu_norm = float(np.mean(pts["dist_wos_real"]))
 sigma_norm = float(np.std(pts["dist_wos_real"], ddof=1))
 
-# Estadísticos descriptivos
+# Descriptive statistics
 min_m  = float(np.min(pts["dist_wos_real"]))
 max_m  = float(np.max(pts["dist_wos_real"]))
 p25, p50, p75 = np.percentile(pts["dist_wos_real"], [25, 50, 75])
 
 # =========================
-#   CONSOLA
+#   CONSOLE
 # =========================
-print(f"N citizens originales: {before}  → tras filtro: {after}")
-print(f"N con dist_wos_real válido: {len(pts)}")
+print(f"Original N of citizens: {before}  -> after filtering: {after}")
+print(f"N with a valid dist_wos_real: {len(pts)}")
 print("—— Normal (no log) parameters ——")
 print(f"μ_norm = {mu_norm:.1f} m")
 print(f"σ_norm = {sigma_norm:.1f} m")
 
 # =========================
-#   EXPORTACIÓN
+#   EXPORT
 # =========================
 cols_out = ["name", "archetype", "WoS_subgroup", "dist_wos_real"]
 if not all(col in pts.columns for col in cols_out):
@@ -75,5 +75,5 @@ summary_df = pd.DataFrame([{
 }])
 summary_df.to_csv(out_summary_csv, index=False, encoding="utf-8")
 
-print(f"Guardado: {out_perpoint_csv.resolve()}")
-print(f"Guardado: {out_summary_csv.resolve()}")
+print(f"Saved: {out_perpoint_csv.resolve()}")
+print(f"Saved: {out_summary_csv.resolve()}")

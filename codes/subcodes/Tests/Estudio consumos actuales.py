@@ -7,7 +7,7 @@ import pandapower as pp
 
 
 # =========================
-# CONFIG DE ESTUDIO
+# STUDY SETTINGS
 # =========================
 CASES = {
     "Annelinn": {"root": "Node_43"},
@@ -15,7 +15,7 @@ CASES = {
     "Kanaleneiland": {"root": "Node_67"},
 }
 
-# Palabras clave para localizar archivos en Escritorio/Desktop
+# Keywords to find the files on the Desktop
 PATTERNS = {
     "nodes": ["node_data", "nodes", "bus", "buses", "node"],
     "lines": ["line_data", "lines", "branch", "edges", "line"],
@@ -23,7 +23,7 @@ PATTERNS = {
 }
 
 # =========================
-# UMBRALES DE ANOMALÍA
+# ANOMALY THRESHOLDS
 # =========================
 VN_KV = 20.0
 VM_PU_SET = 1.00
@@ -31,7 +31,7 @@ V_MIN_PU = 0.95
 V_MAX_PU = 1.05
 LINE_LOADING_MAX_PCT = 100.0
 
-# Supuestos eléctricos por km (si no tienes impedancias reales)
+# Assumed electrical values per km (when the real impedances are not known)
 R_OHM_PER_KM = 0.40
 X_OHM_PER_KM = 0.10
 C_NF_PER_KM = 10.0
@@ -41,7 +41,7 @@ DEFAULT_LENGTH_KM = 0.3
 
 
 # =========================
-# UTILIDADES: DESKTOP AUTO
+# UTILITIES: FIND THE DESKTOP
 # =========================
 def candidate_desktops():
     home = Path.home()
@@ -78,7 +78,7 @@ def find_file_for_case(case_name: str, kind: str, exts: list[str]):
 
 
 # =========================
-# UTILIDADES: RED / CÁLCULOS
+# UTILITIES: GRID / COMPUTATIONS
 # =========================
 def haversine_km(lat1, lon1, lat2, lon2):
     R = 6371.0
@@ -89,7 +89,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return 2 * R * math.asin(math.sqrt(a))
 
 def pmax_mw_to_max_i_ka(pmax_mw, vn_kv):
-    # S = sqrt(3)*V*I ; asume pf ~ 1 => S(MVA) ~ P(MW)
+    # S = sqrt(3)*V*I ; assumes pf ~ 1 => S(MVA) ~ P(MW)
     return float(pmax_mw) / (math.sqrt(3) * float(vn_kv))
 
 def build_graph(nodes_df, lines_df):
@@ -100,7 +100,7 @@ def build_graph(nodes_df, lines_df):
 
 
 # =========================
-# CONSTRUCCIÓN PANDAPOWER (una sola vez)
+# BUILD THE PANDAPOWER NETWORK (only once)
 # =========================
 def build_net_static(nodes_path: Path, lines_path: Path, excel_path: Path, root_bus: str):
     nodes = pd.read_csv(nodes_path)
@@ -113,15 +113,15 @@ def build_net_static(nodes_path: Path, lines_path: Path, excel_path: Path, root_
 
     xls = pd.ExcelFile(excel_path)
     if "pDemand" not in xls.sheet_names or "pPmax_line" not in xls.sheet_names:
-        raise ValueError(f"Excel {excel_path.name} debe tener hojas 'pDemand' y 'pPmax_line'.")
+        raise ValueError(f"Excel file {excel_path.name} must have the sheets 'pDemand' and 'pPmax_line'.")
 
     pDemand = pd.read_excel(xls, "pDemand")
     pPmax_line = pd.read_excel(xls, "pPmax_line")
 
-    # Coordenadas
+    # Coordinates
     coord = nodes.set_index("i")[["lat", "lon"]].to_dict("index")
 
-    # Límites de línea (Pmax en MW)
+    # Line limits (Pmax in MW)
     lim = {}
     for _, r in pPmax_line.iterrows():
         a = str(r["level_0"]); b = str(r["level_1"])
@@ -132,11 +132,11 @@ def build_net_static(nodes_path: Path, lines_path: Path, excel_path: Path, root_
     bus_map = {bus: pp.create_bus(net, name=bus, vn_kv=VN_KV) for bus in nodes["i"]}
 
     if root_bus not in bus_map:
-        raise ValueError(f"ROOT '{root_bus}' no existe en el dataset (nodos).")
+        raise ValueError(f"ROOT '{root_bus}' does not exist in the dataset (nodes).")
 
     pp.create_ext_grid(net, bus=bus_map[root_bus], vm_pu=VM_PU_SET, name=f"GRID_{root_bus}")
 
-    # Líneas
+    # Lines
     for _, r in lines.iterrows():
         a, b = r["i"], r["j"]
 
@@ -167,8 +167,8 @@ def build_net_static(nodes_path: Path, lines_path: Path, excel_path: Path, root_
 
 def init_loads_once(net, bus_map, all_buses_in_demand):
     """
-    Crea un load por bus (si no existe) para poder actualizar p_mw por hora sin reconstruir net.
-    Devuelve:
+    Create one load per bus (if missing) so that p_mw can be updated every hour without rebuilding net.
+    Returns:
       - load_idx_by_bus: dict bus_name -> load_index
     """
     load_idx_by_bus = {}
@@ -180,31 +180,31 @@ def init_loads_once(net, bus_map, all_buses_in_demand):
 
 
 # =========================
-# ANÁLISIS HORARIO + REPORTE SOLO ANOMALÍAS
+# HOURLY ANALYSIS + REPORT OF ANOMALIES ONLY
 # =========================
 def analyze_all_hours(net, pDemand, load_idx_by_bus):
     """
-    Recorre todas las horas en pDemand['Time'] y devuelve lista de anomalías por hora.
-    Formato: [(time, [msgs...]), ...] solo para horas con anomalías.
+    Go through every hour in pDemand['Time'] and return the list of anomalies per hour.
+    Format: [(time, [msgs...]), ...] only for hours with anomalies.
     """
     anomalies = []
 
-    # Normaliza tipos
+    # Normalise the types
     pDemand = pDemand.copy()
     pDemand["Buses"] = pDemand["Buses"].astype(str)
 
     hours = sorted(pDemand["Time"].unique().tolist())
 
-    # Para rapidez: pivot por hora -> (bus -> p)
-    # (si hay buses repetidos en una misma hora, sumamos)
+    # For speed: pivot by hour -> (bus -> p)
+    # (buses repeated in the same hour are added up)
     grouped = pDemand.groupby(["Time", "Buses"])["values"].sum()
 
     for t in hours:
-        # 1) poner todas las cargas a 0
+        # 1) set all the loads to 0
         if len(load_idx_by_bus) > 0:
             net.load.loc[:, "p_mw"] = 0.0
 
-        # 2) asignar p_mw de esta hora
+        # 2) assign the p_mw of this hour
         if t in grouped.index.get_level_values(0):
             slice_t = grouped.loc[t]  # Series index=Buses
             for bus_name, p_val in slice_t.items():
@@ -231,21 +231,21 @@ def analyze_all_hours(net, pDemand, load_idx_by_bus):
         if len(under) > 0:
             worst = under.sort_values().head(3)
             msgs.append(
-                f"Subtensión (<{V_MIN_PU:.2f} pu) en {len(under)} buses. Peores: "
+                f"Undervoltage (<{V_MIN_PU:.2f} pu) at {len(under)} buses. Worst: "
                 + ", ".join([f"{net.bus.at[i,'name']}={worst.loc[i]:.4f}" for i in worst.index])
             )
 
         if len(over) > 0:
             worst = over.sort_values(ascending=False).head(3)
             msgs.append(
-                f"Sobretensión (>{V_MAX_PU:.2f} pu) en {len(over)} buses. Peores: "
+                f"Overvoltage (>{V_MAX_PU:.2f} pu) at {len(over)} buses. Worst: "
                 + ", ".join([f"{net.bus.at[i,'name']}={worst.loc[i]:.4f}" for i in worst.index])
             )
 
         if len(overline) > 0:
             worst = overline.sort_values(ascending=False).head(3)
             msgs.append(
-                f"Sobrecarga (>100%) en {len(overline)} líneas. Peores: "
+                f"Overload (>100%) in {len(overline)} lines. Worst: "
                 + ", ".join([f"{net.line.at[i,'name']}={worst.loc[i]:.1f}%" for i in worst.index])
             )
 
@@ -261,47 +261,47 @@ def run_case(case_name: str, root_bus: str):
     excel_path = find_file_for_case(case_name, "excel", exts=[".xlsx", ".xls"])
 
     print("\n" + "=" * 80)
-    print(f"CASO: {case_name} | ROOT: {root_bus}")
+    print(f"CASE: {case_name} | ROOT: {root_bus}")
     print("=" * 80)
 
     if not nodes_path or not lines_path or not excel_path:
-        # Si no encuentra archivos, no puede analizar; informamos (esto no es “anomalía horaria”, es setup)
-        print("No he podido localizar automáticamente los 3 archivos en tu Escritorio/Desktop.")
+        # Without the files there is nothing to analyse; report it (a setup problem, not an hourly anomaly)
+        print("The 3 files could not be found automatically on your Desktop.")
         print(f"  nodes: {nodes_path}")
         print(f"  lines: {lines_path}")
         print(f"  excel: {excel_path}")
         return
 
-    # Construcción estática
+    # Static construction
     try:
         net, G, bus_map, pDemand = build_net_static(nodes_path, lines_path, excel_path, root_bus)
     except Exception as e:
-        print("ERROR construyendo red:", repr(e))
+        print("ERROR building the grid:", repr(e))
         return
 
     connected = (nx.number_connected_components(G) == 1)
     radial = nx.is_tree(G)
-    print(f"Topología: conectada={connected} | radial(árbol)={radial} | nodos={G.number_of_nodes()} | líneas={G.number_of_edges()}")
+    print(f"Topology: connected={connected} | radial(tree)={radial} | nodes={G.number_of_nodes()} | lines={G.number_of_edges()}")
 
-    # Inicializa cargas (una por bus que aparezca en pDemand)
+    # Initialise the loads (one per bus that appears in pDemand)
     all_buses = sorted(pDemand["Buses"].astype(str).unique().tolist())
     load_idx_by_bus = init_loads_once(net, bus_map, all_buses)
 
-    # Analiza todas las horas y reporta SOLO anomalías
+    # Analyse every hour and report ONLY the anomalies
     anomalies = analyze_all_hours(net, pDemand, load_idx_by_bus)
 
     if not anomalies:
-        # Pedido explícito: si no hay anomalías, no digas nada
+        # With no anomalies, print nothing
         return
 
     for t, msgs in anomalies:
-        print(f"\nAnomalía detectada a las {int(t):02d}:00")
+        print(f"\nAnomaly detected at {int(t):02d}:00")
         for m in msgs:
             print(f"  - {m}")
 
 
 def main():
-    # Ejecuta 3 casos
+    # Run the 3 cases
     for case_name, cfg in CASES.items():
         run_case(case_name, cfg["root"])
 

@@ -4,16 +4,16 @@ import folium
 import requests
 from comun import PARTS, population_dir
 
-# === Parámetros visuales ===
-RADIUS_PX    = 6          # tamaño del punto en píxeles
-MIN_OPACITY  = 0.0        # opacidad del último punto (0.0 = 0%)
-COLOR_HEX    = "#000000"  # negro base
+# === Visual parameters ===
+RADIUS_PX    = 6          # size of the point in pixels
+MIN_OPACITY  = 0.0        # opacity of the last point (0.0 = 0%)
+COLOR_HEX    = "#000000"  # base black
 
-# === Interruptores ===
-USE_OPACITY      = False   # True: opacidad por orden (negro); False: color negro->blanco por orden
-SHOW_OSM_LABELS  = False   # True: añade etiquetas siempre visibles con el osm_id
+# === Switches ===
+USE_OPACITY      = False   # True: opacity by order (black); False: colour black->white by order
+SHOW_OSM_LABELS  = False   # True: add always-visible labels with the osm_id
 
-# === ÁREAS LOCALES ===
+# === LOCAL AREAS ===
 AREAS = {
     "Kanaleneiland": [
         (52.07904398, 5.081736117),
@@ -34,15 +34,15 @@ AREAS = {
     ]
 }
 
-# --- RUTAS ---
+# --- PATHS ---
 path_buildings = population_dir("Kanaleneiland") / "pop_building.parquet"
 path_citizens  = population_dir("Kanaleneiland", PARTS[0]) / "pop_citizen.parquet"
 
-# --- LEER PARQUET ---
+# --- READ THE PARQUET FILE ---
 buildings = pd.read_parquet(path_buildings)
 citizens  = pd.read_parquet(path_citizens)
 
-# --- FILTROS EN CITIZENS ---
+# --- FILTERS ON CITIZENS ---
 mask_ind  = citizens["archetype"].isin(['c_arch_0', 'c_arch_1'])
 mask_home = citizens["WoS_subgroup"].astype(str).str.strip() != "Home"
 mask_unknown = citizens["WoS_subgroup"].astype(str).str.strip() != "unknown"
@@ -50,13 +50,13 @@ before = len(citizens)
 citizens_f = citizens.loc[mask_ind & mask_home & mask_unknown].dropna(subset=["WoS"]).copy()
 after = len(citizens_f)
 if citizens_f.empty:
-    raise ValueError("Tras filtrar (independent_type==1 y excluir Home), no quedan citizens.")
+    raise ValueError("No citizens left after filtering (independent_type==1 and excluding Home).")
 
-# --- ORDEN / PESO ---
+# --- ORDER / WEIGHT ---
 citizens_f = citizens_f.reset_index(drop=True)
 citizens_f["weight"] = citizens_f.index + 1  # 1..N
 
-# --- TRAER LAT/LON ---
+# --- ADD LAT/LON ---
 buildings_min = (
     buildings[["osm_id", "lat", "lon"]]
     .dropna(subset=["lat", "lon"])
@@ -68,11 +68,11 @@ citizens_f["lat"] = citizens_f["WoS"].map(lat_map)
 citizens_f["lon"] = citizens_f["WoS"].map(lon_map)
 
 # =========================
-#   OPACIDAD / COLOR
+#   OPACITY / COLOUR
 # =========================
 N = len(citizens_f)
 if N == 1:
-    frac = np.array([0.0])  # único punto como "primero"
+    frac = np.array([0.0])  # a single point counts as "first"
 else:
     frac = (citizens_f["weight"].values - 1) / (N - 1)
 
@@ -88,11 +88,11 @@ if USE_OPACITY:
     citizens_f["fill_opacity"] = opacities
     citizens_f["fill_color"]   = COLOR_HEX
 else:
-    colors = [gray_hex01(x) for x in frac]  # negro -> blanco
+    colors = [gray_hex01(x) for x in frac]  # black -> white
     citizens_f["fill_opacity"] = 1.0
     citizens_f["fill_color"]   = colors
 
-# --- OBTENER CONTORNO ADMINISTRATIVO DE UTRECHT (R1433619) ---
+# --- GET THE ADMINISTRATIVE BOUNDARY OF UTRECHT (R1433619) ---
 headers = {"User-Agent": "UtrechtBoundaryMapper/1.0 (contact: you@example.com)"}
 resp = requests.get(
     "https://nominatim.openstreetmap.org/lookup",
@@ -103,38 +103,38 @@ resp = requests.get(
 resp.raise_for_status()
 items = resp.json()
 if not items or "geojson" not in items[0]:
-    raise RuntimeError("No se pudo obtener el GeoJSON para R1433619.")
+    raise RuntimeError("The GeoJSON of R1433619 could not be obtained.")
 area_geojson = items[0]["geojson"]
 bbox = items[0].get("boundingbox")
 
-# --- MAPA ---
+# --- MAP ---
 center = [citizens_f["lat"].mean(), citizens_f["lon"].mean()]
 m = folium.Map(location=center, zoom_start=13, tiles=None, prefer_canvas=True)
 folium.TileLayer(
     tiles="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
     attr="© OpenStreetMap, © CARTO",
-    name="CartoDB Positron (claro)",
+    name="CartoDB Positron (light)",
     overlay=False,
     control=False
 ).add_to(m)
 
-modo = "Opacidad por orden (negro)" if USE_OPACITY else "Color negro→blanco por orden"
+modo = "Opacity by order (black)" if USE_OPACITY else "Colour black→white by order"
 
-# --- CAPA DE PUNTOS ---
+# --- POINT LAYER ---
 layer_pts = folium.FeatureGroup(
-    name=f"Puntos ({modo}; citizens {before}→{after}; puntos {N})",
+    name=f"Points ({modo}; citizens {before}→{after}; points {N})",
     show=True
 )
 
-# (opcional) capa de etiquetas visibles
+# (optional) layer of visible labels
 layer_labels = folium.FeatureGroup(
-    name="Etiquetas osm_id",
+    name="osm_id labels",
     show=SHOW_OSM_LABELS
 )
 
 for _, r in citizens_f.iterrows():
     tooltip = folium.Tooltip(
-        f"osm_id: {r['WoS']} • peso: {int(r['weight'])}",
+        f"osm_id: {r['WoS']} • weight: {int(r['weight'])}",
         sticky=True,
         direction="top"
     )
@@ -153,8 +153,8 @@ for _, r in citizens_f.iterrows():
         popup=folium.Popup(
             f"<b>osm_id:</b> {r['WoS']}<br>"
             f"<b>weight:</b> {int(r['weight'])}<br>"
-            f"<b>Modo:</b> {modo}<br>"
-            f"<b>Opacidad:</b> {float(r['fill_opacity']):.2f}<br>"
+            f"<b>Mode:</b> {modo}<br>"
+            f"<b>Opacity:</b> {float(r['fill_opacity']):.2f}<br>"
             f"<b>Color:</b> {r['fill_color']}",
             max_width=280
         )
@@ -180,56 +180,56 @@ layer_pts.add_to(m)
 if SHOW_OSM_LABELS:
     layer_labels.add_to(m)
 
-# --- CAPA DE ÁREAS: Kanaleneiland ---
-layer_areas = folium.FeatureGroup(name="Áreas locales", show=True)
+# --- AREA LAYER: Kanaleneiland ---
+layer_areas = folium.FeatureGroup(name="Local areas", show=True)
 for area_name, coords in AREAS.items():
-    # Cierra el anillo si no viene cerrado
+    # Close the ring if it is not closed
     if coords[0] != coords[-1]:
         coords = coords + [coords[0]]
     folium.Polygon(
         locations=coords,             # (lat, lon)
-        color="#000000",              # borde naranja
+        color="#000000",              # border
         weight=2,
-        dash_array="2,2",             # borde discontinuo
+        dash_array="2,2",             # dashed border
         fill=False,
         tooltip=area_name
     ).add_to(layer_areas)
     
     folium.Polygon(
         locations=coords,             # (lat, lon)
-        color="#FFFFFF",              # borde naranja
+        color="#FFFFFF",              # border
         weight=4,
-        dash_array="2,2",             # borde discontinuo
+        dash_array="2,2",             # dashed border
         fill=False,
         tooltip=area_name
     ).add_to(layer_areas)
     
 layer_areas.add_to(m)
 
-# --- CONTORNO ADMINISTRATIVO ---
+# --- ADMINISTRATIVE BOUNDARY ---
 folium.GeoJson(
     data=area_geojson,
-    name="Utrecht administrativo (R1433619)",
+    name="Utrecht administrative (R1433619)",
     style_function=lambda feature: {"fillOpacity": 0, "color": "#000000", "weight": 2},
-    tooltip="Utrecht administrativo"
+    tooltip="Utrecht administrative"
 ).add_to(m)
 
-# --- LEYENDA ---
+# --- LEGEND ---
 legend_html = (
     '<div style="position: fixed; bottom: 30px; left: 30px; z-index: 9999; '
     'background: rgba(255,255,255,0.9); padding: 10px 12px; border: 1px solid #ccc; '
     'border-radius: 6px; font-size: 12px;">'
     f'<b>{modo}</b><br>'
-    'Tooltip: muestra <i>osm_id</i> y <i>peso</i> al pasar el ratón.<br>'
-    f'Etiquetas visibles: {"sí" if SHOW_OSM_LABELS else "no"}<br>'
-    'Áreas: Kanaleneiland (borde naranja discontinuo)<br>'
-    f'Citizens filtrados: {before} → {after}<br>'
-    f'Puntos dibujados: {N}'
+    'Tooltip: shows <i>osm_id</i> and <i>weight</i> on hover.<br>'
+    f'Visible labels: {"yes" if SHOW_OSM_LABELS else "no"}<br>'
+    'Areas: Kanaleneiland (dashed border)<br>'
+    f'Citizens after filtering: {before} → {after}<br>'
+    f'Points drawn: {N}'
     '</div>'
 )
 m.get_root().html.add_child(folium.Element(legend_html))
 
-# --- AJUSTAR VISTA (puntos + áreas + bbox de Utrecht si disponible) ---
+# --- FIT THE VIEW (points + areas + bbox of Utrecht if available) ---
 fit_lats = list(citizens_f["lat"].dropna().values)
 fit_lons = list(citizens_f["lon"].dropna().values)
 for coords in AREAS.values():
@@ -250,14 +250,14 @@ else:
 
 folium.LayerControl(collapsed=False).add_to(m)
 
-# --- GUARDAR ---
+# --- SAVE ---
 output_path = (
     "mapa_puntos_opacidad_negro_con_osm_y_areas.html" if USE_OPACITY
     else "mapa_puntos_color_bw_con_osm_y_areas.html"
 )
 m.save(output_path)
 print(
-    f"Mapa guardado como '{output_path}' — puntos: {N}, radio_px={RADIUS_PX}, "
-    f"modo='{modo}', etiquetas_osm={'ON' if SHOW_OSM_LABELS else 'OFF'}, "
-    f"áreas={list(AREAS.keys())}, citizens filtrados: {before}->{after}"
+    f"Map saved as '{output_path}' — points: {N}, radius_px={RADIUS_PX}, "
+    f"mode='{modo}', osm_labels={'ON' if SHOW_OSM_LABELS else 'OFF'}, "
+    f"areas={list(AREAS.keys())}, citizens after filtering: {before}->{after}"
 )

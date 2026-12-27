@@ -1,7 +1,7 @@
 """
-CogniCity: simulación de movilidad diaria de los habitantes de un barrio.
+CogniCity: simulation of the daily mobility of the inhabitants of a district.
 
-Uso: ajustar los valores de main() y ejecutar
+Usage: set the values in main() and run
     python CogniCity.py
 """
 import subprocess
@@ -9,7 +9,7 @@ import sys
 from importlib.util import find_spec
 from pathlib import Path
 
-# nombre para pip -> nombre para import
+# pip name -> import name
 PACKAGES = {
     "pandas": "pandas",
     "numpy": "numpy",
@@ -20,16 +20,16 @@ PACKAGES = {
     "tqdm": "tqdm",
     "pyarrow": "pyarrow",
     "openpyxl": "openpyxl",
-    "xlsxwriter": "xlsxwriter",              # escribir Excel rápido
-    "python-calamine": "python_calamine",    # leer Excel rápido
-    "geopandas": "geopandas",                # solo al descargar datos nuevos
-    "osmnx": "osmnx",                        # solo al descargar datos nuevos
-    "matplotlib": "matplotlib",              # solo al dibujar mapas
+    "xlsxwriter": "xlsxwriter",              # fast Excel writer
+    "python-calamine": "python_calamine",    # fast Excel reader
+    "geopandas": "geopandas",                # only to download new data
+    "osmnx": "osmnx",                        # only to download new data
+    "matplotlib": "matplotlib",              # only to draw maps
 }
 
 
 def ensure_packages():
-    """Instala lo que falte. find_spec solo mira si existe: no carga la librería."""
+    """Install whatever is missing. find_spec only checks existence: it does not load the library."""
     missing = [pip_name for pip_name, module in PACKAGES.items() if find_spec(module) is None]
     if missing:
         subprocess.check_call([sys.executable, "-m", "pip", "install", *missing])
@@ -39,18 +39,18 @@ def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str 
               days=('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'), n_jobs: int = None, seed: int = None,
               results_folder: str = None):
     """
-    Simulación completa de un barrio, desde los datos hasta los estadísticos.
+    Complete simulation of a district, from the input data to the statistics.
 
-    population:  número de ciudadanos (solo se usa si hay que crear la población)
-    study_area:  barrio (ver subcodes/study_areas.py)
-    WP3_active:  activa el módulo de cambio a V2G
-    scenario:    carpeta dentro de data/ y results/
-    days:        días que se simulan
-    n_jobs:      procesos en paralelo (None = lo decide el programa)
-    seed:        número entero para que la simulación sea repetible (None = al azar)
-    results_folder: carpeta de resultados (None = results/<scenario>)
+    population:  number of citizens (only used when the population has to be created)
+    study_area:  district (see subcodes/study_areas.py)
+    WP3_active:  enables the module on switching to V2G
+    scenario:    folder inside data/ and results/
+    days:        days to simulate
+    n_jobs:      parallel processes (None = decided by the program)
+    seed:        integer that makes the simulation repeatable (None = random)
+    results_folder: output folder (None = results/<scenario>)
     """
-    # Aquí dentro para que los procesos paralelos no carguen todo de nuevo
+    # Imported here so that the worker processes do not load everything again
     from subcodes.Daily_schedule_definition import Daily_schedule_definition
     from subcodes.Documents_initialisation import Documents_initialisation
     from subcodes.results_clean import build_quantified_outputs_per_excel
@@ -60,18 +60,18 @@ def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str 
     if seed is not None:
         seed_everything(seed, study_area, 'population')
 
-    # 1. Rutas, arquetipos, edificios y población
+    # 1. Paths, archetypes, buildings and population
     paths, system_management, pop_archetypes, agent_populations, _ = Documents_initialisation(
         population, study_area, scenario)
     if results_folder is not None:
         paths['results'] = Path(results_folder)
         paths['results'].mkdir(parents=True, exist_ok=True)
 
-    # 2. Simulación de cada día
+    # 2. Simulation of each day
     already_done = Daily_schedule_definition(study_area, paths, system_management, pop_archetypes,
                                              agent_populations, WP3_active, days, n_jobs, seed)
 
-    # 3. Resultados por hora y estadísticos
+    # 3. Hourly results and statistics
     if not already_done:
         build_quantified_outputs_per_excel(paths=paths, study_area=study_area)
         build_daily_total_stats_from_constructed_outputs(paths=paths, study_area=study_area)

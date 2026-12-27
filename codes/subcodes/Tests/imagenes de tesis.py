@@ -10,11 +10,11 @@ from matplotlib.patches import Patch
 from comun import DATA, REPO
 
 # --------------------------------------------------------
-# A) Cargar datos y FILTRAR solo PC_electric
+# A) Load the data and KEEP only PC_electric
 # --------------------------------------------------------
-study_case = "Kanaleneiland"  # Cambia a "Kanaleneiland" para el otro caso de estudio
-scenario = "s0"                 # ajusta a "S0" si tu carpeta está en mayúsculas
-archetype_folder = "PC_electric"  # carpeta del arquetipo dentro del escenario
+study_case = "Kanaleneiland"  # Change it to use another study area
+scenario = "s0"                 # name of the scenario folder
+archetype_folder = "PC_electric"  # archetype folder inside the scenario
 
 if study_case == "Kanaleneiland":
     colors = {
@@ -46,20 +46,20 @@ elif study_case == "Aradas":
 
 project_root = REPO
 
-# Estructura: data/results/<scenario>/<archetype>/<archivo>
+# Layout: data/results/<scenario>/<archetype>/<file>
 results_dir = project_root / "results" / scenario
 
-# Nombre del archivo: <study_case>_schedule_vehicle.xlsx
+# File name: <study_case>_schedule_vehicle.xlsx
 excel_filename = f"{study_case}_schedule_vehicle_quantified_24.xlsx"
 excel_path = results_dir / excel_filename
 
 df = pd.read_excel(excel_path)
 
-# 🔴 FILTRO CLAVE: solo vehículos eléctricos
+# KEY FILTER: electric vehicles only
 df = df[df["archetype"] == "PC_electric"].copy()
 
 # --------------------------------------------------------
-# B) Seleccionar último time_slot por agent y day
+# B) Select the last time_slot per agent and day
 # --------------------------------------------------------
 ts = pd.to_datetime(df["time_slot"], format="%H:%M", errors="coerce")
 df["time_slot_minutes"] = ts.dt.hour * 60 + ts.dt.minute
@@ -75,8 +75,8 @@ df_last_per_agent = (
 )
 
 # --------------------------------------------------------
-# C) MJ (campo mjkm) -> float
-#    (aunque se llame mjkm, aquí son MJ)
+# C) MJ (mjkm field) -> float
+#    (it is called mjkm, but the values here are MJ)
 # --------------------------------------------------------
 df_last_per_agent["mjkm"] = (
     df_last_per_agent["mjkm"]
@@ -88,7 +88,7 @@ df_last_per_agent["mjkm"] = pd.to_numeric(
 ).fillna(0.0)
 
 # --------------------------------------------------------
-# D) Suma por node en MJ y conversión a kWh
+# D) Sum per node in MJ and conversion to kWh
 # --------------------------------------------------------
 df_mj_by_node = (
     df_last_per_agent
@@ -97,23 +97,23 @@ df_mj_by_node = (
     .rename(columns={"mjkm": "MJ_total"})
 )
 
-# Conversión MJ -> kWh (1 kWh = 3.6 MJ)
+# Conversion MJ -> kWh (1 kWh = 3.6 MJ)
 df_mj_by_node["kWh_total"] = df_mj_by_node["MJ_total"] / 3.6
 
 total_kwh = df_mj_by_node["kWh_total"].sum()
 
-# Diccionario node -> kWh_total
+# Dictionary node -> kWh_total
 kwh_map = dict(zip(df_mj_by_node["node"], df_mj_by_node["kWh_total"]))
 
 # --------------------------------------------------------
-# 1) Leer nodos y edges
+# 1) Read the nodes and edges
 # --------------------------------------------------------
 path = str(DATA / f"{scenario}/{study_case}/population")
 nodes = pd.read_csv(f"{path}/node_data_{study_case}.csv")   # lat, lon, i
 edges = pd.read_csv(f"{path}/{study_case}_line_data.csv")   # i, j
 
 # --------------------------------------------------------
-# 2) Definir polígono (lat, lon) -> (lon, lat)
+# 2) Define the polygon (lat, lon) -> (lon, lat)
 # --------------------------------------------------------
 
 if study_case == "Kanaleneiland":
@@ -417,32 +417,32 @@ coords = nodes[["lon", "lat"]].to_numpy()
 tree = cKDTree(coords)
 
 # ------------------------------
-# Valores de la muestra (reales)
+# Values of the sample
 vals_pos = df_mj_by_node.loc[df_mj_by_node["kWh_total"] > 0, "kWh_total"].to_numpy()
 
-v_sample_min = float(vals_pos.min())       # mínimo de la muestra
-v_sample_max = float(vals_pos.max())       # máximo de la muestra
-vmin_sample = float(np.percentile(vals_pos, 25))  # Q1 de la muestra
-vmax_sample = float(np.percentile(vals_pos, 75))  # Q3 de la muestra
+v_sample_min = float(vals_pos.min())       # minimum of the sample
+v_sample_max = float(vals_pos.max())       # maximum of the sample
+vmin_sample = float(np.percentile(vals_pos, 25))  # Q1 of the sample
+vmax_sample = float(np.percentile(vals_pos, 75))  # Q3 of the sample
 
 # ------------------------------
-# Valores manuales que metiste
+# Manual values
 vmin_manual = vmin_sample
 vmax_manual = vmax_sample
 
 def hex_to_rgb01(hex_color):
-    """Convierte #RRGGBB a tupla RGB en [0,1]."""
+    """Convert #RRGGBB to an RGB tuple in [0,1]."""
     hex_color = hex_color.lstrip("#")
     return tuple(int(hex_color[i:i+2], 16) / 255 for i in (0, 2, 4))
 
 
-# Colores definidos por ti
+# Colours
 COLOR_ZERO = hex_to_rgb01("#ffffff")   # kWh = 0
 
-COLOR_MIN  = hex_to_rgb01("#ffffff")   # mínimo de la muestra (positivos)
-COLOR_20   = hex_to_rgb01(colors.get("q1", "grey"))   # Q1 (lo llamabas 20%)
-COLOR_80   = hex_to_rgb01(colors.get("max", "grey"))   # Q3 (lo llamabas 80%)
-COLOR_MAX  = hex_to_rgb01("#000000")   # máximo de la muestra (positivos)
+COLOR_MIN  = hex_to_rgb01("#ffffff")   # minimum of the sample (positive values)
+COLOR_20   = hex_to_rgb01(colors.get("q1", "grey"))   # Q1
+COLOR_80   = hex_to_rgb01(colors.get("max", "grey"))   # Q3
+COLOR_MAX  = hex_to_rgb01("#000000")   # maximum of the sample (positive values)
 
 
 def _lerp_rgb(c1, c2, t):
@@ -454,17 +454,17 @@ def _lerp_rgb(c1, c2, t):
     )
 
 # --------------------------------------------------------
-# Nueva función de color
-COLOR_ZERO = (1, 1, 1)   # blanco
-COLOR_Q3   = COLOR_80    # tu color Q3 actual
-COLOR_GT_Q3 = (0, 0, 0)  # negro para > Q3
+# Colour function
+COLOR_ZERO = (1, 1, 1)   # white
+COLOR_Q3   = COLOR_80    # Q3 colour
+COLOR_GT_Q3 = (0, 0, 0)  # black for > Q3
 
 def color_from_value(v):
     """
-    Gradiente 0 -> Q3_manual.
-    - v <= 0 -> blanco
-    - 0 < v <= Q3_manual -> gradiente blanco -> COLOR_80
-    - v > Q3_manual -> negro
+    Gradient 0 -> Q3_manual.
+    - v <= 0 -> white
+    - 0 < v <= Q3_manual -> gradient white -> COLOR_80
+    - v > Q3_manual -> black
     """
     if (v is None) or (not np.isfinite(v)) or v <= 0:
         return COLOR_ZERO
@@ -472,12 +472,12 @@ def color_from_value(v):
         t = v / vmax_manual
         return _lerp_rgb(COLOR_ZERO, COLOR_80, t)
     else:
-        return COLOR_MAX  # negro para > Q3_manual
+        return COLOR_MAX  # black for > Q3_manual
 
 label_positions = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
 
 # --------------------------------------------------------
-# 4) Dibujar
+# 4) Draw
 # --------------------------------------------------------
 plt.figure(figsize=(8, 8))
 
@@ -543,33 +543,33 @@ q1_sample = vmin_sample
 q3_sample = vmax_sample
 
 # --------------------------------------------------------
-# 5) Leyenda dentro de la figura con gradiente y >Q3
+# 5) Legend inside the figure with the gradient and >Q3
 # --------------------------------------------------------
 import matplotlib as mpl
 from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 from matplotlib.patches import Rectangle
 
 # --------------------------------------------------------
-# Parámetros
+# Parameters
 # --------------------------------------------------------
-color_zero = 'white'          # blanco
-color_grad = colors.get("max", "grey")    # color real del gradiente
-color_max = 'black'           # para >Q3
+color_zero = 'white'
+color_grad = colors.get("max", "grey")    # actual colour of the gradient
+color_max = 'black'           # for >Q3
 gradiente_height_ratio = 0.9
 extra_ratio = 0.1
 
-# Crear colormap del gradiente real
+# Create the colormap of the actual gradient
 cmap = mpl.colors.LinearSegmentedColormap.from_list("grad_blanco_color", [color_zero, color_grad])
 
-# Eje inset dentro de la figura
+# Inset axis inside the figure
 cax = inset_axes(plt.gca(), width="5%", height="30%", loc='lower left', borderpad=2.0)
 
-# ScalarMappable solo para el gradiente real
+# ScalarMappable only for the actual gradient
 sm = mpl.cm.ScalarMappable(cmap=cmap, norm=mpl.colors.Normalize(vmin=0, vmax=vmax_manual))
 sm.set_array([])
 cbar = plt.colorbar(sm, cax=cax, orientation='vertical')
 
-# Ticks solo hasta Q3 manual
+# Ticks only up to the manual Q3
 #ticks = [v_sample_min, q1_sample, q3_sample, v_sample_max, vmax_manual, vmax_manual*1.1]
 ticks = [q1_sample, q3_sample, vmax_manual, vmax_manual*1.1]
 #ticks = [v_sample_min, q1_sample, q3_sample, vmax_manual, vmax_manual*1.1]
@@ -584,7 +584,7 @@ cbar.set_ticks(ticks)
 cbar.set_ticklabels(ticklabels)
 
 # -------------------------
-# Franja negra superior (> Q3)
+# Black band at the top (> Q3)
 # -------------------------
 cax.add_patch(
     Rectangle(
@@ -601,11 +601,11 @@ cax.add_patch(
 from collections import deque, defaultdict
 
 # --------------------------------------------------------
-# RECONSTRUIR TOPOLOGÍA DE LA RED (árbol BFS)
+# REBUILD THE TOPOLOGY OF THE GRID (BFS tree)
 # --------------------------------------------------------
 root = "Node_20"
 
-# Grafo no dirigido a partir de edges
+# Undirected graph from the edges
 adj = defaultdict(list)
 for _, row in edges.iterrows():
     a = to_node_label(row["i"])
@@ -613,7 +613,7 @@ for _, row in edges.iterrows():
     adj[a].append(b)
     adj[b].append(a)
 
-# BFS para obtener padre e hijos
+# BFS to obtain the parent and the children
 parent = {root: None}
 children = defaultdict(list)
 order = []
@@ -630,20 +630,20 @@ while q:
 
 
 # ========================================================
-# EXTRA (sustituye la “segunda figura GIS”):
-# Esquema tipo “perfil” de la red, de izquierda (Node_43) a derecha,
-# donde la ALTURA de cada nodo es el kWh acumulado.
+# EXTRA (instead of a second GIS figure):
+# Profile of the grid, from left (Node_43) to right,
+# where the HEIGHT of each node is the accumulated kWh.
 #
-# Requisitos/Asunciones:
-# - Ya has calculado: kwh_cum (dict: "Node_X" -> kWh acumulado), root="Node_43"
-# - Ya existen: nodes (DataFrame con lon, lat, node_label), edges (i,j),
-#               to_node_label (función), children/parent/order (del BFS que hicimos)
+# Requirements/assumptions:
+# - Already computed: kwh_cum (dict: "Node_X" -> accumulated kWh), root="Node_43"
+# - Already available: nodes (DataFrame with lon, lat, node_label), edges (i,j),
+#               to_node_label (function), children/parent/order (from the BFS above)
 # ========================================================
 
 import math
 from matplotlib.ticker import MaxNLocator
 
-# ---------- 1) Utilidades: haversine (km) usando lat/lon ----------
+# ---------- 1) Utilities: haversine (km) from lat/lon ----------
 def haversine_km(lon1, lat1, lon2, lat2):
     R = 6371.0  # km
     phi1 = math.radians(lat1)
@@ -653,10 +653,10 @@ def haversine_km(lon1, lat1, lon2, lat2):
     a = math.sin(dphi / 2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlmb / 2)**2
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
-# ---------- 2) Mapa de coordenadas por nodo ----------
+# ---------- 2) Coordinates of each node ----------
 coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
 
-# ---------- 3) Longitud de cada arista del árbol BFS (padre->hijo) ----------
+# ---------- 3) Length of each edge of the BFS tree (parent->child) ----------
 edge_len = {}
 for child, p in parent.items():
     if p is None:
@@ -668,7 +668,7 @@ for child, p in parent.items():
     else:
         edge_len[(p, child)] = 0.0
 
-# ---------- 4) Distancia acumulada desde la raíz (x-axis), siguiendo el árbol ----------
+# ---------- 4) Accumulated distance from the root (x-axis), along the tree ----------
 dist_from_root = {root: 0.0}
 for u in order:
     if u not in dist_from_root:
@@ -679,7 +679,7 @@ for u in order:
 reachable_nodes = list(dist_from_root.keys())
 
 # --------------------------------------------------------
-# 5) CONSTRUIR kWh ACUMULADO POR TOPOLOGÍA (subárbol)
+# 5) ACCUMULATED kWh ALONG THE TOPOLOGY (subtree)
 # --------------------------------------------------------
 kwh_map_complete = {lab: float(kwh_map.get(lab, 0.0)) for lab in parent.keys()}
 kwh_cum = {lab: kwh_map_complete.get(lab, 0.0) for lab in parent.keys()}
@@ -689,11 +689,11 @@ for u in reversed(order):
         kwh_cum[u] += kwh_cum.get(ch, 0.0)
 
 # ========================================================
-# 6) ESQUEMA DE RED (perfil)
+# 6) GRID DIAGRAM (profile)
 # ========================================================
 plt.figure(figsize=(12, 5))
 
-# 6.1 Aristas
+# 6.1 Edges
 for ch, p in parent.items():
     if p is None:
         continue
@@ -707,12 +707,12 @@ for ch, p in parent.items():
 
     plt.plot([x1, x2], [y1, y2], linewidth=1.5)
 
-# 6.2 Nodos
+# 6.2 Nodes
 xs = [dist_from_root[n] for n in reachable_nodes]
 ys = [float(kwh_cum.get(n, 0.0)) for n in reachable_nodes]
 plt.scatter(xs, ys, s=20, zorder=3)
 
-# 6.3 Etiquetas sin solape (sin eliminar ninguna)
+# 6.3 Labels without overlap (none is removed)
 ax = plt.gca()
 
 texts = []
@@ -810,9 +810,9 @@ for i, t in enumerate(texts):
 
 plt.draw()
 
-plt.title(f"Esquema de red (raíz {root} a la izquierda) — Altura = kWh acumulado")
-plt.xlabel("Distancia acumulada desde la raíz [km]")
-plt.ylabel("kWh acumulado (subárbol) [kWh]")
+plt.title(f"Grid diagram (root {root} on the left) — Height = accumulated kWh")
+plt.xlabel("Accumulated distance from the root [km]")
+plt.ylabel("Accumulated kWh (subtree) [kWh]")
 plt.grid(True, alpha=0.3)
 plt.gca().xaxis.set_major_locator(MaxNLocator(nbins=10))
 plt.tight_layout()

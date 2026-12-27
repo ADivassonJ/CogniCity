@@ -8,7 +8,7 @@ study_areas = ["Annelinn", "Aradas", "Kanaleneiland"]
 
 for study_area in study_areas:
     # -----------------------------
-    # 0. Limpieza de archivos pop_* (excepto pop_building)
+    # 0. Delete the pop_* files (except pop_building)
     paths = {}
         
     paths['main'] = Path(__file__).resolve().parent.parent.parent.parent
@@ -17,7 +17,7 @@ for study_area in study_areas:
     system_management = pd.read_excel(paths['system'] / 'system_management.xlsx')
     file_management = system_management[['file_1', 'file_2', 'pre']]
 
-    # Paso 2: Bucle sobre filas del mini DF
+    # Step 2: loop over the rows of the small DataFrame
     for index, row in file_management.iterrows():
         
         file_1 = paths[study_area] if row['file_1'] == 'study_area' else paths[row['file_1']]
@@ -37,11 +37,11 @@ for study_area in study_areas:
 
 # -----------------------------
 data_dir = paths['data']
-# Si tu base_dir ya apunta dentro de un escenario concreto, ajusta data_dir a la ruta raíz que contiene s0..s4
+# If base_dir already points to a specific scenario, set data_dir to the folder that contains s0..s4
 
-print(f"Se van a BORRAR las poblaciones (pop_*, menos pop_building) de s0 a s4 en:\n  {data_dir}")
-if input("Escribe BORRAR para continuar: ").strip() != "BORRAR":
-    sys.exit("Cancelado: no se ha borrado nada.")
+print(f"The populations (pop_*, except pop_building) of s0 to s4 will be DELETED from:\n  {data_dir}")
+if input("Type DELETE to continue: ").strip() != "DELETE":
+    sys.exit("Cancelled: nothing was deleted.")
 
 deleted_files = []
 
@@ -50,7 +50,7 @@ for s in range(5):  # s0 a s4
     if not os.path.isdir(s_folder):
         continue
 
-    # Recorre cada carpeta de escenario dentro de sN (Annelinn, Aradas, Kanaleneiland, etc.)
+    # Go through each scenario folder inside sN (Annelinn, Aradas, Kanaleneiland, etc.)
     for scenario_name in os.listdir(s_folder):
         scenario_path = os.path.join(s_folder, scenario_name)
         if not os.path.isdir(scenario_path):
@@ -60,11 +60,11 @@ for s in range(5):  # s0 a s4
         if not os.path.isdir(population_path):
             continue
 
-        # Busca todos los archivos que empiecen por "pop_"
+        # Find all the files that start with "pop_"
         for f in glob.glob(os.path.join(population_path, "pop_*")):
             filename = os.path.basename(f)
 
-            # Excepción: no borrar pop_building (con cualquier extensión)
+            # Exception: do not delete pop_building (with any extension)
             if filename.startswith("pop_building"):
                 continue
 
@@ -73,8 +73,8 @@ for s in range(5):  # s0 a s4
                     os.remove(f)
                     deleted_files.append(f)
                 except OSError as e:
-                    print(f"No se pudo eliminar {f}: {e}")
+                    print(f"Could not delete {f}: {e}")
 
-print(f"Limpieza completada: {len(deleted_files)} archivo(s) eliminado(s)")
+print(f"Cleaning finished: {len(deleted_files)} file(s) deleted")
 for f in deleted_files:
     print(f"  - {f}")

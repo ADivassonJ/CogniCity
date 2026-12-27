@@ -1,7 +1,7 @@
-"""Simulación de carga EV con agregación espacial por celdas del Grid JRC (100 m x 100 m).
+"""EV charging simulation with spatial aggregation by cells of the JRC grid (100 m x 100 m).
 
-VERSIÓN MINUTAL: La simulación se ejecuta con una resolución de 1 minuto.
-Se extrae la energía directamente de 'TEA [kWh]' y el minuto de llegada/salida de la columna 'in'.
+MINUTE VERSION: the simulation runs with a resolution of 1 minute.
+The energy comes directly from 'TEA [kWh]' and the arrival/departure minute from the column 'in'.
 """
 
 import json
@@ -22,30 +22,30 @@ DAY_MAP = {"Mo": 0, "Tu": 1, "To": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 # ========================================================
-# CONFIGURACIÓN GENERAL Y RUTAS
+# GENERAL SETTINGS AND PATHS
 # ========================================================
 
 project_root = REPO
 tif_path = CENSUS_TIF
 
 study_cases = ["Oog in Al"]
-scenarios = PARTS  # partes de la población del barrio
+scenarios = PARTS  # parts of the district population
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
 HOUSEHOLDS = {"Kanaleneiland": 8870, "Oog in Al": 1535}
 
-# CONSTANTES DE TIEMPO (ESCALA MINUTAL)
+# TIME CONSTANTS (MINUTE SCALE)
 N_DAYS = 7
 STEPS_PER_HOUR = 60
-TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR  # 10080 minutos
-WARMUP_MINUTES = 48 * STEPS_PER_HOUR          # 2880 minutos
-WINDOW_DAYS = (TOTAL_MINUTES - WARMUP_MINUTES) // (24 * STEPS_PER_HOUR)  # 5 días
+TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR  # 10080 minutes
+WARMUP_MINUTES = 48 * STEPS_PER_HOUR          # 2880 minutes
+WINDOW_DAYS = (TOTAL_MINUTES - WARMUP_MINUTES) // (24 * STEPS_PER_HOUR)  # 5 days
 CRS_WGS84 = "EPSG:4326"
 
-# Parámetros de carga
+# Charging parameters
 P_CHARGE_KW = 3.7
-E_CHARGE_PER_MIN = P_CHARGE_KW / STEPS_PER_HOUR  # Energía entregada por minuto
+E_CHARGE_PER_MIN = P_CHARGE_KW / STEPS_PER_HOUR  # Energy delivered per minute
 SOC_TARGET = 0.80
 SOC_PRIORITY = 0.50
 SOC_MIN_DEPARTURE = 0.50
@@ -53,8 +53,8 @@ BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX = 60.0, 10.0, 30.0, 100.0
 SOC0_LOW, SOC0_HIGH = 0.50, 0.80
 BATT_SEED = 123
 
-# Optimización del retraso (LÍMITES Y BARRIDO EN MINUTOS)
-DE_BOUNDS = [(0, 23 * 60), (0, 12 * 60)]  # mu y sigma en minutos
+# Delay optimisation (LIMITS AND SWEEP IN MINUTES)
+DE_BOUNDS = [(0, 23 * 60), (0, 12 * 60)]  # mu and sigma in minutes
 DE_MAXITER = 15
 DE_POPSIZE = 5
 DE_SEED = 412
@@ -63,7 +63,7 @@ SIM_SEED = 1234
 MAX_UNMET_SHARE = 0.01
 PENALTY_KW = 1e6
 
-# Verificación estocástica y barrido (en minutos)
+# Stochastic check and sweep (in minutes)
 N_EVAL_SEEDS = 20
 RUN_SWEEP = True
 SWEEP_MU = list(range(0, 24 * 60, 2 * 60))
@@ -111,7 +111,7 @@ mpl.rcParams.update({
 })
 
 # ========================================================
-# FUNCIONES ESPACIALES Y UTILIDADES
+# SPATIAL FUNCTIONS AND UTILITIES
 # ========================================================
 
 def get_boundary(study_case):
@@ -128,7 +128,7 @@ def get_boundary(study_case):
             (52.09245, 5.08429)
         ]
     else:
-        raise ValueError(f"No hay boundary definido para {study_case}")
+        raise ValueError(f"No boundary defined for {study_case}")
     return Polygon([(lon, lat) for lat, lon in boundary_latlon])
 
 def normalize_id(x):
@@ -153,7 +153,7 @@ def to_py(o):
 
 def extract_tif_grid_cells(tif_file: Path, boundary_wgs84: Polygon):
     if not tif_file.exists():
-        raise FileNotFoundError(f"No se encontró el TIF: {tif_file}")
+        raise FileNotFoundError(f"TIF not found: {tif_file}")
     with rasterio.open(tif_file) as src:
         raster_crs = src.crs
         gdf_boundary = gpd.GeoDataFrame(geometry=[boundary_wgs84], crs=CRS_WGS84).to_crs(raster_crs)
@@ -173,7 +173,7 @@ def extract_tif_grid_cells(tif_file: Path, boundary_wgs84: Polygon):
         return gpd.GeoDataFrame({"cell_id": cell_ids, "geometry": cells}, crs=raster_crs), raster_crs
 
 # ========================================================
-# CARGA DE AGENTES Y MINUTOS
+# LOAD THE AGENTS AND MINUTES
 # ========================================================
 
 def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios, archetype="PC_electric"):
@@ -190,7 +190,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     joined = gpd.sjoin(buildings_gdf, grid_gdf[["cell_id", "geometry"]], predicate="within", how="left")
     building_to_cell = joined.groupby("osm_id")["cell_id"].first().to_dict()
 
-    # Archivo sin la terminación "_quantified_24"
+    # File without the "_quantified_24" ending
     excel_filename = f"{study_case}_schedule_vehicle.xlsx"
     dfs, loaded = [], []
     for scenario in scenarios:
@@ -204,7 +204,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
         dfs.append(df_sc)
         loaded.append(scenario)
     if not dfs:
-        raise FileNotFoundError(f"No se encontraron datos para {study_case}.")
+        raise FileNotFoundError(f"No data found for {study_case}.")
 
     df = pd.concat(dfs, ignore_index=True)
     diag = {
@@ -225,7 +225,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     keys = ["scenario", "agent", "day_idx"]
     df = df.sort_values(keys + ["minute_in"])
 
-    # 1. Llegadas (minuto in de "Home_in" y energía de "TEA [kWh]")
+    # 1. Arrivals (minute in of "Home_in" and energy from "TEA [kWh]")
     home_in = df[df["todo"] == "Home_in"].copy()
     first_home_in = home_in.drop_duplicates(subset=keys, keep="first")
     daily = first_home_in[keys + ["minute_in", "TEA [kWh]", "building_norm"]].rename(
@@ -234,7 +234,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     daily["agent"] = daily["scenario"].astype(str) + "_" + daily["agent"].astype(str)
     daily["cell_id"] = daily["building_norm"].map(building_to_cell).fillna("cell_unassigned")
 
-    # 2. Salidas de casa (minuto out de "Home_out")
+    # 2. Departures from home (minute out of "Home_out")
     dep = home_departures(df, keys)
     dep["agent"] = dep["scenario"].astype(str) + "_" + dep["agent"].astype(str)
 
@@ -275,11 +275,11 @@ def build_agent_tables(agents_df, dep_df, n_days=N_DAYS):
             "arr": arr, "e": e, "dep": dep
         })
     if not tables:
-        raise ValueError("Ningún vehículo quedó asignado a una celda de la rejilla.")
+        raise ValueError("No vehicle was assigned to a grid cell.")
     return tables
 
 # ========================================================
-# SIMULACIÓN (ESCALA MINUTAL)
+# SIMULATION (MINUTE SCALE)
 # ========================================================
 
 def simulate_agent(tb, p_kw, n_days, soc_target, mu, sigma, rng, cfg, cnt, eng):
@@ -386,7 +386,7 @@ def optimize_delay(tables, cfg, max_unmet):
     return differential_evolution(objective, bounds=DE_BOUNDS, maxiter=DE_MAXITER, popsize=DE_POPSIZE, seed=DE_SEED, disp=False)
 
 # ========================================================
-# MÉTRICAS (AJUSTADAS A MINUTOS)
+# METRICS (IN MINUTES)
 # ========================================================
 
 def window_metrics(fleet, warmup=WARMUP_MINUTES):
@@ -405,7 +405,7 @@ def window_metrics(fleet, warmup=WARMUP_MINUTES):
         "min_kw": float(post.min()),
         "mean_kw": mean,
         "p95_kw": float(np.percentile(post, 95)),
-        "energy_window_kwh": float(post.sum() / STEPS_PER_HOUR),  # Integral de potencia = sum / 60
+        "energy_window_kwh": float(post.sum() / STEPS_PER_HOUR),  # Integral of power = sum / 60
         "load_factor_pct": mean / peak * 100 if peak > 0 else 0.0,
         "top5_peaks": [
             {
@@ -507,7 +507,7 @@ def describe_fleet(agents_df, tables, households, n_scen, arr_m, dep_m):
     }
 
 # ========================================================
-# FIGURA
+# FIGURE
 # ========================================================
 
 def plot_comparison(study_case, mode, fleet_base, fleet_opt, mu, sigma):
@@ -529,7 +529,7 @@ def plot_comparison(study_case, mode, fleet_base, fleet_opt, mu, sigma):
     plt.close(fig)
 
 # ========================================================
-# EJECUCIÓN PRINCIPAL
+# MAIN EXECUTION
 # ========================================================
 
 if __name__ == "__main__":
@@ -556,18 +556,18 @@ if __name__ == "__main__":
         }
 
         for mode_name, cfg in MODES.items():
-            print(f"[INFO] Modo {mode_name}: baseline...")
+            print(f"[INFO] Mode {mode_name}: baseline...")
             scale = 1.0 / n_scen if cfg["scenario_agg"] == "mean" else 1.0
             n_ev_eff = len(tables) * scale
 
             r_base = run_fleet(tables, cfg, 0.0, 0.0, SIM_SEED, collect=True)
             max_unmet = max(MAX_UNMET_SHARE, float(r_base["cnt"][6] / max(r_base["cnt"][5], 1)))
 
-            print(f"[INFO] Modo {mode_name}: optimización...")
+            print(f"[INFO] Mode {mode_name}: optimisation...")
             res = optimize_delay(tables, cfg, max_unmet)
             mu, sigma = float(res.x[0]), float(res.x[1])
 
-            print(f"[INFO] Modo {mode_name}: optimizado (mu={mu:.0f}m, sigma={sigma:.0f}m)...")
+            print(f"[INFO] Mode {mode_name}: optimised (mu={mu:.0f}m, sigma={sigma:.0f}m)...")
             r_opt = run_fleet(tables, cfg, mu, sigma, SIM_SEED, collect=True)
 
             s_base = summarize_run(r_base, scale, n_ev_eff, households, arr_m)
@@ -585,12 +585,12 @@ if __name__ == "__main__":
             }
 
             b, o = s_base, s_opt
-            print(f"  Pico base: {b['peak_kw']:.1f} kW ({b['peak_day']} {b['peak_time_of_day']})")
-            print(f"  Pico opt:  {o['peak_kw']:.1f} kW (mu={mu/60:.1f}h, sigma={sigma/60:.1f}h)")
+            print(f"  Base peak: {b['peak_kw']:.1f} kW ({b['peak_day']} {b['peak_time_of_day']})")
+            print(f"  Opt. peak: {o['peak_kw']:.1f} kW (mu={mu/60:.1f}h, sigma={sigma/60:.1f}h)")
 
         results["districts"][study_case] = district
 
     out_json = output_dir / "grid_results_summary.json"
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump(to_py(results), fh, ensure_ascii=False, indent=1)
-    print(f"\n[OK] Resumen guardado en: {out_json}")
+    print(f"\n[OK] Summary saved to: {out_json}")

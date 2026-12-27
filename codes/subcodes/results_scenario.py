@@ -1,4 +1,4 @@
-"""Estadísticos de los totales diarios, a partir de los horarios cuantificados."""
+"""Statistics of the daily totals, from the quantified schedules."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -33,26 +33,26 @@ def hhmm_to_minutes(hhmm: str) -> int:
 
 
 def infer_resolution_from_time_slot(df: pd.DataFrame, time_col: str = TIME_COL) -> int:
-    """Infere resolución (slots/día) a partir de time_slot."""
+    """Infer the resolution (slots/day) from time_slot."""
     if time_col not in df.columns:
-        raise ValueError(f"No existe la columna '{time_col}' para inferir resolución.")
+        raise ValueError(f"Column '{time_col}' is needed to infer the resolution.")
 
     times = df[time_col].dropna().astype(str).unique()
     if len(times) < 2:
-        raise ValueError("No hay suficientes time_slot distintos para inferir resolución.")
+        raise ValueError("Not enough distinct time_slot values to infer the resolution.")
 
     minutes = np.array(sorted(hhmm_to_minutes(t) for t in times))
     deltas = np.diff(minutes)
     deltas = deltas[deltas > 0]
     if len(deltas) == 0:
-        raise ValueError("No se pudo inferir el paso temporal desde time_slot.")
+        raise ValueError("The time step could not be inferred from time_slot.")
 
     step = int(np.min(deltas))
     return int(round(1440 / step))
 
 
 def read_quantified_excel(path: Path) -> pd.DataFrame:
-    with pd.ExcelFile(path, engine=READ_ENGINE) as xls:      # se abre una sola vez
+    with pd.ExcelFile(path, engine=READ_ENGINE) as xls:      # opened only once
         sheet = "quantified" if "quantified" in xls.sheet_names else xls.sheet_names[0]
         return xls.parse(sheet)
 
@@ -60,7 +60,7 @@ def read_quantified_excel(path: Path) -> pd.DataFrame:
 def ensure_required_columns(df: pd.DataFrame, cols: list[str], context: str) -> None:
     missing = [c for c in cols if c not in df.columns]
     if missing:
-        raise ValueError(f"[{context}] Faltan columnas requeridas: {missing}")
+        raise ValueError(f"[{context}] Missing required columns: {missing}")
 
 
 def reduce_to_daily_last_row(
@@ -70,7 +70,7 @@ def reduce_to_daily_last_row(
     time_col: str = TIME_COL,
 ) -> pd.DataFrame:
     """
-    Devuelve 1 fila por (day, agent): la última disponible del día (máximo time_slot).
+    Return 1 row per (day, agent): the last one available that day (highest time_slot).
     """
     ensure_required_columns(df, [agent_col, day_col, time_col], context="reduce_to_daily_last_row")
 
@@ -78,10 +78,10 @@ def reduce_to_daily_last_row(
     minutes = {t: hhmm_to_minutes(str(t)) for t in out[time_col].unique()}
     out["_tmin"] = out[time_col].map(minutes)
 
-    # ordenar para que la "última" quede al final
+    # sort so that the last one is at the end
     out = out.sort_values([day_col, agent_col, "_tmin"], ascending=[True, True, True])
 
-    # quedarse con la última fila por grupo
+    # keep the last row of each group
     out = out.groupby([day_col, agent_col], as_index=False).tail(1)
 
     out = out.drop(columns=["_tmin"]).reset_index(drop=True)
@@ -91,7 +91,7 @@ def reduce_to_daily_last_row(
 def compute_overall_stats(df: pd.DataFrame, metrics: list[str]) -> pd.DataFrame:
     present = [m for m in metrics if m in df.columns]
     if not present:
-        raise ValueError("No hay métricas presentes para estadística global.")
+        raise ValueError("No metrics available for the global statistics.")
 
     for m in present:
         df[m] = normalize_numeric(df[m])
@@ -117,12 +117,12 @@ def compute_overall_stats(df: pd.DataFrame, metrics: list[str]) -> pd.DataFrame:
 
 def compute_group_stats(df: pd.DataFrame, group_col: str, metrics: list[str]) -> pd.DataFrame:
     """
-    Estadísticos por grupo sobre los TOTALES DIARIOS (ya reducidos a última fila por día/agente).
-    Compatible con pandas >= 2.0
+    Statistics per group of the DAILY TOTALS (already reduced to the last row per day/agent).
+    Compatible with pandas >= 2.0
     """
     present = [m for m in metrics if m in df.columns]
     if not present:
-        raise ValueError(f"No hay métricas disponibles entre: {metrics}")
+        raise ValueError(f"No metrics available among: {metrics}")
 
     for m in present:
         df[m] = normalize_numeric(df[m])
@@ -157,21 +157,21 @@ def build_daily_total_stats_from_constructed_outputs(
     groups: list[str] = GROUPS,
 ) -> Path:
     """
-    Lee cuantificados existentes y calcula estadística SOBRE TOTALES DIARIOS:
-    - Primero reduce a última fila por (day, agent)
-    - Luego agrupa por archetype, family_archetype, s_class
+    Read the quantified files and compute statistics OF THE DAILY TOTALS:
+    - First reduce to the last row per (day, agent)
+    - Then group by archetype, family_archetype, s_class
     """
 
     results_dir = Path(paths["results"])
 
-    # Tomar los cuantificados existentes (si hay varios, toma el más reciente por mtime)
+    # Use the existing quantified files (the most recent by mtime if there are several)
     cit_candidates = list(results_dir.glob(f"{study_area}_schedule_citizen_quantified_*.xlsx"))
     veh_candidates = list(results_dir.glob(f"{study_area}_schedule_vehicle_quantified_*.xlsx"))
 
     if not cit_candidates:
-        raise FileNotFoundError(f"No encuentro: {study_area}_schedule_citizen_quantified_*.xlsx en {results_dir}")
+        raise FileNotFoundError(f"Not found: {study_area}_schedule_citizen_quantified_*.xlsx in {results_dir}")
     if not veh_candidates:
-        raise FileNotFoundError(f"No encuentro: {study_area}_schedule_vehicle_quantified_*.xlsx en {results_dir}")
+        raise FileNotFoundError(f"Not found: {study_area}_schedule_vehicle_quantified_*.xlsx in {results_dir}")
 
     citizen_q = max(cit_candidates, key=lambda p: p.stat().st_mtime)
     vehicle_q = max(veh_candidates, key=lambda p: p.stat().st_mtime)
@@ -179,31 +179,31 @@ def build_daily_total_stats_from_constructed_outputs(
     df_cit = read_quantified_excel(citizen_q)
     df_veh = read_quantified_excel(vehicle_q)
 
-    # NUEVO → excluir vehículos con "todo" nulo
+    # Exclude vehicles whose "todo" is null
     df_veh = df_veh[df_veh["todo"].notna()]
 
-    # Inferir resolución (informativo)
+    # Infer the resolution (for information)
     resolution = infer_resolution_from_time_slot(df_cit, TIME_COL)
 
-    # Validar segmentación (debe existir en los cuantificados)
+    # Check the grouping columns (they must exist in the quantified files)
     ensure_required_columns(df_cit, groups + [AGENT_COL, DAY_COL, TIME_COL], context="citizen")
     ensure_required_columns(df_veh, groups + [AGENT_COL, DAY_COL, TIME_COL], context="vehicle")
 
-    # Reducir a totales diarios (último slot por agente/día)
+    # Reduce to daily totals (last slot per agent/day)
     cit_daily = reduce_to_daily_last_row(df_cit, AGENT_COL, DAY_COL, TIME_COL)
     veh_daily = reduce_to_daily_last_row(df_veh, AGENT_COL, DAY_COL, TIME_COL)
 
     out_path = results_dir / f"{study_area}_daily_total_stats_inferred_{resolution}.xlsx"
 
     sheets = {
-        # Control: los diarios
+        # Check: daily totals
         "citizen_daily_last": cit_daily,
         "vehicle_daily_last": veh_daily,
-        # Global diario
+        # Global daily statistics
         "cit_overall_daily": compute_overall_stats(cit_daily.copy(), metrics),
         "veh_overall_daily": compute_overall_stats(veh_daily.copy(), metrics),
     }
-    # Por grupo (sobre diarios)
+    # Per group (of the daily totals)
     for gcol in groups:
         sheets[f"cit_by_{gcol}"[:31]] = compute_group_stats(cit_daily.copy(), gcol, metrics)
         sheets[f"veh_by_{gcol}"[:31]] = compute_group_stats(veh_daily.copy(), gcol, metrics)

@@ -5,13 +5,13 @@ import matplotlib.pyplot as plt
 from comun import DATA, RESULTS, first_trip
 
 # -----------------------------
-# TAMAÑO PAPER (mm → pulgadas)
+# PAPER SIZE (mm -> inches)
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH = str(RESULTS)
 DATA_PATH = str(DATA)
@@ -25,7 +25,7 @@ SCENARIOS = ["Annelinn"]
 scenario_order = ["Annelinn", "Aradas", "Kanaleneiland"]
 
 # -----------------------------
-# DICCIONARIOS DE RENOMBRADO
+# RENAMING DICTIONARIES
 # -----------------------------
 rename_scenarios = {
     "s0": "Baseline Scenario",
@@ -44,10 +44,10 @@ rename_archetypes = {
 }
 
 # -----------------------------
-# CONTENEDOR GLOBAL
+# GLOBAL CONTAINER
 # -----------------------------
 modal_clean = []
-modal_total = []      # distribución global
+modal_total = []      # global distribution
 
 # -----------------------------
 # LOOP PRINCIPAL
@@ -75,7 +75,7 @@ for s in S_FOLDERS:
             continue
 
         # -----------------------------
-        # SIMPLIFICACIÓN POR USUARIO
+        # SIMPLIFICATION PER USER
         # -----------------------------
         df_simplified = first_trip(df)
 
@@ -89,7 +89,7 @@ for s in S_FOLDERS:
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
         # -----------------------------
-        # MATRIZ MODAL
+        # MODAL MATRIX
         # -----------------------------
         modal_matrix = pd.crosstab(
             df_simplified["citizen_archetype"],
@@ -103,7 +103,7 @@ for s in S_FOLDERS:
         modal_clean.append(modal_matrix.reset_index())
 
         # =====================================================
-        # ✅ 2️⃣ DISTRIBUCIÓN GLOBAL ← NUEVO
+        # 2) GLOBAL DISTRIBUTION
         # =====================================================
         modal_share = (
             df_simplified["archetype"]
@@ -116,13 +116,13 @@ for s in S_FOLDERS:
         modal_total.append(modal_share)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDATION
 # -----------------------------
 modal_df = pd.concat(modal_clean, ignore_index=True)
 modal_total_df = pd.DataFrame(modal_total).fillna(0)
 
 # -----------------------------
-# COLORES FIJOS PAPER-STYLE
+# FIXED PAPER-STYLE COLOURS
 # -----------------------------
 colors_aradas = {
     "walk": "#ffe599",
@@ -155,12 +155,12 @@ MOBILITY_LABELS = {
 
 
 # -----------------------------
-# CONFIGURACIÓN DE ESTÉTICA
+# STYLE SETTINGS
 # -----------------------------
-# Puedes ajustar esto globalmente para que todo el documento sea igual
+# Adjust here to change the whole document at once
 plt.rcParams.update({
     'axes.grid': True,
-    'axes.axisbelow': True, # Para que el grid quede detrás de las barras
+    'axes.axisbelow': True, # So that the grid is behind the bars
     'grid.linestyle': '--',
     'grid.alpha': 0.7,
     'axes.spines.top': False,
@@ -168,7 +168,7 @@ plt.rcParams.update({
 })
 
 # ============================================================
-# ✅ FIGURA → RESUMEN GLOBAL (CORREGIDA)
+# FIGURE: GLOBAL SUMMARY
 # ============================================================
 
 modal_avg = (
@@ -178,11 +178,11 @@ modal_avg = (
     .reset_index()
 )
 
-# 2. RENOMBRADO DE ARQUETIPOS
+# 2. RENAME THE ARCHETYPES
 modal_avg["citizen_archetype"] = modal_avg["citizen_archetype"].map(rename_archetypes).fillna(modal_avg["citizen_archetype"])
 
 
-# 1. Mapeamos los nombres de S0, S1... a los nombres del Paper
+# 1. Map the names S0, S1... to the names used in the paper
 modal_total_df["S"] = modal_total_df["S"].map(rename_scenarios).fillna(modal_total_df["S"])
 
 
@@ -192,7 +192,7 @@ for scen in SCENARIOS:
     scen_df = modal_avg[modal_avg["Scenario"] == scen].copy()
 
     # =====================================================
-    # ✅ CREAR GLOBAL PARA ESTE SCENARIO
+    # CREATE GLOBAL FOR THIS SCENARIO
     # =====================================================
     scen_global = (
         modal_df[modal_df["Scenario"] == scen]
@@ -204,11 +204,11 @@ for scen in SCENARIOS:
     scen_global["citizen_archetype"] = "GLOBAL"
 
     # =====================================================
-    # ✅ UNIR ARQUETIPOS + GLOBAL
+    # JOIN ARCHETYPES + GLOBAL
     # =====================================================
     scen_df = pd.concat([scen_df, scen_global], ignore_index=True)
 
-    # rename SOLO después de añadir GLOBAL
+    # rename ONLY after adding GLOBAL
     scen_df["citizen_archetype"] = scen_df["citizen_archetype"].map(rename_archetypes).fillna(scen_df["citizen_archetype"])
 
     # =====================================================
@@ -221,7 +221,7 @@ for scen in SCENARIOS:
         .sort_index(axis=1)
     )
 
-    # ✅ FIX: construir order desde el índice real del pivot
+    # build the order from the actual index of the pivot
     order = [x for x in pivot.index if x != "GLOBAL"] + (["GLOBAL"] if "GLOBAL" in pivot.index else [])
     pivot = pivot.loc[order]
 

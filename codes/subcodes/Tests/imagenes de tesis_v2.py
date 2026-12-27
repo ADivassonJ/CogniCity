@@ -22,7 +22,7 @@ S_FOLDERS = ["s0"]
 ARCHETYPE = "PC_electric"
 
 # -----------------------------
-# Funciones auxiliares
+# Helper functions
 # -----------------------------
 def to_node_label(x):
     s = str(x)
@@ -71,19 +71,19 @@ def color_from_value(v, v_sample_min, vmin, vmax, v_sample_max, vals_pos):
 # -----------------------------
 for study_case in STUDY_CASES:
     for scenario in S_FOLDERS:
-        print(f"Procesando {study_case} | {scenario}...")
+        print(f"Processing {study_case} | {scenario}...")
 
-        # 1) Leer Excel
+        # 1) Read the Excel file
         results_dir = RESULTS_ROOT / scenario
         excel_path = results_dir / f"{study_case}_schedule_vehicle_quantified_24.xlsx"
         if not excel_path.exists():
-            print(f"  ⚠ Excel no encontrado: {excel_path}")
+            print(f"  [WARNING] Excel file not found: {excel_path}")
             continue
 
         df = pd.read_excel(excel_path)
         df = df[df["archetype"]==ARCHETYPE].copy()
 
-        # Último time_slot por agent+day
+        # Last time_slot per agent+day
         ts = pd.to_datetime(df["time_slot"], errors="coerce")
         df["time_slot_minutes"] = ts.dt.hour*60 + ts.dt.minute
         df_last = df.sort_values(["agent","day","time_slot_minutes"], ascending=[True,True,False])\
@@ -92,17 +92,17 @@ for study_case in STUDY_CASES:
         # MJ a float
         df_last["mjkm"] = pd.to_numeric(df_last["mjkm"].astype(str).str.replace(",",".",regex=False), errors="coerce").fillna(0.0)
 
-        # Suma por node
+        # Sum per node
         df_mj_by_node = df_last.groupby("node", as_index=False)["mjkm"].sum().rename(columns={"mjkm":"MJ_total"})
         df_mj_by_node["kWh_total"] = df_mj_by_node["MJ_total"]/3.6
         kwh_map = dict(zip(df_mj_by_node["node"], df_mj_by_node["kWh_total"]))
 
-        # 2) Leer nodos y edges
+        # 2) Read the nodes and edges
         path = DATA_ROOT / scenario / study_case / "population"
         nodes_csv = path / f"node_data_{study_case}.csv"
         edges_csv = path / f"{study_case}_line_data.csv"
         if not nodes_csv.exists() or not edges_csv.exists():
-            print(f"  ⚠ CSVs de nodos o edges no encontrados.")
+            print(f"  [WARNING] CSV files of nodes or edges not found.")
             continue
 
         nodes = pd.read_csv(nodes_csv)
@@ -111,7 +111,7 @@ for study_case in STUDY_CASES:
         coords = nodes[["lon","lat"]].to_numpy()
         tree = cKDTree(coords)
 
-        # 3) Límite del barrio
+        # 3) District boundary
         boundary_latlon = boundary_latlon_of(study_case)
         boundary_lonlat = [(lon,lat) for lat,lon in boundary_latlon]
         boundary_poly = Polygon(boundary_lonlat)
@@ -121,7 +121,7 @@ for study_case in STUDY_CASES:
         multi_points = MultiPoint(points_geom)
         voronoi_multi = voronoi_diagram(multi_points, envelope=boundary_poly, edges=False)
 
-        # 5) Escala de colores
+        # 5) Colour scale
         vals_pos = df_mj_by_node.loc[df_mj_by_node["kWh_total"]>0,"kWh_total"].to_numpy()
         if vals_pos.size:
             v_sample_min = float(vals_pos.min())
@@ -131,7 +131,7 @@ for study_case in STUDY_CASES:
         else:
             v_sample_min = v_sample_max = vmin = vmax = 0.0
 
-        # 6) Dibujar Voronoi + red
+        # 6) Draw the Voronoi cells + grid
         plt.figure(figsize=(8,8))
         for poly in voronoi_multi.geoms:
             clipped = poly.intersection(boundary_poly)

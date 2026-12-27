@@ -1,25 +1,25 @@
-"""Validación de tiempos de viaje diarios (simulación vs OdiN) y estadísticas de población/flota.
+"""Validation of daily travel times (simulation vs OdiN) and population/fleet statistics.
 
-Adaptado a la estructura actual de resultados (la misma que usa no_rules_charging_optimization_v3.py):
+Uses the current layout of the results (the same as no rules charging optimization_v3.py):
     results/<sXX>/<study_case>_schedule_citizen.xlsx
     results/<sXX>/<study_case>_schedule_vehicle.xlsx
 
-Cambios respecto a Validation_with_seeds.py
-- Las carpetas sXX NO son escenarios ni réplicas: son partes de la población del distrito,
-  simuladas por separado para computar mejor. Un distrito = unión de todas sus partes.
-  Los IDs de agente se prefijan con la parte (p.ej. 's03_citizen_12') porque se repiten entre partes.
-- Validación para Kanaleneiland y Oog in Al con la población completa (todas las partes).
-- Los horarios son semanales (columna 'day'): el tiempo de viaje se calcula por agente-día,
-  no por agente (antes 1440 - suma de 7 días daba negativo y el agente se descartaba).
-- Tiempo de viaje = suma de huecos entre actividades consecutivas del mismo día ("gap").
-  También se calcula el método antiguo (1440 - suma de duraciones, "legacy") como diagnóstico:
-  en el antiguo, una fila con duración inválida se ponía a NaN, la suma la trataba como 0 y el
-  tiempo de viaje del agente se inflaba. Si ambos métodos difieren mucho, mira esas filas.
-- Incertidumbre de la media: bootstrap por conglomerados (se remuestrean agentes con todos sus días),
-  porque los días de un mismo agente no son independientes.
-- Exporta Excel + filas LaTeX listas para las tablas 6 y 7 del artículo.
-- Bloque 2: recuento de ciudadanos, hogares y vehículos por arquetipo (por parte y total del distrito)
-  (para la cuota de eléctricos y el tamaño de población que faltan en el artículo).
+Changes with respect to "Validation with seeds.py"
+- The sXX folders are NOT scenarios or replications: they are parts of the district population,
+  simulated separately to make the computation easier. A district = union of all its parts.
+  Agent IDs are prefixed with the part (e.g. 's03_citizen_12') because they are repeated between parts.
+- Validation of Kanaleneiland and Oog in Al with the complete population (all the parts).
+- The schedules are weekly (column 'day'): travel time is computed per agent-day,
+  not per agent.
+- Travel time = sum of the gaps between consecutive activities of the same day ("gap").
+  A second method (1440 - sum of durations, "legacy") is also computed as a diagnostic:
+  in it, a row with an invalid duration counts as 0 and inflates the travel time of
+  the agent. If both methods differ a lot, look at those rows.
+- Uncertainty of the mean: cluster bootstrap (agents are resampled with all their days),
+  because the days of one agent are not independent.
+- Exports Excel + LaTeX rows ready for tables 6 and 7 of the paper.
+- Block 2: number of citizens, households and vehicles per archetype (per part and district total)
+  (for the share of electric vehicles and the population size).
 """
 
 from pathlib import Path
@@ -29,7 +29,7 @@ import pandas as pd
 from comun import PARTS, REPO, SIM_RESULTS
 
 # ========================================================
-# CONFIGURACIÓN
+# SETTINGS
 # ========================================================
 project_root = REPO
 results_dir = project_root / "results"
@@ -37,14 +37,14 @@ output_dir = results_dir / "validation_outputs"
 
 STUDY_CASES = ["Kanaleneiland", "Oog in Al"]
 
-INCLUDE_ZERO_TRAVEL_DAYS = True   # True: media por persona y día (incluye días sin viajes).
-                                  # Debe coincidir con la definición de OdiN usada en ODIN_TIME.
+INCLUDE_ZERO_TRAVEL_DAYS = True   # True: mean per person and day (includes days without trips).
+                                  # It must match the OdiN definition used in ODIN_TIME.
 N_BOOT = 2000
 SEED = 42
 QUANTILES = [0.10, 0.25, 0.50, 0.75, 0.90]
 HOME_TODOS = {"Home", "Home_in", "Home_out"}
 
-# OdiN: tiempo de viaje diario medio (min) e IC95 por arquetipo (de Validation_with_seeds.py)
+# OdiN: mean daily travel time (min) and CI95 per archetype (from Validation with seeds.py)
 ODIN_TIME = {
     "c_arch_0": (86.12, 82.49, 89.75),
     "c_arch_1": (87.84, 83.42, 92.26),
@@ -56,7 +56,7 @@ ARCH_ORDER = list(ODIN_TIME)
 
 
 # ========================================================
-# LECTURA
+# READING
 # ========================================================
 def schedule_path(part, case, kind):
     return SIM_RESULTS / part / f"{case}_schedule_{kind}.xlsx"
@@ -77,7 +77,7 @@ def read_schedule(path, part):
 
 
 def read_district(case, kind):
-    """Une todas las partes del distrito. Devuelve (df, partes cargadas, partes que faltan)."""
+    """Join all the parts of the district. Return (df, parts loaded, missing parts)."""
     dfs, loaded, missing = [], [], []
     for part in PARTS:
         p = schedule_path(part, case, kind)
@@ -86,24 +86,24 @@ def read_district(case, kind):
         else:
             missing.append(part)
     if not dfs:
-        raise FileNotFoundError(f"No hay archivos {kind} para {case} en {results_dir}")
+        raise FileNotFoundError(f"There are no {kind} files for {case} in {results_dir}")
     if missing:
-        print(f"  [AVISO] {case} ({kind}): faltan las partes {missing}; el distrito estará incompleto")
+        print(f"  [WARNING] {case} ({kind}): parts {missing} are missing; the district will be incomplete")
     return pd.concat(dfs, ignore_index=True), loaded, missing
 
 
 # ========================================================
-# TIEMPO DE VIAJE POR AGENTE-DÍA
+# TRAVEL TIME PER AGENT-DAY
 # ========================================================
 def travel_time_agent_day(df):
     d = df.dropna(subset=["in", "out"]).sort_values(["agent", "day", "in", "out"]).copy()
     keys = ["agent", "day"]
 
-    # Método "gap": huecos entre el final de una actividad y el inicio de la siguiente
+    # "gap" method: gaps between the end of an activity and the start of the next one
     nxt_in = d.groupby(keys)["in"].shift(-1)
     d["gap"] = (nxt_in - d["out"]).clip(lower=0)
 
-    # Método "legacy": 1440 - suma de duraciones válidas (como el script antiguo)
+    # "legacy" method: 1440 - sum of valid durations
     dur = d["out"] - d["in"]
     d["dur_valid"] = dur.where((dur >= 0) & (dur <= 1440))
     d["n_invalid"] = d["dur_valid"].isna().astype(int)
@@ -123,10 +123,10 @@ def travel_time_agent_day(df):
 
 
 # ========================================================
-# ESTADÍSTICOS
+# STATISTICS
 # ========================================================
 def cluster_bootstrap_mean(agent_ids, values, rng, n_boot=N_BOOT):
-    """Media de agente-días con IC95 y SE por bootstrap remuestreando agentes."""
+    """Mean over agent-days with CI95 and SE by bootstrap, resampling agents."""
     s = pd.DataFrame({"a": agent_ids, "v": values}).groupby("a")["v"].agg(["sum", "count"])
     sums, cnts = s["sum"].to_numpy(), s["count"].to_numpy()
     n = len(sums)
@@ -138,14 +138,14 @@ def cluster_bootstrap_mean(agent_ids, values, rng, n_boot=N_BOOT):
 
 def validate_case(case, rng):
     cit, loaded, missing = read_district(case, "citizen")
-    print(f"  Partes unidas: {loaded}")
+    print(f"  Parts joined: {loaded}")
     tt = travel_time_agent_day(cit)
 
     rows_means, rows_dist = [], []
     for arch in ARCH_ORDER:
         sub = tt[tt["archetype"] == arch]
         if sub.empty:
-            print(f"  [AVISO] {case}: sin agentes de {arch}")
+            print(f"  [WARNING] {case}: no agents of {arch}")
             continue
         mu_s, lo_s, hi_s, se_s, n_ag = cluster_bootstrap_mean(sub["agent"], sub["value"], rng)
         mu_o, lo_o, hi_o = ODIN_TIME[arch]
@@ -183,12 +183,12 @@ def validate_case(case, rng):
 
 def latex_rows(case, means, dist):
     f = lambda v, nd=1: f"{v:.{nd}f}"
-    lines = [f"% ---- {case}: tabla de medias ----"]
+    lines = [f"% ---- {case}: table of means ----"]
     for a, r in means.iterrows():
         lines.append(
             f"\\texttt{{{a.replace('_', chr(92) + '_')}}} & {f(r.mu_sim)} & [{f(r.ci95_sim_low)}, {f(r.ci95_sim_high)}] & {f(r.se_sim, 2)} & "
             f"{f(r.mu_obs)} & [{f(r.ci95_obs_low)}, {f(r.ci95_obs_high)}] & {f(r.se_obs, 2)} & {f(r.error_rel_pct)}\\,\\% \\\\")
-    lines.append(f"% ---- {case}: tabla de cuantiles ----")
+    lines.append(f"% ---- {case}: table of quantiles ----")
     for a, r in dist.iterrows():
         lines.append(
             f"\\texttt{{{a.replace('_', chr(92) + '_')}}} & {f(r.Q10, 0)} & {f(r.Q50, 0)} & {f(r.Q90, 0)} & "
@@ -197,10 +197,10 @@ def latex_rows(case, means, dist):
 
 
 # ========================================================
-# POBLACIÓN Y FLOTA (para el artículo)
+# POPULATION AND FLEET (for the paper)
 # ========================================================
 def fleet_stats(case):
-    """Recuento por parte y total del distrito (suma de partes: cada persona/vehículo está en una sola parte)."""
+    """Count per part and district total (sum of parts: each person/vehicle is in only one part)."""
     rows = []
     for part in PARTS:
         pc, pv = schedule_path(part, case, "citizen"), schedule_path(part, case, "vehicle")
@@ -227,7 +227,7 @@ def fleet_stats(case):
 
 
 # ========================================================
-# EJECUCIÓN
+# EXECUTION
 # ========================================================
 def main():
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -237,14 +237,14 @@ def main():
 
     with pd.ExcelWriter(out_xlsx, engine="openpyxl") as xw:
         for case in STUDY_CASES:
-            print(f"\n=== {case} (todas las partes) ===")
+            print(f"\n=== {case} (all parts) ===")
             means, dist, summary, tt = validate_case(case, rng)
             pd.options.display.float_format = "{:.2f}".format
             print(means[["mu_sim", "ci95_sim_low", "ci95_sim_high", "se_sim", "mu_obs", "error_rel_pct"]])
             print(dist)
             print({k: round(v, 2) for k, v in summary.items()})
             gap_vs_legacy = (tt["travel_legacy"] - tt["travel_gap"]).abs().mean()
-            print(f"  Diferencia media |legacy - gap| por agente-día: {gap_vs_legacy:.1f} min")
+            print(f"  Mean difference |legacy - gap| per agent-day: {gap_vs_legacy:.1f} min")
 
             tag = case.replace(" ", "")[:12]
             means.to_excel(xw, sheet_name=f"{tag}_means")
@@ -254,12 +254,12 @@ def main():
 
             fs = fleet_stats(case)
             if not fs.empty:
-                print("\n  Población y flota por parte y total del distrito:")
+                print("\n  Population and fleet per part and district total:")
                 print(fs.round(1).T)
                 fs.to_excel(xw, sheet_name=f"{tag}_fleet")
 
     (output_dir / "validation_latex_rows.tex").write_text("\n\n".join(tex), encoding="utf-8")
-    print(f"\n[OK] Guardado en {output_dir}")
+    print(f"\n[OK] Saved to {output_dir}")
 
 
 if __name__ == "__main__":

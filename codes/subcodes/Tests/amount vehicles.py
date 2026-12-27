@@ -15,7 +15,7 @@ coverage = []
 for s in S_FOLDERS:
     for scen in SCENARIOS:
         folder = os.path.join(BASE_PATH, s, scen)
-        if not os.path.isdir(folder):          # estructura actual, sin carpeta de barrio
+        if not os.path.isdir(folder):          # current layout, without a district folder
             folder = os.path.join(BASE_PATH, s)
         pattern = os.path.join(folder, f"*{scen}_schedule_vehicle.xlsx")
         files = glob.glob(pattern)
@@ -27,7 +27,7 @@ for s in S_FOLDERS:
             "FolderExists": os.path.isdir(folder),
         })
 
-        # Si no hay ficheros: NO metemos filas de resultados
+        # No files: do NOT add result rows
         if not files:
             continue
 
@@ -79,18 +79,18 @@ for s in S_FOLDERS:
                 })
 
 if not results:
-    raise SystemExit(f"No hay archivos *_schedule_vehicle*.xlsx en {BASE_PATH}/{{{','.join(S_FOLDERS)}}}")
+    raise SystemExit(f"There are no *_schedule_vehicle*.xlsx files in {BASE_PATH}/{{{','.join(S_FOLDERS)}}}")
 
 out = pd.DataFrame(results).sort_values(["S", "Scenario", "File", "Archetype"]).reset_index(drop=True)
 cov = pd.DataFrame(coverage).sort_values(["S", "Scenario"]).reset_index(drop=True)
 
-# Guardado
+# Save
 out.to_excel(os.path.join(BASE_PATH, "summary_vehicles_todo_by_S_scenario.xlsx"), index=False)
 
 
 cov.to_excel(os.path.join(BASE_PATH, "coverage_files_found.xlsx"), index=False)
 
 
-print("OK -> Generados:")
-print(" - summary_vehicles_todo_by_S_scenario.xlsx / .csv (solo donde hay datos)")
-print(" - coverage_files_found.xlsx / .csv (cobertura de ficheros por S/Scenario)")
+print("OK -> Created:")
+print(" - summary_vehicles_todo_by_S_scenario.xlsx / .csv (only where there are data)")
+print(" - coverage_files_found.xlsx / .csv (files found per S/Scenario)")

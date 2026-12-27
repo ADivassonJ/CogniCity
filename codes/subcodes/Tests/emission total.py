@@ -14,9 +14,9 @@ summary_results = []
 for s in S_FOLDERS:
     for scen in SCENARIOS:
 
-        # Construcción correcta del nombre del Excel
+        # Name of the Excel file
         excel_file = os.path.join(BASE_PATH, s, f"{scen}_daily_total_stats_inferred_24.xlsx")
-        if not os.path.exists(excel_file):      # estructura antigua, con carpeta de barrio
+        if not os.path.exists(excel_file):      # old layout, with a district folder
             excel_file = os.path.join(BASE_PATH, s, scen, f"{scen}_daily_total_stats_inferred_24.xlsx")
 
         if not os.path.exists(excel_file):
@@ -26,12 +26,12 @@ for s in S_FOLDERS:
         print(f"[OK] Processing -> {s} / {scen}")
 
         # -----------------------------
-        # Leer hoja concreta
+        # Read a specific sheet
         # -----------------------------
         df = pd.read_excel(excel_file, sheet_name=SHEET_NAME)
 
         # -----------------------------
-        # Limpieza columnas numéricas
+        # Clean the numerical columns
         # -----------------------------
         for col in ["mjkm", "emissions"]:
             df[col] = (
@@ -42,20 +42,20 @@ for s in S_FOLDERS:
             )
 
         # -----------------------------
-        # Totales generales
+        # Overall totals
         # -----------------------------
         total_mjkm = df["mjkm"].sum()
         total_emissions = df["emissions"].sum()
 
         # -----------------------------
-        # Solo eléctricos
+        # Electric vehicles only
         # -----------------------------
         electric_mjkm = df.loc[
             df["archetype"] == "PC_electric", "mjkm"
         ].sum()
 
         # -----------------------------
-        # Guardar resultados
+        # Save the results
         # -----------------------------
         summary_results.append({
             "scenario_folder": s,

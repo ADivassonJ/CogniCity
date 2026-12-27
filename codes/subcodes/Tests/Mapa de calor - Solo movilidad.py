@@ -26,7 +26,7 @@ BASE_PATH = str(RESULTS)
 S_FOLDERS = [f"s{i}" for i in range(5)]
 STUDY_CASES = ["Annelinn", "Aradas", "Kanaleneiland"]
 
-# ✅ Correct ROOT per study case (do NOT assume same root for all)
+# Correct ROOT per study case (do NOT assume same root for all)
 root_map = {
     "Annelinn": "Node_43",
     "Aradas": "Node_20",
@@ -70,7 +70,7 @@ def haversine_km(lon1, lat1, lon2, lat2):
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
 def find_mobility_excel(base_path: str, s_folder: str, study_case: str) -> str:
-    """Excel de movilidad del escenario, con o sin subcarpeta de barrio."""
+    """Mobility Excel file of the scenario, with or without a district subfolder."""
     return str(find_result(f"{study_case}_schedule_vehicle_quantified_24.xlsx", s_folder, study_case, base_path))
 
 
@@ -531,7 +531,7 @@ def run_one_study_case(study_case: str):
       3) Optionally plot the network and save it.
       4) Plot a 5-heatmap panel with one shared colorbar and save it.
     """
-    root = root_map[study_case]  # ✅ root depends on study_case
+    root = root_map[study_case]  # root depends on study_case
 
     # --- Load network ---
     net_path = population_dir(study_case)

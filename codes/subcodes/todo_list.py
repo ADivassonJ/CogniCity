@@ -1,8 +1,8 @@
 """
-Lista de tareas diaria (nivel 1): qué hace cada ciudadano, dónde y con qué horario.
+Daily to-do list (level 1): what each citizen does, where and at what time.
 
-Entrada:  población de ciudadanos y de edificios, y tablas de arquetipos.
-Salida:   una fila por ciudadano y actividad (Home_out, WoS, Dutties, Home_in).
+Input:  citizen and building populations, and archetype tables.
+Output: one row per citizen and activity (Home_out, WoS, Dutties, Home_in).
 """
 import pandas as pd
 from haversine import Unit, haversine
@@ -21,7 +21,7 @@ WEEKEND = ('Sa', 'Su')
 
 
 class DayRules:
-    """Qué actividades tocan un día concreto, según system_management.xlsx."""
+    """Which activities take place on a given day, according to system_management.xlsx."""
 
     def __init__(self, day, system_management):
         def is_off(part):
@@ -30,23 +30,23 @@ class DayRules:
 
         self.day = day
         self.is_weekend = day in WEEKEND
-        # Con la tarde libre se trabaja media jornada
+        # With the afternoon off, only half a day is worked
         self.half_day = day in ('Fr', *WEEKEND) and is_off('afternoon')
         nobody_works = self.is_weekend and is_off('morning') and is_off('afternoon')
         self.activities = ['Dutties'] if nobody_works else ['WoS', 'Dutties']
 
     def works_today(self, citizen):
         if citizen['WoS_subgroup'] == 'Home':
-            return False                      # no trabaja, o lo hace desde casa
+            return False                      # does not work, or works from home
         if self.is_weekend:
-            # Clase alta y oficinas no trabajan en fin de semana
+            # Upper class and offices do not work at weekends
             sector = citizen['WoS_subgroup'].split('_', 1)[0]
             return not (citizen['s_class'] == 'Salariat' or sector == 'office')
         return True
 
 
 class TodoContext:
-    """Datos comunes a todas las familias. Se preparan una sola vez por día."""
+    """Data shared by all the families. Prepared once per day."""
 
     def __init__(self, day, system_management, buildings, citizen_archetypes, building_archetypes, seed=None):
         self.rules = DayRules(day, system_management)
@@ -61,7 +61,7 @@ def round_to_30(x):
 
 
 def virtual_hours(building_stats, kind):
-    """Horario de apertura y cierre de un sitio 'virtual' (fuera del mapa)."""
+    """Opening and closing time of a 'virtual' place (outside the map)."""
     v = building_stats.sample(kind)
     opening, closing = v.get('WoS_opening', 0), v.get('WoS_closing', 0)
     if kind != 'work':
@@ -92,10 +92,10 @@ def build_row(citizen, activity, osm_id, node, opening, closing, fixed, time2spe
 
 def create_family_todolist(ctx, item):
     """
-    Nivel 1 de una familia: cada miembro hace sus actividades cuando quiere,
-    sin mirar si puede hacerlo sin ayuda.
+    Level 1 of a family: each member does their activities whenever they want,
+    without checking whether they can do them unaided.
 
-    item: (nombre de la familia, lista de dicts con sus ciudadanos)
+    item: (family name, list of dicts with its citizens)
     """
     family_name, citizens = item
     if ctx.seed is not None:
@@ -122,7 +122,7 @@ def create_family_todolist(ctx, item):
 
 
 def work_row(ctx, citizen):
-    """Fila de trabajo o estudio (WoS)."""
+    """Work or study row (WoS)."""
     osm_id = citizen['WoS']
     fixed = citizen['WoS_fixed'] == 1
 
@@ -143,7 +143,7 @@ def work_row(ctx, citizen):
 
 
 def duty_rows(ctx, citizen, previous_rows):
-    """Filas de recados (Dutties). Cada uno se busca desde el sitio anterior."""
+    """Errand rows (Dutties). Each errand is searched from the previous place."""
     stats = ctx.citizen_stats.sample(citizen['archetype'], ['Dutties_amount', 'Dutties_time'])
     amount, time2spend = int(round(stats['Dutties_amount'])), int(round(stats['Dutties_time']))
 
@@ -153,7 +153,7 @@ def duty_rows(ctx, citizen, previous_rows):
 
     for n in range(amount):
         osm_id = None
-        if not here.startswith('virtual'):       # desde un sitio virtual no hay coordenadas
+        if not here.startswith('virtual'):       # a virtual place has no coordinates
             mu_log, sigma_log = to_log_scale(float(citizen['dist_poi_mu']) / ROUTE_FACTOR,
                                              float(citizen['dist_poi_sigma']) / ROUTE_FACTOR)
             osm_id = pick_in_ring(buildings.poi_set('Dutties'), *buildings.coords[here],
@@ -174,7 +174,7 @@ def duty_rows(ctx, citizen, previous_rows):
 
 
 def straight_distance(buildings, start, end):
-    """Metros en línea recta; 'virtual' si algún sitio está fuera del mapa."""
+    """Straight-line metres; 'virtual' if any place is outside the map."""
     if start.startswith('virtual') or end.startswith('virtual'):
         return 'virtual'
     return haversine(buildings.coords[start], buildings.coords[end], unit=Unit.METERS)
@@ -183,8 +183,8 @@ def straight_distance(buildings, start, end):
 def todolist_family_creation(df_citizens, pop_building, system_management, day,
                              citizen_archetypes, building_archetypes, n_jobs=None, seed=None):
     """
-    Crea la lista de tareas de un día para toda la población (DataFrame).
-    'pop_building' puede ser el DataFrame o un BuildingIndex ya creado.
+    Create the to-do list of one day for the whole population (DataFrame).
+    'pop_building' can be the DataFrame or an existing BuildingIndex.
     """
     buildings = pop_building if isinstance(pop_building, BuildingIndex) else BuildingIndex(pop_building)
     context = TodoContext(day, system_management, buildings, citizen_archetypes, building_archetypes, seed)

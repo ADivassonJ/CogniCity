@@ -4,10 +4,10 @@ import geopandas as gpd
 import osmnx as ox
 
 # ============================================================
-# 1. DESCARGAR GEOMETRÍAS
+# 1. DOWNLOAD THE GEOMETRIES
 # ============================================================
 
-print("Cargando datos geográficos...")
+print("Loading the geographic data...")
 
 utrecht_boundary = ox.geocode_to_gdf("Utrecht, Netherlands")
 
@@ -20,17 +20,17 @@ kanaleneiland = ox.geocode_to_gdf(
 )
 
 # ============================================================
-# 2. REDES WALK + DRIVE
+# 2. WALK + DRIVE NETWORKS
 # ============================================================
 
-print("Descargando red peatonal...")
+print("Downloading the walking network...")
 G_walk = ox.graph_from_place(
     "Utrecht, Netherlands",
     network_type="walk",
     simplify=True
 )
 
-print("Descargando red viaria...")
+print("Downloading the road network...")
 G_drive = ox.graph_from_place(
     "Utrecht, Netherlands",
     network_type="drive",
@@ -41,7 +41,7 @@ _, walk_edges = ox.graph_to_gdfs(G_walk)
 _, drive_edges = ox.graph_to_gdfs(G_drive)
 
 # ============================================================
-# 3. REPROYECCIÓN
+# 3. REPROJECTION
 # ============================================================
 
 crs_target = "EPSG:3857"
@@ -54,7 +54,7 @@ walk_edges = walk_edges.to_crs(crs_target)
 drive_edges = drive_edges.to_crs(crs_target)
 
 # ============================================================
-# 4. ZOOM DEL MAPA PRINCIPAL
+# 4. ZOOM OF THE MAIN MAP
 # ============================================================
 
 combined_bounds = gpd.GeoSeries([
@@ -77,7 +77,7 @@ zoom_ylim = (
 )
 
 # ============================================================
-# 5. FIGURA PRINCIPAL
+# 5. MAIN FIGURE
 # ============================================================
 
 fig, ax = plt.subplots(figsize=(10, 10))
@@ -109,7 +109,7 @@ walk_edges.plot(
 )
 
 # ============================================================
-# 8. DISTRITOS
+# 8. DISTRICTS
 # ============================================================
 
 oog_in_al.plot(
@@ -140,7 +140,7 @@ ax.set_xlim(zoom_xlim)
 ax.set_ylim(zoom_ylim)
 
 # ============================================================
-# 10. ETIQUETAS
+# 10. LABELS
 # ============================================================
 
 ax.text(
@@ -166,14 +166,14 @@ ax.text(
 )
 
 # ============================================================
-# 11. TÍTULO
+# 11. TITLE
 # ============================================================
 
 
 ax.set_axis_off()
 
 # ============================================================
-# 12. INSET — PANEL INDEPENDIENTE
+# 12. INSET: SEPARATE PANEL
 # ============================================================
 
 ax_inset = ax.inset_axes(
@@ -182,16 +182,16 @@ ax_inset = ax.inset_axes(
 )
 
 # ============================================================
-# 13. FONDO SÓLIDO DEL PANEL
+# 13. SOLID BACKGROUND OF THE PANEL
 # ============================================================
 
-# El propio patch del eje funciona como fondo
+# The patch of the axis itself is the background
 ax_inset.patch.set_visible(True)
 ax_inset.patch.set_facecolor("white")
 ax_inset.patch.set_alpha(1.0)
 
 # ============================================================
-# 14. LÍMITES DE UTRECHT
+# 14. UTRECHT BOUNDARY
 # ============================================================
 
 utrecht_boundary.plot(
@@ -203,7 +203,7 @@ utrecht_boundary.plot(
 )
 
 # ============================================================
-# 15. DISTRITOS
+# 15. DISTRICTS
 # ============================================================
 
 oog_in_al.plot(
@@ -225,7 +225,7 @@ kanaleneiland.plot(
 )
 
 # ============================================================
-# 16. LÍMITES DEL INSET
+# 16. INSET LIMITS
 # ============================================================
 
 u_minx, u_miny, u_maxx, u_maxy = (
@@ -245,7 +245,7 @@ ax_inset.set_ylim(
 )
 
 # ============================================================
-# 17. RECTÁNGULO DEL ÁREA DE ZOOM
+# 17. RECTANGLE OF THE ZOOM AREA
 # ============================================================
 
 rect_width = zoom_xlim[1] - zoom_xlim[0]
@@ -265,7 +265,7 @@ rect = Rectangle(
 ax_inset.add_patch(rect)
 
 # ============================================================
-# 18. MARCO DEL PANEL
+# 18. PANEL FRAME
 # ============================================================
 
 for spine in ax_inset.spines.values():
@@ -274,7 +274,7 @@ for spine in ax_inset.spines.values():
     spine.set_edgecolor("#222222")
 
 # ============================================================
-# 19. TÍTULO DEL PANEL
+# 19. PANEL TITLE
 # ============================================================
 
 
@@ -282,7 +282,7 @@ for spine in ax_inset.spines.values():
 ax_inset.set_axis_off()
 
 # ============================================================
-# 20. GUARDAR
+# 20. SAVE
 # ============================================================
 
 plt.tight_layout()

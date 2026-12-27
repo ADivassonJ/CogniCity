@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from comun import find_result
 
 # --------------------------------------------------------
-# 1. Cargar datos
+# 1. Load the data
 # --------------------------------------------------------
 
 file_path = find_result("Kanaleneiland_schedule_citizen.xlsx")
@@ -15,7 +15,7 @@ df["in"] = pd.to_numeric(df["in"], errors="coerce")
 df["out"] = pd.to_numeric(df["out"], errors="coerce")
 
 # --------------------------------------------------------
-# 2. Clasificación de actividad
+# 2. Classify the activity
 # --------------------------------------------------------
 
 def map_activity(todo):
@@ -33,14 +33,14 @@ df["activity"] = df["todo"].apply(map_activity)
 df = df[df["activity"].isin(["Home", "WoS", "Dutties"])]
 
 # --------------------------------------------------------
-# 3. Probabilidades por hora y arquetipo
+# 3. Probabilities per hour and archetype
 # --------------------------------------------------------
 
 archetypes = sorted(df["archetype"].unique())
 
 for arch in archetypes:
     df_arch = df[df["archetype"] == arch].copy()
-    # personas-día: los horarios son semanales
+    # person-days: the schedules are weekly
     n_agents = df_arch.groupby(["agent", "day"]).ngroups if "day" in df_arch else df_arch["agent"].nunique()
     if n_agents == 0:
         continue
@@ -62,13 +62,13 @@ for arch in archetypes:
         prob_list.append(probs)
 
     prob_df = pd.DataFrame(prob_list, index=range(24))
-    prob_df *= 100.0  # convertir a %
+    prob_df *= 100.0  # convert to %
 
     # --------------------------------------------------------
-    # 4. Graficar en escala de grises
+    # 4. Plot in greyscale
     # --------------------------------------------------------
 
-    # Tres tonos de gris bien diferenciados
+    # Three clearly different shades of grey
     colors = ["#111111", "#777777", "#CCCCCC"]  # Home, WoS, Dutties
 
     fig, ax = plt.subplots()
@@ -88,7 +88,7 @@ for arch in archetypes:
     ax.set_ylim(0, 100)
     ax.set_xticks(range(0, 24, 1))
 
-    # Leyenda sin borde de color para mantener estilo gris
+    # Legend without a coloured border, to keep the grey style
     legend = ax.legend(loc="upper right", frameon=True)
     legend.get_frame().set_facecolor("white")
     legend.get_frame().set_edgecolor("black")

@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 from comun import REPO, RESULTS
 
-# ── CONFIGURACIÓN ──────────────────────────────────────────────────────────────
+# ── SETTINGS ───────────────────────────────────────────────────────────────────
 PATHS = [
     str(REPO / "results (1)"),
     str(REPO / "results (2)"),
@@ -19,8 +19,8 @@ FILES      = [
 N_COPIES   = 10
 OUTPUT_ROOT = RESULTS
 
-# ── Prefijos a renumerar y en qué columnas aparecen ───────────────────────────
-# Ajusta si el schedule_citizen tiene columnas distintas
+# ── Prefixes to renumber and the columns that contain them ────────────────────
+# Adjust if schedule_citizen has different columns
 ID_SPECS = [
     ("citizen_",      ["agent", "user"]),
     ("family_",       ["agent", "family"]),
@@ -30,15 +30,15 @@ ID_SPECS = [
 # ── helpers ────────────────────────────────────────────────────────────────────
 
 def get_num(value: str, prefix: str) -> int | None:
-    """Extrae el número de 'citizen_42' → 42. Devuelve None si no encaja."""
+    """Extract the number of 'citizen_42' -> 42. Return None if it does not match."""
     m = re.fullmatch(rf"{re.escape(prefix)}(\d+)", str(value))
     return int(m.group(1)) if m else None
 
 
 def max_id(df: pd.DataFrame, prefix: str, cols: list) -> int:
     """
-    Máximo numérico del prefijo dado buscando en todas las columnas indicadas.
-    Usa max() sobre el conjunto completo, no la última fila.
+    Highest number used with the given prefix in all the given columns.
+    Uses max() over the whole set, not the last row.
     """
     nums = []
     for col in cols:
@@ -54,7 +54,7 @@ def max_id(df: pd.DataFrame, prefix: str, cols: list) -> int:
 def shift_ids(df: pd.DataFrame, offsets: dict) -> pd.DataFrame:
     df = df.copy()
 
-    # ── 1. Remapeo estándar (igual que antes) ────────────────────────────────
+    # ── 1. Standard renumbering ──────────────────────────────────────────────
     for prefix, cols in ID_SPECS:
         offset = offsets[prefix]
 
@@ -71,8 +71,8 @@ def shift_ids(df: pd.DataFrame, offsets: dict) -> pd.DataFrame:
             if col in df.columns:
                 df[col] = df[col].map(lambda v, m=mapping: m.get(v, v))
 
-    # ── 2. FIX ESPECÍFICO: agent depende de user ─────────────────────────────
-    # (esto se ejecuta DESPUÉS de actualizar user)
+    # ── 2. Special case: agent depends on user ───────────────────────────────
+    # (this runs AFTER updating user)
     if "agent" in df.columns and "user" in df.columns:
         pattern = r"(virtual_vehicle_\([A-Z0-9]+\)_citizen_)(\d+)"
 
@@ -97,11 +97,11 @@ def shift_ids(df: pd.DataFrame, offsets: dict) -> pd.DataFrame:
 
 
 def current_offsets(df: pd.DataFrame) -> dict:
-    """Devuelve los offsets actuales (máximos) de cada prefijo en df."""
+    """Return the current offsets (maxima) of each prefix in df."""
     return {prefix: max_id(df, prefix, cols) for prefix, cols in ID_SPECS}
 
 
-# ── lógica principal ───────────────────────────────────────────────────────────
+# ── main logic ─────────────────────────────────────────────────────────────────
 
 def merge_file(path1: Path, path2: Path, output: Path, n_copies: int) -> None:
     pop1 = pd.read_excel(path1)
@@ -115,24 +115,24 @@ def merge_file(path1: Path, path2: Path, output: Path, n_copies: int) -> None:
         label  = "pop1" if i % 2 == 0 else "pop2"
 
         if accumulated is None:
-            # Primera copia: IDs originales sin tocar
+            # First copy: original IDs, unchanged
             chunk = source.copy()
         else:
-            # Calcular offsets desde el máximo real del acumulado hasta ahora
+            # Compute the offsets from the actual maximum accumulated so far
             offsets = current_offsets(accumulated)
             chunk = shift_ids(source, offsets)
 
         chunks.append(chunk)
         accumulated = pd.concat(chunks, ignore_index=True)
-        print(f"    copia {i+1:>2} ({label}) → filas acumuladas: {len(accumulated):,}")
+        print(f"    copy {i+1:>2} ({label}) -> accumulated rows: {len(accumulated):,}")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     output = output.with_suffix(".csv")
     accumulated.to_csv(output, index=False)
     counts = count_unique_ids(accumulated)
     print(
-        f"  ✓ Guardado: {output}\n"
-        f"    Filas: {len(accumulated):,}\n"
+        f"  Saved: {output}\n"
+        f"    Rows: {len(accumulated):,}\n"
         f"    Citizens: {counts['citizen_']:,}\n"
         f"    Families: {counts['family_']:,}\n"
         f"    Vehicles: {counts['priv_vehicle_']:,}\n"
@@ -152,20 +152,20 @@ def count_unique_ids(df: pd.DataFrame) -> dict:
 def main():
     for scenario in SCENARIOS:
         print(f"\n{'='*60}")
-        print(f"  Escenario: {scenario}")
+        print(f"  Scenario: {scenario}")
         print(f"{'='*60}")
         for fname in FILES:
             p1 = Path(PATHS[0]) / scenario / fname
             p2 = Path(PATHS[1]) / scenario / fname
             if not p1.exists():
-                print(f"  [SKIP] No encontrado: {p1}")
+                print(f"  [SKIP] Not found: {p1}")
                 continue
             if not p2.exists():
-                print(f"  [SKIP] No encontrado: {p2}")
+                print(f"  [SKIP] Not found: {p2}")
                 continue
 
             out = OUTPUT_ROOT/ f"{scenario}_{fname}"
-            print(f"\n  Fichero: {fname}")
+            print(f"\n  File: {fname}")
             merge_file(p1, p2, out, n_copies=N_COPIES)
 
 

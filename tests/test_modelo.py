@@ -1,7 +1,7 @@
 """
-Comprobaciones rápidas del modelo (menos de un minuto). Ejecutar con:
+Quick checks of the model (less than a minute). Run with:
     python -m unittest discover tests
-Usan los datos de data/s01 y no escriben nada en results/.
+They use the data in data/s01 and write nothing to results/.
 """
 import random
 import sys
@@ -80,14 +80,14 @@ class TestModelo(unittest.TestCase):
         self.assertEqual(out['time_slot'].tolist(), ['00:00', '01:00', '02:00', '03:00'])
         self.assertEqual(out['todo'].tolist(), ['x', 'x', 'y', 'y'])
 
-    # --- Una prueba por cada fallo corregido (ver docs/INFORME_OPTIMIZACION.md) ---
+    # --- One test for each corrected bug (see docs/CORRECTED_BUGS.md) ---
     def test_B1_distancias_este_oeste(self):
-        """0,01 grados de longitud en Utrecht son unos 683 m, no 1.112."""
+        """0.01 degrees of longitude in Utrecht are about 683 m, not 1,112."""
         b = pd.DataFrame({'osm_id': ['a', 'b', 'c'], 'archetype': 'x', 'node': 0,
                           'lat': [52.08, 52.08, 52.09], 'lon': [5.10, 5.11, 5.10]})
         calc = TripCalculator(BuildingIndex(b), self.arch['transport'])
-        self.assertAlmostEqual(calc.km('a', 'b') / 1.293, 0.683, places=3)    # este-oeste
-        self.assertAlmostEqual(calc.km('a', 'c') / 1.293, 1.112, places=3)    # norte-sur
+        self.assertAlmostEqual(calc.km('a', 'b') / 1.293, 0.683, places=3)    # east-west
+        self.assertAlmostEqual(calc.km('a', 'c') / 1.293, 1.112, places=3)    # north-south
 
     def test_B1_coincide_con_la_libreria_haversine(self):
         from haversine import haversine
@@ -98,7 +98,7 @@ class TestModelo(unittest.TestCase):
             self.assertAlmostEqual(calc.km(a, b), real, places=4)
 
     def wp3_probabilities(self, method, *args):
-        """Llama a una decisión de WP3 y devuelve los pesos con los que sortea."""
+        """Call a WP3 decision and return the weights used for the draw."""
         wp3 = WP3Model(self.paths, self.arch['transport'], self.buildings)
         with mock.patch.object(random, 'choices', side_effect=lambda options, weights: [weights]):
             return getattr(wp3, method)(*args)
@@ -111,7 +111,7 @@ class TestModelo(unittest.TestCase):
                 base = dict(pt=True, ev=False, gaso=False, kids=False, older=1, income=income)
                 without = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': False}, trip, offer, offer)
                 with_ev = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': True}, trip, offer, offer)
-                # cociente compartido/actual: exp(coeficiente de tener eléctrico)
+                # shared/current ratio: exp(coefficient of owning an EV)
                 b = 0.481 if three_modes else 0.594
                 self.assertAlmostEqual(with_ev[2] / with_ev[0] / (without[2] / without[0]), np.exp(b), places=6)
 
@@ -123,7 +123,7 @@ class TestModelo(unittest.TestCase):
             self.assertAlmostEqual(plug, 1 / (1 + np.exp(-(common + extra))), places=9)
 
     def test_B4_recados_a_la_distancia_de_recados(self):
-        """La distancia de los recados sigue a dist_poi y no cambia con dist_wos."""
+        """The distance of errands follows dist_poi and does not change with dist_wos."""
         def duties(**changes):
             citizens = self.pops['citizen'].assign(**changes)
             todo = todolist_family_creation(citizens, self.buildings, self.system, 'Su', self.arch['citizen'],
@@ -183,12 +183,12 @@ class TestModelo(unittest.TestCase):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):
             if importlib.util.find_spec(lib) is None:
-                self.skipTest(f'falta {lib}')
+                self.skipTest(f'{lib} is not installed')
         tests = ROOT / 'codes' / 'subcodes' / 'Tests'
         sys.path.insert(0, str(tests))
-        spec = importlib.util.spec_from_file_location('carga', tests / 'no rules charging optimization_v3.py')
+        spec = importlib.util.spec_from_file_location('charging', tests / 'no rules charging optimization_v3.py')
         v3 = importlib.util.module_from_spec(spec)
-        with mock.patch.object(Path, 'mkdir'):      # no crear carpetas en results/
+        with mock.patch.object(Path, 'mkdir'):      # do not create folders in results/
             spec.loader.exec_module(v3)
         car = {'agent': 'a', 'cells': ['A', 'B'] + [None] * 5, 'batt': 60.0, 'soc0': 0.8,
                'arr': np.array([1080, 1080] + [-1] * 5), 'e': np.array([3.7, 7.4] + [0.0] * 5),

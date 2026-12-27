@@ -5,13 +5,13 @@ import matplotlib.pyplot as plt
 from comun import DATA, REPO
 
 # -----------------------------
-# TAMAÑO PAPER (mm → pulgadas)
+# PAPER SIZE (mm -> inches)
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH = str(REPO / "results (wp3 true)")
 DATA_PATH = str(DATA)
@@ -23,7 +23,7 @@ SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
 DAY_ORDER = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
 # -----------------------------
-# DICCIONARIOS DE RENOMBRADO
+# RENAMING DICTIONARIES
 # -----------------------------
 rename_scenarios = {
     "s0": "Baseline Scenario",
@@ -77,7 +77,7 @@ plt.rcParams.update({
 })
 
 # -----------------------------
-# CONTENEDOR GLOBAL
+# GLOBAL CONTAINER
 # -----------------------------
 modal_clean = []
 
@@ -86,7 +86,7 @@ modal_clean = []
 # -----------------------------
 for s in S_FOLDERS:
     for scen in SCENARIOS:
-        # ← ÚNICA LÍNEA MODIFICADA: ahora el archivo está en BASE_PATH directamente
+        # The file is directly in BASE_PATH
         csv_file = os.path.join(BASE_PATH, s, f"{scen}_schedule_vehicle.xlsx")
         parquet_file = os.path.join(DATA_PATH, s, scen, "population", "pop_citizen.parquet")
 
@@ -115,11 +115,11 @@ for s in S_FOLDERS:
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
         # -----------------------------
-        # CONTEO DE AGENTES
+        # AGENT COUNT
         # -----------------------------
         n_agents = df_simplified["user"].nunique()
         n_agents_pop = len(pop)
-        print(f"  → Agentes en schedule: {n_agents} | Agentes en población: {n_agents_pop}")
+        print(f"  -> Agents in schedule: {n_agents} | Agents in population: {n_agents_pop}")
 
         modal_matrix = (
             df_simplified
@@ -139,12 +139,12 @@ for s in S_FOLDERS:
         modal_clean.append(modal_matrix)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDATION
 # -----------------------------
 modal_df = pd.concat(modal_clean, ignore_index=True)
 
 # -----------------------------
-# PLOT POR ESCENARIO
+# PLOT PER SCENARIO
 # -----------------------------
 for scen in SCENARIOS:
     colors = (colors_annelinn if scen == "Annelinn"

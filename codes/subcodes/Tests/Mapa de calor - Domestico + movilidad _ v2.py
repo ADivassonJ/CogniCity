@@ -132,7 +132,7 @@ def build_weighted_graph(nodes: pd.DataFrame, edges: pd.DataFrame):
     if "i" in nodes.columns:
         nodes["node_label"] = nodes["i"].apply(to_node_label)
     elif "node_label" not in nodes.columns:
-        raise ValueError("nodes debe tener columna 'i' o 'node_label'")
+        raise ValueError("nodes must have a column 'i' or 'node_label'")
 
     if "lon" in nodes.columns and "lat" in nodes.columns:
         coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
@@ -232,7 +232,7 @@ def parse_time_slot_to_minutes(series: pd.Series) -> pd.Series:
     return (ts.dt.hour * 60 + ts.dt.minute).astype("float")
 
 def find_mobility_excel(base_path: str, s_folder: str, study_case: str) -> str:
-    """Excel de movilidad del escenario, con o sin subcarpeta de barrio."""
+    """Mobility Excel file of the scenario, with or without a district subfolder."""
     return str(find_result(f"{study_case}_schedule_vehicle_quantified_24.xlsx", s_folder, study_case, base_path))
 
 
@@ -459,7 +459,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 def plot_heatmap_panel_5(mats: dict, s_order: list[str], title: str, colors: dict, vmin=0.0, vmax=100.0):
-    # Gradiente simple: 0% -> blanco, 100% -> s0
+    # Simple gradient: 0% -> white, 100% -> s0
     cmap = LinearSegmentedColormap.from_list("custom_heatmap", ["#ffffff", colors["s0"]])
 
     fig_height = max(7, 0.18 * max(mats[s]["M"].shape[0] for s in s_order))
@@ -552,10 +552,10 @@ def run_one_case(case_name: str, out_dir: Path, colors):
     hours, demand_by_time_base = load_hourly_demand_base(pDemand)
     pmax_map = load_pmax_map(pPmax_line)
 
-    # Curva doméstica (igual para todos los escenarios)
+    # Household curve (the same for all the scenarios)
     domestic_curve = total_power_per_hour(demand_by_time_base)
 
-    # Contenedores para curvas
+    # Containers for the curves
     mobility_curves = {}
     total_curves = {}
 
@@ -574,12 +574,12 @@ def run_one_case(case_name: str, out_dir: Path, colors):
                 day_index=DAY_TO_SHOW_INDEX,
             )
         except FileNotFoundError as e:
-            print(f"[AVISO] {case_name}/{s}: SIN DATOS DE MOVILIDAD, la figura solo tendrá demanda doméstica.\n{e}")
+            print(f"[WARNING] {case_name}/{s}: NO MOBILITY DATA, the figure will only show household demand.\n{e}")
             mob_by_time = {h: {} for h in range(24)}
 
         demand_total = add_demands(demand_by_time_base, mob_by_time)
 
-        # Curvas agregadas del sistema
+        # Aggregated curves of the system
         mob_curve = total_power_per_hour(mob_by_time)
         tot_curve = total_power_per_hour(demand_total)
 
@@ -612,7 +612,7 @@ def run_one_case(case_name: str, out_dir: Path, colors):
     stats_df = pd.DataFrame(stats_rows).sort_values(["case", "system"])
 
     print("\n" + "-" * 120)
-    print(f"RESUMEN SATURACIÓN (pDemand + movilidad slow-charging) | CASO: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
+    print(f"SATURATION SUMMARY (pDemand + slow-charging mobility) | CASE: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
     print(f"Base Excel: {excel_path.name} | Nodes: {nodes_csv.name} | Lines: {edges_csv.name}")
     print(f"Mobility: BASE_PATH='{BASE_PATH}' | P_slow={P_SLOW_KW} kW | SoC thr={SOC_THRESHOLD} -> target={SOC_TARGET}")
     print("-" * 120)
@@ -630,7 +630,7 @@ def run_one_case(case_name: str, out_dir: Path, colors):
     any_inc = any(len(anomalies_by_s[s]) > 0 for s in S_FOLDERS)
     if any_inc:
         print("\n" + "=" * 120)
-        print(f"INCIDENTES (pct >= {SAT_THRESHOLD_PCT:.1f}%) | CASO: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
+        print(f"INCIDENTS (pct >= {SAT_THRESHOLD_PCT:.1f}%) | CASE: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
         print("=" * 120)
         for s in S_FOLDERS:
             an = anomalies_by_s[s]
@@ -639,7 +639,7 @@ def run_one_case(case_name: str, out_dir: Path, colors):
             print(f"\n--- {s} ---")
             for t in sorted(an.keys()):
                 hits = sorted(an[t], key=lambda x: x[1], reverse=True)
-                print(f"{int(t):02d}:00 -> {len(hits)} línea(s) (top 8)")
+                print(f"{int(t):02d}:00 -> {len(hits)} line(s) (top 8)")
                 for (lname, pct, flow, pmax) in hits[:8]:
                     print(f"  - {lname}: {pct:.1f}%  (P={flow:.3f} MW, Pmax={pmax:.3f} MW)")
 
@@ -648,9 +648,9 @@ def run_one_case(case_name: str, out_dir: Path, colors):
     fig = plot_heatmap_panel_5(mats=mats, s_order=S_FOLDERS, title=title, colors=colors, vmin=0.0, vmax=100.0)
 
     # ------------------------------------------------------------
-    # Plot comparación de potencia total del sistema
+    # Comparison of the total power of the system
     # ------------------------------------------------------------
-    # Encontrar línea(s) que salen del root
+    # Find the line(s) that leave the root
     root_children = [n for n, p in parent.items() if p == root]
 
     root_line_capacities = []
@@ -684,7 +684,7 @@ def run_one_case(case_name: str, out_dir: Path, colors):
 def main():
     desks = candidate_desktops()
     if not desks:
-        raise RuntimeError("No encuentro Desktop/Escritorio en rutas típicas.")
+        raise RuntimeError("Desktop not found in the usual paths.")
     out_dir = desks[0] / OUT_DIR_NAME
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -725,7 +725,7 @@ def main():
 
 def total_power_per_hour(demand_by_time: dict) -> np.ndarray:
     """
-    Suma potencia total del sistema por hora.
+    Add up the total power of the system per hour.
     Returns array shape (24,) en MW.
     """
     totals = np.zeros(24)
@@ -745,7 +745,7 @@ def plot_power_curves(case_name,
     plt.figure(figsize=(10, 6))
 
     # --------------------------------------------------------
-    # 1) Domestic demand como área
+    # 1) Domestic demand as an area
     # --------------------------------------------------------
     plt.fill_between(
         hours,
@@ -763,7 +763,7 @@ def plot_power_curves(case_name,
     )
 
     # --------------------------------------------------------
-    # 2) Escenarios totales (líneas discontinuas + marcadores distintos)
+    # 2) Total of each scenario (dashed lines + different markers)
     # --------------------------------------------------------
     markers = {
         "s0": "o",
@@ -791,12 +791,12 @@ def plot_power_curves(case_name,
             color=colors.get(s, "black"),
             marker=markers.get(s, "o"),
             markersize=5,
-            markevery=1,   # marcador cada 2 horas para claridad
+            markevery=1,   # marker spacing
             label=f"{proper_names.get(s)} EVs",
         )
 
     # --------------------------------------------------------
-    # Formato final
+    # Final format
     # --------------------------------------------------------
     plt.xlabel("Hour")
     plt.ylabel("Power [MW]")

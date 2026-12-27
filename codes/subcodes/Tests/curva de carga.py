@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from comun import find_result
 
 # -------------------------------
-# CONSTANTES
+# CONSTANTS
 # -------------------------------
 
 MJ_TO_KWH = 1.0 / 3.6
@@ -13,11 +13,11 @@ MJ_TO_KWH = 1.0 / 3.6
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
-# Colores coherentes para todo el documento
+# Consistent colours for the whole document
 COLORS = ["#76a5af", "#6aa84f", "#e69138", "#8e7cc3", "#0c343d"]
 
 # -------------------------------
-# FUNCIONES BASE
+# BASE FUNCTIONS
 # -------------------------------
 
 def parse_hour(timestr: str) -> int:
@@ -52,7 +52,7 @@ def compute_agents_markers(xlsx_path: str):
     df.columns = [c.strip() for c in df.columns]
 
     df = df[df["archetype"] == "PC_electric"].copy()
-    if "day" in df.columns:             # archivo semanal: la figura es de un martes
+    if "day" in df.columns:             # weekly file: the figure shows a Tuesday
         df = df[df["day"] == "Tu"].copy()
 
     df["hour"] = df["time_slot"].apply(parse_hour)
@@ -98,7 +98,7 @@ def build_fleet_load_ndays(agents_markers, p_kw, n_days=70):
 
 
 # -------------------------------
-# PREVIEW 70 DÍAS (MULTIGRÁFICO)
+# 70-DAY PREVIEW (MULTIPLE PLOTS)
 # -------------------------------
 
 def preview_70_days(agents_markers, powers_kw, n_days=70):
@@ -129,7 +129,7 @@ def preview_70_days(agents_markers, powers_kw, n_days=70):
         axes[i].set_ylabel(f"{p:g} kW")
         axes[i].grid(axis="y", linestyle="--", alpha=0.7)
 
-        # estilo limpio coherente
+        # clean, consistent style
         axes[i].spines['top'].set_visible(False)
         axes[i].spines['right'].set_visible(False)
 
@@ -140,7 +140,7 @@ def preview_70_days(agents_markers, powers_kw, n_days=70):
 
 
 # -------------------------------
-# FIGURA FINAL MARTES (TAMAÑO EXACTO)
+# FINAL FIGURE, TUESDAY (EXACT SIZE)
 # -------------------------------
 
 def plot_tuesday_curves_for_powers(agents_markers, powers_kw):
@@ -192,10 +192,10 @@ if __name__ == "__main__":
 
     agents_markers = compute_agents_markers(xlsx)
 
-    powers = [3.7, 7.4, 22.0, 50.0, 150.0]  # mínimo arriba, máximo abajo
+    powers = [3.7, 7.4, 22.0, 50.0, 150.0]  # lowest at the top, highest at the bottom
 
-    # 🔹 1) PREVIEW 70 DÍAS
+    # 1) 70-DAY PREVIEW
     preview_70_days(agents_markers, powers, n_days=70)
 
-    # 🔹 2) FIGURA FINAL MARTES
+    # 2) FINAL FIGURE, TUESDAY
     plot_tuesday_curves_for_powers(agents_markers, powers)

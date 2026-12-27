@@ -1,9 +1,9 @@
-"""Simulación de carga EV con agregación espacial a escala minutal y generación de figuras.
+"""EV charging simulation with spatial aggregation at minute scale, and creation of figures.
 
-VERSIÓN INTEGRADA: 
-- Simulación a 1 minuto de resolución.
-- Generación automática de figuras combinadas (grid_load_profiles, grid_tradeoff).
-- Cálculo dinámico de households desde la columna "Home".
+INTEGRATED VERSION:
+- Simulation with a resolution of 1 minute.
+- Automatic creation of the combined figures (grid_load_profiles, grid_tradeoff).
+- Number of households computed from the schedules.
 """
 
 import json
@@ -22,29 +22,29 @@ from shapely.geometry import Polygon, box
 from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS, home_departures
 
 # ========================================================
-# CONFIGURACIÓN GENERAL Y RUTAS
+# GENERAL SETTINGS AND PATHS
 # ========================================================
 
 project_root = REPO
 tif_path = CENSUS_TIF
 
 study_cases = ["Kanaleneiland", "Oog in Al"]
-scenarios = PARTS  # partes de la población del barrio
+scenarios = PARTS  # parts of the district population
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
 DAY_MAP = {"Mo": 0, "Tu": 1, "To": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 6}
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-# CONSTANTES DE TIEMPO (ESCALA MINUTAL)
+# TIME CONSTANTS (MINUTE SCALE)
 N_DAYS = 7
 STEPS_PER_HOUR = 60
-TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR  # 10080 minutos
-WARMUP_MINUTES = 48 * STEPS_PER_HOUR          # 2880 minutos
+TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR  # 10080 minutes
+WARMUP_MINUTES = 48 * STEPS_PER_HOUR          # 2880 minutes
 WINDOW_DAYS = (TOTAL_MINUTES - WARMUP_MINUTES) // (24 * STEPS_PER_HOUR)
 CRS_WGS84 = "EPSG:4326"
 
-# Parámetros de carga
+# Charging parameters
 P_CHARGE_KW = 3.7
 E_CHARGE_PER_MIN = P_CHARGE_KW / STEPS_PER_HOUR
 SOC_TARGET = 0.80
@@ -54,8 +54,8 @@ BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX = 60.0, 10.0, 30.0, 100.0
 SOC0_LOW, SOC0_HIGH = 0.50, 0.80
 BATT_SEED = 123
 
-# Optimización
-DE_BOUNDS = [(0, 23 * 60), (0, 12 * 60)]  # Límite de retrasos en minutos
+# Optimisation
+DE_BOUNDS = [(0, 23 * 60), (0, 12 * 60)]  # Limits of the delays in minutes
 DE_MAXITER = 15
 DE_POPSIZE = 5
 DE_SEED = 412
@@ -67,9 +67,9 @@ N_EVAL_SEEDS = 20
 RUN_SWEEP = True
 SWEEP_MU = list(range(0, 24 * 60, 30))
 SWEEP_SIGMA = list(range(0, 12 * 60 + 1, 30))
-# --- NUEVO: parametros anadidos ---
-HOUSEHOLD_COL = "family"   # identificador del hogar en los horarios de vehículos
-OPT_CASES = {"unconstrained": None, "skipped_le_3pct": 0.03, "skipped_le_1pct": 0.01}  # limite de sesiones omitidas
+# --- additional parameters ---
+HOUSEHOLD_COL = "family"   # household identifier in the vehicle schedules
+OPT_CASES = {"unconstrained": None, "skipped_le_3pct": 0.03, "skipped_le_1pct": 0.01}  # limit of skipped sessions
 
 MODES = {
     "corrected": dict(
@@ -84,7 +84,7 @@ MODES = {
 output_dir = project_root / "results" / "figures_academic" / "charging_optimization"
 output_dir.mkdir(parents=True, exist_ok=True)
 
-# Estilo para los gráficos
+# Plot style
 C_UNC, C_DEL = "#2a78d6", "#eb6834"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e3e2de"
 mpl.rcParams.update({
@@ -97,7 +97,7 @@ mpl.rcParams.update({
 })
 
 # ========================================================
-# UTILIDADES Y GEOMETRÍA
+# UTILITIES AND GEOMETRY
 # ========================================================
 
 def get_boundary(study_case):
@@ -143,11 +143,11 @@ def extract_tif_grid_cells(tif_file, boundary_wgs84):
         return gpd.GeoDataFrame({"cell_id": cell_ids, "geometry": cells}, crs=crs), crs
 
 # ========================================================
-# SIMULACIÓN (ESCALA MINUTAL)
+# SIMULATION (MINUTE SCALE)
 # ========================================================
 
 def read_schedules(study_case):
-    """Lee los Excel de cada escenario que EXISTA. Devuelve (df concatenado, escenarios cargados, n de hogares)."""
+    """Read the Excel files of every part that EXISTS. Return (concatenated df, parts loaded, number of households)."""
     dfs, loaded, hh_counts, missing = [], [], [], []
     for sc in scenarios:
         p = SIM_RESULTS / sc / f"{study_case}_schedule_vehicle.xlsx"
@@ -156,22 +156,22 @@ def read_schedules(study_case):
             continue
         df = pd.read_excel(p)
         df.columns = [str(c).strip() for c in df.columns]
-        if not loaded:  # diagnostico: solo con el primer archivo
-            print(f"  [DIAG] columnas: {list(df.columns)}")
+        if not loaded:  # diagnostics: only with the first file
+            print(f"  [DIAG] columns: {list(df.columns)}")
             for c in ("Home", "family", "agent", "osm_id", "node"):
                 if c in df.columns:
-                    print(f"  [DIAG] {c:7s} dtype={df[c].dtype}  unicos={df[c].nunique():6d}  ejemplo={df[c].iloc[0]!r}")
+                    print(f"  [DIAG] {c:7s} dtype={df[c].dtype}  unique={df[c].nunique():6d}  example={df[c].iloc[0]!r}")
         if HOUSEHOLD_COL is not None and HOUSEHOLD_COL in df.columns:
-            hh_counts.append(df[HOUSEHOLD_COL].nunique())  # antes de filtrar por arquetipo
+            hh_counts.append(df[HOUSEHOLD_COL].nunique())  # before filtering by archetype
         df = df[df["archetype"] == archetype_folder].copy()
         df["scenario"] = sc
         dfs.append(df)
         loaded.append(sc)
     if not dfs:
-        raise FileNotFoundError(f"No hay ningun Excel para {study_case} en {project_root / 'results'}")
+        raise FileNotFoundError(f"There are no Excel files for {study_case} in {project_root / 'results'}")
     if missing:
-        print(f"  [AVISO] escenarios sin archivo (no se usan ni cuentan en 'scale'): {missing}")
-    households = int(sum(hh_counts))       # cada hogar está en una sola parte
+        print(f"  [WARNING] parts without a file (not used): {missing}")
+    households = int(sum(hh_counts))       # each household is in only one part
     return pd.concat(dfs, ignore_index=True), loaded, households
 
 
@@ -218,7 +218,7 @@ def prep_tables(daily, dep):
     tables = []
     for agent, g in valid.groupby("agent"):
         arr, e, d_arr = np.full(N_DAYS, -1), np.zeros(N_DAYS), np.full(N_DAYS, -1)
-        cells = [None] * N_DAYS              # celda donde queda aparcado cada día
+        cells = [None] * N_DAYS              # cell where the car is parked each day
         for d, m_in, ek, cell in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"], g["cell_id"]):
             d = int(d)
             if 0 <= d < N_DAYS and arr[d] < 0:
@@ -253,7 +253,7 @@ def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power=None):
         else:
             t_dep, nxt = (d + 1) * 1440 + tb["arr"][d], True
 
-        eng[0] += min(tb["e"][d], soc * batt)   # consumida: con el SoC ANTES del viaje (antes estaba despues)
+        eng[0] += min(tb["e"][d], soc * batt)   # consumed: with the SoC BEFORE the trip
         soc = max(soc - tb["e"][d] / batt, 0.0)
         e_need = max(0.0, (SOC_TARGET - soc) * batt)
 
@@ -281,13 +281,13 @@ def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power=None):
                     over = steps * E_CHARGE_PER_MIN - add
                     if over > 0 and (t_end < horizon or cfg["fix_last_hour"]):
                         power[t_end - 1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)
-                    if cell_power is not None:   # cada carga, en la celda donde aparca ESE día
+                    if cell_power is not None:   # each charge goes to the cell where the car is parked THAT day
                         cell = cell_power.setdefault(tb["cells"][d], np.zeros(horizon))
                         cell[t_start:t_end] += power[t_start:t_end] - before
             if add < e_need - 1e-9:
                 cnt[4] += 1
-                if t_dep >= horizon: eng[4] += e_need - add   # no servida por fin del horizonte
-                else: eng[5] += e_need - add                  # no servida por salida del vehiculo
+                if t_dep >= horizon: eng[4] += e_need - add   # not served because the horizon ends
+                else: eng[5] += e_need - add                  # not served because the vehicle leaves
             eng[1] += add
             if cfg["credit_partial_soc"]: soc = min(soc + add / batt, SOC_TARGET)
             elif e_need - add <= 0: soc = SOC_TARGET
@@ -315,7 +315,7 @@ def delay_sweep(tables, cfg, scale, base_peak):
         for sg in SWEEP_SIGMA:
             r = run_fleet(tables, cfg, mu, sg, SIM_SEED)
             fleet_kw = r["fleet"][WARMUP_MINUTES:] * scale
-            # cnt[3] registra las sesiones que se saltan por falta de tiempo
+            # cnt[3] counts the sessions skipped for lack of time
             skipped = r["cnt"][3] / max(r["cnt"][0], 1)
             rows.append({
                 "mu_mins": mu, "sigma_mins": sg,
@@ -326,7 +326,7 @@ def delay_sweep(tables, cfg, scale, base_peak):
 
 
 def evaluate_seeds(tables, cfg, mu, sigma, scale):
-    """Reevalua (mu, sigma) con N_EVAL_SEEDS semillas distintas (estimacion fuera de muestra)."""
+    """Evaluate (mu, sigma) again with N_EVAL_SEEDS different seeds (out-of-sample estimate)."""
     peaks, lfs, skipped, below_target = [], [], [], []
     for k in range(N_EVAL_SEEDS):
         r = run_fleet(tables, cfg, mu, sigma, SIM_SEED + 1 + k)
@@ -378,8 +378,8 @@ def summarize(r, scale, n_ev, households):
         "share_sessions_delayed": float(cnt[1] / sessions),
         "share_sessions_skipped": float(cnt[3] / sessions),
         "share_sessions_incomplete": float(cnt[4] / sessions),
-        "unmet_share": float(cnt[6] / deps),                       # salidas con SoC < 50 %
-        "share_departures_soc_below_target": float(cnt[7] / deps),  # salidas con SoC < 80 %
+        "unmet_share": float(cnt[6] / deps),                       # departures with SoC < 50 %
+        "share_departures_soc_below_target": float(cnt[7] / deps),  # departures with SoC < 80 %
         "energy_total_horizon_delivered_kwh": float(eng[1] * scale),
         "energy_total_horizon_consumed_kwh": float(eng[0] * scale),
         "energy_balance_residual_kwh": float((eng[1] - eng[0] - (eng[3] - eng[2])) * scale),
@@ -395,7 +395,7 @@ def summarize(r, scale, n_ev, households):
     return out
 
 # ========================================================
-# GENERACIÓN DE FIGURAS
+# CREATE THE FIGURES
 # ========================================================
 
 def generate_academic_figures(results_dict, output_folder):
@@ -409,7 +409,7 @@ def generate_academic_figures(results_dict, output_folder):
     for ax, n in zip(axes, names):
         M = districts[n]["modes"]["corrected"]
         b = np.array(M["profiles"]["baseline_kw_15min"]); o = np.array(M["profiles"]["optimized_kw_15min"])
-        h = (np.arange(len(b)) + 0.5) * 0.25   # horas (medias de 15 min)
+        h = (np.arange(len(b)) + 0.5) * 0.25   # hours (15-min means)
         ax.axvspan(0, WARMUP_MINUTES / 60, color="#888888", alpha=0.12, lw=0)
         ax.plot(h, b, color=C_UNC, lw=1.6, label="Uncontrolled (immediate charging)")
         ax.plot(h, o, color=C_DEL, lw=1.6, ls="--", label="Distributed delay (optimised for each district)")
@@ -432,13 +432,13 @@ def generate_academic_figures(results_dict, output_folder):
         base_peak = M["baseline"]["peak_kw"]
         sw = M["sweep"]
         
-        # Recuperamos la métrica original de sesiones saltadas
+        # Original metric of skipped sessions
         x = np.array([r["share_sessions_skipped"] * 100 for r in sw])
         y = np.array([(1 - r["peak_kw"] / base_peak) * 100 for r in sw])
         
         ax.scatter(x, y, s=5, alpha=0.35, linewidths=0, color="#9a9992", zorder=2, label="(μ, σ) grid")
         
-        # Frontera (lower-envelope)
+        # Frontier (lower envelope)
         order = np.argsort(x)
         xs, ys = x[order], y[order]
         fx, fy, best = [], [], -1e9
@@ -471,7 +471,7 @@ def generate_academic_figures(results_dict, output_folder):
     plt.close(fig)
 
 # ========================================================
-# EJECUCIÓN PRINCIPAL
+# MAIN EXECUTION
 # ========================================================
 
 def block_mean(x, w):
@@ -480,8 +480,8 @@ def block_mean(x, w):
 
 def save_cell_table(case, tables, runs, scale):
     """
-    Una fila por celda de 100 m: energía al día, potencia media y potencia máxima, sin control
-    y con cada optimización. Es demanda de carga en kW; no hay tensiones ni límites de la red.
+    One row per 100 m cell: energy per day, mean power and peak power, uncontrolled
+    and with each optimisation. This is charging demand in kW; no voltages or grid limits.
     """
     grid, crs = extract_tif_grid_cells(tif_path, get_boundary(case))
     center = gpd.GeoSeries(grid.geometry.centroid, crs=crs).to_crs(CRS_WGS84)
@@ -519,8 +519,8 @@ def main():
         n_scen = len(diag["scenarios_loaded"])
         scale = 1.0
         n_ev = len(tables) * scale
-        print(f"  [INFO] Escenarios cargados: {n_scen} {diag['scenarios_loaded']} | EV totales: {len(tables)} | EV por escenario: {n_ev:.1f}")
-        print(f"  [INFO] Hogares contados: {households}")
+        print(f"  [INFO] Parts loaded: {n_scen} {diag['scenarios_loaded']} | total EVs: {len(tables)} | effective EVs: {n_ev:.1f}")
+        print(f"  [INFO] Households counted: {households}")
 
         arr_h = np.zeros((N_DAYS, 24), dtype=int)
         dep_h = np.zeros((N_DAYS, 24), dtype=int)
@@ -540,14 +540,14 @@ def main():
         }
 
         for mode, cfg in MODES.items():
-            print(f"[INFO] Modo {mode}: baseline...")
+            print(f"[INFO] Mode {mode}: baseline...")
             rb = run_fleet(tables, cfg, 0, 0, SIM_SEED, collect=True)
             max_unmet = max(MAX_UNMET_SHARE, float(rb["cnt"][6] / max(rb["cnt"][5], 1)))
             sb = summarize(rb, scale, n_ev, households)
 
             optima, cell_runs = {}, {"uncontrolled": rb}
             for name, lim in OPT_CASES.items():
-                print(f"[INFO] Modo {mode}: optimizacion '{name}' (limite sesiones omitidas = {lim})...")
+                print(f"[INFO] Mode {mode}: optimisation '{name}' (limit of skipped sessions = {lim})...")
                 res = optimize(tables, cfg, max_unmet, lim)
                 mu, sigma = float(res.x[0]), float(res.x[1])
                 ro = run_fleet(tables, cfg, mu, sigma, SIM_SEED, collect=True)
@@ -560,8 +560,8 @@ def main():
                     "profile_15min_kw": block_mean(ro["fleet"] * scale, 15).tolist(),
                 }
                 o_ = optima[name]["summary"]; s_ = optima[name]["stochastic_check"]
-                print(f"    mu={mu/60:.1f} h, sigma={sigma/60:.1f} h | pico {o_['peak_kw']:.1f} kW "
-                      f"(20 semillas: {s_['peak_kw']['mean']:.1f} +- {s_['peak_kw']['std']:.1f}) | omitidas {o_['share_sessions_skipped']*100:.1f} %")
+                print(f"    mu={mu/60:.1f} h, sigma={sigma/60:.1f} h | peak {o_['peak_kw']:.1f} kW "
+                      f"(20 seeds: {s_['peak_kw']['mean']:.1f} +- {s_['peak_kw']['std']:.1f}) | skipped {o_['share_sessions_skipped']*100:.1f} %")
 
             save_cell_table(case, tables, cell_runs, scale)
             sweep = delay_sweep(tables, cfg, scale, sb["peak_kw"]) if RUN_SWEEP else []
@@ -579,15 +579,15 @@ def main():
                     "optimized_kw_15min": unc["profile_15min_kw"],
                 },
             }
-            print(f"  Pico base: {sb['peak_kw']:.1f} kW -> Pico opt: {unc['summary']['peak_kw']:.1f} kW")
+            print(f"  Base peak: {sb['peak_kw']:.1f} kW -> Opt. peak: {unc['summary']['peak_kw']:.1f} kW")
 
     out_json = output_dir / "grid_results_summary_min.json"
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(to_py(out_results), f, ensure_ascii=False)
 
-    print("\n[INFO] Generando figuras de publicacion...")
+    print("\n[INFO] Creating the publication figures...")
     generate_academic_figures(to_py(out_results), output_dir)
-    print(f"[OK] Figuras y resumen JSON guardados en: {output_dir}")
+    print(f"[OK] Figures and JSON summary saved to: {output_dir}")
 
 
 if __name__ == "__main__":

@@ -5,13 +5,13 @@ import matplotlib.pyplot as plt
 from comun import DATA, RESULTS, first_trip
 
 # -----------------------------
-# TAMAÑO PAPER (mm → pulgadas)
+# PAPER SIZE (mm -> inches)
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH = str(RESULTS)
 DATA_PATH = str(DATA)
@@ -21,7 +21,7 @@ SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
 SCENARIOS = ["Annelinn"]
 
 # -----------------------------
-# DICCIONARIOS DE RENOMBRADO
+# RENAMING DICTIONARIES
 # -----------------------------
 rename_scenarios = {
     "s0": "Baseline Scenario",
@@ -40,10 +40,10 @@ rename_archetypes = {
 }
 
 # -----------------------------
-# CONTENEDOR GLOBAL
+# GLOBAL CONTAINER
 # -----------------------------
 modal_clean = []
-modal_total = []      # distribución global
+modal_total = []      # global distribution
 
 # -----------------------------
 # LOOP PRINCIPAL
@@ -71,7 +71,7 @@ for s in S_FOLDERS:
             continue
 
         # -----------------------------
-        # SIMPLIFICACIÓN POR USUARIO
+        # SIMPLIFICATION PER USER
         # -----------------------------
         df_simplified = first_trip(df)
 
@@ -85,7 +85,7 @@ for s in S_FOLDERS:
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
         # -----------------------------
-        # MATRIZ MODAL
+        # MODAL MATRIX
         # -----------------------------
         modal_matrix = pd.crosstab(
             df_simplified["citizen_archetype"],
@@ -99,7 +99,7 @@ for s in S_FOLDERS:
         modal_clean.append(modal_matrix.reset_index())
 
         # =====================================================
-        # ✅ 2️⃣ DISTRIBUCIÓN GLOBAL ← NUEVO
+        # 2) GLOBAL DISTRIBUTION
         # =====================================================
         modal_share = (
             df_simplified["archetype"]
@@ -112,13 +112,13 @@ for s in S_FOLDERS:
         modal_total.append(modal_share)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDATION
 # -----------------------------
 modal_df = pd.concat(modal_clean, ignore_index=True)
 modal_total_df = pd.DataFrame(modal_total).fillna(0)
 
 # -----------------------------
-# COLORES FIJOS PAPER-STYLE
+# FIXED PAPER-STYLE COLOURS
 # -----------------------------
 colors_aradas = {
     
@@ -143,12 +143,12 @@ MOBILITY_LABELS = {
 scenario_order = ["Annelinn", "Aradas", "Kanaleneiland"]
 
 # -----------------------------
-# CONFIGURACIÓN DE ESTÉTICA
+# STYLE SETTINGS
 # -----------------------------
-# Puedes ajustar esto globalmente para que todo el documento sea igual
+# Adjust here to change the whole document at once
 plt.rcParams.update({
     'axes.grid': True,
-    'axes.axisbelow': True, # Para que el grid quede detrás de las barras
+    'axes.axisbelow': True, # So that the grid is behind the bars
     'grid.linestyle': '--',
     'grid.alpha': 0.7,
     'axes.spines.top': False,
@@ -156,13 +156,13 @@ plt.rcParams.update({
 })
 
 # ============================================================
-# ✅ FIGURA 2 → RESUMEN GLOBAL (CORREGIDA)
+# FIGURE 2: GLOBAL SUMMARY
 # ============================================================
 
-# 1. Mapeamos los nombres de S0, S1... a los nombres del Paper
+# 1. Map the names S0, S1... to the names used in the paper
 modal_total_df["S"] = modal_total_df["S"].map(rename_scenarios).fillna(modal_total_df["S"])
 
-# 2. DEFINIR EL ORDEN (Esto es lo que faltaba)
+# 2. DEFINE THE ORDER
 s_order = ["Baseline Scenario", "EU Trinity", "NECP Essentials", "REPowerEU", "Go RES"]
 
 for scen in scenario_order:
@@ -174,8 +174,8 @@ for scen in scenario_order:
         scen_df
         .set_index("S")
         .drop(columns=["Scenario"])
-        .reindex(s_order)   # <--- Ahora ya encontrará 's_order'
-        .sort_index(axis=1) # Orden alfabético de transportes
+        .reindex(s_order)
+        .sort_index(axis=1) # Transport modes in alphabetical order
     )
 
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
@@ -192,8 +192,8 @@ for scen in scenario_order:
         )
         bottom += pivot[mode].values
 
-    # Estética estilo tu función
-    ax.set_title(f"Modal Share por {scen}")  # ← aquí añades el título
+    # Style
+    ax.set_title(f"Modal share for {scen}")
     ax.set_ylabel("Modal share [%]")
     ax.set_xlabel("Simulation Scenarios")
     ax.set_ylim(0, 100)

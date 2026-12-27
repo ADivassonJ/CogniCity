@@ -6,13 +6,13 @@ import seaborn as sns
 from comun import DATA, REPO, first_trip
 
 # -----------------------------
-# TAMAÑO FIGURA
+# FIGURE SIZE
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH_1 = str(REPO / "results (wp3 true)")
 BASE_PATH_2 = str(REPO / "results (wp3 false)")
@@ -51,7 +51,7 @@ MOBILITY_LABELS = {
 scenario_order = ["Annelinn", "Aradas", "Kanaleneiland"]
 
 # -----------------------------
-# CONTENEDORES
+# CONTAINERS
 # -----------------------------
 modal_clean = []
 modal_total = []
@@ -59,7 +59,7 @@ transition_results = []
 cs_flows = []
 
 # -----------------------------
-# FUNCION AUXILIAR
+# HELPER FUNCTION
 # -----------------------------
 def simplify(df):
     return first_trip(df)
@@ -70,9 +70,9 @@ def simplify(df):
 for s in S_FOLDERS:
     for scen in SCENARIOS:
 
-        # NEW (5 modos)
+        # NEW (5 modes)
         new_excel = os.path.join(BASE_PATH_1, s, f"{scen}_schedule_vehicle.xlsx")
-        # OLD (4 modos)
+        # OLD (4 modes)
         old_excel = os.path.join(BASE_PATH_2, s, f"{scen}_schedule_vehicle.xlsx")
 
         parquet_file = os.path.join(DATA_PATH, s, scen, "population", "pop_citizen.parquet")
@@ -87,7 +87,7 @@ for s in S_FOLDERS:
         pop = pd.read_parquet(parquet_file)
 
         # -----------------------------
-        # SIMPLIFICACIÓN
+        # SIMPLIFICATION
         # -----------------------------
         df_new_s = simplify(df_new)
         df_old_s = simplify(df_old)
@@ -102,7 +102,7 @@ for s in S_FOLDERS:
         df_new_s = df_new_s.merge(pop_subset, on="user", how="left")
 
         # -----------------------------
-        # MATRIZ MODAL (como antes)
+        # MODAL MATRIX
         # -----------------------------
         modal_matrix = pd.crosstab(
             df_new_s["citizen_archetype"],
@@ -115,7 +115,7 @@ for s in S_FOLDERS:
         modal_clean.append(modal_matrix.reset_index())
 
         # -----------------------------
-        # DISTRIBUCIÓN GLOBAL
+        # GLOBAL DISTRIBUTION
         # -----------------------------
         modal_share = df_new_s["archetype"].value_counts(normalize=True) * 100
         modal_share["Scenario"] = scen
@@ -123,7 +123,7 @@ for s in S_FOLDERS:
         modal_total.append(modal_share)
 
         # =====================================================
-        # 🔥 TRANSICIÓN 4 → 5
+        # TRANSITION 4 -> 5
         # =====================================================
         keys = [k for k in ("user", "day") if k in df_new_s and k in df_old_s]
         transition_df = df_old_s[keys + ["archetype"]].rename(
@@ -136,7 +136,7 @@ for s in S_FOLDERS:
             how="inner"
         )
 
-        # MATRIZ TRANSICIÓN
+        # TRANSITION MATRIX
         transition_matrix = pd.crosstab(
             transition_df["mode_old"],
             transition_df["mode_new"],
@@ -147,7 +147,7 @@ for s in S_FOLDERS:
         transition_matrix["S"] = s
         transition_results.append(transition_matrix.reset_index())
 
-        # FLUJO HACIA CAR SHARING
+        # FLOW TOWARDS CAR SHARING
         cs_flow = transition_df[transition_df["mode_new"] == "CS_electric"]
         cs_dist = cs_flow["mode_old"].value_counts(normalize=True) * 100
         cs_dist["Scenario"] = scen
@@ -155,7 +155,7 @@ for s in S_FOLDERS:
         cs_flows.append(cs_dist)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDATION
 # -----------------------------
 modal_df = pd.concat(modal_clean, ignore_index=True)
 modal_total_df = pd.concat(modal_total, axis=1).T.fillna(0)
@@ -163,7 +163,7 @@ transition_all = pd.concat(transition_results, ignore_index=True)
 cs_flow_df = pd.concat(cs_flows, axis=1).T.fillna(0)
 
 # -----------------------------
-# ESTÉTICA GLOBAL
+# GLOBAL STYLE
 # -----------------------------
 plt.rcParams.update({
     'axes.grid': True,
@@ -174,7 +174,7 @@ plt.rcParams.update({
 })
 
 # ============================================================
-# 🔥 FIGURA 2 — HEATMAP TRANSICIÓN
+# FIGURE 2: TRANSITION HEATMAP
 # ============================================================
 for scen in scenario_order:
     scen_df = transition_all[
@@ -191,7 +191,7 @@ for scen in scenario_order:
     pivot = pivot.drop(columns=["S"], errors="ignore")
 
     # -----------------------------
-    # 🔥 RENOMBRAR FILAS Y COLUMNAS
+    # RENAME ROWS AND COLUMNS
     # -----------------------------
     pivot.index = pivot.index.map(lambda x: MOBILITY_LABELS.get(x, x))
     pivot.columns = [MOBILITY_LABELS.get(col, col) for col in pivot.columns]

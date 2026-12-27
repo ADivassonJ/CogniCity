@@ -7,50 +7,50 @@ import osmnx as ox
 from comun import population_dir
 
 # -----------------------------
-# 0. Configuración y rutas
+# 0. Settings and paths
 # -----------------------------
 base_dir = str(population_dir("Aradas"))
 
 citizen_parquet_path = os.path.join(base_dir, "pop_citizen.parquet")
 building_parquet_path = os.path.join(base_dir, "pop_building.parquet")
 
-# Nombre de las columnas de coordenadas en pop_building
+# Name of the coordinate columns in pop_building
 LAT_COL = "lat"
 LON_COL = "lon"
 
-target_crs = "EPSG:28992"  # RD New (Países Bajos)
+target_crs = "EPSG:28992"  # RD New (Netherlands)
 
 # -----------------------------
-# 1. Leer los parquet
+# 1. Read the parquet files
 # -----------------------------
 df_citizen = pd.read_parquet(citizen_parquet_path)
 df_building = pd.read_parquet(building_parquet_path)
 
-print(f"Citizens: {df_citizen.shape[0]} filas")
-print(f"Buildings: {df_building.shape[0]} filas")
+print(f"Citizens: {df_citizen.shape[0]} rows")
+print(f"Buildings: {df_building.shape[0]} rows")
 
 # -----------------------------
-# 2. Normalizar claves WoS / osm_id como string
+# 2. Normalise the WoS / osm_id keys to string
 # -----------------------------
 if "WoS" not in df_citizen.columns:
-    raise KeyError("La columna 'WoS' no existe en pop_citizen.parquet")
+    raise KeyError("Column 'WoS' does not exist in pop_citizen.parquet")
 
 if "osm_id" not in df_building.columns:
-    raise KeyError("La columna 'osm_id' no existe en pop_building.parquet")
+    raise KeyError("Column 'osm_id' does not exist in pop_building.parquet")
 
 df_citizen["WoS_str"] = df_citizen["WoS"].astype(str)
 df_building["osm_id_str"] = df_building["osm_id"].astype(str)
 
-# Subconjunto de buildings con osm_id y coords, sin duplicados
+# Buildings with osm_id and coordinates, without duplicates
 cols_building = ["osm_id_str", LAT_COL, LON_COL]
 for c in cols_building:
     if c not in df_building.columns:
-        raise KeyError(f"La columna '{c}' no existe en pop_building.parquet")
+        raise KeyError(f"Column '{c}' does not exist in pop_building.parquet")
 
 df_building_sub = df_building[cols_building].drop_duplicates("osm_id_str")
 
 # -----------------------------
-# 3. Hacer el match WoS (citizens) -> osm_id (buildings)
+# 3. Match WoS (citizens) -> osm_id (buildings)
 # -----------------------------
 df_citizen_wos = df_citizen[["WoS", "WoS_str"]].copy()
 
@@ -61,35 +61,35 @@ df_merge = df_citizen_wos.merge(
     right_on="osm_id_str"
 )
 
-# Filas de citizen cuyo WoS NO tiene building asociado
+# Citizen rows whose WoS has NO matching building
 mask_missing = df_merge[LAT_COL].isna() | df_merge[LON_COL].isna()
 missing_count = mask_missing.sum()
 
-# De esos missing, ¿cuántos tienen 'virtual' en el WoS?
+# How many of those contain 'virtual' in the WoS?
 missing_rows = df_merge[mask_missing].copy()
 virtual_missing_count = missing_rows["WoS_str"].str.contains("virtual", case=False, na=False).sum()
 
-print(f"Número de filas de pop_citizen cuyo WoS NO está en pop_building: {missing_count}")
-print(f"De esos, número de WoS que contienen 'virtual': {virtual_missing_count}")
+print(f"Rows of pop_citizen whose WoS is NOT in pop_building: {missing_count}")
+print(f"Of those, WoS that contain 'virtual': {virtual_missing_count}")
 
-# Filas con match correcto
+# Rows with a correct match
 df_match = df_merge[~mask_missing].copy()
 
 # -----------------------------
-# 3b. Contar ciudadanos por WoS y asignar intensidad
+# 3b. Count citizens per WoS and assign the intensity
 # -----------------------------
-# Número de ciudadanos por WoS
+# Number of citizens per WoS
 wos_counts = df_match.groupby("WoS_str").size().rename("n_citizens")
 
-# Tomamos una fila por WoS para obtener una geometría por edificio,
-# pero conservamos el conteo de ciudadanos
+# Take one row per WoS to get one geometry per building,
+# but keep the count of citizens
 df_match_counts = (
     df_match.drop_duplicates("WoS_str")
             .merge(wos_counts, on="WoS_str", how="left")
 )
 
 # -----------------------------
-# 4. GeoDataFrame de WoS (puntos) en WGS84 y reproyección
+# 4. GeoDataFrame of WoS (points) in WGS84 and reprojection
 # -----------------------------
 gdf_wos = gpd.GeoDataFrame(
     df_match_counts,
@@ -104,14 +104,14 @@ gdf_wos_proj = gdf_wos.to_crs(target_crs)
 # -----------------------------
 # 5. Aveiro (R5325138) y Aradas
 # -----------------------------
-# Aveiro por OSM ID
+# Aveiro by OSM ID
 gdf_Aveiro = ox.geocode_to_gdf("R5325138", by_osmid=True)
 if gdf_Aveiro.crs is None:
     gdf_Aveiro.set_crs(epsg=4326, inplace=True)
 else:
     gdf_Aveiro = gdf_Aveiro.to_crs(epsg=4326)
 
-# Polígono de Aradas (WGS84)
+# Aradas polygon (WGS84)
 coords_Aradas_latlon = [ (40.6260277,-8.6691095),
                     (40.6242125,-8.666836),
                     (40.6236329,-8.6659728),
@@ -330,49 +330,49 @@ gdf_Aradas = gpd.GeoDataFrame(
     crs="EPSG:4326"
 )
 
-# Reproyectar a CRS métrico
+# Reproject to a metric CRS
 gdf_Aveiro_proj = gdf_Aveiro.to_crs(target_crs)
 gdf_Aradas_proj = gdf_Aradas.to_crs(target_crs)
 
 # -----------------------------
-# 6. Dibujar mapa (sin marco, en grises, puntos más oscuros = más ciudadanos)
+# 6. Draw the map (no frame, greyscale, darker points = more citizens)
 # -----------------------------
 fig, ax = plt.subplots(figsize=(8, 8))
 
-# Perímetro de Aveiro (gris medio)
+# Aveiro boundary (medium grey)
 gdf_Aveiro_proj.boundary.plot(
     ax=ax,
     linewidth=1,
-    edgecolor="0.6"  # gris
+    edgecolor="0.6"  # grey
 )
 
-# Perímetro de Aradas (gris oscuro, línea discontinua)
+# Aradas boundary (dark grey, dashed line)
 gdf_Aradas_proj.boundary.plot(
     ax=ax,
     linewidth=2,
     linestyle="--",
-    edgecolor="0.2"  # gris más oscuro
+    edgecolor="0.2"  # darker grey
 )
 
-# Puntos de WoS: intensidad según número de ciudadanos (n_citizens)
+# WoS points: intensity according to the number of citizens (n_citizens)
 counts = gdf_wos_proj["n_citizens"]
 
-# Normalización para el mapa de color (min=blanco/gris claro, max=negro)
+# Normalisation of the colour map (min=white/light grey, max=black)
 norm = plt.Normalize(vmin=counts.min()-10, vmax=counts.max())
 
-# Scatter manual para controlar color en escala de grises
+# Manual scatter to control the colour in greyscale
 sc = ax.scatter(
     gdf_wos_proj.geometry.x,
     gdf_wos_proj.geometry.y,
     s=10,
     c=counts,
-    cmap="Greys",   # escala de blancos a negros
+    cmap="Greys",   # white to black scale
     norm=norm,
     alpha=1,
     linewidths=0
 )
 
-# Ajustar límites al perímetro de Aveiro
+# Fit the limits to the Aveiro boundary
 minx, miny, maxx, maxy = gdf_Aveiro_proj.total_bounds
 dx = (maxx - minx) * 0.05
 dy = (maxy - miny) * 0.05
@@ -380,11 +380,11 @@ dy = (maxy - miny) * 0.05
 ax.set_xlim(minx - dx, maxx + dx)
 ax.set_ylim(miny - dy, maxy + dy)
 
-# 1) Sin marco/coordenadas
+# 1) No frame/coordinates
 ax.set_axis_off()
 
 ax.set_aspect("equal", adjustable="box")
-ax.set_title("Aveiro (R5325138) + Aradas + intensidad WoS (nº de ciudadanos)")
+ax.set_title("Aveiro (R5325138) + Aradas + WoS intensity (number of citizens)")
 
 plt.tight_layout()
 plt.show()

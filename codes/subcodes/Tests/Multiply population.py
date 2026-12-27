@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 from comun import REPO, RESULTS
 
-# ── CONFIGURACIÓN ─────────────────────────────────────────────────────────────
+# ── SETTINGS ──────────────────────────────────────────────────────────────────
 PATHS = [
     str(REPO / "results (1)"),
     str(REPO / "results (2)"),
@@ -31,7 +31,7 @@ FILES = [
     "Kanaleneiland_schedule_citizen.xlsx",
 ]
 N_COPIES = 20          
-OUTPUT_ROOT = RESULTS   # Carpeta de salida (relativa al script)
+OUTPUT_ROOT = RESULTS   # Output folder
 # ──────────────────────────────────────────────────────────────────────────────
 
 
@@ -110,10 +110,10 @@ def main():
             p2 = Path(PATHS[1]) / scenario / file_name
 
             if not p1.exists():
-                print(f"  ⚠  Missing: {p1}")
+                print(f"  [WARNING] Missing: {p1}")
                 continue
             if not p2.exists():
-                print(f"  ⚠  Missing: {p2}")
+                print(f"  [WARNING] Missing: {p2}")
                 continue
 
             print(f"  ► {file_name}")

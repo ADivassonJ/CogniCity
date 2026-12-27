@@ -1,27 +1,27 @@
-"""Simulación de carga EV con agregación espacial por celdas del Grid JRC (100 m x 100 m).
+"""EV charging simulation with spatial aggregation by cells of the JRC grid (100 m x 100 m).
 
-VERSIÓN CON DIAGNÓSTICOS: además de la gráfica y el informe original, vuelca TODO lo necesario
-para redactar la sección de resultados de red en un único archivo:
+VERSION WITH DIAGNOSTICS: besides the plot and the report, everything needed to write
+the grid results section is saved to a single file:
 
     results/figures_academic/charging_optimization/grid_results_summary.json
 
-Para cada distrito se ejecutan dos modos (ver MODES):
-  - "legacy":    reproduce el comportamiento del script original (para poder comparar).
-  - "corrected": corrige tres problemas detectados en el original (ver comentarios [FIX-x]).
+Two modes are run for each district (see MODES):
+  - "legacy":    reproduces the behaviour of the original script (for comparison).
+  - "corrected": corrects three problems of the original (see the [FIX-x] comments).
 
-Información que se vuelca (clave JSON -> para qué sirve):
-  districts.<d>.fleet                 nº de EV, penetración, batería, SoC inicial, consumo diario
-  districts.<d>.diagnostics           etiquetas leídas, calidad de los datos, celdas de la rejilla
-  districts.<d>.arrivals/departures   matriz día x hora de llegadas/salidas (explica picos)
-  modes.<m>.optimizer                 definición y resultado de la optimización del retraso
-  modes.<m>.baseline / optimized      métricas de potencia, normalizadas, balance de energía,
-                                      sesiones retrasadas/omitidas, SoC a la salida, estadísticos por celda
-  modes.<m>.comparison                reducción de pico, factor de carga, diferencia de energía
-  modes.<m>.stochastic_check          variabilidad del resultado optimizado con N semillas distintas
-  modes.<m>.sweep                     barrido (mu, sigma) del pico y de la energía no servida
-  modes.<m>.profiles                  perfiles horarios (168 h) para rehacer la figura
+Information saved (JSON key -> purpose):
+  districts.<d>.fleet                 number of EVs, penetration, battery, initial SoC, daily consumption
+  districts.<d>.diagnostics           labels read, data quality, grid cells
+  districts.<d>.arrivals/departures   matrix day x hour of arrivals/departures (explains peaks)
+  modes.<m>.optimizer                 definition and result of the delay optimisation
+  modes.<m>.baseline / optimized      power metrics, normalised metrics, energy balance,
+                                      delayed/skipped sessions, SoC at departure, statistics per cell
+  modes.<m>.comparison                peak reduction, load factor, energy difference
+  modes.<m>.stochastic_check          variability of the optimised result with N different seeds
+  modes.<m>.sweep                     sweep (mu, sigma) of the peak and of the unserved energy
+  modes.<m>.profiles                  hourly profiles (168 h) to redraw the figure
 
-Uso: ejecutar y enviar grid_results_summary.json (las figuras PNG/PDF se guardan en la misma carpeta).
+Usage: run it and use grid_results_summary.json (the PNG/PDF figures are saved in the same folder).
 """
 
 import json
@@ -44,19 +44,19 @@ DAY_MAP = {"Mo": 0, "Tu": 1, "To": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 # ========================================================
-# CONFIGURACIÓN GENERAL Y RUTAS
+# GENERAL SETTINGS AND PATHS
 # ========================================================
 
 project_root = REPO
 tif_path = CENSUS_TIF
 
 study_cases = ["Kanaleneiland", "Oog in Al"]
-scenarios = PARTS  # partes de la población del barrio
+scenarios = PARTS  # parts of the district population
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
-# Hogares por distrito (AlleCijfers 2025, los de la Sec. 2 del artículo). Sirven para normalizar.
-# OJO: el polígono de get_boundary() puede no coincidir con el barrio completo.
+# Households per district (AlleCijfers 2025, as in Sec. 2 of the paper). Used to normalise.
+# NOTE: the polygon of get_boundary() may not match the whole district.
 HOUSEHOLDS = {"Kanaleneiland": 8870, "Oog in Al": 1535}
 
 N_DAYS = 7
@@ -65,41 +65,41 @@ WARMUP_HOURS = 48
 WINDOW_DAYS = (TOTAL_HOURS - WARMUP_HOURS) // 24  # 5 (Wed..Sun)
 CRS_WGS84 = "EPSG:4326"
 
-# Parámetros de carga (los mismos del script original)
+# Charging parameters (as in the original script)
 P_CHARGE_KW = 3.7
 SOC_TARGET = 0.80
-SOC_PRIORITY = 0.50  # por debajo de este SoC el agente carga sin retraso
-SOC_MIN_DEPARTURE = 0.50  # umbral para contar salidas "con poca batería"
+SOC_PRIORITY = 0.50  # below this SoC the agent charges without delay
+SOC_MIN_DEPARTURE = 0.50  # threshold to count departures "with low battery"
 BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX = 60.0, 10.0, 30.0, 100.0
 SOC0_LOW, SOC0_HIGH = 0.50, 0.80
 BATT_SEED = 123
 
-# Optimización del retraso (mismos valores del original)
+# Delay optimisation (same values as the original)
 DE_BOUNDS = [(0, 23), (0, 12)]
 DE_MAXITER = 15
 DE_POPSIZE = 5
 DE_SEED = 412
-SIM_SEED = 1234  # semilla usada en la optimización y en la curva "oficial"
+SIM_SEED = 1234  # seed used in the optimisation and in the "official" curve
 
-# Restricción de factibilidad (solo modo corrected): fracción máxima de salidas con SoC < SOC_MIN_DEPARTURE
+# Feasibility constraint (corrected mode only): maximum fraction of departures with SoC < SOC_MIN_DEPARTURE
 MAX_UNMET_SHARE = 0.01
 PENALTY_KW = 1e6
 
-# Verificación estocástica y barrido de (mu, sigma)
+# Stochastic check and sweep of (mu, sigma)
 N_EVAL_SEEDS = 20
 RUN_SWEEP = True
 SWEEP_MU = list(range(0, 24, 2))
 SWEEP_SIGMA = [0, 3, 6, 9, 12]
 
-# Modos de ejecución
-#  home_in="first"         : hora de llegada = primera franja Home_in del día (igual que el original)
-#  real_departure          : [FIX-1] la ventana de carga termina en la siguiente salida real (Home_out),
-#                            no 24 h después de la llegada (el original permitía 24 h de ventana)
-#  credit_partial_soc      : [FIX-2] una sesión parcial suma la energía realmente entregada al SoC
-#                            (el original solo actualizaba el SoC si la sesión se completaba -> energía "perdida")
-#  fix_last_hour           : [FIX-3] corrige el recorte de la última hora también cuando termina en el horizonte
-#  scenario_agg            : "sum" = las carpetas sXX son partes de la población y se suman
-#  feasibility_constraint  : penaliza retrasos que dejen vehículos sin batería a la salida
+# Execution modes
+#  home_in="first"         : arrival time = first Home_in slot of the day (as in the original)
+#  real_departure          : [FIX-1] the charging window ends at the next actual departure (Home_out),
+#                            not 24 h after the arrival (the original allowed a 24 h window)
+#  credit_partial_soc      : [FIX-2] a partial session adds the energy actually delivered to the SoC
+#                            (the original only updated the SoC if the session was completed -> "lost" energy)
+#  fix_last_hour           : [FIX-3] corrects the trimming of the last hour also when it ends at the horizon
+#  scenario_agg            : "sum" = the sXX folders are parts of the population and are added up
+#  feasibility_constraint  : penalises delays that leave vehicles without battery at departure
 MODES = {
     "legacy": dict(
         real_departure=False,
@@ -145,7 +145,7 @@ mpl.rcParams.update(
 
 
 # ========================================================
-# FUNCIONES ESPACIALES Y DELIMITACIÓN
+# SPATIAL FUNCTIONS AND BOUNDARIES
 # ========================================================
 
 
@@ -173,7 +173,7 @@ def get_boundary(study_case):
             (52.09245, 5.08429),
         ]
     else:
-        raise ValueError(f"No hay boundary definido para {study_case}")
+        raise ValueError(f"No boundary defined for {study_case}")
     return Polygon([(lon, lat) for lat, lon in boundary_latlon])
 
 
@@ -194,7 +194,7 @@ def parse_hour(timestr: str) -> int:
 
 
 def to_py(o):
-    """Convierte a tipos serializables en JSON (NaN -> None, redondeo a 4 decimales)."""
+    """Convert to JSON-serialisable types (NaN -> None, rounded to 4 decimals)."""
     if isinstance(o, dict):
         return {str(k): to_py(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
@@ -212,13 +212,13 @@ def to_py(o):
 
 
 # ========================================================
-# EXTRACCIÓN DE CELDAS DEL RASTER JRC (.TIF)
+# EXTRACT THE CELLS OF THE JRC RASTER (.TIF)
 # ========================================================
 
 
 def extract_tif_grid_cells(tif_file: Path, boundary_wgs84: Polygon):
     if not tif_file.exists():
-        raise FileNotFoundError(f"No se encontró el archivo TIF en: {tif_file}")
+        raise FileNotFoundError(f"TIF file not found: {tif_file}")
 
     with rasterio.open(tif_file) as src:
         raster_crs = src.crs
@@ -243,7 +243,7 @@ def extract_tif_grid_cells(tif_file: Path, boundary_wgs84: Polygon):
 
 
 # ========================================================
-# CARGA DE AGENTES, ASIGNACIÓN EDIFICIO -> CELDA Y DIAGNÓSTICOS DE DATOS
+# LOAD THE AGENTS, ASSIGN BUILDING -> CELL AND DATA DIAGNOSTICS
 # ========================================================
 
 
@@ -276,7 +276,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
         dfs.append(df_sc)
         loaded.append(scenario)
     if not dfs:
-        raise FileNotFoundError(f"No se encontraron datos para {study_case}.")
+        raise FileNotFoundError(f"No data found for {study_case}.")
 
     df = pd.concat(dfs, ignore_index=True)
     diag = {
@@ -301,7 +301,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     keys = ["scenario", "agent", "day_idx"]
     df = df.sort_values(keys + ["hour"])
 
-    # Diagnóstico: ¿mjkm en Home_in es el consumo acumulado del día?
+    # Diagnostics: is mjkm in Home_in the accumulated consumption of the day?
     df["_mj_day_max"] = df.groupby(keys)["mjkm"].transform("max")
     home_in = df[df["todo"] == "Home_in"].copy()
     first_home_in = home_in.drop_duplicates(subset=keys, keep="first")
@@ -317,7 +317,7 @@ def load_agents_with_spatial_grid(project_root, tif_path, study_case, scenarios,
     daily["agent"] = daily["scenario"].astype(str) + "_" + daily["agent"].astype(str)
     daily["cell_id"] = daily["building_norm"].map(building_to_cell).fillna("cell_unassigned")
 
-    # Salidas reales: primera franja del día que no es "en casa"
+    # Actual departures: first slot of the day that is not "at home"
     away = df[~df["todo"].isin(["Home_out", "Home_in", "Home"])]
     dep = away.groupby(keys, as_index=False)["hour"].min().rename(columns={"hour": "dep_hour"})
     dep["agent"] = dep["scenario"].astype(str) + "_" + dep["agent"].astype(str)
@@ -344,11 +344,11 @@ def assign_battery_and_initial_soc(agents_df: pd.DataFrame, seed: int = BATT_SEE
 
 
 def build_agent_tables(agents_df, dep_df, n_days=N_DAYS):
-    """Convierte el DataFrame en tablas numpy por vehículo (mucho más rápido que .loc en cada día)."""
+    """Convert the DataFrame to numpy tables per vehicle (much faster than .loc on each day)."""
     valid = agents_df[agents_df["cell_id"] != "cell_unassigned"]
     dep_lookup = {(a, int(d)): int(h) for a, d, h in dep_df[["agent", "day_idx", "dep_hour"]].itertuples(index=False)}
     tables = []
-    for agent, g in valid.groupby("agent"):  # mismo orden que el original (afecta a la secuencia aleatoria)
+    for agent, g in valid.groupby("agent"):  # same order as the original (affects the random sequence)
         arr = np.full(n_days, -1, dtype=int)
         e = np.zeros(n_days)
         dep = np.full(n_days, -1, dtype=int)
@@ -373,17 +373,17 @@ def build_agent_tables(agents_df, dep_df, n_days=N_DAYS):
             }
         )
     if not tables:
-        raise ValueError("Ningún vehículo quedó asignado a una celda de la rejilla.")
+        raise ValueError("No vehicle was assigned to a grid cell.")
     return tables
 
 
 # ========================================================
-# SIMULACIÓN
+# SIMULATION
 # ========================================================
-# cnt: 0 sesiones | 1 retrasadas (delay>0) | 2 forzadas sin retraso por SoC<prioridad | 3 omitidas (inicio >= salida)
-#      4 incompletas | 5 salidas contabilizadas | 6 salidas con SoC<SOC_MIN | 7 salidas con SoC<objetivo
-# eng: 0 consumida | 1 entregada | 2 energía almacenada inicial | 3 energía almacenada final
-#      4 no servida por truncamiento del horizonte | 5 no servida por salida del vehículo
+# cnt: 0 sessions | 1 delayed (delay>0) | 2 forced without delay because SoC<priority | 3 skipped (start >= departure)
+#      4 incomplete | 5 departures counted | 6 departures with SoC<SOC_MIN | 7 departures with SoC<target
+# eng: 0 consumed | 1 delivered | 2 energy stored at the start | 3 energy stored at the end
+#      4 not served because the horizon ends | 5 not served because the vehicle leaves
 
 
 def simulate_agent(tb, p_kw, n_days, soc_target, mu, sigma, rng, cfg, cnt, eng):
@@ -408,7 +408,7 @@ def simulate_agent(tb, p_kw, n_days, soc_target, mu, sigma, rng, cfg, cnt, eng):
                 if tb["dep"][d2] >= 0:
                     t_depart, has_next = d2 * 24 + tb["dep"][d2], True
                     break
-        else:  # original: 24 h de ventana
+        else:  # original: 24 h window
             t_depart, has_next = (d + 1) * 24 + h_arr, True
 
         e_daily = tb["e"][d]
@@ -452,7 +452,7 @@ def simulate_agent(tb, p_kw, n_days, soc_target, mu, sigma, rng, cfg, cnt, eng):
 
             if cfg["credit_partial_soc"]:
                 soc = min(soc + added / batt, soc_target)
-            elif e_need - added <= 0:  # original: solo se actualiza si la sesión se completa
+            elif e_need - added <= 0:  # original: only updated if the session is completed
                 soc = soc_target
 
         if has_next:
@@ -504,7 +504,7 @@ def optimize_delay(tables, cfg, max_unmet):
 
 
 # ========================================================
-# MÉTRICAS
+# METRICS
 # ========================================================
 
 
@@ -700,7 +700,7 @@ def describe_fleet(agents_df, tables, households, n_scen, arr_m, dep_m):
 
 
 # ========================================================
-# FIGURA
+# FIGURE
 # ========================================================
 
 
@@ -728,11 +728,11 @@ def plot_comparison(study_case, mode, fleet_base, fleet_opt, mu, sigma):
     fig.savefig(f"{stem}.png")
     fig.savefig(f"{stem}.pdf")
     plt.close(fig)
-    print(f"[OK] Figura guardada en: {stem}.png/.pdf")
+    print(f"[OK] Figure saved to: {stem}.png/.pdf")
 
 
 # ========================================================
-# EJECUCIÓN PRINCIPAL
+# MAIN EXECUTION
 # ========================================================
 
 if __name__ == "__main__":
@@ -751,9 +751,9 @@ if __name__ == "__main__":
             "MAX_UNMET_SHARE": MAX_UNMET_SHARE,
             "MODES": MODES,
             "delay_rule": (
-                "Por sesión de carga con SoC>=SOC_PRIORITY: delay = int(max(0, N(mu, sigma))) horas desde la llegada; "
-                "si SoC<SOC_PRIORITY la carga es inmediata; si el inicio retrasado >= salida la sesión se omite. "
-                "Potencia constante P_CHARGE_KW hasta alcanzar SOC_TARGET o la salida."
+                "For each charging session with SoC>=SOC_PRIORITY: delay = int(max(0, N(mu, sigma))) hours after the arrival; "
+                "if SoC<SOC_PRIORITY charging is immediate; if the delayed start >= departure the session is skipped. "
+                "Constant power P_CHARGE_KW until SOC_TARGET or the departure is reached."
             ),
         },
         "districts": {},
@@ -787,7 +787,7 @@ if __name__ == "__main__":
         }
 
         for mode_name, cfg in MODES.items():
-            print(f"[INFO] Modo {mode_name}: baseline...")
+            print(f"[INFO] Mode {mode_name}: baseline...")
             scale = 1.0 / n_scen if cfg["scenario_agg"] == "mean" else 1.0
             n_ev_eff = len(tables) * scale
 
@@ -795,17 +795,17 @@ if __name__ == "__main__":
             base_unmet = r_base["cnt"][6] / max(r_base["cnt"][5], 1)
             max_unmet = max(MAX_UNMET_SHARE, float(base_unmet))
 
-            print(f"[INFO] Modo {mode_name}: optimización evolutiva...")
+            print(f"[INFO] Mode {mode_name}: evolutionary optimisation...")
             res = optimize_delay(tables, cfg, max_unmet)
             mu, sigma = float(res.x[0]), float(res.x[1])
 
-            print(f"[INFO] Modo {mode_name}: curva optimizada (mu={mu:.2f}, sigma={sigma:.2f})...")
+            print(f"[INFO] Mode {mode_name}: optimised curve (mu={mu:.2f}, sigma={sigma:.2f})...")
             r_opt = run_fleet(tables, cfg, mu, sigma, SIM_SEED, collect=True)
 
             s_base = summarize_run(r_base, scale, n_ev_eff, households, arr_m)
             s_opt = summarize_run(r_opt, scale, n_ev_eff, households, arr_m)
 
-            print(f"[INFO] Modo {mode_name}: {N_EVAL_SEEDS} semillas...")
+            print(f"[INFO] Mode {mode_name}: {N_EVAL_SEEDS} seeds...")
             stoch = evaluate_seeds(tables, cfg, mu, sigma, scale)
             sweep = delay_sweep(tables, cfg, scale) if RUN_SWEEP else None
 
@@ -839,17 +839,17 @@ if __name__ == "__main__":
             b, o, c = s_base, s_opt, district["modes"][mode_name]["comparison"]
             print(
                 f"\n--- {study_case} | {mode_name} ---\n"
-                f"  EV efectivos: {n_ev_eff:.0f}  (penetración {district['fleet']['ev_per_100_households_per_scenario']:.1f} EV/100 hogares)\n"
-                f"  Pico base: {b['peak_kw']:.1f} kW ({b['peak_day']} {b['peak_hour_of_day']}:00, "
-                f"{b['arrivals_in_peak_hour']:.0f} llegadas esa hora, {b['n_charging_at_peak_hour']:.0f} EV cargando)\n"
-                f"  Pico opt:  {o['peak_kw']:.1f} kW  -> reducción {c['peak_reduction_pct']:.1f} %  "
-                f"(semillas: {stoch['peak_kw']['mean']:.1f} ± {stoch['peak_kw']['std']:.1f} kW)\n"
+                f"  Effective EVs: {n_ev_eff:.0f}  (penetration {district['fleet']['ev_per_100_households_per_scenario']:.1f} EV/100 households)\n"
+                f"  Base peak: {b['peak_kw']:.1f} kW ({b['peak_day']} {b['peak_hour_of_day']}:00, "
+                f"{b['arrivals_in_peak_hour']:.0f} arrivals in that hour, {b['n_charging_at_peak_hour']:.0f} EVs charging)\n"
+                f"  Opt. peak: {o['peak_kw']:.1f} kW  -> reduction {c['peak_reduction_pct']:.1f} %  "
+                f"(seeds: {stoch['peak_kw']['mean']:.1f} ± {stoch['peak_kw']['std']:.1f} kW)\n"
                 f"  mu={mu:.2f} h, sigma={sigma:.2f} h | LF {b['load_factor_pct']:.1f} -> {o['load_factor_pct']:.1f} %\n"
-                f"  Energía ventana: {b['energy_window_kwh']:.0f} -> {o['energy_window_kwh']:.0f} kWh "
+                f"  Energy in the window: {b['energy_window_kwh']:.0f} -> {o['energy_window_kwh']:.0f} kWh "
                 f"({c['energy_window_diff_pct']:+.1f} %)\n"
-                f"  Residuo de balance de energía (base/opt): {b['energy_balance_residual_kwh']:.1f} / "
+                f"  Energy balance residual (base/opt): {b['energy_balance_residual_kwh']:.1f} / "
                 f"{o['energy_balance_residual_kwh']:.1f} kWh\n"
-                f"  Salidas con SoC<{SOC_MIN_DEPARTURE:.0%} (base/opt): {b['share_departures_soc_below_min']:.2%} / "
+                f"  Departures with SoC<{SOC_MIN_DEPARTURE:.0%} (base/opt): {b['share_departures_soc_below_min']:.2%} / "
                 f"{o['share_departures_soc_below_min']:.2%}\n"
             )
 
@@ -858,5 +858,5 @@ if __name__ == "__main__":
     out_json = output_dir / "grid_results_summary.json"
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump(to_py(results), fh, ensure_ascii=False, indent=1)
-    print(f"\n[OK] Resumen completo guardado en: {out_json}")
-    print("[INFO] Envía ese JSON para redactar la sección.")
+    print(f"\n[OK] Complete summary saved to: {out_json}")
+    print("[INFO] That JSON contains everything needed to write the section.")

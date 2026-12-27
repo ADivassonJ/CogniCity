@@ -1,10 +1,10 @@
 """
-Elección de transporte: con qué se mueve cada ciudadano y qué hace cada vehículo.
+Transport choice: how each citizen travels and what each vehicle does.
 
-Entrada:  lista de tareas del día (todo_list.py) y poblaciones.
-Salida:   horario de los ciudadanos y horario de los vehículos.
+Input:  to-do list of the day (todo_list.py) and populations.
+Output: citizen schedule and vehicle schedule.
 
-La parte de vehículos V2G compartidos (WP3) está en wp3_model.py.
+The part on shared V2G vehicles (WP3) is in wp3_model.py.
 """
 import random
 from collections import defaultdict
@@ -24,9 +24,9 @@ except ImportError:
     from wp3_model import WP3Model
 
 DAY_MINUTES = 24 * 60
-SHARED_MODES = ('walk', 'Public_transport')     # no se "gastan" al usarlos
+SHARED_MODES = ('walk', 'Public_transport')     # using them does not make them unavailable
 
-# Umbrales de distancia en km (D1, D2, D3) para elegir modo de transporte
+# Distance thresholds in km (D1, D2, D3) for the choice of transport mode
 AREA_THRESHOLDS = {
     'Aradas':   (0.342, 0.501, 0.661),
     'Annelinn': (3.920, 4.210, 4.485),
@@ -40,22 +40,22 @@ ARCHETYPE_THRESHOLDS = {
 }
 DEFAULT_THRESHOLDS = (1.65, 8.48, 17.46)
 
-# Lo que se copia de cada trayecto al horario del ciudadano
+# Values copied from each trip to the citizen schedule
 TRIP_METRICS = ('walk_time', 'travel_time', 'wait_time', 'cost', 'mjkm', 'benefits', 'emissions')
 
 
 # =============================================================================
-# TRAYECTOS
+# TRIPS
 # =============================================================================
 class TripCalculator:
     """
-    Calcula distancia, tiempo, coste y emisiones de un trayecto.
-    Guarda las distancias ya calculadas para no repetirlas.
+    Compute the distance, time, cost and emissions of a trip.
+    Distances already computed are kept, so they are not repeated.
     """
 
     def __init__(self, buildings, transport_archetypes):
         self.buildings = buildings
-        # Por tipo de vehículo: ¿hay que ir a un aparcamiento/parada, y de qué tipo?
+        # By vehicle type: is a car park/stop needed, and of what type?
         self.access = {
             r['name']: (r['P1'], r['P2'], r['P1s'], r['P2s'])
             for r in reversed(transport_archetypes.to_dict('records'))
@@ -63,7 +63,7 @@ class TripCalculator:
         self._km = {}
 
     def legs(self, trip, vehicle_archetype):
-        """Tramos reales: origen -> aparcamiento -> aparcamiento -> destino."""
+        """Actual legs: origin -> car park -> car park -> destination."""
         origin, destination = trip
         if origin.startswith('virtual') or destination.startswith('virtual'):
             return [trip]
@@ -86,13 +86,13 @@ class TripCalculator:
         return self._km[start, end]
 
     def evaluate(self, trip, vehicle, citizen):
-        """Totales del trayecto 'trip' = (origen, destino) con ese vehículo."""
+        """Totals of the trip 'trip' = (origin, destination) with that vehicle."""
         legs = self.legs(trip, vehicle['archetype'])
         only_walk = vehicle['archetype'] == 'walk'
 
         is_virtual = any('virtual' in place for leg in legs for place in leg)
-        if is_virtual:      # sin coordenadas: se usa la distancia media del ciudadano
-            # Vale tanto para ir a un recado como para volver de él
+        if is_virtual:      # no coordinates: use the average distance of the citizen
+            # Valid both to go to an errand and to come back from it
             is_duty = any('Dutties' in place for leg in legs for place in leg)
             virtual_km = citizen['dist_poi' if is_duty else 'dist_wos'] / 1000
 
@@ -105,14 +105,14 @@ class TripCalculator:
             total['distance'] += km
             if km <= 0:
                 continue
-            # Con vehículo: a pie hasta él, conducir, y a pie hasta el destino
+            # With a vehicle: walk to it, drive, and walk to the destination
             driving = not only_walk and (len(legs) == 1 or i % 2 == 1)
             if driving:
                 total['travel_time'] += km / vehicle['v']
                 total['mjkm'] += vehicle['mjkm'] * km
                 total['emissions'] += vehicle['CO2km'] * km
                 if vehicle['name'] == 'Public_transport':
-                    total['cost'] += vehicle['price']             # billete: precio fijo
+                    total['cost'] += vehicle['price']             # ticket: fixed price
                 else:
                     total['cost'] += vehicle['price'] * (vehicle['mjkm'] * km)
             else:
@@ -128,10 +128,10 @@ class TripCalculator:
 
 
 # =============================================================================
-# ELECCIÓN DE MODO
+# MODE CHOICE
 # =============================================================================
 def mode_probabilities(d, thresholds):
-    """(P_andar, P_público, P_privado) para una distancia media de d km."""
+    """(P_walk, P_public, P_private) for an average distance of d km."""
     d1, d2, d3 = thresholds
     if d <= d1:
         return 1.0, 0.0, 0.0
@@ -146,8 +146,8 @@ def mode_probabilities(d, thresholds):
 
 def choose_vehicle(options, citizen_archetype, study_area):
     """
-    options: {nombre del vehículo: [trayectos evaluados]}
-    Devuelve los trayectos del vehículo elegido.
+    options: {vehicle name: [evaluated trips]}
+    Return the trips of the chosen vehicle.
     """
     thresholds = AREA_THRESHOLDS.get(study_area) or ARCHETYPE_THRESHOLDS.get(citizen_archetype, DEFAULT_THRESHOLDS)
     distances = [t['distance'] for trips in options.values() for t in trips]
@@ -163,7 +163,7 @@ def choose_vehicle(options, citizen_archetype, study_area):
 
 
 def add_walk(vehicles, citizen, transport_stats):
-    """Añade 'walk' a los vehículos de la familia (una vez por familia)."""
+    """Add 'walk' to the vehicles of the family (once per family)."""
     walk = {'name': 'walk', 'archetype': 'walk', 'family': citizen['family'], 'ubication': citizen['Home']}
     walk = assign_data(transport_stats.variables, transport_stats.sample('walk'), walk)
     walk['v'] = citizen['walk_speed']
@@ -171,16 +171,16 @@ def add_walk(vehicles, citizen, transport_stats):
 
 
 # =============================================================================
-# HORARIOS
+# SCHEDULES
 # =============================================================================
 def create_citizen_schedule(trips, todolist):
-    """Pone hora de llegada y salida a cada actividad. 'todolist' va ordenada por trip."""
+    """Set the arrival and departure time of each activity. 'todolist' is sorted by trip."""
     schedule = []
     out_time = None
     for i, task in enumerate(todolist):
         row = dict(task)
         if row['todo'] == 'Home_out':
-            # Sale de casa con el tiempo justo para llegar a la apertura
+            # Leaves home just in time to arrive at opening time
             in_time = row['opening']
             out_time = todolist[i + 1]['opening'] - trips[i]['conmu_time']
             row.update({'in': int(in_time), 'out': int(out_time), 'dist_real': 0.0})
@@ -198,7 +198,7 @@ def create_citizen_schedule(trips, todolist):
 
 
 def merge_consecutive_stays(schedule):
-    """Une actividades seguidas en el mismo edificio y quita las de duración 0."""
+    """Merge consecutive activities in the same building and remove those of duration 0."""
     by_place = defaultdict(list)
     for row in schedule:
         if row['in'] != row['out']:
@@ -219,7 +219,7 @@ def merge_consecutive_stays(schedule):
 
 
 def create_vehicle_schedule(citizen_schedule, trips, plugged):
-    """Horario del vehículo elegido, a partir del horario de su usuario."""
+    """Schedule of the chosen vehicle, from the schedule of its user."""
     rows = merge_consecutive_stays(citizen_schedule)
     first = trips[0]
     has_place = 'virtual' not in first['trip'][1] and first['archetype'] != 'walk'
@@ -232,7 +232,7 @@ def create_vehicle_schedule(citizen_schedule, trips, plugged):
         row.update({'user': row['agent'], 'agent': first['vehicle'], 'archetype': first['archetype'],
                     'TEA [MJ]': mj, 'TEA [kWh]': kwh})
         if has_place:
-            # El vehículo no está donde la persona, sino donde se aparcó
+            # The vehicle is not where the person is, but where it was parked
             if i < len(rows) - 1:
                 row['osm_id'] = trips[i]['complete_trip'][0][1]
             elif len(trips[i - 1]['complete_trip']) > 2:
@@ -244,7 +244,7 @@ def create_vehicle_schedule(citizen_schedule, trips, plugged):
 
 
 def unused_vehicle_row(vehicle, family_name, home_row):
-    """Vehículo que se queda todo el día en casa."""
+    """Vehicle that stays at home all day."""
     return {
         'agent': vehicle['name'],
         'archetype': vehicle['archetype'],
@@ -265,10 +265,10 @@ def unused_vehicle_row(vehicle, family_name, home_row):
 
 
 # =============================================================================
-# PROCESO POR FAMILIA
+# PROCESSING PER FAMILY
 # =============================================================================
 class ChoiceContext:
-    """Datos comunes a todas las familias. Se preparan una sola vez por día."""
+    """Data shared by all the families. Prepared once per day."""
 
     def __init__(self, agent_populations, pop_archetypes, buildings, study_area, day, wp3=None, seed=None):
         self.study_area = study_area
@@ -284,7 +284,7 @@ class ChoiceContext:
 
 
 def process_family(ctx, item):
-    """item: (nombre de la familia, sus filas de la lista de tareas)."""
+    """item: (family name, its rows of the to-do list)."""
     family_name, tasks = item
     if ctx.seed is not None:
         seed_everything(ctx.seed, ctx.day, family_name)
@@ -294,7 +294,7 @@ def process_family(ctx, item):
     for task in tasks:
         by_member[task['agent']].append(task)
 
-    # Orden al azar: quien va primero elige coche antes
+    # Random order: whoever goes first gets the car first
     members = list(by_member)
     random.shuffle(members)
 
@@ -302,7 +302,7 @@ def process_family(ctx, item):
     for name in members:
         todolist = sorted(by_member[name], key=lambda t: t['trip'])
         if len(todolist) == 1:
-            continue                                   # no sale de casa
+            continue                                   # does not leave home
         citizen = ctx.citizens[name]
         places = [t['osm_id'] for t in todolist]
         route = list(zip(places, places[1:]))
@@ -318,10 +318,10 @@ def process_family(ctx, item):
         plugged = True
 
         if ctx.wp3 is not None and not dependent:
-            # WP3: ¿cambiaría su transporte actual por uno eléctrico con V2G?
+            # WP3: would they switch their current transport for an electric one with V2G?
             new_vehicle, plugged = ctx.wp3.decide(citizen, vehicles, trips, schedule)
             if new_vehicle is not None:
-                ctx.transport_stats.sample('walk')     # solo para no alterar la secuencia de azar
+                ctx.transport_stats.sample('walk')     # only to keep the random sequence unchanged
                 trips = [ctx.calculator.evaluate(trip, new_vehicle, citizen) for trip in route]
                 schedule = create_citizen_schedule(trips, todolist)
 
@@ -340,8 +340,8 @@ def process_family(ctx, item):
 def vehicle_choice_model(todolist, agent_populations, paths, study_area, pop_archetypes, day, WP3_active,
                          buildings=None, n_jobs=None, seed=None):
     """
-    Modela el transporte de un día.
-    Devuelve (horario de vehículos, horario de ciudadanos) como DataFrames.
+    Model the transport of one day.
+    Return (vehicle schedule, citizen schedule) as DataFrames.
     """
     if buildings is None:
         buildings = BuildingIndex(agent_populations['building'])

@@ -1,4 +1,4 @@
-"""Límites (lat, lon) y ciudad de cada zona de estudio."""
+"""Boundaries (lat, lon) and city of each study area."""
 
 SPECIAL_AREAS_COORDS = {
     "Aradas": [ (40.6260277,-8.6691095),

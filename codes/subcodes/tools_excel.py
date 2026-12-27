@@ -1,11 +1,11 @@
 """
-Lectura y escritura de Excel con los motores rápidos.
+Excel input and output with the fast engines.
 
-- Leer: 'calamine' (escrito en Rust), con openpyxl como alternativa.
-- Escribir: 'xlsxwriter' fila a fila, con pandas + openpyxl como alternativa.
+- Read: 'calamine' (written in Rust), with openpyxl as fallback.
+- Write: 'xlsxwriter' row by row, with pandas + openpyxl as fallback.
 
-El contenido de las celdas es el mismo con unos u otros. Si los paquetes
-rápidos no están instalados todo sigue funcionando, solo que más despacio.
+The cell contents are the same with either. If the fast packages are not
+installed everything still works, only more slowly.
 """
 import math
 from importlib.util import find_spec
@@ -22,16 +22,16 @@ def read_excel(path, **kwargs):
 
 
 def write_excel(df, path):
-    """Una tabla en un archivo."""
+    """One table in one file."""
     write_sheets(path, {'Sheet1': df})
 
 
 def write_sheets(path, sheets):
-    """Varias tablas en un archivo. sheets: {nombre de la hoja: DataFrame}."""
+    """Several tables in one file. sheets: {sheet name: DataFrame}."""
     for name, df in sheets.items():
         if len(df) >= MAX_EXCEL_ROWS:
-            raise ValueError(f"La hoja '{name}' tiene {len(df)} filas y Excel admite {MAX_EXCEL_ROWS}. "
-                             "Reduce la población o guarda en parquet.")
+            raise ValueError(f"Sheet '{name}' has {len(df)} rows and Excel allows {MAX_EXCEL_ROWS}. "
+                             "Reduce the population or save as parquet.")
 
     if not HAS_XLSXWRITER:
         with pd.ExcelWriter(path, engine="openpyxl") as writer:
@@ -40,7 +40,7 @@ def write_sheets(path, sheets):
         return
 
     import xlsxwriter
-    # constant_memory: cada fila va al disco en cuanto se escribe
+    # constant_memory: each row goes to disk as soon as it is written
     with xlsxwriter.Workbook(str(path), {'constant_memory': True}) as book:
         header = book.add_format({'bold': True, 'border': 1, 'align': 'center', 'valign': 'top'})
         for name, df in sheets.items():
@@ -59,7 +59,7 @@ def _write_rows(sheet, df, header):
     for r, row in enumerate(zip(*columns), start=1):
         for c, value in enumerate(row):
             if value is None:
-                continue                                  # celda vacía
+                continue                                  # empty cell
             if isinstance(value, bool):
                 sheet.write_boolean(r, c, value)
             elif isinstance(value, (int, float)) and math.isfinite(value):

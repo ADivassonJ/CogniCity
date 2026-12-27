@@ -16,29 +16,29 @@ from comun import RESULTS
 # ============================================================
 S_FOLDERS = [f"s{i}" for i in range(5)]
 
-# ROOT por caso
+# ROOT of each case
 root_map = {
     "Annelinn": "Node_43",
     "Aradas": "Node_20",
     "Kanaleneiland": "Node_67",
 }
 
-SAT_THRESHOLD_PCT = 100.0     # saturación
-DEMAND_SCALE = 1.0            # si pDemand está en kW, pon 1/1000 para MW
+SAT_THRESHOLD_PCT = 100.0     # saturation
+DEMAND_SCALE = 1.0            # if pDemand is in kW, use 1/1000 for MW
 
 OUT_DIR_NAME = "heatmaps_line_saturation"
 SAVE_FIGS = False
 
 # ============================================================
-# CONFIG MOVILIDAD (transporte)
+# MOBILITY SETTINGS (transport)
 # ============================================================
-# Tu ruta (la que has puesto tú)
+# Input path
 TRANSPORT_BASE_PATH = str(RESULTS)
 
-# Ajusta si la movilidad necesita reescalar (p.ej. si está en W -> kW sería 1/1000)
+# Adjust if the mobility data need rescaling (e.g. W -> kW would be 1/1000)
 MOBILITY_SCALE = 1.0
 
-# Patrón de ficheros dentro de BASE_PATH/s/scenario
+# File pattern inside BASE_PATH/s/scenario
 TRANSPORT_PATTERN = "*{scen}_schedule_vehicle_quantified_24*.xlsx"
 
 
@@ -57,8 +57,8 @@ def candidate_desktops():
 
 def pick_best_excel(case_name: str):
     """
-    Busca en el escritorio un Excel que contenga el case_name y tenga hojas pDemand y pPmax_line.
-    Prioriza nombres que contengan 'datos_extraidos' si existen.
+    Look on the Desktop for an Excel file whose name contains case_name and that has the sheets pDemand and pPmax_line.
+    Names that contain 'datos_extraidos' have priority.
     """
     excels = []
     for d in candidate_desktops():
@@ -116,9 +116,9 @@ def build_weighted_graph(nodes: pd.DataFrame, edges: pd.DataFrame):
     if "i" in nodes.columns:
         nodes["node_label"] = nodes["i"].apply(to_node_label)
     elif "node_label" not in nodes.columns:
-        raise ValueError("nodes debe tener columna 'i' o 'node_label'")
+        raise ValueError("nodes must have a column 'i' or 'node_label'")
 
-    # soporta lat/lon o lon/lat
+    # accepts lat/lon or lon/lat
     if "lon" in nodes.columns and "lat" in nodes.columns:
         coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
     elif "longitude" in nodes.columns and "latitude" in nodes.columns:
@@ -180,7 +180,7 @@ def edge_key(a, b):
 
 
 # ============================================================
-# INPUTS: Pmax y Demanda (doméstica)
+# INPUTS: Pmax and demand (household)
 # ============================================================
 def load_pmax_map(pPmax_line_df: pd.DataFrame):
     pmax = {}
@@ -192,8 +192,8 @@ def load_pmax_map(pPmax_line_df: pd.DataFrame):
 
 def load_hourly_demand(pDemand_df: pd.DataFrame):
     """
-    Espera columnas: Time, Buses, values (en kW si DEMAND_SCALE=1, etc).
-    Devuelve hours (ordenadas) y demand_by_time[t] = {bus: demand}
+    Expects the columns: Time, Buses, values (in kW if DEMAND_SCALE=1, etc).
+    Return hours (sorted) and demand_by_time[t] = {bus: demand}
     """
     df = pDemand_df.copy()
     df["Buses"] = df["Buses"].astype(str).map(to_node_label)
@@ -213,7 +213,7 @@ def load_hourly_demand(pDemand_df: pd.DataFrame):
 
 
 # ============================================================
-# MOVILIDAD: cargar *_schedule_vehicle_quantified_24*.xlsx
+# MOBILITY: load *_schedule_vehicle_quantified_24*.xlsx
 # ============================================================
 def _find_transport_files(base_path: str, s: str, scen: str) -> list[str]:
     name = TRANSPORT_PATTERN.format(scen=scen)
@@ -222,29 +222,29 @@ def _find_transport_files(base_path: str, s: str, scen: str) -> list[str]:
 
 def _normalize_transport_df(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Normaliza a columnas: Time (0..23), Buses (Node_XX), values (float).
-    Soporta:
-      - formato largo: Time/Hour + Bus/Buses/Node + values/power/kW/...
-      - formato ancho: Time/Hour + columnas Node_XX (o números) con valores
+    Normalise to the columns: Time (0..23), Buses (Node_XX), values (float).
+    Accepts:
+      - long format: Time/Hour + Bus/Buses/Node + values/power/kW/...
+      - wide format: Time/Hour + Node_XX columns (or numbers) with values
     """
     df = df.copy()
     df.columns = [str(c).strip() for c in df.columns]
 
-    # columna de hora
+    # hour column
     time_col = None
     for c in ["Time", "time", "Hour", "hour", "h", "t"]:
         if c in df.columns:
             time_col = c
             break
     if time_col is None:
-        # a veces viene como índice
+        # sometimes it comes as the index
         if df.index.name and str(df.index.name).lower() in ["time", "hour"]:
             df = df.reset_index()
             time_col = df.columns[0]
         else:
-            raise ValueError(f"No encuentro columna de hora en movilidad. Columnas={list(df.columns)}")
+            raise ValueError(f"No hour column found in the mobility data. Columns={list(df.columns)}")
 
-    # formato largo (bus + valor)
+    # long format (bus + value)
     bus_col = None
     for c in ["Buses", "Bus", "bus", "Node", "node", "Nodo", "nodo"]:
         if c in df.columns:
@@ -262,7 +262,7 @@ def _normalize_transport_df(df: pd.DataFrame) -> pd.DataFrame:
             columns={time_col: "Time", bus_col: "Buses", val_col: "values"}
         )
     else:
-        # formato ancho
+        # wide format
         candidates = []
         for c in df.columns:
             if c == time_col:
@@ -279,13 +279,13 @@ def _normalize_transport_df(df: pd.DataFrame) -> pd.DataFrame:
 
         if not candidates:
             raise ValueError(
-                f"Movilidad: no detecto columnas de buses ni formato ancho. Columnas={list(df.columns)}"
+                f"Mobility: neither bus columns nor the wide format were found. Columns={list(df.columns)}"
             )
 
         wide = df[[time_col] + candidates].rename(columns={time_col: "Time"})
         out = wide.melt(id_vars=["Time"], var_name="Buses", value_name="values")
 
-    # normalización final
+    # final normalisation
     out["Time"] = pd.to_numeric(out["Time"], errors="coerce")
     out = out.dropna(subset=["Time"])
     out["Time"] = out["Time"].astype(int)
@@ -300,9 +300,9 @@ def _normalize_transport_df(df: pd.DataFrame) -> pd.DataFrame:
 
 def load_transport_demand_quantified24(base_path: str, s: str, scen: str) -> pd.DataFrame:
     """
-    Lee TODOS los excels *_schedule_vehicle_quantified_24*.xlsx en base_path/s/scen
-    y devuelve Time,Buses,values agregado.
-    Lee todas las hojas; ignora hojas no compatibles.
+    Read ALL the *_schedule_vehicle_quantified_24*.xlsx files in base_path/s/scen
+    and return Time,Buses,values aggregated.
+    Read every sheet; incompatible sheets are ignored.
     """
     files = _find_transport_files(base_path, s, scen)
     if not files:
@@ -332,7 +332,7 @@ def load_transport_demand_quantified24(base_path: str, s: str, scen: str) -> pd.
 
 
 # ============================================================
-# CÁLCULO: flujo radial + saturación por línea y hora
+# COMPUTATION: radial flow + saturation per line and hour
 # ============================================================
 def compute_line_flows_and_saturation(hours, demand_by_time, universe, parent, root, pmax_map):
     children, post = build_children_and_postorder(parent, root=root)
@@ -401,7 +401,7 @@ def plot_heatmap_panel_5(mats: dict, s_order: list[str], title: str, vmin=0.0, v
         mappable = im
         ax.set_title(s, fontsize=11)
 
-        # eje X horas
+        # X axis: hours
         ax.set_xlim(-0.5, 23.5)
         even_hours = np.arange(0, 24, 2)
         ax.set_xticks(even_hours)
@@ -423,7 +423,7 @@ def plot_heatmap_panel_5(mats: dict, s_order: list[str], title: str, vmin=0.0, v
 
 
 # ============================================================
-# RESUMEN
+# SUMMARY
 # ============================================================
 def sat_stats_overall(satM: np.ndarray) -> dict:
     x = np.asarray(satM, dtype=float)
@@ -437,12 +437,12 @@ def sat_stats_overall(satM: np.ndarray) -> dict:
 
 
 # ============================================================
-# MAIN por caso
+# MAIN for each case
 # ============================================================
 def run_one_case(case_name: str, out_dir: Path):
     root = root_map.get(case_name)
     if not root:
-        print(f"[SKIP] case sin root_map: {case_name}")
+        print(f"[SKIP] case not in root_map: {case_name}")
         return
 
     nodes_csv = pick_best_nodes_csv(case_name)
@@ -450,7 +450,7 @@ def run_one_case(case_name: str, out_dir: Path):
     excel_path = pick_best_excel(case_name)
 
     if not nodes_csv or not edges_csv or not excel_path:
-        print(f"[SKIP] faltan inputs para {case_name}: nodes={nodes_csv}, edges={edges_csv}, excel={excel_path}")
+        print(f"[SKIP] missing inputs for {case_name}: nodes={nodes_csv}, edges={edges_csv}, excel={excel_path}")
         return
 
     nodes = pd.read_csv(nodes_csv)
@@ -466,7 +466,7 @@ def run_one_case(case_name: str, out_dir: Path):
 
     pmax_map = load_pmax_map(pPmax_line)
 
-    # --- doméstico base agregado (Time,Buses,values) ---
+    # --- aggregated household base (Time,Buses,values) ---
     pDemand_dom = pDemand.copy()
     pDemand_dom["Buses"] = pDemand_dom["Buses"].astype(str).map(to_node_label)
     pDemand_dom["values"] = pd.to_numeric(pDemand_dom["values"], errors="coerce").fillna(0.0)
@@ -477,17 +477,17 @@ def run_one_case(case_name: str, out_dir: Path):
     stats_rows = []
 
     for s in S_FOLDERS:
-        # --- movilidad por sistema s y escenario case_name ---
+        # --- mobility for system s and scenario case_name ---
         mob_s = load_transport_demand_quantified24(TRANSPORT_BASE_PATH, s, case_name)
 
-        # --- suma doméstico + movilidad ---
+        # --- household + mobility ---
         if not mob_s.empty:
             tot = pd.concat([dom_agg, mob_s], ignore_index=True)
             pDemand_total = tot.groupby(["Time", "Buses"], as_index=False)["values"].sum()
         else:
             pDemand_total = dom_agg
 
-        # estructura por hora
+        # structure per hour
         hours, demand_by_time = load_hourly_demand(pDemand_total)
 
         line_names, satM, anomalies = compute_line_flows_and_saturation(
@@ -512,11 +512,11 @@ def run_one_case(case_name: str, out_dir: Path):
             "max_saturation_pct": stats["max"],
         })
 
-    # ---- resumen por sistema
+    # ---- summary per system
     stats_df = pd.DataFrame(stats_rows).sort_values(["case", "system"])
 
     print("\n" + "-" * 90)
-    print(f"RESUMEN SATURACIÓN | CASO: {case_name} | ROOT: {root} | (Doméstico + Transporte)")
+    print(f"SATURATION SUMMARY | CASE: {case_name} | ROOT: {root} | (Household + Transport)")
     print(
         stats_df[["system", "avg_saturation_pct", "min_saturation_pct", "max_saturation_pct"]].to_string(
             index=False,
@@ -529,22 +529,22 @@ def run_one_case(case_name: str, out_dir: Path):
         stats_out = out_dir / f"avg_line_saturation_{case_name}_root{root}.csv"
         stats_df.to_csv(stats_out, index=False)
 
-    # ---- anomalías: por defecto muestro s0 (igual que tu versión anterior)
+    # ---- anomalies: s0 is shown by default
     anomalies_s0 = text_anoms.get("s0", {})
     if anomalies_s0:
         print("\n" + "=" * 80)
-        print(f"CASO: {case_name} | ROOT: {root}")
+        print(f"CASE: {case_name} | ROOT: {root}")
         print(f"Inputs: {excel_path.name} | Nodes: {nodes_csv.name} | Lines: {edges_csv.name}")
         print("=" * 80)
 
         for t in sorted(anomalies_s0.keys()):
             hits = sorted(anomalies_s0[t], key=lambda x: x[1], reverse=True)
-            print(f"\nAnomalía detectada a las {int(t):02d}:00 (línea(s) saturada(s) >=100%)")
+            print(f"\nAnomaly detected at {int(t):02d}:00 (saturated line(s) >=100%)")
             for (lname, pct, flow, pmax) in hits[:8]:
                 print(f"  - {lname}: {pct:.1f}%  (P={flow:.3f} MW, Pmax={pmax:.3f} MW)")
 
     # ---- heatmaps
-    title = f"{case_name} — Saturación líneas [%] (cap 100) — root {root} — (Dom + Transp)"
+    title = f"{case_name} — Line saturation [%] (cap 100) — root {root} — (Household + Transport)"
     fig = plot_heatmap_panel_5(mats=mats, s_order=S_FOLDERS, title=title, vmin=0.0, vmax=100.0)
 
     if SAVE_FIGS:
@@ -555,7 +555,7 @@ def run_one_case(case_name: str, out_dir: Path):
 def main():
     desks = candidate_desktops()
     if not desks:
-        raise RuntimeError("No encuentro Desktop/Escritorio en rutas típicas.")
+        raise RuntimeError("Desktop not found in the usual paths.")
     out_dir = desks[0] / OUT_DIR_NAME
     out_dir.mkdir(parents=True, exist_ok=True)
 

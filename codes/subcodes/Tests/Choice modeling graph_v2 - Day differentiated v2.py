@@ -5,13 +5,13 @@ import matplotlib.pyplot as plt
 from comun import DATA, REPO
 
 # -----------------------------
-# TAMAÑO PAPER (mm → pulgadas)
+# PAPER SIZE (mm -> inches)
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH = str(REPO / "results (0)")
 DATA_PATH = str(DATA)
@@ -24,7 +24,7 @@ SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
 DAY_ORDER = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 
 # -----------------------------
-# DICCIONARIOS DE RENOMBRADO
+# RENAMING DICTIONARIES
 # -----------------------------
 rename_scenarios = {
     "s0": "Baseline Scenario",
@@ -78,7 +78,7 @@ plt.rcParams.update({
 })
 
 # -----------------------------
-# CONTENEDOR GLOBAL
+# GLOBAL CONTAINER
 # -----------------------------
 modal_clean = []
 
@@ -105,8 +105,8 @@ for s in S_FOLDERS:
             continue
 
         # -----------------------------
-        # SIMPLIFICACIÓN POR USUARIO + DÍA
-        # → primer viaje de cada usuario por día
+        # SIMPLIFICATION PER USER + DAY
+        # -> first trip of each user per day
         # -----------------------------
         df_simplified = (
             df.loc[df.groupby(["user", "day"])["in"].idxmin()]
@@ -122,7 +122,7 @@ for s in S_FOLDERS:
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
         # -----------------------------
-        # MATRIZ MODAL por día y citizen_archetype
+        # MODAL MATRIX by day and citizen_archetype
         # -----------------------------
         modal_matrix = (
             df_simplified
@@ -131,7 +131,7 @@ for s in S_FOLDERS:
             .reset_index(name="count")
         )
 
-        # Normalizar por citizen_archetype + day
+        # Normalise by citizen_archetype + day
         modal_matrix["pct"] = (
             modal_matrix["count"]
             / modal_matrix.groupby(["citizen_archetype", "day"])["count"].transform("sum")
@@ -143,12 +143,12 @@ for s in S_FOLDERS:
         modal_clean.append(modal_matrix)
 
 # -----------------------------
-# CONSOLIDACIÓN
+# CONSOLIDATION
 # -----------------------------
 modal_df = pd.concat(modal_clean, ignore_index=True)
 
 # -----------------------------
-# PLOT POR ESCENARIO
+# PLOT PER SCENARIO
 # -----------------------------
 for scen in SCENARIOS:
     colors = (colors_annelinn if scen == "Annelinn"
@@ -157,13 +157,13 @@ for scen in SCENARIOS:
 
     scen_df = modal_df[modal_df["Scenario"] == scen].copy()
 
-    # Renombrar citizen_archetype
+    # Rename citizen_archetype
     scen_df["citizen_archetype"] = (
         scen_df["citizen_archetype"].map(rename_archetypes).fillna(scen_df["citizen_archetype"])
     )
 
     # =====================================================
-    # GLOBAL: agregar todos los arquetipos juntos por día
+    # GLOBAL: all the archetypes together, per day
     # =====================================================
     global_df = (
         scen_df.groupby(["day", "archetype"])["count"]
@@ -181,7 +181,7 @@ for scen in SCENARIOS:
     scen_df = pd.concat([scen_df, global_df], ignore_index=True)
 
     # =====================================================
-    # ORDEN DE ARQUETIPOS: primero individuales, luego GLOBAL
+    # ARCHETYPE ORDER: individual ones first, then GLOBAL
     # =====================================================
     archetype_order = (
         [v for v in rename_archetypes.values() if v in scen_df["citizen_archetype"].unique()]
@@ -195,9 +195,9 @@ for scen in SCENARIOS:
         sharey=True
     )
 
-    # Días disponibles en orden
+    # Available days, in order
     days_available = [d for d in DAY_ORDER if d in scen_df["day"].unique()]
-    # Etiquetas cortas para el eje X
+    # Short labels for the X axis
     day_labels = days_available  
 
     modes = [m for m in ["walk", "UB_diesel", "PC_petrol", "PC_electric"]
@@ -208,7 +208,7 @@ for scen in SCENARIOS:
     for ax, arch in zip(axes, archetype_order):
         arch_df = scen_df[scen_df["citizen_archetype"] == arch].copy()
 
-        # Pivot: filas = días, columnas = modos
+        # Pivot: rows = days, columns = modes
         pivot = (
             arch_df.groupby(["day", "archetype"])["pct"]
             .mean()
@@ -216,7 +216,7 @@ for scen in SCENARIOS:
             .reindex(days_available, fill_value=0)
         )
 
-        # Asegurar que todas las columnas de modo existen
+        # Make sure that every mode column exists
         for m in modes:
             if m not in pivot.columns:
                 pivot[m] = 0
@@ -245,7 +245,7 @@ for scen in SCENARIOS:
         if ax == axes[0]:
             ax.set_ylabel("Modal share [%]")
 
-        # Recoger leyenda del primer subplot
+        # Take the legend from the first subplot
         if not handles:
             handles, labels = ax.get_legend_handles_labels()
 

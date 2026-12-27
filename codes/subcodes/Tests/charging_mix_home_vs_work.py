@@ -1,18 +1,18 @@
-"""Comparación de carga EV en CASA (Home_in) vs en el TRABAJO (WoS) y optimización del mix.
+"""Comparison of EV charging at HOME (Home_in) and at WORK (WoS), and optimisation of the mix.
 
-Estudio:
-  1) home_only : todos cargan al llegar a casa (Home_in), nada en el trabajo.
-  2) work_only : quien trabaja DENTRO del distrito carga en el trabajo (al llegar a WoS);
-                 el resto (trabajo fuera del distrito / virtual) solo puede cargar en casa.
-  3) optimized : un algoritmo evolutivo (differential evolution) decide qué % de la energía
-                 se carga en el trabajo, en función de la hora de llegada al trabajo.
+Study:
+  1) home_only : everyone charges on arrival at home (Home_in), nothing at work.
+  2) work_only : those who work INSIDE the district charge at work (on arrival at WoS);
+                 the rest (work outside the district / virtual) can only charge at home.
+  3) optimized : an evolutionary algorithm (differential evolution) decides what % of the energy
+                 is charged at work, depending on the time of arrival at work.
 
-Reglas del distrito:
-  - Las sesiones de trabajo cuyo edificio no esté en el distrito (sin osm_id, "virtual_...",
-    o fuera de la malla) se IGNORAN para el análisis del distrito.
-  - Solo cuentan como "carga en trabajo" las sesiones WoS cuyo edificio cae en una celda de la malla.
+Rules of the district:
+  - Work sessions whose building is not in the district (no osm_id, "virtual_...",
+    or outside the grid) are IGNORED in the analysis of the district.
+  - Only WoS sessions whose building is in a grid cell count as "charging at work".
 
-Resolución: 1 minuto. Sin retrasos aleatorios: la carga siempre empieza al llegar al sitio.
+Resolution: 1 minute. No random delays: charging always starts on arrival.
 """
 
 import json
@@ -31,24 +31,24 @@ from shapely.geometry import Polygon, box
 from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS, home_departures
 
 # ========================================================
-# CONFIGURACIÓN GENERAL Y RUTAS
+# GENERAL SETTINGS AND PATHS
 # ========================================================
 
 project_root = REPO
 tif_path = CENSUS_TIF
 
 study_cases = ["Oog in Al"]
-scenarios = PARTS  # partes de la población del barrio
+scenarios = PARTS  # parts of the district population
 archetype_folder = "PC_electric"
 population_scenario = "s01"
 
-# Valor(es) de la columna "todo" que identifican la actividad de trabajo/estudio
+# Value(s) of the "todo" column that identify the work/study activity
 WORK_TODOS = {"WoS"}
 
 DAY_MAP = {"Mo": 0, "Tu": 1, "To": 1, "We": 2, "Th": 3, "Fr": 4, "Sa": 5, "Su": 6}
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-# Tiempo (escala minutal)
+# Time (minute scale)
 N_DAYS = 7
 STEPS_PER_HOUR = 60
 TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR
@@ -57,7 +57,7 @@ WARMUP_MINUTES = 48 * STEPS_PER_HOUR
 WINDOW_DAYS = (TOTAL_MINUTES - WARMUP_MINUTES) // (24 * STEPS_PER_HOUR)
 CRS_WGS84 = "EPSG:4326"
 
-# Parámetros de carga
+# Charging parameters
 P_CHARGE_KW = 3.7
 E_CHARGE_PER_MIN = P_CHARGE_KW / STEPS_PER_HOUR
 SOC_TARGET = 0.80
@@ -66,18 +66,18 @@ BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX = 60.0, 10.0, 30.0, 100.0
 SOC0_LOW, SOC0_HIGH = 0.50, 0.80
 BATT_SEED = 123
 
-# Fracción de la energía diaria que se consume ANTES de llegar al trabajo (trayecto casa->trabajo).
-# El resto se consume después (vuelta a casa y otros desplazamientos).
+# Fraction of the daily energy used BEFORE arriving at work (home->work trip).
+# The rest is used afterwards (return home and other trips).
 COMMUTE_SHARE_BEFORE_WORK = 0.5
 
-# Mix: bins de hora de llegada al trabajo; el optimizador decide un % de carga en trabajo por bin
+# Mix: bins of time of arrival at work; the optimiser sets a % of charging at work per bin
 MIX_EDGES_H = [0, 7, 8, 9, 10, 12, 24]
 MIX_EDGES_MIN = np.array(MIX_EDGES_H[:-1]) * 60
 K_BINS = len(MIX_EDGES_MIN)
 
-# Optimización
-OBJECTIVE = "district"       # "district": pico total del distrito | "cell": pico máximo por celda (100 m)
-TIEBREAK_W = 1e-3            # desempate (desviación típica de la carga) para evitar mesetas planas
+# Optimisation
+OBJECTIVE = "district"       # "district": total peak of the district | "cell": highest peak per cell (100 m)
+TIEBREAK_W = 1e-3            # tie-break (standard deviation of the load) to avoid flat plateaus
 MAX_UNMET_SHARE = 0.01
 PENALTY_KW = 1e6
 DE_MAXITER = 60
@@ -90,7 +90,7 @@ SWEEP_X = np.round(np.arange(0.0, 1.0001, 0.05), 2)
 output_dir = project_root / "results" / "figures_academic" / "charging_mix"
 output_dir.mkdir(parents=True, exist_ok=True)
 
-# Estilo gráficos
+# Plot style
 C_HOME, C_WORK, C_OPT = "#2a78d6", "#3a9a5b", "#eb6834"
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e3e2de"
 mpl.rcParams.update({
@@ -103,7 +103,7 @@ mpl.rcParams.update({
 })
 
 # ========================================================
-# UTILIDADES Y GEOMETRÍA
+# UTILITIES AND GEOMETRY
 # ========================================================
 
 def get_boundary(study_case):
@@ -114,7 +114,7 @@ def get_boundary(study_case):
         pts = [(52.09245, 5.08429), (52.08747, 5.09429), (52.08267, 5.08766), (52.08337, 5.08549),
                (52.08551, 5.08354), (52.09003, 5.08270), (52.09245, 5.08429)]
     else:
-        raise ValueError(f"Distrito desconocido: {study_case}")
+        raise ValueError(f"Unknown district: {study_case}")
     return Polygon([(lon, lat) for lat, lon in pts])
 
 
@@ -162,7 +162,7 @@ def extract_tif_grid_cells(tif_file, boundary_wgs84):
         return gpd.GeoDataFrame({"cell_id": cell_ids, "geometry": cells}, crs=crs), crs
 
 # ========================================================
-# CARGA DE DATOS
+# DATA LOADING
 # ========================================================
 
 def load_agents(study_case):
@@ -178,7 +178,7 @@ def load_agents(study_case):
     for sc in scenarios:
         p = SIM_RESULTS / sc / f"{study_case}_schedule_vehicle.xlsx"
         if not p.exists():
-            print(f"  [AVISO] falta {p}")
+            print(f"  [WARNING] missing {p}")
             continue
         loaded.append(sc)
         df = pd.read_excel(p)
@@ -188,7 +188,7 @@ def load_agents(study_case):
         df["scenario"] = sc
         dfs.append(df)
 
-    households = int(sum(hh_counts))          # cada hogar está en una sola parte
+    households = int(sum(hh_counts))          # each household is in only one part
 
     df = pd.concat(dfs, ignore_index=True)
     df["minute_in"] = df["in"].astype(int)
@@ -202,7 +202,7 @@ def load_agents(study_case):
     df = df.sort_values(keys + ["minute_in"])
     df["next_in"] = df.groupby(keys)["minute_in"].shift(-1)
 
-    # --- Llegadas a casa ---
+    # --- Arrivals at home ---
     h_in = df[df["todo"] == "Home_in"].drop_duplicates(subset=keys, keep="first").copy()
     h_in["agent"] = h_in["scenario"] + "_" + h_in["agent"].astype(str)
     h_in["cell_id"] = h_in["b_norm"].map(b_to_c).fillna("unassigned")
@@ -210,14 +210,14 @@ def load_agents(study_case):
         columns={"minute_in": "start_minute", "TEA [kWh]": "e_daily_kwh"}
     )
 
-    # --- Primera salida del día (para la ventana de carga en casa) ---
+    # --- First departure of the day (for the home charging window) ---
     dep = home_departures(df, keys)
     dep["agent"] = dep["scenario"] + "_" + dep["agent"].astype(str)
 
-    # --- Sesiones de trabajo DENTRO del distrito ---
+    # --- Work sessions INSIDE the district ---
     w = df[df["todo"].isin(WORK_TODOS)].copy()
     n_w_total = len(w)
-    w["w_cell"] = w["b_norm"].map(b_to_c)           # virtual_*, sin id, fuera de malla -> NaN
+    w["w_cell"] = w["b_norm"].map(b_to_c)           # virtual_*, no id, outside the grid -> NaN
     w = w[w["w_cell"].notna()].copy()
     n_w_in = len(w)
     if "out" in w.columns:
@@ -260,7 +260,7 @@ def prep_tables(daily, dep, work):
     tables = []
     for agent, g in valid.groupby("agent"):
         arr, e, d_arr = np.full(N_DAYS, -1), np.zeros(N_DAYS), np.full(N_DAYS, -1)
-        cells = [None] * N_DAYS              # celda donde queda aparcado cada día
+        cells = [None] * N_DAYS              # cell where the car is parked each day
         for d, m_in, ek, cell in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"], g["cell_id"]):
             d = int(d)
             if 0 <= d < N_DAYS and arr[d] < 0:
@@ -281,7 +281,7 @@ def prep_tables(daily, dep, work):
     return tables
 
 # ========================================================
-# SIMULACIÓN (ESCALA MINUTAL)
+# SIMULATION (MINUTE SCALE)
 # ========================================================
 
 def mix_bin(minute_of_day):
@@ -297,7 +297,7 @@ def new_acc(with_cells):
 
 
 def charge(acc, cell, is_work, t_start, t_limit, e_need):
-    """Carga a potencia constante desde t_start hasta cubrir e_need o llegar a t_limit. Devuelve kWh."""
+    """Charge at constant power from t_start until e_need is covered or t_limit is reached. Return kWh."""
     t_start, t_limit = int(t_start), min(int(t_limit), HORIZON)
     if e_need <= 1e-9 or t_start >= t_limit:
         return 0.0
@@ -310,7 +310,7 @@ def charge(acc, cell, is_work, t_start, t_limit, e_need):
     p = np.full(steps, P_CHARGE_KW)
     over = steps * E_CHARGE_PER_MIN - add
     if over > 1e-9:
-        p[-1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)   # último minuto parcial
+        p[-1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)   # partial last minute
     acc["fleet"][t_start:t_end] += p
     if is_work:
         acc["work"][t_start:t_end] += p
@@ -320,8 +320,8 @@ def charge(acc, cell, is_work, t_start, t_limit, e_need):
 
 
 def sim_agent(tb, x_bins, acc, cnt):
-    """x_bins[b] = fracción del déficit diario que se intenta cargar en el trabajo (0..1)
-    para llegadas al trabajo en el bin horario b. El resto se carga al llegar a casa."""
+    """x_bins[b] = fraction of the daily deficit to be charged at work, if possible (0..1),
+    for arrivals at work in time bin b. The rest is charged on arrival at home."""
     batt, soc = tb["batt"], tb["soc0"]
 
     for d in range(N_DAYS):
@@ -331,16 +331,16 @@ def sim_agent(tb, x_bins, acc, cnt):
         if t_home >= HORIZON:
             break
 
-        # Próxima salida real (fin de la ventana de carga en casa)
+        # Next actual departure (end of the home charging window)
         t_dep, has_next = HORIZON, False
         for d2 in range(d + 1, N_DAYS):
             if tb["dep"][d2] >= 0:
                 t_dep, has_next = d2 * 1440 + tb["dep"][d2], True
                 break
 
-        e_d = min(tb["e"][d], soc * batt)       # energía realmente consumida hoy
+        e_d = min(tb["e"][d], soc * batt)       # energy actually used today
 
-        # ---- Carga en el trabajo (WoS) ----
+        # ---- Charging at work (WoS) ----
         add_w = 0.0
         t_w_in = tb["w_in"][d]
         if t_w_in >= 0:
@@ -356,7 +356,7 @@ def sim_agent(tb, x_bins, acc, cnt):
 
         soc = max(soc - (e_d - add_w) / batt, 0.0)
 
-        # ---- Carga en casa (Home_in): cubre todo lo que falte hasta SOC_TARGET ----
+        # ---- Charging at home (Home_in): covers whatever is missing up to SOC_TARGET ----
         need = max(0.0, (SOC_TARGET - soc) * batt)
         add_h = charge(acc, tb["cells"][d], False, t_home, t_dep, need)
         soc += add_h / batt
@@ -376,7 +376,7 @@ def simulate(tables, x_bins, with_cells=False):
 
 
 def run_fleet(flex, fixed_res, x_bins, with_cells=False):
-    """Simula solo los agentes con trabajo en el distrito (los demás son constantes y están cacheados)."""
+    """Simulate only the agents who work in the district (the others are constant and cached)."""
     r = simulate(flex, x_bins, with_cells)
     r["fleet"] = r["fleet"] + fixed_res["fleet"]
     r["work"] = r["work"] + fixed_res["work"]
@@ -393,7 +393,7 @@ def unmet(r):
     return float(r["cnt"][1] / max(r["cnt"][0], 1))
 
 # ========================================================
-# MÉTRICAS, SWEEP Y OPTIMIZACIÓN
+# METRICS, SWEEP AND OPTIMISATION
 # ========================================================
 
 def summarize(r, scale, n_ev, households):
@@ -453,7 +453,7 @@ def optimize_mix(flex, fixed_res, scale, max_unmet):
     )
 
 # ========================================================
-# FIGURAS
+# FIGURES
 # ========================================================
 
 def bin_labels():
@@ -467,7 +467,7 @@ def generate_figures(results_dict, output_folder):
     names = list(districts.keys())
     n = len(names)
 
-    # --- Fig 1: perfiles semanales ---
+    # --- Fig 1: weekly profiles ---
     fig, axes = plt.subplots(n, 1, figsize=(7.2, 2.8 * n + 0.6), sharex=True, squeeze=False)
     for ax, name in zip(axes[:, 0], names):
         M = districts[name]
@@ -492,7 +492,7 @@ def generate_figures(results_dict, output_folder):
     fig.savefig(out / "mix_load_profiles.png")
     plt.close(fig)
 
-    # --- Fig 2: barrido del mix + mix óptimo por hora de llegada ---
+    # --- Fig 2: sweep of the mix + optimal mix per arrival time ---
     fig, axes = plt.subplots(n, 2, figsize=(7.2, 3.0 * n), squeeze=False)
     for i, name in enumerate(names):
         M = districts[name]
@@ -526,7 +526,7 @@ def generate_figures(results_dict, output_folder):
     fig.savefig(out / "mix_tradeoff.png")
     plt.close(fig)
 
-    # --- Fig 3: perfil horario medio (dónde cae la carga en el día) ---
+    # --- Fig 3: mean hourly profile (when the load takes place) ---
     fig, axes = plt.subplots(n, 1, figsize=(7.2, 2.8 * n + 0.4), squeeze=False)
     hrs = np.arange(24)
     for ax, name in zip(axes[:, 0], names):
@@ -551,7 +551,7 @@ def generate_figures(results_dict, output_folder):
     plt.close(fig)
 
 # ========================================================
-# EJECUCIÓN PRINCIPAL
+# MAIN EXECUTION
 # ========================================================
 
 if __name__ == "__main__":
@@ -564,16 +564,16 @@ if __name__ == "__main__":
 
         flex = [t for t in tables if t["has_work"]]
         fixed = [t for t in tables if not t["has_work"]]
-        scale = 1.0      # las partes sXX se suman: cada vehículo está en una sola
+        scale = 1.0      # the sXX parts are added up: each vehicle is in only one
         n_ev = len(tables) * scale
         n_ev_work = len(flex) * scale
 
-        print(f"  [INFO] Hogares: {households} | EVs del barrio: {n_ev:.1f} | con trabajo en distrito: {n_ev_work:.1f}")
-        print(f"  [INFO] Sesiones WoS totales: {diag['work_sessions_total']} | "
-              f"dentro del distrito: {diag['work_sessions_in_district']} "
+        print(f"  [INFO] Households: {households} | EVs in the district: {n_ev:.1f} | working in the district: {n_ev_work:.1f}")
+        print(f"  [INFO] Total WoS sessions: {diag['work_sessions_total']} | "
+              f"inside the district: {diag['work_sessions_in_district']} "
               f"({diag['work_share_in_district_pct']:.1f}%)")
         if not flex:
-            print("  [WARN] Ningún agente trabaja dentro del distrito: home_only == work_only.")
+            print("  [WARN] No agent works inside the district: home_only == work_only.")
 
         zeros = np.zeros(K_BINS)
         fixed_res = simulate(fixed, zeros, with_cells=True)
@@ -582,7 +582,7 @@ if __name__ == "__main__":
         r_work = run_fleet(flex, fixed_res, np.ones(K_BINS), with_cells=True)
 
         max_unmet = max(MAX_UNMET_SHARE, unmet(r_home))
-        print("[INFO] Optimizando mix (differential evolution)...")
+        print("[INFO] Optimising the mix (differential evolution)...")
         if flex:
             res = optimize_mix(flex, fixed_res, scale, max_unmet)
             x_opt, obj_val = np.clip(res.x, 0, 1), float(res.fun)
@@ -614,12 +614,12 @@ if __name__ == "__main__":
             },
         }
 
-        # Tabla resumen
+        # Summary table
         cols = ["peak_kw", "peak_hour", "max_cell_peak_kw", "mean_kw", "load_factor_pct",
                 "work_energy_share_pct", "unmet_share"]
         tab = pd.DataFrame({k: {c: v.get(c) for c in cols} for k, v in cases.items()}).T
         print(tab.round(3).to_string())
-        print("  Mix óptimo (% a cargar en trabajo por hora de llegada):")
+        print("  Optimal mix (% charged at work per arrival time):")
         for lab, xv in zip(bin_labels(), x_opt):
             print(f"    {lab}: {100 * xv:.0f}%")
         tab.round(4).to_csv(output_dir / f"mix_summary_{case.replace(' ', '_')}.csv")
@@ -628,6 +628,6 @@ if __name__ == "__main__":
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(to_py(out_results), f, ensure_ascii=False)
 
-    print("\n[INFO] Generando figuras...")
+    print("\n[INFO] Creating the figures...")
     generate_figures(to_py(out_results), output_dir)
-    print(f"[OK] Figuras, CSV y JSON guardados en: {output_dir}")
+    print(f"[OK] Figures, CSV and JSON saved to: {output_dir}")

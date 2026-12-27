@@ -1,9 +1,9 @@
 """
-Lo que comparten todos los scripts de esta carpeta: rutas, dónde están los
-resultados y cálculos que antes estaban copiados en varios archivos.
+Shared by all the scripts in this folder: paths, location of the results and
+computations that several scripts need.
 
-Las rutas se calculan a partir de dónde está este archivo, así que funcionan en
-cualquier ordenador. Uso:   from comun import DATA, RESULTS, PARTS
+The paths are derived from the location of this file, so they work on
+any computer. Usage:   from comun import DATA, RESULTS, PARTS
 """
 import sys
 from importlib.util import find_spec
@@ -11,30 +11,30 @@ from pathlib import Path
 
 import pandas as pd
 
-# pd.read_excel usa el lector rápido (unas 5 veces más) en todos los scripts
+# pd.read_excel uses the fast reader (about 5 times faster) in all the scripts
 if find_spec("python_calamine"):
     pd.options.io.excel.xlsx.reader = "calamine"
 
-REPO = Path(__file__).resolve().parents[3]      # carpeta CogniCity
+REPO = Path(__file__).resolve().parents[3]      # CogniCity folder
 DATA = REPO / "data"
 RESULTS = REPO / "results"
 
 DOWNLOADS = Path.home() / "Downloads"
 DESKTOP = Path.home() / "Desktop"
 
-# Mapa de población europeo (JRC). Está fuera del repositorio, junto a él
+# European population grid (JRC). It is outside the repository, next to it
 CENSUS_TIF = REPO.parent / "SUMODO" / "planet_data" / "JRC-ESTAT_Census_Population_2021_100m.tif"
 
-# Las 10 partes en que se divide la población de un barrio. Cada persona está en
-# una sola parte: el barrio es la SUMA de todas. Ojo, la última es s010, no s10.
+# The 10 parts into which the population of a district is divided. Each person is
+# in only one part: the district is the SUM of all. Note: the last one is s010, not s10.
 PARTS = [f"s0{i}" for i in range(1, 11)]
 
-# Resultados por parte: results/sXX si existen; si no, los archivados en results/100/sXX
+# Results per part: results/sXX if they exist; otherwise those archived in results/100/sXX
 SIM_RESULTS = RESULTS
 if not any(any((RESULTS / p).glob("*_schedule_vehicle.xlsx")) for p in PARTS) and (RESULTS / "100").is_dir():
     SIM_RESULTS = RESULTS / "100"
 
-sys.path.insert(0, str(REPO / "codes"))         # para poder usar los módulos del modelo
+sys.path.insert(0, str(REPO / "codes"))         # to be able to use the modules of the model
 
 
 def _first_existing(candidates, what):
@@ -42,13 +42,13 @@ def _first_existing(candidates, what):
         if path.exists():
             return path
     tried = "\n  ".join(str(p) for p in candidates)
-    raise FileNotFoundError(f"No encuentro {what}. He buscado en:\n  {tried}")
+    raise FileNotFoundError(f"Could not find {what}. Places searched:\n  {tried}")
 
 
 def find_result(filename, part=None, area=None, base=None):
     """
-    Ruta de un Excel de resultados. Admite las dos estructuras que se han usado:
-    results/<parte>/<archivo> y results/<parte>/<barrio>/<archivo>.
+    Path of a results Excel file. Accepts the two layouts that have been used:
+    results/<part>/<file> and results/<part>/<district>/<file>.
     """
     base = Path(base) if base else None
     if part is None:
@@ -61,16 +61,16 @@ def find_result(filename, part=None, area=None, base=None):
 
 
 def population_dir(area, scenario=None):
-    """Carpeta de población de un barrio, con o sin carpeta de escenario."""
+    """Population folder of a district, with or without a scenario folder."""
     scenarios = [scenario] if scenario else [None, "s0", PARTS[0]]
     folders = [(DATA / s if s else DATA) / area / "population" for s in scenarios]
-    return _first_existing([f / "pop_building.parquet" for f in folders], f"la población de {area}").parent
+    return _first_existing([f / "pop_building.parquet" for f in folders], f"the population of {area}").parent
 
 
 def first_trip(df):
     """
-    Primera fila de cada usuario EN CADA DÍA. Los horarios son semanales: agrupar
-    solo por usuario se quedaba con un único día y descartaba los otros seis.
+    First row of each user ON EACH DAY. The schedules are weekly, so grouping only
+    by user would keep a single day and drop the other six.
     """
     keys = ["user", "day"] if "day" in df.columns else ["user"]
     df = df[df["user"].notna()]
@@ -78,12 +78,12 @@ def first_trip(df):
 
 
 def home_departures(df, keys):
-    """Minuto en que el vehículo sale de casa (el 'out' de Home_out)."""
+    """Minute at which the vehicle leaves home (the 'out' of Home_out)."""
     out = df[df["todo"] == "Home_out"]
     return out.groupby(keys, as_index=False)["out"].min().rename(columns={"out": "dep_minute"})
 
 
 def boundary_latlon(area):
-    """Límite del barrio, el mismo que usa el modelo: lista de (lat, lon)."""
+    """Boundary of the district, the same one the model uses: list of (lat, lon)."""
     from subcodes.study_areas import SPECIAL_AREAS_COORDS
     return SPECIAL_AREAS_COORDS[area]

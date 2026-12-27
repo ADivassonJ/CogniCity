@@ -8,15 +8,15 @@ from shapely.ops import voronoi_diagram
 from comun import population_dir
 
 # --------------------------------------------------------
-# 1. Leer datos
+# 1. Read the data
 # --------------------------------------------------------
 path = str(population_dir("Kanaleneiland"))
 
-nodes = pd.read_csv(f"{path}/node_data_Kanaleneiland.csv")     # columnas: lat, lon, i
-edges = pd.read_csv(f"{path}/Kanaleneiland_line_data.csv")          # columnas: i, j
+nodes = pd.read_csv(f"{path}/node_data_Kanaleneiland.csv")     # columns: lat, lon, i
+edges = pd.read_csv(f"{path}/Kanaleneiland_line_data.csv")          # columns: i, j
 
 # --------------------------------------------------------
-# 2. Definir polígono de Kanaleneiland (lat, lon -> lon, lat)
+# 2. Define the district polygon (lat, lon -> lon, lat)
 # --------------------------------------------------------
 # Kanaleneiland
 boundary_latlon = [
@@ -37,12 +37,12 @@ boundary_latlon = [
     (52.07904398, 5.081736117),
 ]
 
-# Convertir a (lon, lat)
+# Convert to (lon, lat)
 boundary_lonlat = [(lon, lat) for (lat, lon) in boundary_latlon]
 boundary_poly = Polygon(boundary_lonlat)
 
 # --------------------------------------------------------
-# 3. Crear Voronoi (recortado al polígono)
+# 3. Create the Voronoi cells (clipped to the polygon)
 # --------------------------------------------------------
 points_geom = [Point(row["lon"], row["lat"]) for _, row in nodes.iterrows()]
 multi_points = MultiPoint(points_geom)
@@ -50,22 +50,22 @@ multi_points = MultiPoint(points_geom)
 voronoi_multi = voronoi_diagram(multi_points, envelope=boundary_poly, edges=False)
 
 # --------------------------------------------------------
-# 4. Dibujar
+# 4. Draw
 # --------------------------------------------------------
 plt.figure(figsize=(8, 8))
 
-# 4.1 Dibujar bordes del Voronoi (sin relleno, gris claro, discontinuo)
+# 4.1 Draw the Voronoi borders (no fill, light grey, dashed)
 for poly in voronoi_multi.geoms:
     clipped = poly.intersection(boundary_poly)
     if not clipped.is_empty:
         x, y = clipped.exterior.xy
         plt.plot(x, y, linestyle="--", color="#B4B4B4", linewidth=1.2, dashes=(4, 7))
 
-# 4.2 Dibujar el perímetro de Kanaleneiland
+# 4.2 Draw the boundary of Kanaleneiland
 bx, by = boundary_poly.exterior.xy
 plt.plot(bx, by, color="#000000", linewidth=1.2)
 
-# 4.3 Dibujar líneas eléctricas en gris oscuro
+# 4.3 Draw the power lines in dark grey
 node_dict = {row["i"]: (row["lon"], row["lat"]) for _, row in nodes.iterrows()}
 for _, row in edges.iterrows():
     n1, n2 = row["i"], row["j"]
@@ -74,7 +74,7 @@ for _, row in edges.iterrows():
         x2, y2 = node_dict[n2]
         plt.plot([x1, x2], [y1, y2], color="#9e9e9e", linewidth=1.0)
 
-# 4.4 Dibujar nodos en negro
+# 4.4 Draw the nodes in black
 plt.scatter(nodes["lon"], nodes["lat"], s=25, color="#000000")
 
 plt.xlabel("Longitude")

@@ -4,12 +4,12 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from comun import DOWNLOADS, RESULTS
 
-# Datos comunes
+# Common data
 arquetipos = ["Adult male (c_arch_0)", "Adult female (c_arch_1)", "Children (c_arch_2)", "Elder (c_arch_3)", "Youth (c_arch_4)"]
 escenarios = ["Baseline Scenario", "EU Trinity", "NECP Essentials", "REPowerEU", "Go RES"]
 zonas = ["Annelinn", "Aradas", "Kanaleneiland"]
 
-# Escenarios futuros para el eje X
+# Future scenarios for the X axis
 escenarios_futuros = escenarios[1:] 
 
 path = f"{DOWNLOADS.as_posix()}/responses/"
@@ -19,7 +19,7 @@ BASE_PATH = str(RESULTS)
 S_FOLDERS = [f"s{i}" for i in range(5)]
 SCENARIOS = ["Annelinn", "Aradas", "Kanaleneiland"]
 
-# Convertir tamaño a pulgadas (1 pulgada = 25.4 mm)
+# Convert the size to inches (1 inch = 25.4 mm)
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
@@ -29,7 +29,7 @@ def crear_grafico_lineas_reduccion(valores, colores, nombre_pdf, description, ba
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
     
     x = np.arange(len(escenarios_futuros))
-    marcadores = ['o', 's', 'D']  # círculo, cuadrado, diamante
+    marcadores = ['o', 's', 'D']  # circle, square, diamond
     
     for i in range(valores.shape[1]):
         ax.errorbar(
@@ -60,7 +60,7 @@ def crear_grafico_lineas_reduccion(valores, colores, nombre_pdf, description, ba
 
 
 # ==========================================
-# CARGA DE DATOS (Solo Vehículos - CO2)
+# DATA (vehicles only, CO2)
 # ==========================================
 vehicle_metrics = {}
 
@@ -84,10 +84,10 @@ print("✔ Data loaded automatically (Only CO2 sum)")
 
 
 # ==========================================
-# CÁLCULO DE REDUCCIÓN PORCENTUAL
+# COMPUTE THE PERCENTAGE REDUCTION
 # ==========================================
 
-# 1. Matriz original de valores absolutos (5 escenarios x 3 zonas)
+# 1. Original matrix of absolute values (5 scenarios x 3 areas)
 valores_absolutos = np.array([
     [
         vehicle_metrics[(s, "Annelinn")]["co2_sum"],
@@ -97,33 +97,33 @@ valores_absolutos = np.array([
     for s in S_FOLDERS
 ])
 
-# 2. Separar el Baseline (s0) y los escenarios futuros (s1 a s4)
+# 2. Separate the baseline (s0) from the future scenarios (s1 to s4)
 baseline = valores_absolutos[0, :]       
 valores_futuros = valores_absolutos[1:, :] 
 
-# 3. Cálculo de la reducción en PORCENTAJE (%)
+# 3. Compute the reduction as a PERCENTAGE (%)
 valores_reduccion_pct = ((baseline - valores_futuros) / baseline) * 100
 
 
 # ==========================================
-# 🔥 NUEVO: MOSTRAR DATOS EN TEXTO (PRINT)
+# PRINT THE DATA AS TEXT
 # ==========================================
 print("\n" + "="*60)
-print("   REPORTE DE REDUCCIÓN DE CO2 (%) RESPECTO AL BASELINE")
+print("   CO2 REDUCTION (%) WITH RESPECT TO THE BASELINE")
 print("="*60)
 
 for j, zona in enumerate(zonas):
-    print(f"\n📍 ZONA: {zona}")
+    print(f"\nAREA: {zona}")
     print("-" * 30)
     for i, scen_futuro in enumerate(escenarios_futuros):
         porcentaje = valores_reduccion_pct[i, j]
-        print(f"  ↳ {scen_futuro}: {porcentaje:.2f}% de reducción")
+        print(f"  -> {scen_futuro}: {porcentaje:.2f}% reduction")
 
 print("\n" + "="*60)
 
 
 # ==========================================
-# CONFIGURACIÓN Y GENERACIÓN DE GRÁFICO
+# PLOT SETTINGS AND CREATION
 # ==========================================
 errores_absolutos_base = np.array([0.0075, 0.0086, 0.0066])
 barras_error_pct = (errores_absolutos_base / baseline) * 100

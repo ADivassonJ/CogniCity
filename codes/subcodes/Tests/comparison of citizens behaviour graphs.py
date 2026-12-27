@@ -5,7 +5,7 @@ import pandas as pd
 from comun import DOWNLOADS, REPO, SIM_RESULTS
 
 # ==========================================
-# CONFIGURACIÓN
+# SETTINGS
 # ==========================================
 
 arquetipos = ["Adult male (c_arch_0)", "Adult female (c_arch_1)", "Children (c_arch_2)", "Elder (c_arch_3)", "Youth (c_arch_4)"]
@@ -23,7 +23,7 @@ fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # ==========================================
-# COLORES
+# COLOURS
 # ==========================================
 
 colores_annelin       = ["#000000", "#741b47", "#a64d79", "#d5a6bd", "#ead1dc"]
@@ -38,7 +38,7 @@ zone_colors = {
 }
 
 # ==========================================
-# RUTAS — WP3 TRUE (nuevo) y WP3 FALSE (baseline/original)
+# PATHS: WP3 TRUE (new) and WP3 FALSE (baseline/original)
 # ==========================================
 
 BASE_PATH_TRUE  = str(SIM_RESULTS)
@@ -48,7 +48,7 @@ S_FOLDERS = ["s01", "s02", "s03", "s04", "s05"]
 SCENARIOS = ["Kanaleneiland"]
 
 # ==========================================
-# CARGA DE DATOS
+# DATA LOADING
 # ==========================================
 
 def load_metrics(base_path):
@@ -64,7 +64,7 @@ def load_metrics(base_path):
             )
 
             if not os.path.exists(excel_file):
-                print(f"⚠ Not found: {excel_file}")
+                print(f"[WARNING] Not found: {excel_file}")
                 continue
 
             # ---- CITIZENS ----
@@ -106,12 +106,12 @@ cit_true, veh_true = load_metrics(BASE_PATH_TRUE)
 missing = [f"{name} {s}/{z}" for name, data in (("wp3 false", cit_false), ("wp3 true", cit_true))
            for s in S_FOLDERS for z in SCENARIOS if (s, z) not in data]
 if missing:
-    raise SystemExit(f"Faltan resultados para comparar: {missing}\n"
+    raise SystemExit(f"Results needed for the comparison are missing: {missing}\n"
                      f"  wp3 true:  {BASE_PATH_TRUE}\n  wp3 false: {BASE_PATH_FALSE}")
 print("✔ Data loaded")
 
 # ==========================================
-# CÁLCULO DE VARIACIÓN PORCENTUAL
+# COMPUTE THE PERCENTAGE CHANGE
 # pct_change = (true - false) / |false| * 100
 # ==========================================
 
@@ -122,18 +122,18 @@ def pct_change(new_val, base_val):
 
 
 # ==========================================
-# FUNCIONES DE GRÁFICO
+# PLOTTING FUNCTIONS
 # ==========================================
 
 def crear_grafico_pct(valores_pct, colores, nombre_pdf, description):
-    """Barras agrupadas con variación porcentual en el eje Y."""
+    """Grouped bars with the percentage change on the Y axis."""
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
 
     for i in range(n_escenarios):
         ax.bar(x + i * width, valores_pct[:, i], width,
                label=escenarios[i], color=colores[i])
 
-    # Línea de referencia en 0%
+    # Reference line at 0%
     ax.axhline(0, color="black", linewidth=0.8, linestyle="-")
 
     ax.set_xlabel("Archetypes")
@@ -149,7 +149,7 @@ def crear_grafico_pct(valores_pct, colores, nombre_pdf, description):
 
 
 def crear_grafico_lineas_zonas_pct(valores_pct, colores, nombre_pdf, description, barras_error_pct):
-    """Líneas por zona con variación porcentual en el eje Y."""
+    """Lines per area with the percentage change on the Y axis."""
     fig, ax = plt.subplots(figsize=(fig_width, fig_height))
 
     x_esc = np.arange(len(escenarios))
@@ -182,7 +182,7 @@ def crear_grafico_lineas_zonas_pct(valores_pct, colores, nombre_pdf, description
 
 
 # ==========================================
-# 1️⃣  GRÁFICOS POR ZONA — variación % por arquetipo
+# 1) PLOTS PER AREA: % change per archetype
 # ==========================================
 
 metric_map = {
@@ -195,7 +195,7 @@ metric_map = {
 for zone in SCENARIOS:
     for metric_key, ylabel in metric_map.items():
 
-        # Matriz (arquetipos × escenarios) para cada versión
+        # Matrix (archetypes x scenarios) for each version
         base = np.array([cit_false[(s, zone)][metric_key] for s in S_FOLDERS]).T  # shape (5 arch, 5 scen)
         new  = np.array([cit_true [(s, zone)][metric_key] for s in S_FOLDERS]).T
 
@@ -207,7 +207,7 @@ for zone in SCENARIOS:
 
 
 # ==========================================
-# 2️⃣  GRÁFICOS COMPARATIVOS POR ZONA — variación % vehículos
+# 2) COMPARISON PLOTS PER AREA: % change of vehicles
 # ==========================================
 
 comparative_metrics = {
@@ -221,7 +221,7 @@ for metric_key, ylabel in comparative_metrics.items():
     base = np.array([
         [veh_false[(s, z)][metric_key] for z in SCENARIOS]
         for s in S_FOLDERS
-    ])  # shape (5 scen, 3 zonas)
+    ])  # shape (5 scenarios, 3 areas)
 
     new = np.array([
         [veh_true[(s, z)][metric_key] for z in SCENARIOS]
@@ -230,8 +230,8 @@ for metric_key, ylabel in comparative_metrics.items():
 
     valores_pct = pct_change(new, base)
 
-    # Barras de error propagadas al porcentaje (mismos valores relativos que antes)
-    barras_error_pct = [0.75, 0.86, 0.66]  # en puntos porcentuales
+    # Error bars propagated to the percentage
+    barras_error_pct = [0.75, 0.86, 0.66]  # in percentage points
 
     nombre_pdf = f"comparison_{metric_key}_pct.pdf"
     crear_grafico_lineas_zonas_pct(valores_pct, colores_zonas, nombre_pdf, ylabel, barras_error_pct)

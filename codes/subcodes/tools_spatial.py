@@ -1,12 +1,12 @@
 """
-Todo lo espacial del modelo en un solo sitio.
+All the spatial operations of the model in one place.
 
-- BuildingIndex: el "listín" de edificios. Se construye una vez y después
-  responde al instante a "¿dónde está X?" o "¿cuál es el aparcamiento más
-  cercano a X?", en lugar de recorrer los 112.000 edificios en cada pregunta.
-- pick_in_ring: elige un edificio en un anillo de distancias alrededor de un
-  punto. Sustituye a ring_from_poi + choose_closest_to_point_in_ring, que
-  estaban duplicadas en dos archivos.
+- BuildingIndex: directory of buildings. It is built once and then answers
+  "where is X?" or "which is the nearest car park to X?" immediately,
+  without going through the 112,000 buildings for every question.
+- pick_in_ring: picks a building in a ring of distances around a point.
+  It is used both for workplaces and for errands.
+
 """
 import math
 
@@ -16,19 +16,19 @@ from pyproj import Transformer
 from scipy.special import ndtr, ndtri
 
 EARTH_RADIUS_M = 6371000
-ROUTE_FACTOR = 1.293          # distancia por calle / distancia en línea recta
+ROUTE_FACTOR = 1.293          # street distance / straight-line distance
 
 
 def local_crs(lat, lon):
-    """Sistema de coordenadas en metros adecuado para la zona."""
+    """Metric coordinate system suitable for the area."""
     if 50 <= lat <= 54 and -1 <= lon <= 8:
-        return "EPSG:28992"   # Países Bajos y alrededores
+        return "EPSG:28992"   # Netherlands and surroundings
     zone = int((lon + 180) // 6) + 1
     return f"EPSG:{'326' if lat >= 0 else '327'}{zone:02d}"
 
 
 def haversine_m(lat1, lon1, lat2, lon2):
-    """Distancia en metros de un punto a otro, o a un array de puntos."""
+    """Distance in metres from a point to another point, or to an array of points."""
     phi1, phi2 = np.radians(lat1), np.radians(lat2)
     dphi, dlambda = np.radians(lat2 - lat1), np.radians(lon2 - lon1)
     a = np.sin(dphi / 2.0)**2 + np.cos(phi1) * np.cos(phi2) * np.sin(dlambda / 2.0)**2
@@ -36,7 +36,7 @@ def haversine_m(lat1, lon1, lat2, lon2):
 
 
 class PoiSet:
-    """Un grupo de candidatos (p. ej. todos los 'Dutties'), como arrays."""
+    """A group of candidates (e.g. all the 'Dutties'), as arrays."""
 
     def __init__(self, df):
         self.ids = df['osm_id'].tolist()
@@ -51,7 +51,7 @@ class PoiSet:
         return len(self.ids)
 
     def xy(self, crs):
-        """Coordenadas en metros. Se proyectan una vez por sistema."""
+        """Coordinates in metres. Projected once per coordinate system."""
         if crs not in self._xy:
             self._xy[crs] = _to_local(crs).transform(self.lon, self.lat)
         return self._xy[crs]
@@ -61,14 +61,14 @@ class PoiSet:
 
 
 class BuildingIndex:
-    """Acceso inmediato a la población de edificios (pop_building)."""
+    """Immediate access to the building population (pop_building)."""
 
     def __init__(self, pop_building):
-        unique = pop_building.drop_duplicates('osm_id')     # manda la primera ficha
+        unique = pop_building.drop_duplicates('osm_id')     # the first record is used
         self.coords = dict(zip(unique['osm_id'], zip(unique['lat'].tolist(), unique['lon'].tolist())))
         self.node = dict(zip(unique['osm_id'], unique['node'])) if 'node' in unique else {}
 
-        # Horarios por (edificio, tipo): un edificio puede tener varios usos
+        # Opening hours by (building, type): a building can have several uses
         self.hours = {}
         hour_cols = ['WoS_opening', 'WoS_closing', 'Service_opening', 'Service_closing']
         if set(hour_cols) <= set(pop_building.columns):
@@ -85,12 +85,12 @@ class BuildingIndex:
     def poi_set(self, archetype):
         if archetype not in self._poi_sets:
             if archetype not in self._groups:
-                raise ValueError(f"No hay edificios de tipo '{archetype}'")
+                raise ValueError(f"There are no buildings of type '{archetype}'")
             self._poi_sets[archetype] = PoiSet(self._groups[archetype])
         return self._poi_sets[archetype]
 
     def nearest(self, osm_id, archetype):
-        """osm_id del edificio de tipo 'archetype' más cercano. Recuerda la respuesta."""
+        """osm_id of the nearest building of type 'archetype'. The answer is remembered."""
         key = (osm_id, archetype)
         if key not in self._nearest:
             lat, lon = self.coords[osm_id]
@@ -99,7 +99,7 @@ class BuildingIndex:
         return self._nearest[key]
 
 
-# --- Transformadores de coordenadas: crearlos es caro, usarlos es barato -----
+# --- Coordinate transformers: expensive to create, cheap to use -------------
 _TRANSFORMERS = {}
 
 
@@ -109,11 +109,11 @@ def _to_local(crs):
     return _TRANSFORMERS[crs]
 
 
-# --- Anillos -----------------------------------------------------------------
+# --- Rings -------------------------------------------------------------------
 def ring_radii(distance, mu_log, sigma_log):
     """
-    Radios (interior, exterior) en metros de la banda sigma de la lognormal
-    en la que cae 'distance'. None si la distancia no es válida.
+    (Inner, outer) radii in metres of the sigma band of the lognormal that
+    contains 'distance'. None if the distance is not valid.
     """
     if distance is None or distance < 0:
         return None
@@ -133,23 +133,23 @@ def ring_radii(distance, mu_log, sigma_log):
 
 def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=None):
     """
-    1) Calcula el anillo de distancias alrededor de (lat, lon).
-    2) Sortea un punto dentro (radio lognormal truncado, ángulo uniforme).
-    3) Devuelve el osm_id del candidato más cercano a ese punto que esté
-       dentro del anillo, o None si no hay ninguno.
+    1) Compute the ring of distances around (lat, lon).
+    2) Draw a point inside it (truncated lognormal radius, uniform angle).
+    3) Return the osm_id of the candidate nearest to that point that is
+       inside the ring, or None if there is none.
 
-    'routed_distance' es distancia por calle; se pasa a línea recta.
-    'exclude' es un osm_id que no se puede elegir (el sitio donde ya está).
+    'routed_distance' is a street distance; it is converted to a straight line.
+    'exclude' is an osm_id that cannot be chosen (the current place).
     """
     radii = ring_radii(None if routed_distance is None else routed_distance / ROUTE_FACTOR, mu_log, sigma_log)
     if radii is None:
-        raise ValueError(f"No se puede calcular el anillo (distancia = {routed_distance})")
+        raise ValueError(f"The ring cannot be computed (distance = {routed_distance})")
     low, high = radii
 
     crs = local_crs(lat, lon)
     x0, y0 = _to_local(crs).transform(lon, lat)
 
-    # Radio: lognormal truncada a [low, high]
+    # Radius: lognormal truncated to [low, high]
     scale, eps = np.exp(mu_log), 1e-9
     f_low, f_high = (np.clip(ndtr(np.log(r / scale) / sigma_log), eps, 1 - eps) for r in (low, high))
     radius = np.exp(sigma_log * ndtri(np.random.uniform(f_low, f_high))) * scale
@@ -167,7 +167,7 @@ def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=Non
     center = shapely.Point(x0, y0)
     outer, inner = shapely.buffer(center, [max(low, high), min(low, high)], quad_segs=16)
 
-    # Casi siempre vale el más cercano; solo si no, se mira el resto
+    # The nearest one is almost always valid; the rest are checked only if it is not
     best = int(np.argmin(dist2))
     if np.isfinite(dist2[best]) and _in_ring(outer, inner, xs[best], ys[best]):
         return pois.ids[best]

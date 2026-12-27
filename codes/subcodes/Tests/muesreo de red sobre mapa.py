@@ -1,12 +1,12 @@
 # ============================================================
-# SLOW — 7 días — Heatmap ACUMULATIVO (aguas arriba) — día 3
-# ROBUSTO: nodes/edges pueden tener i/j como int o como "Node_X"
-# 1) Lee Excel, primer Home_in por agente y día (time_slot en minutos)
-# 2) Replica a 7 días si hace falta
-# 3) Simula potencia local SLOW por nodo y hora
-# 4) Construye árbol aguas arriba desde root (Dijkstra)
-# 5) Dibuja la red (antes del heatmap)
-# 6) Heatmap acumulativo: cada nodo suma lo de su subárbol
+# SLOW — 7 days — ACCUMULATED heatmap (upstream) — day 3
+# ROBUST: nodes/edges can have i/j as int or as "Node_X"
+# 1) Read the Excel file, first Home_in per agent and day (time_slot in minutes)
+# 2) Replicate to 7 days if needed
+# 3) Simulate the local SLOW power per node and hour
+# 4) Build the upstream tree from the root (Dijkstra)
+# 5) Draw the grid (before the heatmap)
+# 6) Accumulated heatmap: each node adds up its subtree
 # ============================================================
 
 import math
@@ -19,7 +19,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from comun import find_result, population_dir
 
-# ------------------ Constantes ------------------
+# ------------------ Constants ------------------
 MJ_TO_KWH = 1.0 / 3.6
 P_SLOW_KW = 3.7
 
@@ -31,7 +31,7 @@ DAY_TO_SHOW_INDEX = 2  # 0-based: 0 Mo, 1 Tu, 2 We
 
 # ===================== Helpers =====================
 def to_node_label(x):
-    """Convierte 0 -> 'Node_0' y deja 'Node_0' tal cual."""
+    """Convert 0 -> 'Node_0' and leave 'Node_0' unchanged."""
     s = str(x).strip()
     return s if s.startswith("Node_") else f"Node_{s}"
 
@@ -41,10 +41,10 @@ def parse_time_slot_to_minutes(series: pd.Series) -> pd.Series:
 
 def ancestors_closure(parent: dict, root: str, targets: list[str]) -> list[str]:
     """
-    Devuelve el conjunto de nodos que incluye:
+    Return the set of nodes that includes:
       - root
-      - todos los targets
-      - y todos sus ancestros hasta root (para no romper la propagación)
+      - all the targets
+      - and all their ancestors up to the root (so as not to break the propagation)
     """
     keep = set([root])
     for t in targets:
@@ -52,7 +52,7 @@ def ancestors_closure(parent: dict, root: str, targets: list[str]) -> list[str]:
         while u is not None and u not in keep:
             keep.add(u)
             u = parent.get(u, None)
-        # si u llega a None, ese target no está conectado al root en el árbol
+        # if u becomes None, that target is not connected to the root in the tree
     return list(keep)
 
 
@@ -64,7 +64,7 @@ def haversine_km(lon1, lat1, lon2, lat2):
     a = math.sin(dphi / 2)**2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlmb / 2)**2
     return 2 * R * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
-# ===================== 1) Marcadores por agente y día =====================
+# ===================== 1) Markers per agent and day =====================
 def compute_agents_home_markers_by_day(xlsx_path: str, sheet_name: str | int | None = 0, day_filter: str | None = None):
     xlsx_path = Path(xlsx_path)
     df = pd.read_excel(xlsx_path, sheet_name=sheet_name)
@@ -73,7 +73,7 @@ def compute_agents_home_markers_by_day(xlsx_path: str, sheet_name: str | int | N
     required = {"time_slot", "agent", "archetype", "todo", "mjkm", "node", "day"}
     missing = required - set(df.columns)
     if missing:
-        raise ValueError(f"Faltan columnas requeridas: {missing}. Disponibles: {list(df.columns)}")
+        raise ValueError(f"Missing required columns: {missing}. Available: {list(df.columns)}")
 
     df = df[df["archetype"] == "PC_electric"].copy()
     if day_filter is not None:
@@ -114,7 +114,7 @@ def ensure_7_days(markers: pd.DataFrame, day_names: list[str]) -> pd.DataFrame:
     base = markers[markers["day"] == pattern_day].copy()
     return pd.concat([base.assign(day=d) for d in day_names], ignore_index=True)
 
-# ===================== 2) Batería + SoC inicial =====================
+# ===================== 2) Battery + initial SoC =====================
 def assign_battery_and_initial_soc(
     agents_markers: pd.DataFrame,
     soc_min: float = 0.50,
@@ -135,7 +135,7 @@ def assign_battery_and_initial_soc(
     out["soc0"] = rng.uniform(low=soc_min, high=soc_max, size=len(out))
     return out
 
-# ===================== 3) Simulación SLOW local por nodo =====================
+# ===================== 3) Local SLOW simulation per node =====================
 def simulate_fleet_soc_rule_by_node_slow(
     agents_day: pd.DataFrame,
     day_names: list[str],
@@ -223,20 +223,20 @@ def simulate_fleet_soc_rule_by_node_slow(
     }
     return fleet_node_ts, node_summary, meta
 
-# ===================== 4) Grafo ponderado + árbol aguas arriba =====================
+# ===================== 4) Weighted graph + upstream tree =====================
 def build_weighted_graph(nodes: pd.DataFrame, edges: pd.DataFrame):
     """
-    nodes: debe tener lon/lat y alguna id (i o node_label)
-    edges: columnas i, j (pueden ser int o "Node_X")
+    nodes: must have lon/lat and some id (i or node_label)
+    edges: columns i, j (they can be int or "Node_X")
     """
     nodes = nodes.copy()
 
-    # Descubrir columna id en nodes
+    # Find the id column in nodes
     if "node_label" not in nodes.columns:
         if "i" in nodes.columns:
             nodes["node_label"] = nodes["i"].apply(to_node_label)
         else:
-            raise ValueError("nodes debe tener columna 'i' o 'node_label'")
+            raise ValueError("nodes must have a column 'i' or 'node_label'")
 
     coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
 
@@ -290,7 +290,7 @@ def build_children_and_postorder(parent: dict, root: str):
             post.append(u)
     return children, post
 
-# ===================== 5) Plot de red =====================
+# ===================== 5) Grid plot =====================
 def plot_network(coord_map: dict, edges: pd.DataFrame, root: str, dist: dict, charging_nodes: set[str], parent: dict):
     plt.figure(figsize=(9, 9))
 
@@ -311,7 +311,7 @@ def plot_network(coord_map: dict, edges: pd.DataFrame, root: str, dist: dict, ch
 
     sc = plt.scatter(xs, ys, c=dvals, s=25, zorder=3)
     cb = plt.colorbar(sc)
-    cb.set_label("Distancia al root (km)")
+    cb.set_label("Distance to the root (km)")
 
     # root
     if root in coord_map:
@@ -340,14 +340,14 @@ def plot_network(coord_map: dict, edges: pd.DataFrame, root: str, dist: dict, ch
                 zorder=2
             )
 
-    plt.title("Red: edges + nodos (color=distancia al root). Círculo negro=nodos con carga. Flechas=árbol desde root")
+    plt.title("Grid: edges + nodes (colour=distance to the root). Black circle=nodes with charging. Arrows=tree from the root")
     plt.xlabel("Longitude")
     plt.ylabel("Latitude")
     plt.grid(False)
     plt.tight_layout()
     plt.show()
 
-# ===================== 6) Matriz local/acumulativa y heatmap =====================
+# ===================== 6) Local/accumulated matrix and heatmap =====================
 def make_local_matrix_day(fleet_node_ts: pd.DataFrame, ordered_buses: list[str], day_index: int):
     df = fleet_node_ts[fleet_node_ts["day_index"] == day_index].copy()
     agg = df.groupby(["node_label", "hour"], as_index=False)["P_slow_kW"].sum()
@@ -366,7 +366,7 @@ def accumulate_upstream_subtree(M_local: np.ndarray, y_labels: list[str], root: 
     children, post = build_children_and_postorder(parent, root=root)
 
     M_cum = M_local.copy()
-    for u in post:  # hijos -> padre
+    for u in post:  # children -> parent
         if u not in idx:
             continue
         ui = idx[u]
@@ -383,8 +383,8 @@ def plot_heatmap(M: np.ndarray, y_labels: list[str], title: str, cbar_label: str
     plt.colorbar(im, label=cbar_label)
 
     plt.title(title)
-    plt.xlabel("Hora del día")
-    plt.ylabel("Bus (ordenado por distancia desde root)")
+    plt.xlabel("Hour of the day")
+    plt.ylabel("Bus (sorted by distance from the root)")
     plt.xticks(ticks=list(range(24)), labels=[f"{h:02d}" for h in range(24)])
 
     n = len(y_labels)
@@ -412,26 +412,26 @@ if __name__ == "__main__":
     nodes_csv = path / f"node_data_{study_case}.csv"
     edges_csv = path / f"{study_case}_line_data.csv"
 
-    root = "Node_67"  # <- ajusta
+    root = "Node_67"  # <- adjust
 
-    # --------- Cargar red ----------
+    # --------- Load the grid ----------
     nodes = pd.read_csv(nodes_csv)
     edges = pd.read_csv(edges_csv)
 
-    # --------- Leer markers ----------
+    # --------- Read the markers ----------
     markers, meta_read = compute_agents_home_markers_by_day(xlsx, sheet_name=0, day_filter=None)
     print("META READ:", meta_read)
     print(markers.head())
 
-    # --------- Forzar 7 días ----------
+    # --------- Force 7 days ----------
     markers_7d = ensure_7_days(markers, DAY_NAMES_7)
-    print("Días tras ensure_7_days:", sorted(markers_7d["day"].unique().tolist()))
-    print("agent-day únicos:", markers_7d[["agent", "day"]].drop_duplicates().shape[0])
+    print("Days after ensure_7_days:", sorted(markers_7d["day"].unique().tolist()))
+    print("unique agent-days:", markers_7d[["agent", "day"]].drop_duplicates().shape[0])
 
-    # --------- Asignar batería y SoC ----------
+    # --------- Assign the battery and SoC ----------
     agents_day = assign_battery_and_initial_soc(markers_7d, seed=123)
 
-    # --------- Simular 7 días SLOW local por nodo ----------
+    # --------- Simulate 7 days of local SLOW charging per node ----------
     fleet_node_ts, node_summary, meta_sim = simulate_fleet_soc_rule_by_node_slow(
         agents_day=agents_day,
         day_names=DAY_NAMES_7,
@@ -441,51 +441,51 @@ if __name__ == "__main__":
     )
     print("META SIM:", meta_sim)
     print(node_summary.sort_values("kWh_total_slow", ascending=False).head(10))
-    print("Suma P_slow_kW por día_index:")
+    print("Sum of P_slow_kW per day index:")
     print(fleet_node_ts.groupby("day_index")["P_slow_kW"].sum())
 
-    # --------- Construir árbol desde root ----------
+    # --------- Build the tree from the root ----------
     adj, coord_map = build_weighted_graph(nodes, edges)
     dist, parent = dijkstra_tree(adj, root=root)
 
-    # --------- Nodos con carga (toda la semana) ----------
+    # --------- Nodes with charging (whole week) ----------
     charging_nodes = set(fleet_node_ts.loc[fleet_node_ts["P_slow_kW"] > 0, "node_label"].unique().tolist())
 
     charging_reachable = [n for n in charging_nodes if n in dist]
 
-    # 🔴 ESTA es la corrección: incluir ancestros/intermedios
+    # Ancestors/intermediate nodes must be included
     universe_nodes = ancestors_closure(parent=parent, root=root, targets=charging_reachable)
 
-    print("Nodos con carga:", len(charging_nodes))
-    print("Nodos con carga alcanzables desde root:", len(charging_reachable), "/", len(charging_nodes))
+    print("Nodes with charging:", len(charging_nodes))
+    print("Nodes with charging reachable from the root:", len(charging_reachable), "/", len(charging_nodes))
 
-    # --------- Mostrar red antes del heatmap ----------
+    # --------- Show the grid before the heatmap ----------
     plot_network(coord_map, edges, root, dist, charging_nodes, parent)
 
-    # --------- Universo y orden eje Y (solo nodos con carga alcanzables + root) ----------
-    # orden por distancia desde root
+    # --------- Universe and order of the Y axis (only reachable nodes with charging + root) ----------
+    # sorted by distance from the root
     universe = sorted(universe_nodes, key=lambda n: (dist.get(n, float("inf")), n))
 
-    # --------- Matriz local día 3 ----------
+    # --------- Local matrix, day 3 ----------
     M_local, y_labels = make_local_matrix_day(
         fleet_node_ts=fleet_node_ts,
         ordered_buses=universe,
         day_index=DAY_TO_SHOW_INDEX
     )
-    print("LOCAL día 3 -> max:", float(M_local.max()), "sum:", float(M_local.sum()))
+    print("LOCAL day 3 -> max:", float(M_local.max()), "sum:", float(M_local.sum()))
 
-    # --------- Matriz acumulativa aguas arriba (subárbol) día 3 ----------
+    # --------- Upstream accumulated matrix (subtree), day 3 ----------
     M_cum = accumulate_upstream_subtree(M_local, y_labels, root=root, parent=parent)
-    print("CUM día 3 -> max:", float(M_cum.max()), "sum:", float(M_cum.sum()))
+    print("CUM day 3 -> max:", float(M_cum.max()), "sum:", float(M_cum.sum()))
 
-    # Sanity: root cum vs suma local (en el universo)
+    # Sanity check: accumulated value at the root vs local sum (in the universe)
     if root in y_labels:
         ri = y_labels.index(root)
-        print("Sanity (hora 20): root_cum=", float(M_cum[ri, 20]), " sum_local=", float(M_local[:, 20].sum()))
+        print("Sanity check (hour 20): root_cum=", float(M_cum[ri, 20]), " sum_local=", float(M_local[:, 20].sum()))
 
     # --------- Heatmap acumulativo ----------
     plot_heatmap(
         M_cum, y_labels,
-        title=f"Heatmap SLOW ACUMULATIVO (aguas arriba) — día 3 ({DAY_NAMES_7[DAY_TO_SHOW_INDEX]}) — raíz {root}",
-        cbar_label="Potencia acumulada (subárbol) [kW]"
+        title=f"ACCUMULATED SLOW heatmap (upstream) — day 3 ({DAY_NAMES_7[DAY_TO_SHOW_INDEX]}) — root {root}",
+        cbar_label="Accumulated power (subtree) [kW]"
     )

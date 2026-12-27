@@ -1,8 +1,8 @@
 """
-WP3: ¿cambia el ciudadano su transporte por uno eléctrico con V2G, y lo enchufa?
+WP3: does the citizen switch to an electric vehicle with V2G, and plug it in?
 
-Los coeficientes están en archetypes/v2g_behaviour.xlsx. Antes se leía ese Excel
-una o dos veces POR CIUDADANO; ahora se lee una vez al empezar.
+The coefficients are in archetypes/v2g_behaviour.xlsx, which is read once at
+the start.
 """
 import math
 import random
@@ -17,19 +17,19 @@ except ImportError:
     from tools_stats import ArchetypeSampler, assign_data
 
 FAMILIES_WITH_KIDS = ('f_arch_1', 'f_arch_2', 'f_arch_3', 'f_arch_6')
-YOUNG_ARCHETYPES = ('c_arch_2', 'c_arch_4')      # 35 años o menos
+YOUNG_ARCHETYPES = ('c_arch_2', 'c_arch_4')      # 35 years old or younger
 CARSHARING_PRICE_PER_HOUR = 2.41
 
-# Valores por defecto de la decisión de enchufar
+# Default values of the plug-in decision
 PLUG_DEFAULTS = {'B_BATTERY_GUARANTEE': 50, 'B_CYCLE': 1, 'B_SOC': 70}
 
 
 class Coefficients(dict):
-    """Coeficientes de una hoja; los que no aparecen valen 0."""
+    """Coefficients of one sheet; the missing ones are 0."""
 
     def __init__(self, path, sheet):
         table = read_excel(path, sheet_name=sheet)
-        # strip: en el Excel hay nombres con espacios al final ('B_AGE ')
+        # strip: some names in the Excel file have trailing spaces ('B_AGE ')
         super().__init__(zip(table['Parameter'].str.strip(), table['Value']))
 
     def __missing__(self, key):
@@ -55,7 +55,7 @@ class WP3Model:
         self.hubs = {kind: read_excel(f"{paths['new_POIs']}/{file}")[['osm_id', 'lat', 'lon']]
                      for kind, file in (('CSEV', 'share_mob_hubs.xlsx'), ('EV2G', 'charging_station.xlsx'))}
 
-    # --- vehículo eléctrico hipotético ---------------------------------------
+    # --- hypothetical electric vehicle ----------------------------------------
     def virtual_ev(self, kind, citizen):
         archetype = 'CS_electric' if kind == 'CSEV' else 'PC_electric'
         lat, lon = self.buildings.coords[citizen['Home']]
@@ -70,25 +70,25 @@ class WP3Model:
         return assign_data(self.stats.variables, self.stats.sample(archetype), vehicle)
 
     def offer(self, kind, trip, citizen):
-        """(vehículo, tiempo de viaje, tiempo a pie, coste) del primer trayecto."""
+        """(vehicle, travel time, walking time, cost) of the first trip."""
         vehicle = self.virtual_ev(kind, citizen)
         result = self.calculator.evaluate(trip, vehicle, citizen)
         cost = result['cost']
-        if kind == 'CSEV':       # alquiler por horas completas
+        if kind == 'CSEV':       # rented by the full hour
             cost += math.ceil(result['travel_time'] / 60) * CARSHARING_PRICE_PER_HOUR
         return vehicle, result['travel_time'], result['walk_time'], cost
 
-    # --- decisión -------------------------------------------------------------
+    # --- decision -------------------------------------------------------------
     def decide(self, citizen, vehicles, trips, schedule):
         """
-        Devuelve (vehículo nuevo o None si no cambia, enchufado True/False).
+        Return (new vehicle or None if there is no switch, plugged in True/False).
         """
         current, home, activity = trips[0], schedule[0], schedule[1]
         n_evs = sum(v['archetype'] == 'PC_electric' for v in vehicles)
-        # Para ofrecer V2G privado necesita un eléctrico que no sea el que ya usa
+        # To offer private V2G, an electric vehicle other than the current one is needed
         three_modes = n_evs >= (2 if current['archetype'] == 'PC_electric' else 1)
 
-        # Esta variable (género) hoy no entra en las fórmulas, pero gasta un número aleatorio
+        # This variable (gender) is not used in the formulas, but it consumes a random number
         if home['archetype'] not in ('c_arch_0', 'c_arch_1'):
             random.randint(0, 1)
 

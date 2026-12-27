@@ -5,7 +5,7 @@ import os
 from comun import DOWNLOADS
 
 # --------------------------------------------------------
-# 1. Cargar datos y configurar ruta de guardado
+# 1. Load the data and set the output path
 # --------------------------------------------------------
 
 download_dir = str(DOWNLOADS)
@@ -17,19 +17,19 @@ df.columns = df.columns.str.strip()
 df["in"] = pd.to_numeric(df["in"], errors="coerce")
 df["out"] = pd.to_numeric(df["out"], errors="coerce")
 
-# Agente único por día
+# Unique agent per day
 df["agent"] = df["agent"] + "_" + df["day"].astype(str)
 
 # --------------------------------------------------------
-# CONFIGURACIÓN DE TAMAÑO (NUEVO)
+# SIZE SETTINGS
 # --------------------------------------------------------
-# Convertir tamaño a pulgadas (1 pulgada = 25.4 mm)
+# Convert the size to inches (1 inch = 25.4 mm)
 fig_width = 368 / 34.4
 fig_height = 125 / 34.4
 figsize_custom = (fig_width, fig_height)
 
 # --------------------------------------------------------
-# 2. Clasificación de actividad
+# 2. Classify the activity
 # --------------------------------------------------------
 
 def map_activity_vehicle(todo):
@@ -49,19 +49,19 @@ def map_activity_vehicle(todo):
 
 df["activity"] = df["todo"].apply(map_activity_vehicle)
 
-# Rellenar in/out para Home_always
+# Fill in/out for Home_always
 df.loc[df["activity"] == "Home_always", "in"]  = df.loc[df["activity"] == "Home_always", "in"].fillna(0)
 df.loc[df["activity"] == "Home_always", "out"] = df.loc[df["activity"] == "Home_always", "out"].fillna(1440)
 
 keep_acts = ["Home_before_leaving", "Home_after_arriving", "Outside", "Home_always"]
 df = df[df["activity"].isin(keep_acts)].copy()
 
-# DIAGNÓSTICO
-print("Actividades detectadas:")
+# DIAGNOSTICS
+print("Activities found:")
 print(df["activity"].value_counts(dropna=False))
 
 # --------------------------------------------------------
-# 3. Probabilidades por hora y arquetipo
+# 3. Probabilities per hour and archetype
 # --------------------------------------------------------
 
 archetypes = sorted(df["archetype"].unique())
@@ -101,16 +101,16 @@ for arch in archetypes:
     prob_df = pd.DataFrame(prob_list, index=range(24))
     prob_df *= 100.0
 
-    # Diagnóstico suma por hora
+    # Check: sum per hour
     sums = prob_df.sum(axis=1)
-    print(f"\n{arch} — suma por hora: min={sums.min():.1f}%  mean={sums.mean():.1f}%  max={sums.max():.1f}%")
+    print(f"\n{arch} — sum per hour: min={sums.min():.1f}%  mean={sums.mean():.1f}%  max={sums.max():.1f}%")
 
     # --------------------------------------------------------
-    # 4. Graficar y guardar (Modificado con tamaño y formato PDF)
+    # 4. Plot and save (custom size, PDF format)
     # --------------------------------------------------------
     colors = ["#0c343d", "#134f5c", "#45818e", "#d0e0e3"]
 
-    # Aplicamos las dimensiones personalizadas aquí
+    # Custom dimensions
     fig, ax = plt.subplots(figsize=figsize_custom)
     
     ax.stackplot(
@@ -133,25 +133,25 @@ for arch in archetypes:
     legend = ax.legend(
             loc="lower right", 
             frameon=True, 
-            fontsize=14,          # Tamaño del texto (puedes usar números como 12, 14 o strings como 'large', 'x-large')
-            handlelength=2.0,     # Ancho de los rectángulos de color (por defecto suele ser 2.0, súbelo si quieres más)
-            handleheight=1.5      # Alto de los rectángulos de color (súbelo para hacerlos más gruesos)
+            fontsize=14,          # Text size (numbers such as 12, 14 or strings such as 'large', 'x-large')
+            handlelength=2.0,     # Width of the colour rectangles (default 2.0)
+            handleheight=1.5      # Height of the colour rectangles
         )
     legend.get_frame().set_facecolor("white")
     legend.get_frame().set_edgecolor("black")
 
     plt.tight_layout()
     
-    # Guardar figura individual como PDF antes de mostrarla
+    # Save each figure as a PDF before showing it
     save_path_arch = os.path.join(download_dir, f"probabilidades_{arch}.pdf")
     fig.savefig(save_path_arch)
-    print(f"Gráfico guardado en: {save_path_arch}")
+    print(f"Plot saved to: {save_path_arch}")
     
     plt.show()
     plt.close(fig)
 
 # --------------------------------------------------------
-# 5. Análisis de solapamiento para CS_electric
+# 5. Overlap analysis for CS_electric
 # --------------------------------------------------------
 
 arch_target = "CS_electric"
@@ -184,10 +184,10 @@ for h in range(24):
 overlap_df = pd.DataFrame(overlap_counts)
 
 # --------------------------------------------------------
-# 6. Graficar solapamiento y guardar (Modificado con tamaño y formato PDF)
+# 6. Plot the overlap and save (custom size, PDF format)
 # --------------------------------------------------------
 
-# Aplicamos las mismas dimensiones personalizadas aquí también
+# Same custom dimensions
 fig, ax = plt.subplots(figsize=figsize_custom)
 
 ax.bar(overlap_df["hour"] - 0.2, overlap_df["Home_after_arriving"],
@@ -205,16 +205,16 @@ ax.set_xticks(range(24))
 ax.legend(frameon=True)
 plt.tight_layout()
 
-# Guardar gráfico de solapamiento como PDF independiente
+# Save the overlap plot as a separate PDF
 save_path_overlap = os.path.join(download_dir, f"solapamiento_{arch_target}.pdf")
 fig.savefig(save_path_overlap)
-print(f"Gráfico de solapamiento guardado en: {save_path_overlap}")
+print(f"Overlap plot saved to: {save_path_overlap}")
 
 plt.show()
 plt.close(fig)
 
 # --------------------------------------------------------
-# 7. Resumen
+# 7. Summary
 # --------------------------------------------------------
 
 max_reuse    = overlap_df["Potential_reuse"].max()

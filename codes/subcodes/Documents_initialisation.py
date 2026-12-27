@@ -1,9 +1,9 @@
 """
-Inicialización: rutas, arquetipos, edificios, redes y población sintética.
+Initialisation: paths, archetypes, buildings, networks and synthetic population.
 
-Si los archivos de población ya existen solo se cargan; si no, se crean.
-Las librerías pesadas (osmnx, geopandas, matplotlib) se importan dentro de las
-funciones que las usan: solo hacen falta al descargar datos o dibujar mapas.
+Existing population files are loaded; missing ones are created.
+The heavy libraries (osmnx, geopandas, matplotlib) are imported inside the
+functions that use them: they are only needed to download data or draw maps.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ except ImportError:
 
 
 # =============================================================================
-# RUTAS
+# PATHS
 # =============================================================================
 def paths_initialization(study_area, scenario):
     # Paths initialization
@@ -46,12 +46,12 @@ def paths_initialization(study_area, scenario):
     paths['desktop'] = Path.home() / "Desktop"
     paths['codes'] = paths['main'] / 'codes'
 
-    # Carpetas base
+    # Base folders
     paths['data'] = paths['main'] / 'data'
     paths['results'] = paths['main'] / 'results'
     paths['base_scenario'] =  paths['data'] / 'base_scenario'
 
-    # Si scenario existe, actualizamos data y results
+    # With a scenario, data and results get their own subfolder
     if scenario is not None:
         paths['data'] =     paths['data'] / scenario
         paths['results'] =  paths['results'] / scenario
@@ -73,7 +73,7 @@ def paths_initialization(study_area, scenario):
 
 
 # =============================================================================
-# ARQUETIPOS
+# ARCHETYPES
 # =============================================================================
 def Archetype_documentation_initialization(paths):
     """
@@ -110,7 +110,7 @@ def Archetype_documentation_initialization(paths):
     except Exception as e:
         raise FileNotFoundError(f"[ERROR] Archetype files are not found in {paths['archetypes']}. Please fix and restart.") from e
     
-    # Validar y cargar stats_synpop
+    # Validate and load stats_synpop
     stats_configs = [
         ("stats_synpop.xlsx", create_stats_synpop, ["citizen", "family"]),
         ("stats_trans.xlsx", create_stats_trans, ["transport", "family"]),
@@ -136,9 +136,9 @@ def load_filter_sort_reset(filepath):
     Summary: 
        Load an Excel file, filter the rows where 'stat' is 'inactive' and return the DataFrame.
     Args:
-       filepath (Path): path to the file that wants to be readed
+       filepath (Path): path to the file to read
     Returns:
-       df: Readed dfs
+       df: DataFrame that was read
     """
     df = read_excel(filepath)
     df = df[df['state'] != 'inactive']
@@ -154,7 +154,7 @@ def load_or_create_stats(archetypes_path, filename, creation_func, creation_args
             print(f"    [ERROR] {filename} is incomplete.\n    Please fill μ,  sigma, max, min values on this file on the following path and rerun:\n{filepath}")
             sys.exit()
     except Exception:
-        # Si falla, crear archivo vacío y lanzar error para que el usuario lo rellene
+        # If it fails, create an empty file and raise an error so that the user fills it in
         creation_func(archetypes_path, *creation_args)
         print(f"    [ERROR] {filename} is incomplete.\n    Please fill μ,  sigma, max, min values on this file on the following path and rerun:\n{filepath}")
         sys.exit()
@@ -164,30 +164,30 @@ def load_or_create_stats(archetypes_path, filename, creation_func, creation_args
 def add_matches_to_stats_synpop(stats_synpop, df, name_column='name'):
     """
     Summary:
-       Search for any '*' in the DataFrame 'df' and add the row and column namen into 'stats_synpop', so all statistical
+       Search for any '*' in the DataFrame 'df' and add the row and column names into 'stats_synpop', so all statistical
       dependant situations are mapped on 'stats_synpop'.
     Args:
        stats_synpop (DataFrame): df with some archetypes' statistical values
        df (DataFrame): DataFrame to analyse
        name_column (str, optional): describes how the column on which names of the archetypes are saved. In case of 
-      any difference with the standar value, add the new str here.
+      any difference with the standard value, add the new str here.
     Returns:
        stats_synpop (DataFrame): updated df with more archetypes' statistical values
     """
     
     for col in df.columns:
-        # Saltar la columna 'name' ya que no es relevante para la búsqueda del '*'
+        # Skip the 'name' column: it is not relevant when looking for '*'
         if col == name_column:
             continue
-        # Iterar por cada celda de la columna
+        # Go through every cell of the column
         for index, value in df[col].items():
-            # Convertir el valor a string
+            # Convert the value to string
             value_str = str(value)
-            # Verificar si la celda contiene un '*'
+            # Check whether the cell contains a '*'
             if '*' in value_str:
-                # Obtener el valor de 'name' y la columna actual, manejando posibles valores NaN
+                # Get the value of 'name' and the current column, handling possible NaN values
                 name_value = df.loc[index, name_column] if pd.notna(df.loc[index, name_column]) else "Unknown"
-                # Añadir al DataFrame stats_synpop
+                # Append to the stats_synpop DataFrame
                 stats_synpop.loc[len(stats_synpop)] = [name_value, col, None, None, None, None]
     return stats_synpop
 
@@ -211,15 +211,15 @@ def create_stats_synpop(archetypes_path, citizen_archetypes, family_archetypes):
 
 
 def create_stats_trans(archetypes_path, transport_archetypes, family_archetypes):
-    # Obtener listas de 'name' de ambos DataFrames
+    # Get the 'name' lists of both DataFrames
     transport_names = transport_archetypes['name'].dropna().unique()
     family_names = family_archetypes['name'].dropna().unique()
-    # Crear combinaciones entre todos los elementos (producto cartesiano)
+    # Combine all the elements (Cartesian product)
     combinations = list(itertools.product(family_names, transport_names))
-    # Crear DataFrame con las combinaciones
+    # Create a DataFrame with the combinations
     stats_trans = pd.DataFrame(combinations, columns=['item_1', 'item_2'])
-    stats_trans = stats_trans[~stats_trans['item_2'].isin(['walk', 'public'])] #estos no se requiere de asignacion a las familias
-    # Agregar columnas vacías para los valores estadísticos
+    stats_trans = stats_trans[~stats_trans['item_2'].isin(['walk', 'public'])] # these need no assignment to families
+    # Add empty columns for the statistical values
     stats_trans['mu'] = ''
     stats_trans['sigma'] = ''
     stats_trans['min'] = ''
@@ -232,11 +232,11 @@ def create_stats_trans(archetypes_path, transport_archetypes, family_archetypes)
 
 def create_stats_class(archetypes_path, _, family_archetypes):
     
-    # Obtener listas de 'name' de ambos DataFrames
+    # Get the 'name' lists of both DataFrames
     family_names = family_archetypes['name'].dropna().unique()
-    # Crear DataFrame con las combinaciones
+    # Create a DataFrame with the combinations
     stats_class = pd.DataFrame(family_names, columns=['name'])
-    # Agregar columnas vacías para los valores estadísticos
+    # Add empty columns for the statistical values
     stats_class['Salariat'] = ''
     stats_class['Intermediate'] = ''
     stats_class['Working'] = ''
@@ -247,21 +247,21 @@ def create_stats_class(archetypes_path, _, family_archetypes):
 
 
 # =============================================================================
-# EDIFICIOS Y REDES
+# BUILDINGS AND NETWORKS
 # =============================================================================
 def Geodata_initialization(study_area, paths, pop_archetypes, special_areas_coords, city_district):
     agent_populations = {}
-    # Obtener redes activas desde transport_archetypes
+    # Get the active networks from transport_archetypes
     networks = get_active_networks(pop_archetypes['transport'])
 
-    # Paso 1: Cargar o descargar POIs
+    # Step 1: load or download the POIs
     agent_populations['building'] = load_or_download_pois(study_area, paths, pop_archetypes['building'], special_areas_coords, city_district)
     pop_building = agent_populations['building']
     
     paths['new_POIs'] = os.path.join(paths['maps'], 'new_POIs')
     
-    ## Guardamos los charging points (si hay) en paths['maps']
-    # Crear si no existe
+    ## Save the charging points (if any) in paths['maps']
+    # Create it if it does not exist
     if not os.path.isdir(paths['new_POIs']):
         os.makedirs(paths['new_POIs'], exist_ok=True)
         
@@ -286,10 +286,10 @@ def Geodata_initialization(study_area, paths, pop_archetypes, special_areas_coor
         print(f"    distribution of “charging_station” as mobility hubs, with a total of {len(charging_station)}")
         print(f"    for the current case.")
        
-    # Guardar resultados
+    # Save the results
     agent_populations['building'].to_parquet(f"{paths['population']}/pop_building.parquet", index=False)
     
-    # Paso 2: Cargar o descargar redes
+    # Step 2: load or download the networks
     networks_map = load_or_download_networks(study_area, paths['maps'], networks, city_district)
 
     return agent_populations, networks_map
@@ -300,7 +300,7 @@ def get_active_networks(transport_archetypes_df):
         transport_archetypes_df['state'] == 'active', 'map'
     ].dropna().unique().tolist()
     
-    # Asegurar que 'walk' esté incluido
+    # Make sure that 'walk' is included
     if 'walk' not in active_maps:
         active_maps.append('walk')
     
@@ -311,19 +311,19 @@ def load_or_download_pois(study_area, paths, pop_archetypes_building, special_ar
     print(f'Loading POIs data ...')
     
     pop_path = paths['population']
-    # Creamos una lista con los servicios que deveriamos tener en el documento
+    # List of the services that the document should contain
     building_types = (pop_archetypes_building['name']
         .dropna()
         .astype(str).str.strip()
         .unique().tolist()
     )
     try:
-        # Intentamos leer el doc
+        # Try to read the document
         pop_building = pd.read_parquet(os.path.join(pop_path, 'pop_building.parquet'))
     except Exception:
-        # Ya que no se ha podido leer, creamos el df
+        # It could not be read, so create the DataFrame
         pop_building = download_pois(study_area, paths, pop_archetypes_building, special_areas_coords, city_district, building_types)
-    # Devolvemos el df completo
+    # Return the complete DataFrame
     return pop_building
 
 
@@ -334,11 +334,11 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
     # User Interface
     print(f'    [WARNING] Data is missing, it needs to be downloaded.')
     
-    # Sacamos los datos de paths
+    # Unpack the paths
     study_area_path = paths[study_area]
     cache_path = os.path.join(paths['maps'], "cache")
     
-    # Nos aseguramos de que contamos con documentos criticos
+    # Make sure that the essential documents are available
     try:
         print(f"        Reading 'Class matrix for ESeC 2008 rev.xlsx' ...")
         Services_Group_relationship = read_excel(f'{study_area_path}/Class matrix for ESeC 2008 rev.xlsx')
@@ -348,14 +348,14 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
         
     # User Interface
     print(f'        Processing data (it might take a while)...')
-    # Se descarga la ciudad entera: la gente trabaja y compra fuera del barrio
+    # The whole city is downloaded: people work and shop outside the district
     gdf = ox.geocode_to_gdf(city_district[study_area])
 
     polygon = gdf.iloc[0].geometry
-    # Crear si no existe
+    # Create it if it does not exist
     if not os.path.isdir(cache_path):
         os.makedirs(cache_path, exist_ok=True)
-    # Listar archivos .geojson
+    # List the .geojson files
     geojson_files = [f.replace(".geojson", "") for f in os.listdir(cache_path) if f.endswith(".geojson")]
     missing_files = [b for b in building_types if b not in geojson_files]
     not_missing_files = [b for b in building_types if b in geojson_files]
@@ -364,17 +364,17 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
     for not_miss in not_missing_files:
         print(f"            {not_miss}: retrieved from cache.")
     
-    # Creamos el diccionario con los datos de etiquetas a considerar
+    # Dictionary with the tags to consider
     services_groups = services_groups_creation(Services_Group_relationship, missing_files)
 
     for group_name, group_ref in services_groups.items():
         
         if not group_name in ['work', 'Entertainment', 'Salariat', 'Intermediate', 'Working', 'Home']:
             try:
-                # Descargamos datos
+                # Download the data
                 df_group = get_osm_elements(polygon, group_ref)
                 df_group['archetype'] = group_name
-                # Guardamos resultados
+                # Save the results
                 df_group.to_file(f"{cache_path}/{group_name}.geojson", driver="GeoJSON")
                 # UserInterface
                 print(f"            {group_name}: {len(df_group)} elements found")
@@ -385,7 +385,7 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
             if not os.path.isdir(f"{cache_path}/{group_name}"):
                     os.makedirs(f"{cache_path}/{group_name}", exist_ok=True)
                 
-            # Listar archivos .geojson
+            # List the .geojson files
             geojson_files_2 = [f.replace(".geojson", "") for f in os.listdir(f"{cache_path}/{group_name}") if f.endswith(".geojson")]
             missing_files_2 = [b for b in group_ref if b not in geojson_files_2]
             not_missing_files_2 = [b for b in group_ref if b in geojson_files_2]
@@ -399,40 +399,40 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
                 smaller = {key: group_ref[key]}
                 
                 try:
-                    # Descargamos datos
+                    # Download the data
                     df_group = get_osm_elements(polygon, smaller)
                     df_group['archetype'] = group_name
-                    # Guardamos resultados
+                    # Save the results
                     df_group.to_file(f"{cache_path}/{group_name}/{key}.geojson", driver="GeoJSON")
                     # UserInterface
                     print(f"            {group_name}_{key}: {len(df_group)} elements found")
                 except Exception as e:
                     print(f"            [ERROR] Failed to get data for {group_name}_{key}: {e}")
-            # Concatenar todos los DataFrames
-            # Leer todos los .geojson del path
+            # Concatenate all the DataFrames
+            # Read every .geojson file in the path
             geojson_files_2 = [os.path.join(f"{cache_path}/{group_name}", f) for f in os.listdir(f"{cache_path}/{group_name}") if f.endswith(".geojson")]
             
-            # Cargar y unir en un solo GeoDataFrame
+            # Load and merge into a single GeoDataFrame
             gdfs_2 = [gpd.read_file(f) for f in geojson_files_2]
             osm_elements_df_2 = gpd.GeoDataFrame(pd.concat(gdfs_2, ignore_index=True), crs=gdfs_2[0].crs)
             osm_elements_df_2.to_file(f"{cache_path}/{group_name}.geojson", driver="GeoJSON")
             
-    # Concatenar todos los DataFrames
-    # Leer todos los .geojson del path
+    # Concatenate all the DataFrames
+    # Read every .geojson file in the path
     geojson_files = [os.path.join(cache_path, f) for f in os.listdir(cache_path) if f.endswith(".geojson")]
 
-    # Cargar y unir en un solo GeoDataFrame
+    # Load and merge into a single GeoDataFrame
     gdfs = [gpd.read_file(f) for f in geojson_files]
     osm_elements_df = gpd.GeoDataFrame(pd.concat(gdfs, ignore_index=True), crs=gdfs[0].crs)
     
     SG_relationship = building_schedule_adding(osm_elements_df, building_archetypes_df)
     
     coords = special_areas_coords[study_area]
-    # Intercambiar lat y lon a lon, lat
+    # Swap lat, lon to lon, lat
     coords_corrected = [(lon, lat) for lat, lon in coords]
     distric_polygon = Polygon(coords_corrected)
     
-    # Añadir datos de buses eléctricos aquí
+    # Add electric bus data here
     buildings_populations = add_ebus(paths, distric_polygon, SG_relationship, study_area)
     
     return buildings_populations
@@ -440,10 +440,10 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
 
 def services_groups_creation(df, to_keep):
 
-    # Diccionarios de salida, uno por grupo
+    # Output dictionaries, one per group
     group_dicts = {}
     
-    # Para cada grupo, filtramos filas con 'x' y construimos el diccionario correspondiente
+    # For each group, keep the rows with 'x' and build its dictionary
     for group in to_keep:
         group_df = df[df[group] == 'x'][['name', 'surname']].dropna()
         group_ref = {}
@@ -465,11 +465,11 @@ def services_groups_creation(df, to_keep):
 
 def get_osm_elements(polygon, poss_ref):
     """
-    Descarga y filtra elementos de OSM dentro de un polígono dado para UN servicio (poss_ref).
-    Calcula centroides en un CRS proyectado y retorna columnas estandarizadas.
+    Download and filter the OSM elements inside a polygon for ONE service (poss_ref).
+    Compute centroids in a projected CRS and return standardised columns.
 
-    Retorna:
-    - GeoDataFrame con columnas: ['building_type','osm_id','geometry','lat','lon'] (CRS EPSG:4326).
+    Returns:
+    - GeoDataFrame with columns: ['building_type','osm_id','geometry','lat','lon'] (CRS EPSG:4326).
     """
 
     import geopandas as gpd
@@ -488,29 +488,29 @@ def get_osm_elements(polygon, poss_ref):
     if gdf.empty:
         return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
 
-    # --- CLAVE: recuperar OSM ID desde el índice ---
-    # En OSMnx suele ser MultiIndex: (element_type, osmid)
-    gdf = gdf.reset_index()  # NO uses drop=True
+    # --- KEY: recover the OSM ID from the index ---
+    # In OSMnx it is usually a MultiIndex: (element_type, osmid)
+    gdf = gdf.reset_index()  # do NOT use drop=True
 
-    # Normalizar columnas de id
+    # Normalise the id columns
     if "osmid" in gdf.columns:
         gdf["osm_id"] = pd.to_numeric(gdf["osmid"], errors="coerce")
     elif "id" in gdf.columns:
         gdf["osm_id"] = pd.to_numeric(gdf["id"], errors="coerce")
     else:
-        # último recurso: si viene como segundo nivel del índice ya reseteado
-        # (normalmente se llamará 'osmid' tras reset_index, pero por robustez)
+        # last resort: it comes as the second level of the index, already reset
+        # (it is normally called 'osmid' after reset_index; this is for robustness)
         possible = [c for c in gdf.columns if str(c).lower() in ("osm_id", "osmid", "osmids")]
         if possible:
             gdf["osm_id"] = pd.to_numeric(gdf[possible[0]], errors="coerce")
         else:
             gdf["osm_id"] = pd.NA
 
-    # opcional: guardar tipo (node/way/relation) si existe
+    # optional: keep the type (node/way/relation) if it exists
     if "element_type" in gdf.columns:
         gdf["osm_type"] = gdf["element_type"]
 
-    # 3) Filtrar según poss_ref (OR entre keys/values)
+    # 3) Filter by poss_ref (OR between keys/values)
     mask = pd.Series(False, index=gdf.index)
     for key, values in poss_ref.items():
         if key not in gdf.columns:
@@ -524,7 +524,7 @@ def get_osm_elements(polygon, poss_ref):
     if filtered.empty:
         return gpd.GeoDataFrame(columns=['building_type','osm_id','geometry','lat','lon'], crs="EPSG:4326")
 
-    # 4) Centroides correctos (proyectado)
+    # 4) Correct centroids (projected)
     gdf_geo = gpd.GeoDataFrame(filtered, geometry='geometry', crs="EPSG:4326")
     try:
         target_crs = gpd.GeoSeries([polygon], crs="EPSG:4326").estimate_utm_crs()
@@ -538,32 +538,32 @@ def get_osm_elements(polygon, poss_ref):
     gdf_geo['lat'] = centroids_geo.y
     gdf_geo['lon'] = centroids_geo.x
 
-    # 5) Campos derivados
+    # 5) Derived fields
     gdf_geo['building_type'] = gdf_geo.apply(lambda row: building_type(row, poss_ref), axis=1)
 
-    # esto mejor no?
+    # possible improvement
     gdf_geo["osm_id"] = gdf_geo.apply(osmid_reform, axis=1)
 
-    # 6) Salida estándar
+    # 6) Standard output
     out = gdf_geo[['building_type', 'osm_id', 'geometry', 'lat', 'lon']].copy()
 
     return out
 
 
 def building_type(row, poss_ref):
-    # Revisar cada categoría en orden de prioridad
+    # Check each category in order of priority
     for category, values in poss_ref.items():
         actor = row[category] if category in row and pd.notna(row[category]) else False
         
-        # Verificar si el valor de la categoría está en las prioridades definidas
+        # Check whether the value of the category is in the defined priorities
         if actor:
-            if isinstance(values, list):  # Si las prioridades son una lista
+            if isinstance(values, list):  # The priorities are a list
                 if actor in values:
                     return f'{category}_{actor}'
-            elif actor == values:  # Si la prioridad es un valor único
+            elif actor == values:  # The priority is a single value
                 return f'{category}_{actor}'
 
-    # Si no se encuentra ninguna coincidencia
+    # No match was found
     return 'unknown'
 
 
@@ -573,9 +573,9 @@ def osmid_reform(row):
     element_type = row.get('element')
     
     if pd.isna(osmid) or pd.isna(element_type):
-        return None  # Si faltan datos, devolver None
+        return None  # Missing data
     
-    # Determinar el prefijo basado en el tipo del elemento
+    # Set the prefix according to the type of the element
     if element_type.lower() == 'node':
         return f'N{osmid}'
     elif element_type.lower() == 'relation':
@@ -583,14 +583,14 @@ def osmid_reform(row):
     elif element_type.lower() == 'way':
         return f'W{osmid}'
 
-    # Si no es un tipo válido, devolver None
+    # Not a valid type
     return None
 
 
 def building_schedule_adding(osm_elements_df, building_archetypes_df, round_to=30, clamp_minutes=(0, 24*60)):
     """
-    Sortea el horario de cada edificio según su tipo, redondeado a múltiplos
-    de 'round_to' minutos. Los edificios sin tipo se descartan.
+    Draw the opening hours of each building according to its type, rounded to
+    multiples of 'round_to' minutes. Buildings without a type are discarded.
     """
     sampler = ArchetypeSampler(building_archetypes_df, bernoulli=True)
     out = osm_elements_df[osm_elements_df['archetype'].notna()].reset_index(drop=True)
@@ -611,9 +611,9 @@ def building_schedule_adding(osm_elements_df, building_archetypes_df, round_to=3
 
 class LazyNetworks(dict):
     """
-    Mapas de calles que se cargan solo si alguien los pide.
-    Hoy el modelo calcula las distancias en línea recta y no los usa, pero antes
-    se cargaban siempre y se copiaban a los procesos con cada familia.
+    Street networks that are loaded only when requested.
+    The model currently measures straight-line distances and does not use them,
+    so loading them by default would be wasted time and memory.
     """
 
     def __init__(self, files):
@@ -647,24 +647,24 @@ def download_network(net_type, filepath, place):
 
 
 # =============================================================================
-# RED ELÉCTRICA
+# ELECTRICAL GRID
 # =============================================================================
 def add_ebus(paths, polygon, building_populations, study_area, buffer_m=500, proj_epsg=3857):
     """
-    Asigna e-buses a edificios usando Voronoi recortados a un polígono buffered.
+    Assign e-buses to buildings using Voronoi cells clipped to a buffered polygon.
     
-    - paths: dict con rutas de archivos, incluyendo 'population' para guardar resultados
-    - polygon: shapely Polygon o MultiPolygon que define el área de estudio (EPSG:4326)
-    - building_populations: DataFrame con edificios y columnas de lon/lat
-    - study_area: parámetro para carga del sistema eléctrico
-    - buffer_m: buffer en metros alrededor del polígono
-    - proj_epsg: CRS métrico para cálculos en metros
+    - paths: dict with file paths, including 'population' to save the results
+    - polygon: shapely Polygon or MultiPolygon that defines the study area (EPSG:4326)
+    - building_populations: DataFrame of buildings with lon/lat columns
+    - study_area: used to load the electrical system
+    - buffer_m: buffer around the polygon, in metres
+    - proj_epsg: metric CRS for computations in metres
     """
     
-    # Cargar sistema eléctrico
+    # Load the electrical system
     electric_system = e_sys_loading(paths, study_area)
 
-    # Asignar edificios a los nodos usando los Voronoi
+    # Assign buildings to nodes with the Voronoi cells
     building_populations_with_node = assign_buildings_to_nodes(building_populations, electric_system, polygon)
     
     return building_populations_with_node
@@ -690,14 +690,14 @@ def e_sys_loading(paths, study_area):
                         electric_system = read_excel(paths['desktop'] / f'electric_system_{study_area}.xlsx')
                         electric_system.to_parquet(f"{paths['maps']}/electric_system.parquet", index=False)
                     except Exception:
-                        print(f'        [ERROR] Archivo no encontrado en la ubiccion solicitada.')
+                        print(f'        [ERROR] File not found in the requested location.')
                         print(f"        ({paths['desktop'] / f'electric_system_{study_area}.xlsx'})")
                         code = 'NOT_DONE'
     return electric_system
 
 
 def nearest_point(x, y, px, py, block=20000):
-    """Para cada (x, y), posición del punto (px, py) más cercano. Por bloques, para no llenar la memoria."""
+    """For each (x, y), position of the nearest point (px, py). Done in blocks to limit memory use."""
     out = np.empty(len(x), dtype=int)
     for i in range(0, len(x), block):
         s = slice(i, i + block)
@@ -708,21 +708,21 @@ def nearest_point(x, y, px, py, block=20000):
 def assign_buildings_to_nodes(building_populations, electric_system, boundary_polygon):
     import geopandas as gpd
 
-    # GeoDataFrame edificios
+    # GeoDataFrame of buildings
     buildings_gdf = gpd.GeoDataFrame(
         building_populations.copy(),
         geometry=gpd.points_from_xy(building_populations['lon'], building_populations['lat']),
         crs="EPSG:4326"
     )
 
-    # Voronoi para visualización
+    # Voronoi cells for visualisation
     nodes_gdf_proj, vor_gdf, boundary_proj = voronoi_from_nodes(electric_system, boundary_polygon)
     buildings_proj = buildings_gdf.to_crs(vor_gdf.crs)
 
-    # Nodos como GDF
+    # Nodes as a GeoDataFrame
     nodes_gdf = nodes_gdf_proj[['node', 'geometry']].copy()
 
-    # Para cada edificio, elegir nodo más cercano
+    # Nearest node to each building
     nearest = nearest_point(buildings_proj.geometry.x.to_numpy(), buildings_proj.geometry.y.to_numpy(),
                             nodes_gdf.geometry.x.to_numpy(), nodes_gdf.geometry.y.to_numpy())
     buildings_proj['node'] = nodes_gdf['node'].to_numpy()[nearest]
@@ -736,40 +736,40 @@ def assign_buildings_to_nodes(building_populations, electric_system, boundary_po
 
 def voronoi_from_nodes(electric_system: pd.DataFrame, boundary_polygon: Polygon):
     """
-    Genera un diagrama de Voronoi recortado por un polígono límite.
+    Create a Voronoi diagram clipped to a boundary polygon.
 
-    Parámetros:
+    Parameters:
     -----------
     electric_system : pd.DataFrame
-        DataFrame con nodos. La primera columna (sin nombre) contiene los nombres.
-        Debe tener columnas 'long' y 'lat'.
+        DataFrame of nodes. The first (unnamed) column holds the names.
+        It must have the columns 'long' and 'lat'.
     boundary_polygon : shapely.geometry.Polygon
-        Polígono límite.
+        Boundary polygon.
 
-    Retorna:
+    Returns:
     --------
     nodes_gdf_proj : gpd.GeoDataFrame
-        GeoDataFrame de nodos proyectados.
+        GeoDataFrame of projected nodes.
     vor_gdf : gpd.GeoDataFrame
-        Polígonos de Voronoi recortados al límite.
+        Voronoi polygons clipped to the boundary.
     boundary_proj : shapely.geometry.Polygon
-        Polígono límite proyectado y unificado.
+        Projected and unified boundary polygon.
     """
     
     import geopandas as gpd
     from shapely.ops import voronoi_diagram
 
-    # Renombrar la primera columna como 'node'
+    # Rename the first column to 'node'
     df = electric_system.rename(columns={electric_system.columns[0]: "node"}).copy()
 
-    # Crear GeoDataFrame de nodos
+    # Create the GeoDataFrame of nodes
     nodes_gdf = gpd.GeoDataFrame(
         df,
         geometry=gpd.points_from_xy(df["long"], df["lat"]),
         crs="EPSG:4326"
     )
 
-    # Proyectar a un CRS métrico (UTM automático)
+    # Project to a metric CRS (automatic UTM)
     utm_crs = nodes_gdf.estimate_utm_crs()
     nodes_gdf_proj = nodes_gdf.to_crs(utm_crs)
     boundary_proj = (
@@ -778,11 +778,11 @@ def voronoi_from_nodes(electric_system: pd.DataFrame, boundary_polygon: Polygon)
         .union_all()
     )
 
-    # Generar Voronoi
+    # Create the Voronoi cells
     multipoint = nodes_gdf_proj.union_all()
     voronoi = voronoi_diagram(multipoint, envelope=boundary_proj)
 
-    # Convertir polígonos Voronoi a GeoDataFrame
+    # Convert the Voronoi polygons to a GeoDataFrame
     vor_polys = []
     node_ids = []
     for idx, point in enumerate(nodes_gdf_proj.geometry):
@@ -799,19 +799,19 @@ def voronoi_from_nodes(electric_system: pd.DataFrame, boundary_polygon: Polygon)
 
 def plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, buildings_df, lon_col='lon', lat_col='lat'):
     """
-    Dibuja los nodos, el polígono límite, las celdas de Voronoi y los edificios.
+    Draw the nodes, the boundary polygon, the Voronoi cells and the buildings.
     
-    nodes_gdf_proj : GeoDataFrame de nodos (ya proyectado)
-    vor_gdf : GeoDataFrame de polígonos Voronoi
-    boundary_proj : Polygon o MultiPolygon límite (ya proyectado)
-    buildings_df : DataFrame con edificios, debe tener columnas de lon/lat
+    nodes_gdf_proj : GeoDataFrame of nodes (already projected)
+    vor_gdf : GeoDataFrame of Voronoi polygons
+    boundary_proj : boundary Polygon or MultiPolygon (already projected)
+    buildings_df : DataFrame of buildings, with lon/lat columns
     """
     import geopandas as gpd
     import matplotlib.pyplot as plt
 
     fig, ax = plt.subplots(figsize=(10, 10))
     
-    # Polígono límite
+    # Boundary polygon
     if isinstance(boundary_proj, (Polygon, MultiPolygon)):
         boundary_gs = gpd.GeoSeries([boundary_proj], crs=nodes_gdf_proj.crs)
     else:
@@ -821,10 +821,10 @@ def plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, building
     # Voronoi
     vor_gdf.plot(ax=ax, alpha=0.3, edgecolor="blue", facecolor="lightblue", label="Voronoi")
     
-    # Nodos
+    # Nodes
     nodes_gdf_proj.plot(ax=ax, color="red", markersize=50, label="Nodes")
     
-    # Edificios: convertir a GeoDataFrame en mismo CRS
+    # Buildings: convert to a GeoDataFrame in the same CRS
     buildings_gdf = gpd.GeoDataFrame(
         buildings_df,
         geometry=gpd.points_from_xy(buildings_df[lon_col], buildings_df[lat_col]),
@@ -833,14 +833,14 @@ def plot_voronoi_with_buildings(nodes_gdf_proj, vor_gdf, boundary_proj, building
     buildings_gdf.plot(ax=ax, color="green", markersize=20, alpha=0.6, label="Buildings")
     
     plt.legend()
-    plt.title("Voronoi Diagram con Nodos y Edificios")
+    plt.title("Voronoi diagram with nodes and buildings")
     plt.xlabel("X (m)")
     plt.ylabel("Y (m)")
     plt.show()
 
 
 # =============================================================================
-# POBLACIÓN SINTÉTICA
+# SYNTHETIC POPULATION
 # =============================================================================
 def Synthetic_population_initialization(agent_populations, pop_archetypes, population, stats, paths, study_area, special_areas_coords, city_district):
     system_management = read_excel(paths['system'] / 'system_management.xlsx')
@@ -903,7 +903,7 @@ def Citizen_inventory_creation(df, population):
         # Calculate presence percentage
         df['presence_percentage'] = df['presence'] / df['presence'].sum()
     else:
-        # If no presence is detectet rise and error for the user
+        # If no presence is detected, raise an error for the user
         print("        [Error] No available presences has been detected on citicens_archetype's file.")
         sys.exit()
     # Adds new row with population of each agent
@@ -914,8 +914,8 @@ def Citizen_inventory_creation(df, population):
 
 def get_stats_value(value, stats_synpop, family_arch, citizen_arch):
     """
-    Número de ciudadanos de un tipo en una familia. Si pone '*', se usa la
-    media de stats_synpop (o el mínimo, o 1 si no hay datos).
+    Number of citizens of one type in a family. If the value is '*', use the
+    mean of stats_synpop (or the minimum, or 1 if there are no data).
     """
     if not (isinstance(value, str) and value.strip() == '*'):
         try:
@@ -932,13 +932,13 @@ def get_stats_value(value, stats_synpop, family_arch, citizen_arch):
 
 class FamilyBuilder:
     """
-    Reparte a los ciudadanos en familias.
+    Distribute the citizens among families.
 
-    En cada vuelta elige el tipo de familia más alejado de su porcentaje
-    objetivo y crea una, mientras queden ciudadanos para formarla.
+    Each iteration picks the family type furthest from its target percentage
+    and creates one family, as long as there are citizens left to fill it.
 
-    Antes todo esto se hacía añadiendo filas a DataFrames, que se copian
-    enteros cada vez. Con listas y diccionarios el resultado es el mismo.
+    Plain lists and dictionaries are used because appending rows to a DataFrame
+    copies it entirely every time.
     """
 
     def __init__(self, family_archetypes, distribution, stats_synpop, pop_archetypes, ind_arch):
@@ -959,7 +959,7 @@ class FamilyBuilder:
                 'has_star': any(v == '*' for v in r.values()),
             }
 
-        # Valores ya resueltos, para no filtrar stats_synpop en cada familia
+        # Values already resolved, to avoid filtering stats_synpop for every family
         self.resolved = {
             (family, citizen): get_stats_value(value, stats_synpop, family, citizen)
             for family, info in self.available.items()
@@ -971,7 +971,7 @@ class FamilyBuilder:
         self.citizen_text = dict(zip(pop_archetypes['citizen']['name'], pop_archetypes['citizen']['description']))
         self.family_text = dict(zip(pop_archetypes['family']['name'], pop_archetypes['family']['description']))
         self.citizens, self.families, self.counts = [], [], {}
-        self.pending = []           # miembros de la familia que se está formando
+        self.pending = []           # members of the family being created
 
     def run(self):
         while True:
@@ -987,7 +987,7 @@ class FamilyBuilder:
                 break
 
     def discard_impossible(self):
-        """Quita los tipos de familia que necesitan ciudadanos agotados."""
+        """Remove the family types that need citizens who have run out."""
         exhausted = {c for c, n in self.population.items() if pd.isna(n) or n == 0}
         if exhausted:
             self.available = {k: v for k, v in self.available.items()
@@ -1013,7 +1013,7 @@ class FamilyBuilder:
         self.available = {k: v for k, v in self.available.items() if k != name}
 
     def single_person(self):
-        """Hogar de una persona: se sortea el tipo de ciudadano."""
+        """One-person household: the citizen type is drawn at random."""
         members = self.available[self.ind_arch]['members']
         options = [c for c, n in self.population.items()
                    if isinstance(members.get(c), str) and '*' in members[c]
@@ -1027,10 +1027,10 @@ class FamilyBuilder:
         return {chosen: 1}
 
     def collective(self, name):
-        """Familia de varias personas. None si no se ha podido completar."""
+        """Family of several people. None if it could not be completed."""
         info = self.available[name]
         members = {c: info['members'][c] for c in self.population if pd.notna(info['members'].get(c))}
-        minimum = {}                # valores '*' rebajados al mínimo
+        minimum = {}                # '*' values lowered to the minimum
         failed = False
 
         for citizen in members:
@@ -1045,7 +1045,7 @@ class FamilyBuilder:
                 self.pending = []
                 return None
 
-            # No caben: se prueba con los valores mínimos de las columnas '*'
+            # They do not fit: try the minimum values of the '*' columns
             starred = [c for c, v in info['members'].items() if v == '*']
             options = self.stats[(self.stats['item_1'] == name) & self.stats['item_2'].isin(starred)]
             for other, low in zip(options['item_2'], options['min']):
@@ -1072,10 +1072,10 @@ class FamilyBuilder:
 
 def Citizen_distribution_in_families(archetype_to_fill, df_distribution, stats_synpop, pop_archetypes, ind_arch='f_arch_0'):
     """
-    Crea las familias y sus ciudadanos.
-    'ind_arch' es el tipo de familia de una sola persona.
+    Create the families and their citizens.
+    'ind_arch' is the family type for a single person.
 
-    Devuelve: ciudadanos que han quedado sin familia, ciudadanos y familias.
+    Return: citizens left without a family, citizens and families.
     """
     builder = FamilyBuilder(archetype_to_fill, df_distribution, stats_synpop, pop_archetypes, ind_arch)
     builder.run()
@@ -1086,7 +1086,7 @@ def Citizen_distribution_in_families(archetype_to_fill, df_distribution, stats_s
 
 
 def social_class_assingment(families, stats_class):
-    """Sortea la clase social de cada familia con los pesos de stats_class."""
+    """Draw the social class of each family with the weights of stats_class."""
     labels = ['Salariat', 'Intermediate', 'Working']
     weights = stats_class.set_index('name')[labels].apply(pd.to_numeric, errors='coerce').fillna(0).clip(lower=0)
     probs = {}
@@ -1099,14 +1099,14 @@ def social_class_assingment(families, stats_class):
 
 
 def only_inside_district(home_ids, geometry_latlon, pop_building):
-    """osm_id de los edificios de 'home_ids' estrictamente dentro del distrito."""
+    """osm_id of the buildings in 'home_ids' strictly inside the district."""
     district = Polygon([(lon, lat) for lat, lon in geometry_latlon])
     homes = pop_building[pop_building['osm_id'].isin(home_ids)].dropna(subset=['lat', 'lon'])
     return homes.loc[shapely.contains_xy(district, homes['lon'], homes['lat']), 'osm_id'].tolist()
 
 
 class BuildingTypes:
-    """Tipo de edificio a partir de su osm_id."""
+    """Building type for a given osm_id."""
 
     def __init__(self, buildings):
         unique = buildings.drop_duplicates('osm_id')
@@ -1117,10 +1117,10 @@ class BuildingTypes:
 
 
 def generate_private_vehicles(df_families, transport_archetypes, stats_trans, buildings, building_types, district):
-    """Asigna casa a cada familia y crea sus vehículos (y su transporte público)."""
+    """Assign a home to each family and create its vehicles (and its public transport)."""
     homes = only_inside_district(buildings.loc[buildings['archetype'] == 'Home', 'osm_id'], district, buildings)
     if not homes:
-        raise ValueError("No se encontraron edificios tipo 'Home' dentro del área de estudio.")
+        raise ValueError("No buildings of type 'Home' were found inside the study area.")
     homes_cycle = cycle(random.sample(homes, len(homes)))
 
     sampler = ArchetypeSampler(transport_archetypes, bernoulli=True)
@@ -1149,13 +1149,13 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
 
 
 def truncated_normal(mu, sigma, low, high):
-    """Un valor de una normal(mu, sigma) limitada a [low, high]."""
+    """One value of a normal(mu, sigma) limited to [low, high]."""
     p_low, p_high = ndtr((low - mu) / sigma), ndtr((high - mu) / sigma)
     return mu + sigma * ndtri(p_low + np.random.uniform() * (p_high - p_low))
 
 
 def assign_family_attributes(df_citizens, df_families):
-    """Copia a cada ciudadano la familia, la casa y la clase social."""
+    """Copy the family, the home and the social class to each citizen."""
     members = df_families[['name', 'archetype', 'Home', 's_class', 'members']].explode('members')
     members = members.rename(columns={'name': 'family', 'archetype': 'family_archetype', 'members': 'name'})
     return df_citizens.merge(members[['name', 'family', 'family_archetype', 'Home', 's_class']], on='name', how='left')
@@ -1163,11 +1163,11 @@ def assign_family_attributes(df_citizens, df_families):
 
 def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types):
     """
-    Sortea las características de cada ciudadano y su lugar de trabajo o
-    estudio (WoS). Si nadie encaja en el anillo de distancia, el WoS es 'virtual'
-    (fuera del mapa).
+    Draw the characteristics of each citizen and their place of work or study
+    (WoS). If no place fits in the distance ring, the WoS is 'virtual'
+    (outside the map).
 
-    No hay límite de trabajadores por edificio.
+    There is no limit of workers per building.
     """
     sampler = ArchetypeSampler(citizen_archetypes, bernoulli=True)
     distances = citizen_archetypes.drop_duplicates('name').set_index('name')[
@@ -1186,7 +1186,7 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
         position = pois.positions(osm_id)
         return (pois.lat[position[0]], pois.lon[position[0]]) if position else None
 
-    family_school = {}       # los hijos con WoS fijo van al mismo centro
+    family_school = {}       # children with a fixed WoS go to the same school
     rows = []
     for citizen in tqdm(df_citizens.to_dict('records'), desc="                Utilities assignation"):
         citizen = assign_data(sampler.variables, sampler.sample(citizen['archetype']), citizen)
@@ -1215,11 +1215,11 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
         if fixed:
             family_school.setdefault(citizen['family'], wos)
 
-        # Distancia real y tipo de lugar
+        # Actual distance and type of place
         if wos.startswith('virtual'):
             citizen['dist_wos_real'] = citizen['dist_wos']
         else:
-            place = coords_in(candidates, wos)       # None: el WoS es la propia casa
+            place = coords_in(candidates, wos)       # None: the WoS is their own home
             citizen['dist_wos_real'] = 0 if place is None else (
                 haversine(coords_in(homes, home), place, unit=Unit.METERS) * ROUTE_FACTOR)
 
@@ -1232,7 +1232,7 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
 
 
 def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, stats_trans, district):
-    """Casas, vehículos, y lugar de trabajo o estudio de toda la población."""
+    """Homes, vehicles, and place of work or study of the whole population."""
     building_types = BuildingTypes(buildings)
     df_vehicles, df_families = generate_private_vehicles(
         df_families, pop_archetypes['transport'], stats_trans, buildings, building_types, district)
@@ -1242,7 +1242,7 @@ def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, st
 
 
 # =============================================================================
-# ENTRADA PRINCIPAL
+# MAIN ENTRY POINT
 # =============================================================================
 def Documents_initialisation(population: int, study_area: str, scenario: str = None):
     """

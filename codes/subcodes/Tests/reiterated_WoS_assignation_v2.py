@@ -1,13 +1,13 @@
 """
-Repite la simulación N veces, cada una con su semilla, para medir cuánto varían
-los resultados por azar. "Validation with seeds.py" lee lo que se genera aquí.
+Repeat the simulation N times, each one with its own seed, to measure how much
+the results vary by chance. "Validation with seeds.py" reads what is created here.
 
-Cada réplica va a su propia carpeta y no toca el resto de resultados:
-    results/replicates/<barrio>/iter_XXXX/micro/   horarios
-    results/replicates/<barrio>/iter_XXXX/agg/     tiempo de viaje por arquetipo
-    results/replicates/<barrio>/test_results.xlsx  resumen de todas
+Each replication goes to its own folder and does not touch the other results:
+    results/replicates/<district>/iter_XXXX/micro/   schedules
+    results/replicates/<district>/iter_XXXX/agg/     travel time per archetype
+    results/replicates/<district>/test_results.xlsx  summary of all
 
-Si se interrumpe, al relanzarlo continúa por donde iba.
+If it is interrupted, the next run continues where it stopped.
 """
 import pandas as pd
 from comun import PARTS, RESULTS
@@ -16,14 +16,14 @@ from CogniCity import CogniCity
 
 N_REPETICIONES = 100
 STUDY_AREA = "Kanaleneiland"
-SCENARIO = PARTS[0]             # de dónde se lee la población
+SCENARIO = PARTS[0]             # where the population is read from
 DAYS = ('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su')
 
 ROOT = RESULTS / "replicates" / STUDY_AREA
 
 
 def travel_time_summary(schedule):
-    """Media y desviación del tiempo de viaje por persona y día: 1440 - minutos en algún sitio."""
+    """Mean and standard deviation of the travel time per person and day: 1440 - minutes spent at places."""
     stay = (schedule["out"] - schedule["in"]).groupby([schedule["agent"], schedule["day"]]).sum()
     travel = (1440 - stay).rename("travel").reset_index()
     travel["archetype"] = travel["agent"].map(schedule.groupby("agent")["archetype"].first())
@@ -38,11 +38,11 @@ def run_iteration(i):
     folder = ROOT / f"iter_{i:04d}"
     summary_file = folder / "agg" / f"agg_archetype_iter_{i:04d}.csv"
     if summary_file.exists():
-        print(f"Réplica {i}: ya existe.")
+        print(f"Replication {i}: already exists.")
         return pd.read_csv(summary_file)
 
-    print(f"\n=== RÉPLICA {i} ===")
-    # population no se usa: la población del escenario ya existe
+    print(f"\n=== REPLICATION {i} ===")
+    # population is not used: the population of the scenario already exists
     CogniCity(0, STUDY_AREA, False, SCENARIO, DAYS, seed=i, results_folder=folder / "micro")
     schedule = pd.read_excel(folder / "micro" / f"{STUDY_AREA}_schedule_citizen.xlsx")
     summary = travel_time_summary(schedule).assign(iteration=i)
@@ -55,7 +55,7 @@ def main(n_reps=N_REPETICIONES):
     summaries = [run_iteration(i) for i in range(1, n_reps + 1)]
     out = ROOT / "test_results.xlsx"
     pd.concat(summaries, ignore_index=True).to_excel(out, index=False)
-    print(f"\nResumen de {n_reps} réplicas en {out}")
+    print(f"\nSummary of {n_reps} replications in {out}")
 
 
 if __name__ == "__main__":

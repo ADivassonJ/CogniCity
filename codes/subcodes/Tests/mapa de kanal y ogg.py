@@ -8,7 +8,7 @@ from comun import DOWNLOADS
 ox.settings.log_console = True
 
 
-# Función para recortar cualquier grafo según un polígono
+# Clip any graph to a polygon
 def recortar_grafo_por_poligono(G, poligono):
     prep_poly = prep(poligono)
     nodos_dentro = [
@@ -21,7 +21,7 @@ def recortar_grafo_por_poligono(G, poligono):
     return G.subgraph(nodos_dentro).copy()
 
 # ---------------------------------------------------------------------
-# 1. GEOMETRÍAS A DEMARCAR (barrios)
+# 1. GEOMETRIES TO OUTLINE (districts)
 # ---------------------------------------------------------------------
 barrios_coords = {
     "Oog in Al": [
@@ -290,16 +290,16 @@ gdf_geometries = gpd.GeoDataFrame(
     {"nombre": nombres}, geometry=geometries, crs="EPSG:4326"
 )
 
-# Separar distritos de la geometría general de Utrecht
+# Separate the districts from the general geometry of Utrecht
 gdf_distritos = gdf_geometries[gdf_geometries["nombre"] != "Utrecht"]
 gdf_utrecht = gdf_geometries[gdf_geometries["nombre"] == "Utrecht"]
 
 # ---------------------------------------------------------------------
-# 2. CREAR BUFFER DE 1 KM ALREDEDOR DE LOS DISTRITOS
+# 2. CREATE A 1 KM BUFFER AROUND THE DISTRICTS
 # ---------------------------------------------------------------------
 gdf_utm = gdf_distritos.to_crs(gdf_distritos.estimate_utm_crs())
 
-# Buffer de 1000m (1 km) unificando solo los dos distritos
+# 1000 m (1 km) buffer merging only the two districts
 buffer_utm = gdf_utm.geometry.buffer(1000).union_all()
 
 # Reproyectar a EPSG:4326
@@ -308,24 +308,24 @@ buffer_4326 = (
 )
 
 # ---------------------------------------------------------------------
-# 3. CARGAR Y RECORTAR LAS REDES DESDE ARCHIVOS LOCALES (.graphml)
+# 3. LOAD AND CLIP THE NETWORKS FROM LOCAL FILES (.graphml)
 # ---------------------------------------------------------------------
 path_drive = str(DOWNLOADS / "drive.graphml")
 path_walk = str(DOWNLOADS / "walk.graphml")
 
-print("Cargando red de conducción local...")
+print("Loading the local driving network...")
 G_drive = ox.load_graphml(path_drive)
 
-print("Cargando red peatonal local...")
+print("Loading the local walking network...")
 G_walk = ox.load_graphml(path_walk)
 
-# Recortar los grafos al buffer de 1 km
-print("Recortando redes al área del buffer...")
+# Clip the graphs to the 1 km buffer
+print("Clipping the networks to the buffer area...")
 G_drive = recortar_grafo_por_poligono(G_drive, buffer_4326)
 G_walk = recortar_grafo_por_poligono(G_walk, buffer_4326)
 
 # ---------------------------------------------------------------------
-# 4. UBICACIONES MANUALES
+# 4. MANUAL LOCATIONS
 # ---------------------------------------------------------------------
 location_points = {
     "Het IJzeren Gordijn": Point(5.082121, 52.079819),
@@ -338,7 +338,7 @@ location_lines = {
     )
 }
 
-# Offsets personalizados para ajustar la posición del texto según el objeto (x_offset, y_offset)
+# Custom offsets for the position of the text of each object (x_offset, y_offset)
 point_label_offsets = {
     "Het IJzeren Gordijn": (-62, 25),
     "Entrance via Bizetlaan": (40, 30),
@@ -352,11 +352,11 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 
 # ---------------------------------------------------------------------
-# CONFIGURACIÓN GLOBAL DE TIPOGRAFÍA (Debe ir antes de crear la figura)
+# GLOBAL FONT SETTINGS (they must come before creating the figure)
 # ---------------------------------------------------------------------
 mpl.rcParams.update(
     {
-        # --- Tipografía ---
+        # --- Fonts ---
         "font.family": "serif",
         "font.serif": [
             "Times New Roman",
@@ -369,7 +369,7 @@ mpl.rcParams.update(
 )
 
 # ---------------------------------------------------------------------
-# 5. DIBUJAR MAPA PRINCIPAL
+# 5. DRAW THE MAIN MAP
 # ---------------------------------------------------------------------
 COLOR_GRIS = "#BEBEBE"
 
@@ -384,7 +384,7 @@ fig, ax = ox.plot_graph(
     figsize=(12, 12),
 )
 
-# Red peatonal superpuesta
+# Walking network on top
 ox.plot_graph(
     G_walk,
     ax=ax,
@@ -395,7 +395,7 @@ ox.plot_graph(
     node_size=0,
 )
 
-# Geometrías de los dos barrios en el mapa principal
+# Geometries of the two districts on the main map
 if not gdf_distritos.empty:
     gdf_distritos.plot(
         ax=ax,
@@ -418,7 +418,7 @@ if not gdf_distritos.empty:
             zorder=4,
         )
 
-# Dibujar puntos y añadir etiquetas con flecha
+# Draw the points and add labels with an arrow
 for name, point in location_points.items():
     ax.scatter(
         point.x,
@@ -457,7 +457,7 @@ for name, point in location_points.items():
         ),
     )
 
-# Dibujar avenidas y añadir etiquetas con flecha al centroide de la línea
+# Draw the avenues and add labels with an arrow to the centroid of the line
 for name, line in location_lines.items():
     x, y = line.xy
     ax.plot(x, y, color="orange", linewidth=4, zorder=5)
@@ -491,7 +491,7 @@ for name, line in location_lines.items():
     )
 
 # ---------------------------------------------------------------------
-# 6. AGREGAR MAPA PEQUEÑO (INSET) DE UTRECHT EN LA ESQUINA SUPERIOR DERECHA
+# 6. ADD A SMALL MAP (INSET) OF UTRECHT IN THE UPPER RIGHT CORNER
 # ---------------------------------------------------------------------
 ax_inset = fig.add_axes([0.62, 0.69, 0.25, 0.25])
 

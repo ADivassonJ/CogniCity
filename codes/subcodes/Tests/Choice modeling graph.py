@@ -6,23 +6,23 @@ import matplotlib.pyplot as plt
 from comun import DATA, PARTS, RESULTS, SIM_RESULTS, first_trip
 
 # -----------------------------
-# TAMAÑO PAPER (mm → pulgadas)
+# PAPER SIZE (mm -> inches)
 # -----------------------------
 fig_width = 368 / 25.4
 fig_height = 78 / 25.4
 
 # -----------------------------
-# RUTAS
+# PATHS
 # -----------------------------
 BASE_PATH = str(SIM_RESULTS)
 DATA_PATH = str(DATA)
 
-# ✅ Ahora recorre de s01 a s010 (10 simulaciones) para sumarlas todas
+# Goes from s01 to s010 (10 population parts) and adds them up
 S_FOLDERS = PARTS
 SCENARIOS = ["Oog in Al", "Kanaleneiland"]
 
 # -----------------------------
-# DICCIONARIOS DE RENOMBRADO
+# RENAMING DICTIONARIES
 # -----------------------------
 rename_archetypes = {
     "c_arch_0": "Adult male",
@@ -33,12 +33,12 @@ rename_archetypes = {
 }
 
 # -----------------------------
-# CONTENEDOR: acumulamos todos los df_simplified por distrito
+# CONTAINER: every df_simplified, by district
 # -----------------------------
 raw_by_scenario = {scen: [] for scen in SCENARIOS}
 
 # -----------------------------
-# LOOP PRINCIPAL — solo acumula datos crudos, sin calcular % todavía
+# MAIN LOOP: only collects raw data, no percentages yet
 # -----------------------------
 for s in S_FOLDERS:
     for scen in SCENARIOS:
@@ -63,7 +63,7 @@ for s in S_FOLDERS:
             continue
 
         # -----------------------------
-        # SIMPLIFICACIÓN POR USUARIO
+        # SIMPLIFICATION PER USER
         # -----------------------------
         df_simplified = first_trip(df)
 
@@ -76,16 +76,16 @@ for s in S_FOLDERS:
 
         df_simplified = df_simplified.merge(pop_subset, on="user", how="left")
 
-        # ✅ Guardamos los datos crudos de esta simulación para sumarlos luego
+        # Keep the raw data of this part to add them up later
         raw_by_scenario[scen].append(df_simplified)
 
 # -----------------------------
-# CONSOLIDACIÓN: concatenamos las 10 simulaciones por distrito
-# y calculamos el crosstab UNA SOLA VEZ sobre el total acumulado
-# (esto es una suma real de conteos, no un promedio de porcentajes)
+# CONSOLIDATION: concatenate the 10 parts of each district and compute the
+# crosstab ONCE over the accumulated total
+# (a true sum of counts, not an average of percentages)
 # -----------------------------
 if not any(raw_by_scenario.values()):
-    raise SystemExit(f"No hay resultados que dibujar en {BASE_PATH}")
+    raise SystemExit(f"No results to plot in {BASE_PATH}")
 
 modal_combined = {}
 
@@ -109,7 +109,7 @@ for scen in SCENARIOS:
     modal_combined[scen] = modal_matrix
 
 # -----------------------------
-# COLORES FIJOS PAPER-STYLE
+# FIXED PAPER-STYLE COLOURS
 # -----------------------------
 colors_annelinn = {
     "walk": "#d5a6bd",
@@ -142,7 +142,7 @@ scenario_colors = {
 }
 
 # -----------------------------
-# CONFIGURACIÓN DE ESTÉTICA
+# STYLE SETTINGS
 # -----------------------------
 plt.rcParams.update({
     'axes.grid': True,
@@ -173,8 +173,8 @@ mpl.rcParams.update(
 )
 
 # ============================================================
-# ✅ FIGURA ÚNICA → ambos distritos, uno junto al otro
-# (suma de las 10 simulaciones, sin comparación entre "s")
+# SINGLE FIGURE: both districts side by side
+# (sum of the 10 population parts)
 # ============================================================
 fig, axes = plt.subplots(
     1, len(scenario_order),
@@ -210,7 +210,7 @@ for ax, scen in zip(axes, scenario_order):
 
 axes[0].set_ylabel("Modal share [%]")
 
-# Leyenda combinada (usa los handles del último eje dibujado)
+# Combined legend (uses the handles of the last axis drawn)
 handles, labels = axes[-1].get_legend_handles_labels()
 fig.legend(
     handles, labels, title="Mode",

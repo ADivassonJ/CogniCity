@@ -1,13 +1,13 @@
-"""Genera las figuras de la subseccion 5.4 (impacto agregado de la carga residencial) desde grid_results_summary.json.
+"""Create the figures of subsection 5.4 (aggregate impact of residential charging) from grid_results_summary.json.
 
-Salidas (PDF para LaTeX y PNG): grid_load_profiles, grid_tradeoff.
-Tambien imprime en consola todas las cifras citadas en el texto, para poder contrastarlas.
+Outputs (PDF for LaTeX and PNG): grid_load_profiles, grid_tradeoff.
+It also prints every number quoted in the text, so that they can be checked.
 
-Uso:
-    python plot_grid_figures.py                      # rutas por defecto (carpeta de resultados del proyecto)
-    python plot_grid_figures.py <resumen.json> <carpeta_salida>
+Usage:
+    python plot_grid_figures.py                      # default paths (results folder of the project)
+    python plot_grid_figures.py <summary.json> <output_folder>
 
-Requiere: numpy, matplotlib.
+Requires: numpy, matplotlib.
 """
 from pathlib import Path
 import json, sys
@@ -22,29 +22,29 @@ J = sys.argv[1] if len(sys.argv) > 1 else str(DEFAULT_DIR / "grid_results_summar
 OUT = sys.argv[2] if len(sys.argv) > 2 else str(DEFAULT_DIR)
 Path(OUT).mkdir(parents=True, exist_ok=True)
 import os, time
-print(f"[INFO] Leyendo: {J}  ({os.path.getsize(J)/1e6:.2f} MB, modificado {time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(J)))})")
+print(f"[INFO] Reading: {J}  ({os.path.getsize(J)/1e6:.2f} MB, modified {time.strftime('%Y-%m-%d %H:%M', time.localtime(os.path.getmtime(J)))})")
 d = json.load(open(J))["districts"]
 for _n, _D in d.items():
     for _m, _M in _D["modes"].items():
-        print(f"[INFO] {_n} / {_m}: claves = {sorted(_M.keys())}")
-# --- validacion estricta del formato antes de dibujar ---
+        print(f"[INFO] {_n} / {_m}: keys = {sorted(_M.keys())}")
+# --- strict check of the format before drawing ---
 _REQ_D = ["diagnostics", "fleet", "arrivals_day_by_hour_sum_over_scenarios", "modes"]
 _REQ_M = ["config", "n_ev_effective", "optimizer", "baseline", "optimized", "comparison", "stochastic_check", "sweep", "profiles"]
 _REQ_SW = ["mu", "sigma", "peak_kw", "share_sessions_skipped"]
 _problems = []
 for _n, _D in d.items():
-    _problems += [f"{_n}: falta '{k}'" for k in _REQ_D if k not in _D]
+    _problems += [f"{_n}: '{k}' is missing" for k in _REQ_D if k not in _D]
     _M = _D.get("modes", {}).get("corrected")
     if _M is None:
-        _problems.append(f"{_n}: falta el modo 'corrected'"); continue
-    _problems += [f"{_n}/corrected: falta '{k}'" for k in _REQ_M if k not in _M]
+        _problems.append(f"{_n}: mode 'corrected' is missing"); continue
+    _problems += [f"{_n}/corrected: '{k}' is missing" for k in _REQ_M if k not in _M]
     if _M.get("sweep") and any(k not in _M["sweep"][0] for k in _REQ_SW):
-        _problems.append(f"{_n}/corrected: las filas de 'sweep' no tienen " + ", ".join(k for k in _REQ_SW if k not in _M["sweep"][0]))
+        _problems.append(f"{_n}/corrected: the 'sweep' rows do not have " + ", ".join(k for k in _REQ_SW if k not in _M["sweep"][0]))
 if _problems:
-    print("\n[ERROR] Este JSON es de una version anterior del script de simulacion y no sirve para las figuras:")
+    print("\n[ERROR] This JSON comes from an earlier version of the simulation script and cannot be used for the figures:")
     for _p in _problems:
         print("   -", _p)
-    print("\nSoluciones:\n  1) Pasa como primer argumento el JSON completo que enviaste al chat (el de ~0.11 MB, con 'profiles').\n  2) O vuelve a ejecutar no_rules_charging_optimization_diagnostics.py (ultima version) y relanza este script.")
+    print("\nSolutions:\n  1) Pass the complete JSON (with 'profiles') as the first argument.\n  2) Or run the latest simulation script again and then this one.")
     sys.exit(1)
 HAS_PROFILES = all("profiles" in D["modes"]["corrected"] for D in d.values())
 HAS_SWEEP = all(D["modes"]["corrected"].get("sweep") for D in d.values())
@@ -63,7 +63,7 @@ names = ["Kanaleneiland", "Oog in Al"]
 
 # ---------- Figure 1: hourly profiles ----------
 if not HAS_PROFILES:
-    print('[AVISO] El JSON no contiene "profiles": se omite la Figura 1. Vuelve a ejecutar el script de simulacion con diagnosticos (perfiles horarios incluidos) o pasa la ruta del JSON correcto como primer argumento.')
+    print('[WARNING] The JSON does not contain "profiles": Figure 1 is skipped. Run the simulation script again with diagnostics (hourly profiles included) or pass the path of the right JSON as the first argument.')
 else:
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 5.2), sharex=True)
     for ax, n in zip(axes, names):
@@ -85,7 +85,7 @@ else:
 
 # ---------- Figure 2: trade-off ----------
 if not HAS_SWEEP:
-    print('[AVISO] El JSON no contiene "sweep": se omite la Figura 2.')
+    print('[WARNING] The JSON does not contain "sweep": Figure 2 is skipped.')
 else:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
     for ax, n in zip(axes, names):

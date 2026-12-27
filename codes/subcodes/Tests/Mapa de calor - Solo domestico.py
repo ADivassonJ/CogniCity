@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 # ============================================================
 S_FOLDERS = [f"s{i}" for i in range(5)]
 
-# ROOT por caso (los que ya fijaste; añade los nuevos cuando quieras)
+# ROOT of each case (add new ones here)
 root_map = {
     "Annelinn": "Node_43",
     "Aradas": "Node_20",
@@ -24,8 +24,8 @@ root_map = {
     # "OtroCaso2": "Node_YY",
 }
 
-SAT_THRESHOLD_PCT = 100.0     # saturación
-DEMAND_SCALE = 1.0            # si pDemand está en kW, pon 1/1000 para MW
+SAT_THRESHOLD_PCT = 100.0     # saturation
+DEMAND_SCALE = 1.0            # if pDemand is in kW, use 1/1000 for MW
 
 OUT_DIR_NAME = "heatmaps_line_saturation"
 SAVE_FIGS = False
@@ -52,14 +52,14 @@ def find_files_on_desktop(pattern: str):
 
 def pick_best_excel(case_name: str):
     """
-    Busca en el escritorio un Excel que contenga el case_name y tenga hojas pDemand y pPmax_line.
-    Prioriza nombres que contengan 'datos_extraidos' si existen.
+    Look on the Desktop for an Excel file whose name contains case_name and that has the sheets pDemand and pPmax_line.
+    Names that contain 'datos_extraidos' have priority.
     """
     excels = []
     for d in candidate_desktops():
         excels += list(d.glob(f"*{case_name}*.xls*"))
 
-    # preferencia: datos_extraidos primero
+    # preference: datos_extraidos first
     excels.sort(key=lambda p: (0 if "datos_extraidos" in p.name.lower() else 1, len(p.name)))
 
     for x in excels:
@@ -73,7 +73,7 @@ def pick_best_excel(case_name: str):
     return None
 
 def pick_best_nodes_csv(case_name: str):
-    # típico: node_data_<case>.csv
+    # typical: node_data_<case>.csv
     candidates = []
     for d in candidate_desktops():
         candidates += list(d.glob(f"*node*data*{case_name}*.csv"))
@@ -84,7 +84,7 @@ def pick_best_nodes_csv(case_name: str):
     return candidates[0] if candidates else None
 
 def pick_best_edges_csv(case_name: str):
-    # típico: <case>_line_data.csv o Aradas_line_data.csv
+    # typical: <case>_line_data.csv or Aradas_line_data.csv
     candidates = []
     for d in candidate_desktops():
         candidates += list(d.glob(f"*{case_name}*line*data*.csv"))
@@ -115,9 +115,9 @@ def build_weighted_graph(nodes: pd.DataFrame, edges: pd.DataFrame):
     if "i" in nodes.columns:
         nodes["node_label"] = nodes["i"].apply(to_node_label)
     elif "node_label" not in nodes.columns:
-        raise ValueError("nodes debe tener columna 'i' o 'node_label'")
+        raise ValueError("nodes must have a column 'i' or 'node_label'")
 
-    # soporta lat/lon o lon/lat
+    # accepts lat/lon or lon/lat
     if "lon" in nodes.columns and "lat" in nodes.columns:
         coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
     elif "longitude" in nodes.columns and "latitude" in nodes.columns:
@@ -179,7 +179,7 @@ def edge_key(a, b):
 
 
 # ============================================================
-# INPUTS: Pmax y Demanda
+# INPUTS: Pmax and demand
 # ============================================================
 def load_pmax_map(pPmax_line_df: pd.DataFrame):
     pmax = {}
@@ -208,12 +208,12 @@ def load_hourly_demand(pDemand_df: pd.DataFrame):
 
 
 # ============================================================
-# CÁLCULO: flujo radial + saturación por línea y hora
+# COMPUTATION: radial flow + saturation per line and hour
 # ============================================================
 def compute_line_flows_and_saturation(hours, demand_by_time, universe, parent, root, pmax_map):
     children, post = build_children_and_postorder(parent, root=root)
 
-    # lista de líneas orientadas (parent -> child)
+    # list of oriented lines (parent -> child)
     oriented = []
     for u in universe:
         p = parent.get(u, None)
@@ -298,29 +298,29 @@ def plot_heatmap_panel_5(mats: dict, s_order: list[str], title: str, vmin=0.0, v
     return fig
 
 # ============================================================
-# RESUMEN: saturación promedio por sistema y por hora
+# SUMMARY: mean saturation per system and per hour
 # ============================================================
 def mean_saturation_overall(satM: np.ndarray) -> float:
-    """Promedio global (líneas x horas), ignorando NaN."""
+    """Global mean (lines x hours), ignoring NaN."""
     x = np.asarray(satM, dtype=float)
     if np.all(np.isnan(x)):
         return float("nan")
     return float(np.nanmean(x))
 
 def mean_saturation_by_hour(satM: np.ndarray) -> np.ndarray:
-    """Vector de 24 elementos: promedio por hora (promedio sobre líneas), ignorando NaN."""
+    """Vector of 24 values: mean per hour (over the lines), ignoring NaN."""
     x = np.asarray(satM, dtype=float)
-    # axis=0 => promedio sobre líneas
+    # axis=0 => mean over the lines
     return np.nanmean(x, axis=0)
 
 def mean_saturation_by_line(satM: np.ndarray) -> np.ndarray:
-    """Promedio por línea (promedio sobre horas), ignorando NaN."""
+    """Mean per line (over the hours), ignoring NaN."""
     x = np.asarray(satM, dtype=float)
-    # axis=1 => promedio sobre horas
+    # axis=1 => mean over the hours
     return np.nanmean(x, axis=1)
 
 def sat_stats_overall(satM: np.ndarray) -> dict:
-    """Devuelve avg, min y max global (líneas x horas), ignorando NaN."""
+    """Return the global mean, min and max (lines x hours), ignoring NaN."""
     x = np.asarray(satM, dtype=float)
 
     if np.all(np.isnan(x)):
@@ -337,7 +337,7 @@ def sat_stats_overall(satM: np.ndarray) -> dict:
     }
 
 # ============================================================
-# MAIN por caso
+# MAIN for each case
 # ============================================================
 def run_one_case(case_name: str, out_dir: Path):
     root = root_map.get(case_name)
@@ -394,11 +394,11 @@ def run_one_case(case_name: str, out_dir: Path):
             "max_saturation_pct": stats["max"],
         })
 
-    # >>> imprime tabla de promedios por sistema para este caso
+    # print the table of means per system for this case
     stats_df = pd.DataFrame(stats_rows).sort_values(["case", "system"])
 
     print("\n" + "-" * 90)
-    print(f"RESUMEN SATURACIÓN | CASO: {case_name} | ROOT: {root}")
+    print(f"SATURATION SUMMARY | CASE: {case_name} | ROOT: {root}")
     print(
         stats_df[
             ["system", "avg_saturation_pct", "min_saturation_pct", "max_saturation_pct"]
@@ -409,27 +409,27 @@ def run_one_case(case_name: str, out_dir: Path):
     )
     print("-" * 90)
 
-    # >>> (Opcional) guarda CSV por caso
+    # (Optional) save a CSV per case
     if SAVE_FIGS:
         avg_out = out_dir / f"avg_line_saturation_{case_name}_root{root}.csv"
         stats_df.to_csv(avg_out, index=False)
 
-    # TEXTO anomalías (como ya lo tenías)
+    # Anomalies as text
     anomalies = text_anoms["s0"]
     if anomalies:
         print("\n" + "=" * 80)
-        print(f"CASO: {case_name} | ROOT: {root}")
+        print(f"CASE: {case_name} | ROOT: {root}")
         print(f"Inputs: {excel_path.name} | Nodes: {nodes_csv.name} | Lines: {edges_csv.name}")
         print("=" * 80)
 
         for t in sorted(anomalies.keys()):
             hits = sorted(anomalies[t], key=lambda x: x[1], reverse=True)
-            print(f"\nAnomalía detectada a las {int(t):02d}:00 (línea(s) saturada(s) >=100%)")
+            print(f"\nAnomaly detected at {int(t):02d}:00 (saturated line(s) >=100%)")
             for (lname, pct, flow, pmax) in hits[:8]:
                 print(f"  - {lname}: {pct:.1f}%  (P={flow:.3f} MW, Pmax={pmax:.3f} MW)")
 
     # HEATMAPS
-    title = f"{case_name} — Saturación líneas [%] (cap 100) — root {root}"
+    title = f"{case_name} — Line saturation [%] (cap 100) — root {root}"
     fig = plot_heatmap_panel_5(mats=mats, s_order=S_FOLDERS, title=title, vmin=0.0, vmax=100.0)
 
     if SAVE_FIGS:
@@ -437,21 +437,21 @@ def run_one_case(case_name: str, out_dir: Path):
         fig.savefig(out_path, dpi=200, bbox_inches="tight")
 
 def main():
-    # Salida en escritorio
+    # Output to the Desktop
     out_dir = None
     desks = candidate_desktops()
     if not desks:
-        raise RuntimeError("No encuentro Desktop/Escritorio en rutas típicas.")
+        raise RuntimeError("Desktop not found in the usual paths.")
     out_dir = desks[0] / OUT_DIR_NAME
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Casos a evaluar: los que estén en root_map (así no inventamos)
-    # (Si tienes 5 study_cases, añade los 2 que faltan al root_map y listo)
+    # Cases to evaluate: those in root_map
+    # (to evaluate more study cases, add them to root_map)
     for case_name in list(root_map.keys()):
         run_one_case(case_name, out_dir)
 
-    # Guardados
-    # (No imprimimos nada extra si no hay anomalías; las figuras sí se guardan.)
+    # Save
+    # (Nothing else is printed when there are no anomalies; the figures are still saved.)
 
 if __name__ == "__main__":
     main()

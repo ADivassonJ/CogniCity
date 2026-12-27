@@ -3,7 +3,7 @@ import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib as mpl
-from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (necesario para projection="3d")
+from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (needed for projection="3d")
 
 import geopandas as gpd
 from shapely.geometry import Polygon, box, Point
@@ -19,46 +19,46 @@ from comun import CENSUS_TIF, PARTS, REPO, SIM_RESULTS
 
 
 # ========================================================
-# CONFIGURACIÓN GENERAL
+# GENERAL SETTINGS
 # ========================================================
 
 project_root = REPO
 
-# Ruta al archivo TIF de población
+# Path of the population TIF file
 tif_path = CENSUS_TIF
 
-# Distritos que queremos analizar
+# Districts to analyse
 study_cases = [
     "Kanaleneiland",
     "Oog in Al",
 ]
 
-# Escenarios que se suman
-scenarios = PARTS  # partes de la población del barrio
+# Parts to add up
+scenarios = PARTS  # parts of the district population
 
-# Arquetipo
+# Archetype
 archetype_folder = "PC_electric"
 
-# Escenario utilizado para leer la geometría/topología.
-# Se asume que la red y los edificios son iguales en
-# todos los escenarios.
+# Part used to read the geometry/topology.
+# The grid and the buildings are assumed to be the same in
+# all the parts.
 population_scenario = "s01"
 
-# Raíz de la red
+# Root of the grid
 root = "Node_20"
 
-# Figura 03 (perfil de la red). Apagada: la red no se usa en el análisis y los archivos de
-# red de Oog in Al son una copia de los de Kanaleneiland.
+# Figure 03 (grid profile). Off: the electrical grid is not used in the analysis, and the grid
+# files of Oog in Al are a copy of those of Kanaleneiland.
 DIBUJAR_PERFIL_RED = False
 
 
 # ========================================================
-# ESTÉTICA "ACADÉMICA" (estilo paper / MIT)
+# ACADEMIC STYLE
 # ========================================================
 
 mpl.rcParams.update({
 
-    # --- Tipografía ---
+    # --- Fonts ---
     "font.family": "serif",
     "font.serif": [
         "Times New Roman",
@@ -78,7 +78,7 @@ mpl.rcParams.update({
     "figure.titlesize": 15,
     "figure.titleweight": "bold",
 
-    # --- Colores / líneas ---
+    # --- Colours / lines ---
     "text.color": "#1a1a1a",
     "axes.edgecolor": "#4d4d4d",
     "axes.labelcolor": "#1a1a1a",
@@ -93,14 +93,14 @@ mpl.rcParams.update({
     "grid.alpha": 0.6,
     "axes.axisbelow": True,
 
-    # --- Fondo / figura ---
+    # --- Background / figure ---
     "figure.facecolor": "white",
     "axes.facecolor": "white",
     "savefig.facecolor": "white",
     "savefig.dpi": 300,
     "savefig.bbox": "tight",
 
-    # --- Leyenda ---
+    # --- Legend ---
     "legend.frameon": False,
 })
 
@@ -109,7 +109,7 @@ DISTRICT_COLORS = {
     "Oog in Al": "#7B241C",
 }
 
-# Carpeta de salida para las figuras
+# Output folder of the figures
 output_dir = project_root / "results" / "figures_academic"
 output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -120,7 +120,7 @@ Z_AXIS_ASPECT = 0.2
 
 
 # ========================================================
-# FUNCIONES AUXILIARES
+# HELPER FUNCTIONS
 # ========================================================
 
 CRS_WGS84 = "EPSG:4326"
@@ -223,25 +223,25 @@ def get_boundary(study_case):
             (52.09245, 5.08429),
         ]
     else:
-        raise ValueError(f"No hay boundary definido para {study_case}")
+        raise ValueError(f"No boundary defined for {study_case}")
 
     boundary_lonlat = [(lon, lat) for lat, lon in boundary_latlon]
     return Polygon(boundary_lonlat)
 
 
 # ========================================================
-# PROCESAR UN DISTRITO
+# PROCESS ONE DISTRICT
 # ========================================================
 
 def process_study_case(study_case):
 
     print()
     print("=" * 70)
-    print(f"PROCESANDO: {study_case}")
+    print(f"PROCESSING: {study_case}")
     print("=" * 70)
 
     # ----------------------------------------------------
-    # A) LEER LOS ESCENARIOS
+    # A) READ THE PARTS
     # ----------------------------------------------------
 
     excel_filename = f"{study_case}_schedule_vehicle_quantified_24.xlsx"
@@ -252,22 +252,22 @@ def process_study_case(study_case):
         excel_path = results_dir / excel_filename
 
         if not excel_path.exists():
-            print(f"[AVISO] No existe: {excel_path}")
+            print(f"[WARNING] Not found: {excel_path}")
             continue
 
-        print(f"[INFO] Leyendo {study_case} — {scenario}")
+        print(f"[INFO] Reading {study_case} — {scenario}")
         df_scenario = pd.read_excel(excel_path)
         df_scenario = df_scenario[df_scenario["archetype"] == archetype_folder].copy()
         df_scenario["scenario"] = scenario
         dfs.append(df_scenario)
 
     if not dfs:
-        raise FileNotFoundError(f"No se encontró ningún Excel para {study_case}.")
+        raise FileNotFoundError(f"No Excel file found for {study_case}.")
 
     df = pd.concat(dfs, ignore_index=True)
 
     # ----------------------------------------------------
-    # B) ÚLTIMO TIME_SLOT
+    # B) LAST TIME_SLOT
     # ----------------------------------------------------
 
     ts = pd.to_datetime(df["time_slot"], format="%H:%M", errors="coerce")
@@ -297,7 +297,7 @@ def process_study_case(study_case):
     ).fillna(0.0)
 
     # ----------------------------------------------------
-    # D) SUMA POR NODE
+    # D) SUM PER NODE
     # ----------------------------------------------------
 
     df_mj_by_node = (
@@ -313,7 +313,7 @@ def process_study_case(study_case):
     kwh_map = dict(zip(df_mj_by_node["node"], df_mj_by_node["kWh_total"]))
 
     # ----------------------------------------------------
-    # E) LEER RED / POBLACIÓN
+    # E) READ GRID / POPULATION
     # ----------------------------------------------------
 
     path = project_root / "data" / population_scenario / study_case / "population"
@@ -359,11 +359,11 @@ def process_study_case(study_case):
     pop_building["osm_id"] = pop_building["osm_id"].astype(str)
 
     # ----------------------------------------------------
-    # I) ENERGÍA POR EDIFICIO (media diaria)
+    # I) ENERGY PER BUILDING (daily mean)
     # ----------------------------------------------------
-    # La energía de cada coche va al edificio donde queda aparcado al acabar el día. No se
-    # usa la red eléctrica: solo hay datos de Kanaleneiland, y repartirla entre todos los
-    # edificios de un nodo la sacaba de su celda. Mismo criterio que la rama paper-v2.
+    # The energy of each car goes to the building where it is parked at the end of the day. The
+    # electrical grid is not used: there are data only for Kanaleneiland, and splitting the energy
+    # over all the buildings of a node would move it out of its cell.
 
     n_days = df_last_per_agent["day"].nunique()
     kwh_by_building = (
@@ -373,7 +373,7 @@ def process_study_case(study_case):
         kwh_by_building, left_on="osm_id", right_index=True, how="inner")
 
     # ----------------------------------------------------
-    # L) CONVERTIR A GEODATAFRAME
+    # L) CONVERT TO GEODATAFRAME
     # ----------------------------------------------------
 
     poi_gdf = gpd.GeoDataFrame(
@@ -388,8 +388,8 @@ def process_study_case(study_case):
         crs=CRS_WGS84,
     ).to_crs(CRS_METRIC).drop_duplicates("osm_id")
 
-    # Viviendas = hogares simulados en cada edificio, sumando todas las partes. Antes se
-    # contaban filas de la tabla de edificios (también oficinas, aparcamientos, etc.).
+    # Dwellings = simulated households in each building, adding up all the parts. The rows of the
+    # building table cannot be counted: they also include offices, car parks, etc.
     hogares = pd.concat([
         pd.read_parquet(project_root / "data" / sc / study_case / "population" / "pop_family.parquet")
         for sc in scenarios
@@ -397,23 +397,23 @@ def process_study_case(study_case):
     buildings_gdf["n_viviendas"] = buildings_gdf["osm_id"].map(hogares).fillna(0)
 
     # ----------------------------------------------------
-    # M) OBTENER MALLA DESDE EL ARCHIVO TIF
+    # M) GET THE GRID FROM THE TIF FILE
     # ----------------------------------------------------
 
     if not tif_path.exists():
-        raise FileNotFoundError(f"No se encontró el archivo TIF en: {tif_path}")
+        raise FileNotFoundError(f"TIF file not found: {tif_path}")
 
     with rasterio.open(tif_path) as src:
         tif_crs = src.crs
-        cell_size = float(src.res[0])  # Tamaño de celda en metros según el TIF (ej. 100.0)
+        cell_size = float(src.res[0])  # Cell size in metres according to the TIF (e.g. 100.0)
 
-        # Reproyectar el boundary a la proyección del TIF
+        # Reproject the boundary to the projection of the TIF
         boundary_gdf_tif = boundary_gdf_wgs.to_crs(tif_crs)
         boundary_poly_tif = boundary_gdf_tif.geometry.iloc[0]
 
         tb_minx, tb_miny, tb_maxx, tb_maxy = boundary_poly_tif.bounds
 
-        # Obtener los índices de fila/columna en la matriz del TIF
+        # Get the row/column indices in the TIF matrix
         row_min, col_min = src.index(tb_minx, tb_maxy)
         row_max, col_max = src.index(tb_maxx, tb_miny)
 
@@ -444,7 +444,7 @@ def process_study_case(study_case):
                 if cell.intersects(boundary_poly_tif):
                     cells.append(cell)
                     cells_ix.append(c - c_start)
-                    # En rasterio la fila 0 está arriba; invertimos para que Y crezca hacia arriba
+                    # In rasterio row 0 is at the top; invert it so that Y grows upwards
                     cells_iy.append((r_stop - 1) - r)
 
     grid_gdf = gpd.GeoDataFrame(
@@ -452,7 +452,7 @@ def process_study_case(study_case):
         crs=tif_crs
     )
 
-    # Reproyectar la malla a la CRS métrica local (UTM)
+    # Reproject the grid to the local metric CRS (UTM)
     grid_gdf = grid_gdf.to_crs(CRS_METRIC)
 
     grid_gdf["cell_id"] = grid_gdf.index
@@ -462,7 +462,7 @@ def process_study_case(study_case):
     grid_gdf["cx_grid"] = grid_gdf.geometry.centroid.x
     grid_gdf["cy_grid"] = grid_gdf.geometry.centroid.y
 
-    # Recortar al límite exacto del distrito
+    # Clip to the exact boundary of the district
     grid_gdf["geometry"] = grid_gdf.geometry.intersection(boundary_poly_m)
     grid_gdf = grid_gdf[~grid_gdf.geometry.is_empty].copy()
 
@@ -472,7 +472,7 @@ def process_study_case(study_case):
     miny = float(grid_gdf["cy_grid"].min() - cell_size / 2.0)
 
     # ----------------------------------------------------
-    # N) AGREGAR KWH A CADA CELDA
+    # N) ADD UP THE KWH OF EACH CELL
     # ----------------------------------------------------
 
     join = gpd.sjoin(
@@ -484,11 +484,11 @@ def process_study_case(study_case):
 
     kwh_by_cell = join.groupby("cell_id")["kWh_total"].sum()
     grid_gdf["kWh_total"] = grid_gdf["cell_id"].map(kwh_by_cell).fillna(0.0)
-    print(f"[COMPROBACIÓN] {study_case}: {total_kwh / n_days:.0f} kWh/día, de los que "
-          f"{kwh_by_cell.sum():.0f} caen dentro de la malla.")
+    print(f"[CHECK] {study_case}: {total_kwh / n_days:.0f} kWh/day, of which "
+          f"{kwh_by_cell.sum():.0f} are inside the grid.")
 
     # ----------------------------------------------------
-    # N-bis) AGREGAR Nº DE VIVIENDAS A CADA CELDA
+    # N-bis) ADD UP THE DWELLINGS OF EACH CELL
     # ----------------------------------------------------
 
     join_viviendas = gpd.sjoin(
@@ -502,13 +502,13 @@ def process_study_case(study_case):
     grid_gdf["num_viviendas"] = grid_gdf["cell_id"].map(viviendas_by_cell).fillna(0).astype(int)
 
     # ----------------------------------------------------
-    # O) TOPOLOGÍA DE RED
+    # O) GRID TOPOLOGY
     # ----------------------------------------------------
 
     dentro = sum(boundary_poly.contains(Point(x, y)) for x, y in zip(nodes["lon"], nodes["lat"]))
     if dentro == 0 and DIBUJAR_PERFIL_RED:
-        print(f"[AVISO] {study_case}: ningún nodo de node_data_{study_case}.csv está dentro del barrio. "
-              "El archivo parece ser de otra zona: el perfil de red de este barrio no es válido.")
+        print(f"[WARNING] {study_case}: no node of node_data_{study_case}.csv is inside the district. "
+              "The file seems to belong to another area: the grid profile of this district is not valid.")
 
     adj = defaultdict(list)
     for _, row in edges.iterrows():
@@ -532,13 +532,13 @@ def process_study_case(study_case):
                 q.append(v)
 
     # ----------------------------------------------------
-    # P) COORDENADAS DE LOS NODOS
+    # P) NODE COORDINATES
     # ----------------------------------------------------
 
     coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
 
     # ----------------------------------------------------
-    # Q) LONGITUD DE LAS ARISTAS
+    # Q) EDGE LENGTHS
     # ----------------------------------------------------
 
     edge_len = {}
@@ -553,7 +553,7 @@ def process_study_case(study_case):
             edge_len[(p, child)] = 0.0
 
     # ----------------------------------------------------
-    # R) DISTANCIA DESDE ROOT
+    # R) DISTANCE FROM THE ROOT
     # ----------------------------------------------------
 
     dist_from_root = {root: 0.0}
@@ -566,7 +566,7 @@ def process_study_case(study_case):
     reachable_nodes = list(dist_from_root.keys())
 
     # ----------------------------------------------------
-    # S) KWH ACUMULADO POR SUBÁRBOL
+    # S) ACCUMULATED KWH PER SUBTREE
     # ----------------------------------------------------
 
     kwh_map_complete = {lab: float(kwh_map.get(lab, 0.0)) for lab in parent.keys()}
@@ -577,7 +577,7 @@ def process_study_case(study_case):
             kwh_cum[u] += kwh_cum.get(ch, 0.0)
 
     # ----------------------------------------------------
-    # T) RESULTADOS
+    # T) RESULTS
     # ----------------------------------------------------
 
     return {
@@ -607,7 +607,7 @@ def process_study_case(study_case):
 
 
 # ========================================================
-# PROCESAR LOS DOS DISTRITOS
+# PROCESS BOTH DISTRICTS
 # ========================================================
 
 results = {}
@@ -616,12 +616,12 @@ for study_case in study_cases:
 
 
 # ========================================================
-# RESUMEN
+# SUMMARY
 # ========================================================
 
 print()
 print("=" * 70)
-print("RESUMEN")
+print("SUMMARY")
 print("=" * 70)
 
 for study_case in study_cases:
@@ -632,7 +632,7 @@ for study_case in study_cases:
 
 
 # ========================================================
-# FIGURA 1: MAPA DEL DISTRITO — CONSUMO POR CELDA
+# FIGURE 1: DISTRICT MAP, CONSUMPTION PER CELL
 # ========================================================
 
 def plot_district_map_2d(study_case, result, save=True):
@@ -720,7 +720,7 @@ def plot_district_map_2d(study_case, result, save=True):
     if save:
         out_path = output_dir / f"01_mapa_{study_case.replace(' ', '_')}.png"
         fig.savefig(out_path)
-        print(f"[OK] Guardado: {out_path}")
+        print(f"[OK] Saved: {out_path}")
 
     plt.show()
 
@@ -730,7 +730,7 @@ for study_case in study_cases:
 
 
 # ========================================================
-# FIGURA 1-3D: ALTURA -> kWh POR CELDA · COLOR -> Nº VIVIENDAS
+# FIGURE 1-3D: HEIGHT -> kWh PER CELL, COLOUR -> NUMBER OF DWELLINGS
 # ========================================================
 
 def plot_district_map_3d(
@@ -839,7 +839,7 @@ def plot_district_map_3d(
 
     zlabel = "Charging energy (kWh/day)"
     if max_height is not None:
-        zlabel += f" (techo = {max_height:g})"
+        zlabel += f" (cap = {max_height:g})"
 
     ax.set_zlabel(zlabel, fontsize=10)
     ax.set_zlim(0, z_axis_limit if z_axis_limit > 0 else 1.0)
@@ -867,7 +867,7 @@ def plot_district_map_3d(
     if save:
         out_path = output_dir / f"02_mapa3d_{study_case.replace(' ', '_')}.png"
         fig.savefig(out_path)
-        print(f"[OK] Guardado: {out_path}")
+        print(f"[OK] Saved: {out_path}")
 
     plt.show()
 
@@ -884,7 +884,7 @@ for study_case in study_cases:
 
 
 # ========================================================
-# FIGURA 2: PERFIL DE LA RED — CONSUMO ACUMULADO
+# FIGURE 2: GRID PROFILE, ACCUMULATED CONSUMPTION
 # ========================================================
 
 def plot_district_network_profile(study_case, result, save=True):
@@ -987,11 +987,11 @@ def plot_district_network_profile(study_case, result, save=True):
         t.set_position((x_data, y_data))
 
     ax.set_title(
-        f"{study_case}\nPerfil de la red — consumo acumulado, escenarios s01–s10",
+        f"{study_case}\nGrid profile — accumulated consumption, all parts",
         fontsize=12.5,
     )
-    ax.set_xlabel("Distancia acumulada desde la raíz [km]")
-    ax.set_ylabel("kWh acumulado (subárbol)")
+    ax.set_xlabel("Accumulated distance from the root [km]")
+    ax.set_ylabel("Accumulated kWh (subtree)")
     ax.grid(True, alpha=0.5)
 
     for spine in ["top", "right"]:
@@ -1003,7 +1003,7 @@ def plot_district_network_profile(study_case, result, save=True):
     if save:
         out_path = output_dir / f"03_perfil_red_{study_case.replace(' ', '_')}.png"
         fig.savefig(out_path)
-        print(f"[OK] Guardado: {out_path}")
+        print(f"[OK] Saved: {out_path}")
 
     plt.show()
 
@@ -1014,12 +1014,12 @@ if DIBUJAR_PERFIL_RED:
 
 
 # ========================================================
-# RESUMEN FINAL
+# FINAL SUMMARY
 # ========================================================
 
 print()
 print("=" * 70)
-print("CONSUMO TOTAL POR DISTRITO")
+print("TOTAL CONSUMPTION PER DISTRICT")
 print("=" * 70)
 
 for study_case in study_cases:

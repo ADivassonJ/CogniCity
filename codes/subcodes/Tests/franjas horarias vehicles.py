@@ -2,12 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import os
-# NUEVO: Importamos la herramienta para crear PDFs multi-página
+# Used to create multi-page PDF files
 from matplotlib.backends.backend_pdf import PdfPages
 from comun import DOWNLOADS
 
 # --------------------------------------------------------
-# 1. Cargar datos y configurar ruta de guardado
+# 1. Load the data and set the output path
 # --------------------------------------------------------
 
 download_dir = str(DOWNLOADS)
@@ -19,11 +19,11 @@ df.columns = df.columns.str.strip()
 df["in"] = pd.to_numeric(df["in"], errors="coerce")
 df["out"] = pd.to_numeric(df["out"], errors="coerce")
 
-# Agente único por día
+# Unique agent per day
 df["agent"] = df["agent"] + "_" + df["day"].astype(str)
 
 # --------------------------------------------------------
-# 2. Clasificación de actividad
+# 2. Classify the activity
 # --------------------------------------------------------
 
 def map_activity_vehicle(todo):
@@ -43,27 +43,27 @@ def map_activity_vehicle(todo):
 
 df["activity"] = df["todo"].apply(map_activity_vehicle)
 
-# Rellenar in/out para Home_always
+# Fill in/out for Home_always
 df.loc[df["activity"] == "Home_always", "in"]  = df.loc[df["activity"] == "Home_always", "in"].fillna(0)
 df.loc[df["activity"] == "Home_always", "out"] = df.loc[df["activity"] == "Home_always", "out"].fillna(1440)
 
 keep_acts = ["Home_before_leaving", "Home_after_arriving", "Outside", "Home_always"]
 df = df[df["activity"].isin(keep_acts)].copy()
 
-# DIAGNÓSTICO
-print("Actividades detectadas:")
+# DIAGNOSTICS
+print("Activities found:")
 print(df["activity"].value_counts(dropna=False))
 
 # --------------------------------------------------------
-# CONFIGURACIÓN DEL PDF ÚNICO
+# SINGLE PDF SETTINGS
 # --------------------------------------------------------
 pdf_path = os.path.join(download_dir, "reporte_graficos_vehiculos.pdf")
 
-# Abrimos el contexto del PDF. Todo lo que guardemos aquí dentro se convertirá en una página nueva.
+# Everything saved inside this PDF context becomes a new page.
 with PdfPages(pdf_path) as pdf:
 
     # --------------------------------------------------------
-    # 3. Probabilidades por hora y arquetipo
+    # 3. Probabilities per hour and archetype
     # --------------------------------------------------------
     archetypes = sorted(df["archetype"].unique())
     print(f"\narchetypes: {archetypes}")
@@ -103,9 +103,9 @@ with PdfPages(pdf_path) as pdf:
         prob_df *= 100.0
 
         sums = prob_df.sum(axis=1)
-        print(f"\n{arch} — suma por hora: min={sums.min():.1f}%  mean={sums.mean():.1f}%  max={sums.max():.1f}%")
+        print(f"\n{arch} — sum per hour: min={sums.min():.1f}%  mean={sums.mean():.1f}%  max={sums.max():.1f}%")
 
-        # 4. Graficar arquetipo
+        # 4. Plot the archetype
         colors = ["#0c343d", "#134f5c", "#45818e", "#d0e0e3"]
 
         fig, ax = plt.subplots()
@@ -126,27 +126,27 @@ with PdfPages(pdf_path) as pdf:
         ax.set_ylim(0, 100)
         ax.set_xticks(range(0, 24, 1))
 
-        # MODIFICADO: Añadidos parámetros de tamaño a la leyenda
+        # Legend size parameters
         legend = ax.legend(
             loc="lower right", 
             frameon=True, 
-            fontsize=12,          # Tamaño del texto (puedes usar números como 12, 14 o strings como 'large', 'x-large')
-            handlelength=2.0,     # Ancho de los rectángulos de color (por defecto suele ser 2.0, súbelo si quieres más)
-            handleheight=1.5      # Alto de los rectángulos de color (súbelo para hacerlos más gruesos)
+            fontsize=12,          # Text size (numbers such as 12, 14 or strings such as 'large', 'x-large')
+            handlelength=2.0,     # Width of the colour rectangles (default 2.0)
+            handleheight=1.5      # Height of the colour rectangles
         )
         legend.get_frame().set_facecolor("white")
         legend.get_frame().set_edgecolor("black")
 
         plt.tight_layout()
         
-        # NUEVO: Guarda el gráfico actual como una página del PDF antes de mostrarlo
+        # Save the current plot as a page of the PDF before showing it
         pdf.savefig(fig) 
         
         plt.show()
-        plt.close(fig) # Cierra la figura para liberar memoria diaria
+        plt.close(fig) # Close the figure to free memory
 
     # --------------------------------------------------------
-    # 5. Análisis de solapamiento para CS_electric
+    # 5. Overlap analysis for CS_electric
     # --------------------------------------------------------
     arch_target = "CS_electric"
     df_cs = df[df["archetype"] == arch_target].copy()
@@ -178,7 +178,7 @@ with PdfPages(pdf_path) as pdf:
     overlap_df = pd.DataFrame(overlap_counts)
 
     # --------------------------------------------------------
-    # 6. Graficar solapamiento
+    # 6. Plot the overlap
     # --------------------------------------------------------
     fig, ax = plt.subplots(figsize=(12, 5))
     ax.bar(overlap_df["hour"] - 0.2, overlap_df["Home_after_arriving"],
@@ -196,17 +196,17 @@ with PdfPages(pdf_path) as pdf:
     ax.legend(frameon=True)
     plt.tight_layout()
 
-    # NUEVO: Guarda este último gráfico como la página final del PDF
+    # Save this last plot as the final page of the PDF
     pdf.savefig(fig)
 
     plt.show()
     plt.close(fig)
 
-# El archivo PDF se cierra automáticamente aquí al salir del bloque "with"
-print(f"\n¡Proceso completado! Todos los gráficos se han guardado en un único PDF en:\n--> {pdf_path}")
+# The PDF file is closed automatically on leaving the "with" block
+print(f"\nFinished. All the plots were saved to a single PDF:\n--> {pdf_path}")
 
 # --------------------------------------------------------
-# 7. Resumen en consola
+# 7. Summary in the console
 # --------------------------------------------------------
 max_reuse    = overlap_df["Potential_reuse"].max()
 total_agents = df_cs["agent"].nunique()

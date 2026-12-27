@@ -15,13 +15,13 @@ from comun import RESULTS, find_result, population_dir
 
 
 # ==========================
-# CONFIGURACIÓN GLOBAL
+# GLOBAL SETTINGS
 # ==========================
-UTRECHT_CENTER = [52.11288, 5.06611]  # centro fijo de Utrecht
+UTRECHT_CENTER = [52.11288, 5.06611]  # fixed centre of Utrecht
 
 
 # ==========================
-# UTILIDADES GEO
+# GEOGRAPHIC UTILITIES
 # ==========================
 
 def ensure_wgs84(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
@@ -42,7 +42,7 @@ def centroid_latlon(geom):
 def parse_osm_id(osm_id):
     s = str(osm_id)
     if not s:
-        raise ValueError("osm_id vacío")
+        raise ValueError("empty osm_id")
     if s[0] in ("W","w"):
         return ("way", int(s[1:]))
     if s[0] in ("N","n"):
@@ -78,7 +78,7 @@ def fetch_geoms_from_osmids(osm_ids):
 
 
 # ==========================
-# LÓGICA DE ACCIONES
+# ACTION LOGIC
 # ==========================
 
 def active_mask_for_hour(df: pd.DataFrame, hour: int) -> pd.Series:
@@ -92,7 +92,7 @@ def normalize_actions(df_veh: pd.DataFrame, df_lvl1: pd.DataFrame) -> pd.DataFra
     ren = {"OSM_ID":"osm_id", "osmId":"osm_id"}
     need = ["agent","archetype","osm_id","in","out"]
 
-    # --- Filtrar solo ciudadanos ---
+    # --- Keep only citizens ---
     df_veh = df_veh.rename(columns=ren)
     df_lvl1 = df_lvl1.rename(columns=ren)
     if "archetype" in df_lvl1.columns:
@@ -100,7 +100,7 @@ def normalize_actions(df_veh: pd.DataFrame, df_lvl1: pd.DataFrame) -> pd.DataFra
 
     for c in need:
         if c not in df_lvl1.columns:
-            raise ValueError(f"df_lvl1 sin columna '{c}'")
+            raise ValueError(f"df_lvl1 has no column '{c}'")
 
     acts = df_lvl1[need].copy()
     acts["in"] = acts["in"].astype(int)
@@ -129,7 +129,7 @@ def attach_geometries(acts: pd.DataFrame, pop_building: Optional[pd.DataFrame]) 
 
 
 # ==========================
-# MAPAS POR HORA
+# MAPS PER HOUR
 # ==========================
 
 def build_maps_by_hour(df_veh: pd.DataFrame,
@@ -140,8 +140,8 @@ def build_maps_by_hour(df_veh: pd.DataFrame,
                        out_folder="maps_by_hour",
                        max_points_per_hour: int = 3000):
     """
-    Genera 24 mapas HTML independientes (uno por hora).
-    Sin clústeres, solo puntos individuales.
+    Create 24 independent HTML maps (one per hour).
+    No clusters, only individual points.
     """
 
     acts = normalize_actions(df_veh, df_lvl1)
@@ -152,19 +152,19 @@ def build_maps_by_hour(df_veh: pd.DataFrame,
     out_path = Path(out_folder)
     out_path.mkdir(parents=True, exist_ok=True)
 
-    print(f"\n[INFO] Generando mapas horarios en: {out_path.resolve()}\n")
+    print(f"\n[INFO] Creating hourly maps in: {out_path.resolve()}\n")
 
-    for h in tqdm(range(24), desc="Generando mapas por hora"):
+    for h in tqdm(range(24), desc="Creating hourly maps"):
         fname = out_path / f"hour_{h:02d}.html"
         if fname.exists():
-            tqdm.write(f"[SKIP] {fname.name} ya existe, se omite.")
+            tqdm.write(f"[SKIP] {fname.name} already exists.")
             continue
 
         try:
             mask = active_mask_for_hour(g, h)
             dfh = g.loc[mask, ["lat","lon","agent","archetype","osm_id","in","out"]].copy()
             if dfh.empty:
-                tqdm.write(f"[WARN] Sin datos para la hora {h:02d}.")
+                tqdm.write(f"[WARN] No data for hour {h:02d}.")
                 continue
 
             if max_points_per_hour and len(dfh) > max_points_per_hour:
@@ -172,7 +172,7 @@ def build_maps_by_hour(df_veh: pd.DataFrame,
 
             m = folium.Map(location=[52.08697, 5.16190], zoom_start=15, tiles=tiles, control_scale=True)
 
-            fg = folium.FeatureGroup(name=f"Hora {h:02d}")
+            fg = folium.FeatureGroup(name=f"Hour {h:02d}")
             for _, r in dfh.iterrows():
                 folium.CircleMarker(
                     [float(r["lat"]), float(r["lon"])],
@@ -182,30 +182,30 @@ def build_maps_by_hour(df_veh: pd.DataFrame,
             folium.LayerControl(collapsed=False).add_to(m)
 
             m.save(fname)
-            tqdm.write(f"[OK] Guardado: {fname.name}")
+            tqdm.write(f"[OK] Saved: {fname.name}")
 
         except Exception as e:
-            tqdm.write(f"[ERROR] Hora {h:02d}: {e}")
+            tqdm.write(f"[ERROR] Hour {h:02d}: {e}")
             continue
 
-    print(f"\n[DONE] Mapas generados en: {out_path.resolve()}\n")
+    print(f"\n[DONE] Maps created in: {out_path.resolve()}\n")
     return g
 
 
 # ==========================
-# MAPA FINAL ANIMADO
+# FINAL ANIMATED MAP
 # ==========================
 
 def build_animated_dots(g: gpd.GeoDataFrame, out_html: str, zoom_start=14, tiles="CartoDB positron"):
     """
-    Crea un solo mapa con puntos (sin heatmap) que se mueven hora a hora.
-    Centrado siempre en Utrecht.
+    Create a single map with points (no heatmap) that move hour by hour.
+    Always centred on Utrecht.
     """
 
     m = folium.Map(location=UTRECHT_CENTER, zoom_start=zoom_start, tiles=tiles, control_scale=True)
 
     features = []
-    for h in tqdm(range(24), desc="Preparando animación"):
+    for h in tqdm(range(24), desc="Preparing the animation"):
         mask = active_mask_for_hour(g, h)
         dfh = g.loc[mask, ["lat","lon","agent","archetype","osm_id","in","out"]].copy()
         if dfh.empty:
@@ -241,7 +241,7 @@ def build_animated_dots(g: gpd.GeoDataFrame, out_html: str, zoom_start=14, tiles
     ).add_to(m)
 
     m.save(out_html)
-    print(f"[✅ OK] Mapa animado creado en: {out_html}")
+    print(f"[OK] Animated map created in: {out_html}")
 
 
 # ==========================
@@ -250,10 +250,10 @@ def build_animated_dots(g: gpd.GeoDataFrame, out_html: str, zoom_start=14, tiles
 
 def main():
     study_area = 'Kanaleneiland'
-    day = 'We'                 # los horarios son semanales: se dibuja un solo día
+    day = 'We'                 # the schedules are weekly: only one day is drawn
 
     pop_building = (pd.read_parquet(population_dir(study_area) / "pop_building.parquet")
-                    .drop_duplicates("osm_id"))      # un punto por edificio
+                    .drop_duplicates("osm_id"))      # one point per building
     df_veh = pd.read_excel(find_result(f"{study_area}_schedule_vehicle.xlsx"))
     df_lvl1 = pd.read_excel(find_result(f"{study_area}_schedule_citizen.xlsx"))
     df_veh, df_lvl1 = (d[d["day"] == day] if "day" in d else d for d in (df_veh, df_lvl1))

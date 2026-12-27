@@ -6,7 +6,7 @@ from comun import DOWNLOADS, PARTS, RESULTS, SIM_RESULTS
 
 
 # ============================================================
-# CONFIGURACIÓN
+# SETTINGS
 # ============================================================
 
 BASE_PATH = str(SIM_RESULTS)
@@ -29,13 +29,13 @@ ARQUETIPOS = [
 path = f"{DOWNLOADS.as_posix()}/responses/"
 (DOWNLOADS / "responses").mkdir(parents=True, exist_ok=True)
 
-# Tamaño de figura en pulgadas
+# Figure size in inches
 fig_width = 368 / 25.4
 fig_height = 120 / 25.4
 
 
 # ============================================================
-# COLORES
+# COLOURS
 # ============================================================
 
 colores_distritos = {
@@ -45,7 +45,7 @@ colores_distritos = {
 
 
 # ============================================================
-# CARGA DE DATOS
+# DATA LOADING
 # ============================================================
 
 citizen_metrics = {}
@@ -64,7 +64,7 @@ for s in S_FOLDERS:
         )
 
         if not os.path.exists(excel_file):
-            print(f"⚠ No encontrado: {excel_file}")
+            print(f"[WARNING] Not found: {excel_file}")
             continue
 
         # ----------------------------------------------------
@@ -120,13 +120,13 @@ for s in S_FOLDERS:
 
 
 if not citizen_metrics:
-    raise SystemExit(f"No se ha cargado ningún Excel de {BASE_PATH}")
+    raise SystemExit(f"No Excel file was loaded from {BASE_PATH}")
 
 print("✔ Data loaded automatically")
 
 
 # ============================================================
-# FUNCIÓN PARA CREAR VIOLIN PLOTS
+# FUNCTION TO CREATE VIOLIN PLOTS
 # ============================================================
 
 def crear_violin_arquetipos(
@@ -139,14 +139,14 @@ def crear_violin_arquetipos(
     valores_distritos:
         {
             "Kanaleneiland": [
-                [valores de s01 para archetype 1],
-                [valores de s02 para archetype 1],
+                [values of s01 for archetype 1],
+                [values of s02 for archetype 1],
                 ...
             ],
             "Oog in Al": [...]
         }
 
-    Cada distrito contiene una distribución por arquetipo.
+    Each district contains one distribution per archetype.
     """
 
     fig, ax = plt.subplots(
@@ -156,7 +156,7 @@ def crear_violin_arquetipos(
     n_arquetipos = len(ARQUETIPOS)
     n_distritos = len(DISTRICTS)
 
-    # Separación entre los dos distritos dentro de cada arquetipo
+    # Separation between the two districts within each archetype
     separation = 0.35
 
     posiciones = []
@@ -165,7 +165,7 @@ def crear_violin_arquetipos(
 
         centro = i + 1
 
-        # Posiciones de los dos violines
+        # Positions of the two violins
         pos_kan = centro - separation
         pos_oog = centro + separation
 
@@ -174,7 +174,7 @@ def crear_violin_arquetipos(
         )
 
     # --------------------------------------------------------
-    # Dibujar cada distrito
+    # Draw each district
     # --------------------------------------------------------
 
     for district_index, district in enumerate(DISTRICTS):
@@ -195,7 +195,7 @@ def crear_violin_arquetipos(
             showextrema=True
         )
 
-        # Colorear cuerpos
+        # Colour the bodies
         for body in violin["bodies"]:
             body.set_facecolor(
                 colores_distritos[district]
@@ -205,7 +205,7 @@ def crear_violin_arquetipos(
             )
             body.set_alpha(0.65)
 
-        # Líneas del violin
+        # Violin lines
         for key in [
             "cmeans",
             "cmedians",
@@ -220,7 +220,7 @@ def crear_violin_arquetipos(
                 violin[key].set_linewidth(1)
 
     # --------------------------------------------------------
-    # Ejes
+    # Axes
     # --------------------------------------------------------
 
     ax.set_xlabel("Archetypes")
@@ -236,7 +236,7 @@ def crear_violin_arquetipos(
         ax.set_yscale("log")
 
     # --------------------------------------------------------
-    # Leyenda
+    # Legend
     # --------------------------------------------------------
 
     from matplotlib.patches import Patch
@@ -275,7 +275,7 @@ def crear_violin_arquetipos(
 
 
 # ============================================================
-# MAPA DE MÉTRICAS
+# METRIC MAP
 # ============================================================
 
 metric_map = {
@@ -302,7 +302,7 @@ metric_map = {
 
 
 # ============================================================
-# CREAR DISTRIBUCIONES
+# CREATE THE DISTRIBUTIONS
 # ============================================================
 
 for metric_key, (metric_col, ylabel) in metric_map.items():
@@ -312,7 +312,7 @@ for metric_key, (metric_col, ylabel) in metric_map.items():
     for district in DISTRICTS:
 
         # ----------------------------------------------------
-        # Aquí juntamos s01, s02, s03, s04 y s05
+        # All the population parts are joined here
         # ----------------------------------------------------
 
         datos_arquetipos = []
@@ -341,7 +341,7 @@ for metric_key, (metric_col, ylabel) in metric_map.items():
         valores_distritos[district] = datos_arquetipos
 
     # --------------------------------------------------------
-    # Gráfico
+    # Plot
     # --------------------------------------------------------
 
     nombre_pdf = f"comparison_{metric_key}_violin.pdf"
@@ -378,7 +378,7 @@ for district in DISTRICTS:
             walk = citizen_metrics[key]["walk"][archetype_index]
             travel = citizen_metrics[key]["travel"][archetype_index]
 
-            # Suma de walk + travel
+            # Sum of walk + travel
             total_time = walk + travel
 
             valores_arquetipo.append(total_time)
@@ -389,7 +389,7 @@ for district in DISTRICTS:
 
 
 # ============================================================
-# CREAR GRÁFICO
+# CREATE THE PLOT
 # ============================================================
 
 crear_violin_arquetipos(

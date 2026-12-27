@@ -8,15 +8,15 @@ from shapely.ops import voronoi_diagram
 from comun import population_dir
 
 # --------------------------------------------------------
-# 1. Leer datos
+# 1. Read the data
 # --------------------------------------------------------
 path = str(population_dir("Aradas"))
 
-nodes = pd.read_excel(f"{path}/electric_system_Aradas.xlsx")     # columnas: lat, lon, i
-edges = pd.read_excel(f"{path}/electric_system_Aradas.xlsx")          # columnas: i, j
+nodes = pd.read_excel(f"{path}/electric_system_Aradas.xlsx")     # columns: lat, lon, i
+edges = pd.read_excel(f"{path}/electric_system_Aradas.xlsx")          # columns: i, j
 
 # --------------------------------------------------------
-# 2. Definir polígono de Kanaleneiland (lat, lon -> lon, lat)
+# 2. Define the district polygon (lat, lon -> lon, lat)
 # --------------------------------------------------------
 boundary_latlon = [ (40.6260277,-8.6691095),
                     (40.6242125,-8.666836),
@@ -227,50 +227,50 @@ boundary_latlon = [ (40.6260277,-8.6691095),
                     (40.6260277,-8.6691095),
                 ]
 
-# Convertir a (lon, lat)
+# Convert to (lon, lat)
 boundary_lonlat = [(lon, lat) for (lat, lon) in boundary_latlon]
 boundary_poly = Polygon(boundary_lonlat)
 
 # --------------------------------------------------------
-# 3. Crear Voronoi (recortado al polígono)
+# 3. Create the Voronoi cells (clipped to the polygon)
 # --------------------------------------------------------
 points_geom = [Point(row["lon"], row["lat"]) for _, row in nodes.iterrows()]
 multi_points = MultiPoint(points_geom)
 
 voronoi_multi = voronoi_diagram(multi_points, envelope=boundary_poly, edges=False)
 
-buildings = pd.read_parquet(f"{path}/pop_building.parquet")     # columnas: lat, lon, node, ...
+buildings = pd.read_parquet(f"{path}/pop_building.parquet")     # columns: lat, lon, node, ...
 
-# 3) KDTree con nodos
+# 3) KDTree with the nodes
 node_coords = np.column_stack([nodes["lon"].values, nodes["lat"].values])
 tree = cKDTree(node_coords)
 
-# 4) Coordenadas de edificios
+# 4) Building coordinates
 building_coords = np.column_stack([buildings["lon"].values, buildings["lat"].values])
 
-# 5) Buscar nodo más cercano
+# 5) Find the nearest node
 dist, idx = tree.query(building_coords, k=1)
 
-# 6) Crear columna con el nodo asignado por distancias
+# 6) Create the column with the node assigned by distance
 nearest_nodes = nodes.iloc[idx]["i"].values
 
-# 7) Determinar si cada edificio está dentro del boundary
+# 7) Check whether each building is inside the boundary
 inside = [
     boundary_poly.contains(Point(lon, lat))
     for lon, lat in building_coords
 ]
 
-# 8) Asignar nodo si está dentro, 'unknown' si está fuera
+# 8) Assign the node if it is inside, 'unknown' if it is outside
 buildings["node"] = [
     nearest_nodes[i] if inside[i] else "unknown"
     for i in range(len(buildings))
 ]
 
-# 9) Guardar resultado
+# 9) Save the result
 output_path = f"{path}/pop_building_with_nodes.parquet"
 buildings.to_parquet(output_path, index=False)
 
-# Contar ocurrencias de cada nodo
+# Count the occurrences of each node
 counts = buildings["node"].value_counts()
 
-print("Archivo guardado en:", output_path)
+print("File saved to:", output_path)

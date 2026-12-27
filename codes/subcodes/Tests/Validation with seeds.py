@@ -6,16 +6,16 @@ import matplotlib.pyplot as plt
 from comun import RESULTS
 
 # ============================================================
-# VALIDACIÓN (OdIN: mean + CI95) vs SIMULACIÓN (archivada)
-# - Medias por arquetipo con incertidumbre comparable
-# - Errores: MAE, MAPE/MARE, Bias
-# - Cobertura: % arquetipos donde mu_sim cae dentro del IC95 obs
-# - Overlap de intervalos: IC_sim ∩ IC_obs
-# - z-score y p-value aproximados usando SE_obs inferido del IC95 obs
-# - (Descriptivo) Cuantiles/SD/IQR SOLO de simulación (sin comparar)
+# VALIDATION (OdiN: mean + CI95) vs SIMULATION (archived)
+# - Means per archetype with comparable uncertainty
+# - Errors: MAE, MAPE/MARE, Bias
+# - Coverage: % of archetypes whose mu_sim is inside the observed CI95
+# - Overlap of intervals: CI_sim ∩ CI_obs
+# - Approximate z-score and p-value, with SE_obs inferred from the observed CI95
+# - (Descriptive) Quantiles/SD/IQR of the simulation ONLY (not compared)
 #
-# AHORA:
-# - Lee replicas archivadas en: results/replicates/<study_area>/iter_*/micro/<study_area>_schedule_citizen.xlsx
+# CURRENT LAYOUT:
+# - Reads archived replications from: results/replicates/<study_area>/iter_*/micro/<study_area>_schedule_citizen.xlsx
 # ============================================================
 
 
@@ -25,26 +25,26 @@ from comun import RESULTS
 
 
 # -----------------------------
-# CONFIGURACIÓN
+# SETTINGS
 # -----------------------------
 STUDY_AREA = "Kanaleneiland"
 
 RESULTS_DIR = RESULTS
 REPLICATES_ROOT = RESULTS_DIR / "replicates" / STUDY_AREA
 
-# Patrón a los excels archivados por iteración
+# Pattern of the Excel files archived per iteration
 SIM_REPLICATE_GLOB = str(REPLICATES_ROOT / "iter_*" / "micro" / f"{STUDY_AREA}_schedule_citizen.xlsx")
 SIM_REPLICATE_GLOB_VEH = str(REPLICATES_ROOT / "iter_*" / "micro" / f"{STUDY_AREA}_schedule_vehicle.xlsx")
 
 SEED = 42
-R_SIM_BOOT = 50            # bootstrap sobre agentes si no hay >=2 réplicas reales
+R_SIM_BOOT = 50            # bootstrap over agents when there are fewer than 2 replications
 ALPHA = 0.05               # 95% CI
 QUANTILES = [0.10, 0.50, 0.90]
 
 rng = np.random.default_rng(SEED)
 
 # -----------------------------
-# OdIN: SOLO (value, lower95, upper95)
+# OdiN: ONLY (value, lower95, upper95)
 # -----------------------------
 ODIN_CI_TABLE = {
     "c_arch_0": {
@@ -77,17 +77,17 @@ ODIN_CI_TABLE = {
 ARCH_ORDER = list(ODIN_CI_TABLE.keys())
 
 # ------------------------------------------------------------
-# Selecciona variable a validar
+# Select the variable to validate
 # ------------------------------------------------------------
 TARGET = "time"
 
 
 # ------------------------------------------------------------
-# Cálculo del TARGET desde tu Excel de actividades
+# Compute the TARGET from the activity Excel file
 # ------------------------------------------------------------
 def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.DataFrame:
     """
-    Recibe df de actividades (nivel fila) y devuelve df por agente con:
+    Take the activity df (one row per activity) and return a df per agent with:
       agent, archetype, value
     """
     for c in ["in", "out"]:
@@ -98,10 +98,10 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
         df_activities["spended"] = df_activities["out"] - df_activities["in"]
         df_activities.loc[(df_activities["spended"] < 0) | (df_activities["spended"] > 1440), "spended"] = np.nan
     else:
-        raise ValueError("No existen columnas 'in' y 'out' necesarias para calcular spended.")
+        raise ValueError("Columns 'in' and 'out' are needed to compute spended.")
 
-    # Una fila por persona y DÍA. Los horarios son semanales: sumar los 7 días y
-    # restarlos de 1440 daba negativos y se descartaba a casi todo el mundo.
+    # One row per person and DAY. The schedules are weekly, so each day has to be
+    # subtracted from 1440 separately.
     keys = ["agent", "day"] if "day" in df_activities.columns else ["agent"]
     df_agent = (
         df_activities.groupby(keys, observed=True)
@@ -116,8 +116,8 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
         df_agent["value"] = 1440 - df_agent["suma_spended"]
     else:
         raise ValueError(
-            f"TARGET='{target}' no está implementado con este Excel. "
-            "Necesitas columnas en el input para distance/amount o definir el cálculo."
+            f"TARGET='{target}' is not implemented for this Excel file. "
+            "Input columns for distance/amount are needed, or the computation has to be defined."
         )
 
     df_agent["archetype"] = df_agent["archetype"].astype(str).str.strip()
@@ -128,7 +128,7 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
 def load_sim_from_excel(path: str, target: str) -> pd.DataFrame:
     df = pd.read_excel(path)
     if "archetype" not in df.columns or "agent" not in df.columns:
-        raise ValueError(f"El Excel {path} debe tener columnas 'agent' y 'archetype'.")
+        raise ValueError(f"The Excel file {path} must have the columns 'agent' and 'archetype'.")
     return compute_target_per_agent(df, target=target)
 
 
@@ -136,16 +136,16 @@ def get_sim_replicates_from_archives(glob_pattern: str):
     paths = sorted(glob.glob(glob_pattern))
     if not paths:
         raise FileNotFoundError(
-            "No se encontraron réplicas archivadas.\n"
-            f"Patrón buscado:\n  {glob_pattern}\n"
-            "Ejecuta antes reiterated_WoS_assignation_v2.py para generarlas."
+            "No archived replications were found.\n"
+            f"Pattern searched:\n  {glob_pattern}\n"
+            "Run reiterated_WoS_assignation_v2.py first to create them."
         )
     reps = [load_sim_from_excel(p, target=TARGET) for p in paths]
     return reps, paths
 
 
 # -----------------------------
-# Estadísticos auxiliares
+# Auxiliary statistics
 # -----------------------------
 def iqr(x):
     x = np.asarray(x)
@@ -164,8 +164,8 @@ def infer_se_from_ci95(low, high):
 
 def mu_ci_from_replicates(sim_reps):
     """
-    Entre-réplicas: para cada réplica calculo mu_archetype (media de agentes)
-    y luego saco CI95 empírico sobre esas medias.
+    Between replications: compute mu_archetype for each one (mean over agents)
+    and then the empirical CI95 of those means.
     """
     out = {}
     for arch in ARCH_ORDER:
@@ -190,7 +190,7 @@ def mu_ci_from_replicates(sim_reps):
 
 def mu_ci_from_bootstrap_agents(sim_df, R=50):
     """
-    Fallback: bootstrap sobre agentes dentro de una única réplica.
+    Fallback: bootstrap over the agents of a single replication.
     """
     out = {}
     for arch in ARCH_ORDER:
@@ -231,12 +231,12 @@ def fmt_bool(x):
 
 
 # ============================================================
-# EJECUCIÓN
+# EXECUTION
 # ============================================================
 
 sim_reps, sim_paths = get_sim_replicates_from_archives(SIM_REPLICATE_GLOB)
-print(f"\nEncontradas {len(sim_paths)} réplicas archivadas.")
-print("Ejemplos:")
+print(f"\nFound {len(sim_paths)} archived replications.")
+print("Examples:")
 for p in sim_paths[:5]:
     print(" -", p)
 if len(sim_paths) > 5:
@@ -250,7 +250,7 @@ else:
     sim_unc_method = "bootstrap-agents (fallback)"
 
 # -----------------------------
-# TABLA 1: Medias + IC + errores + coverage/overlap + z-test aprox
+# TABLE 1: Means + CI + errors + coverage/overlap + approximate z-test
 # -----------------------------
 rows = []
 for arch in ARCH_ORDER:
@@ -300,12 +300,12 @@ df_means_fmt["in_obs_ci95"] = df_means_fmt["in_obs_ci95"].map(fmt_bool)
 df_means_fmt["ci_overlap_yes"] = df_means_fmt["ci_overlap_yes"].map(fmt_bool)
 
 print("\n====================")
-print(f"TABLA 1: Medias + IC (TARGET='{TARGET}')")
+print(f"TABLE 1: Means + CI (TARGET='{TARGET}')")
 print("====================")
 print(df_means_fmt)
 
-print("\nResumen global (medias)")
-print("Método incertidumbre simulación:", sim_unc_method)
+print("\nGlobal summary (means)")
+print("Simulation uncertainty method:", sim_unc_method)
 print("MAE (min):", fmt(MAE, 3))
 print("MAPE/MARE (abs, %):", fmt_pct(MAPE, 2))
 print("Bias (min):", fmt(BIAS, 3))
@@ -313,7 +313,7 @@ print("Coverage (mu_sim in IC95 obs):", fmt_pct(COVERAGE * 100, 1))
 print("IC overlap rate (IC_sim overlaps IC_obs):", fmt_pct(OVERLAP_RATE * 100, 1))
 
 # -----------------------------
-# TABLA 2: Distribución SOLO SIM
+# TABLE 2: Distribution, SIMULATION ONLY
 # -----------------------------
 concat = pd.concat(sim_reps, ignore_index=True)
 
@@ -341,12 +341,12 @@ for c in ["Q10_sim","Q50_sim","Q90_sim","SD_sim","IQR_sim"]:
 df_sim_dist_fmt["N_sim"] = df_sim_dist_fmt["N_sim"].astype(int)
 
 print("\n====================")
-print("TABLA 2: Distribución (solo simulación): cuantiles y dispersión")
+print("TABLE 2: Distribution (simulation only): quantiles and dispersion")
 print("====================")
 print(df_sim_dist_fmt)
 
 # -----------------------------
-# EXPORT (dentro de results/)
+# EXPORT (inside results/)
 # -----------------------------
 out_dir = RESULTS_DIR / "validation_outputs"
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -359,12 +359,12 @@ with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
 
 print("\nGuardado:", out_xlsx.resolve())
 
-# ... (mantener el inicio del código igual hasta compute_target_per_agent)
+# Daily totals per person
 
 def compute_extra_metrics_per_agent(df_activities: pd.DataFrame) -> pd.DataFrame:
     """
-    Total diario de cost, emissions y mjkm de cada persona. En schedule_citizen cada
-    fila es UN trayecto: hay que sumarlos (antes solo se cogía el último del día).
+    Daily total cost, emissions and mjkm of each person. In schedule_citizen each
+    row is ONE trip, so the trips have to be added up.
     """
     metrics = ["cost", "emissions", "mjkm"]
     for c in metrics:
@@ -378,17 +378,17 @@ def compute_extra_metrics_per_agent(df_activities: pd.DataFrame) -> pd.DataFrame
 
 def load_sim_all_data(path: str, target: str):
     df = pd.read_excel(path)
-    # Datos para Tabla 1 y 2
+    # Data for tables 1 and 2
     df_target = compute_target_per_agent(df, target=target)
-    # Datos para Tabla 3
+    # Data for table 3
     df_extra = compute_extra_metrics_per_agent(df)
     return df_target, df_extra
 
-# Modificamos la carga de réplicas
+# Load the replications
 def get_sim_replicates_extended(glob_pattern: str):
     paths = sorted(glob.glob(glob_pattern))
     if not paths:
-        raise FileNotFoundError(f"No se encontraron réplicas en {glob_pattern}")
+        raise FileNotFoundError(f"No replications found in {glob_pattern}")
     
     reps_target = []
     reps_extra = []
@@ -399,14 +399,14 @@ def get_sim_replicates_extended(glob_pattern: str):
     return reps_target, reps_extra, paths
 
 # ------------------------------------------------------------
-# EJECUCIÓN ACTUALIZADA
+# EXECUTION
 # ------------------------------------------------------------
 sim_reps, sim_reps_extra, sim_paths = get_sim_replicates_extended(SIM_REPLICATE_GLOB)
 
-# ... (Mantener el cálculo de sim_mu_ci para Tabla 1 y 2 igual) ...
+# sim_mu_ci is computed as for tables 1 and 2
 
 # -----------------------------
-# TABLA 3: SE de Cost, Emissions, MJKM
+# TABLE 3: SE of Cost, Emissions, MJKM
 # -----------------------------
 extra_metrics = ["cost", "emissions", "mjkm"]
 rows_extra = []
@@ -417,7 +417,7 @@ for arch in ARCH_ORDER:
     for metric in extra_metrics:
         values_per_rep = []
         for rep in sim_reps_extra:
-            # Media de la métrica para este arquetipo en esta réplica
+            # Mean of the metric for this archetype in this replication
             m_val = rep.loc[rep["archetype"] == arch, metric].mean()
             values_per_rep.append(m_val)
         
@@ -425,11 +425,11 @@ for arch in ARCH_ORDER:
         values_per_rep = values_per_rep[np.isfinite(values_per_rep)]
         
         if len(values_per_rep) >= 2:
-            # SE = Desviación estándar de las medias de las réplicas
+            # SE = standard deviation of the replication means
             se_val = np.std(values_per_rep, ddof=1)
             mean_val = np.mean(values_per_rep)
         elif len(sim_reps_extra) == 1:
-            # Fallback Bootstrap si solo hay 1 réplica
+            # Bootstrap fallback when there is only 1 replication
             x_raw = sim_reps_extra[0].loc[sim_reps_extra[0]["archetype"] == arch, metric].dropna().values
             if len(x_raw) > 2:
                 boots = [np.mean(rng.choice(x_raw, size=len(x_raw), replace=True)) for _ in range(R_SIM_BOOT)]
@@ -461,18 +461,18 @@ def get_vehicle_replicates(vehicle_glob, citizen_glob):
 
 df_extra_se = pd.DataFrame(rows_extra).set_index("Archetype")
 
-# Formateo para impresión
+# Format for printing
 df_extra_fmt = df_extra_se.copy()
 for c in df_extra_fmt.columns:
     df_extra_fmt[c] = df_extra_fmt[c].map(lambda v: fmt(v, 4))
 
 print("\n====================")
-print("TABLA 3: SE y Medias (Cost, Emissions, MJKM) - totales por persona y día")
+print("TABLE 3: SE and means (Cost, Emissions, MJKM) - totals per person and day")
 print("====================")
 print(df_extra_fmt)
 
 # -----------------------------
-# EXPORT ACTUALIZADO
+# EXPORT
 # -----------------------------
 out_dir = RESULTS_DIR / "validation_outputs"
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -486,12 +486,12 @@ with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
 print("\nGuardado:", out_xlsx.resolve())
 
 # -----------------------------
-# HISTOGRAMAS: Distribución de valores simulados por arquetipo
+# HISTOGRAMS: distribution of simulated values per archetype
 # -----------------------------
 hist_dir = out_dir / "histograms"
 hist_dir.mkdir(parents=True, exist_ok=True)
 
-print("\nGenerando histogramas por arquetipo...")
+print("\nCreating the histograms per archetype...")
 
 for arch in ARCH_ORDER:
 
@@ -504,15 +504,15 @@ for arch in ARCH_ORDER:
     plt.figure(figsize=(6,4))
     plt.hist(x, bins=30)
     
-    plt.title(f"{arch} - Distribución simulada ({TARGET})")
-    plt.xlabel("Valor")
-    plt.ylabel("Frecuencia")
+    plt.title(f"{arch} - Simulated distribution ({TARGET})")
+    plt.xlabel("Value")
+    plt.ylabel("Frequency")
 
-    # Línea vertical con media simulada
+    # Vertical line at the simulated mean
     mu_sim = np.mean(x)
-    plt.axvline(mu_sim, linestyle="--", linewidth=2, label="Media simulada")
+    plt.axvline(mu_sim, linestyle="--", linewidth=2, label="Simulated mean")
 
-    # Línea vertical con media observada
+    # Vertical line at the observed mean
     mu_obs = ODIN_CI_TABLE[arch][TARGET]["mu"]
     plt.axvline(mu_obs, linestyle=":", linewidth=2, label="Media OdIN")
 
@@ -523,17 +523,17 @@ for arch in ARCH_ORDER:
     plt.savefig(out_path, dpi=300)
     plt.close()
 
-    print(" - Guardado:", out_path)
+    print(" - Saved:", out_path)
 
 #---------------------------------------------------------
 
 def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
 
-    # asegurar numéricos
+    # make sure they are numeric
     for c in ["in", "out"]:
         df_vehicle[c] = pd.to_numeric(df_vehicle[c], errors="coerce")
 
-    # calcular tiempo por tramo
+    # compute the time per segment
     df_vehicle["spended"] = df_vehicle["out"] - df_vehicle["in"]
 
     df_vehicle.loc[
@@ -541,7 +541,7 @@ def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
         "spended"
     ] = np.nan
 
-    # sumar por usuario y arquetipo de movilidad
+    # add up per user and mobility archetype
     df_user = (
         df_vehicle.groupby([k for k in ("user", "day", "archetype") if k in df_vehicle], observed=True)
         .agg(
@@ -550,7 +550,7 @@ def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
         .reset_index()
     )
 
-    # mismo cálculo que ciudadanos
+    # same computation as for citizens
     df_user["value"] = 1440 - df_user["suma_spended"]
 
     df_user["archetype"] = df_user["archetype"].astype(str).str.strip()
@@ -567,10 +567,10 @@ def load_vehicle_rep(vehicle_path: str, citizen_path: str):
     df_vehicle = pd.read_excel(vehicle_path)
     df_citizen = pd.read_excel(citizen_path)
 
-    # calcular tiempo por usuario
+    # compute the time per user
     df_vehicle_user = compute_vehicle_time_per_user(df_vehicle)
 
-    # tabla ciudadano → arquetipo
+    # table citizen -> archetype
     citizen_arch = (
         df_citizen[["agent", "archetype"]]
         .drop_duplicates()
@@ -640,9 +640,9 @@ for arch in ARCH_ORDER:
             label=mob
         )
 
-    plt.title(f"{arch} - Tiempo diario por movilidad")
-    plt.xlabel("Tiempo diario total de conmutación (min)")
-    plt.ylabel("Frecuencia")
+    plt.title(f"{arch} - Daily time per mobility mode")
+    plt.xlabel("Total daily commuting time (min)")
+    plt.ylabel("Frequency")
 
     plt.legend()
 

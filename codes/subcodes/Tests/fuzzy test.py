@@ -3,7 +3,7 @@ import random
 D1, D2, D3 = 1.65, 8.48, 17.46
 
 def mode_probabilities(d: float):
-    """Devuelve (P_walk, P_public, P_private) para distancia d en km."""
+    """Return (P_walk, P_public, P_private) for a distance d in km."""
     if d <= D1:
         return (1.0, 0.0, 0.0)
     if d < D2:
@@ -15,7 +15,7 @@ def mode_probabilities(d: float):
     return (0.0, 0.0, 1.0)
 
 def sample_mode(d: float, rng=random.random):
-    """Devuelve una elección concreta ('walk','public','private') vía Monte Carlo."""
+    """Return one choice ('walk','public','private') by Monte Carlo."""
     pw, ppt, ppc = mode_probabilities(d)
     u = rng()
     if u < pw:
@@ -24,7 +24,7 @@ def sample_mode(d: float, rng=random.random):
         return "public"
     return "private"
 
-# Ejemplos rápidos:
+# Quick examples:
 for d in [1.0, 1.65, 2.333, 8.48, 13.868, 17.46, 20.0]:
     pw, ppt, ppc = mode_probabilities(d)
     print(d, pw, ppt, ppc, "->", sample_mode(d))

@@ -132,7 +132,7 @@ def build_weighted_graph(nodes: pd.DataFrame, edges: pd.DataFrame):
     if "i" in nodes.columns:
         nodes["node_label"] = nodes["i"].apply(to_node_label)
     elif "node_label" not in nodes.columns:
-        raise ValueError("nodes debe tener columna 'i' o 'node_label'")
+        raise ValueError("nodes must have a column 'i' or 'node_label'")
 
     if "lon" in nodes.columns and "lat" in nodes.columns:
         coord_map = dict(zip(nodes["node_label"], zip(nodes["lon"], nodes["lat"])))
@@ -232,7 +232,7 @@ def parse_time_slot_to_minutes(series: pd.Series) -> pd.Series:
     return (ts.dt.hour * 60 + ts.dt.minute).astype("float")
 
 def find_mobility_excel(base_path: str, s_folder: str, study_case: str) -> str:
-    """Excel de movilidad del escenario, con o sin subcarpeta de barrio."""
+    """Mobility Excel file of the scenario, with or without a district subfolder."""
     return str(find_result(f"{study_case}_schedule_vehicle_quantified_24.xlsx", s_folder, study_case, base_path))
 
 
@@ -552,7 +552,7 @@ def run_one_case(case_name: str, out_dir: Path):
                 day_index=DAY_TO_SHOW_INDEX,
             )
         except FileNotFoundError as e:
-            print(f"[AVISO] {case_name}/{s}: SIN DATOS DE MOVILIDAD, la figura solo tendrá demanda doméstica.\n{e}")
+            print(f"[WARNING] {case_name}/{s}: NO MOBILITY DATA, the figure will only show household demand.\n{e}")
             mob_by_time = {h: {} for h in range(24)}
 
         demand_total = add_demands(demand_by_time_base, mob_by_time)
@@ -583,7 +583,7 @@ def run_one_case(case_name: str, out_dir: Path):
     stats_df = pd.DataFrame(stats_rows).sort_values(["case", "system"])
 
     print("\n" + "-" * 120)
-    print(f"RESUMEN SATURACIÓN (pDemand + movilidad slow-charging) | CASO: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
+    print(f"SATURATION SUMMARY (pDemand + slow-charging mobility) | CASE: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
     print(f"Base Excel: {excel_path.name} | Nodes: {nodes_csv.name} | Lines: {edges_csv.name}")
     print(f"Mobility: BASE_PATH='{BASE_PATH}' | P_slow={P_SLOW_KW} kW | SoC thr={SOC_THRESHOLD} -> target={SOC_TARGET}")
     print("-" * 120)
@@ -601,7 +601,7 @@ def run_one_case(case_name: str, out_dir: Path):
     any_inc = any(len(anomalies_by_s[s]) > 0 for s in S_FOLDERS)
     if any_inc:
         print("\n" + "=" * 120)
-        print(f"INCIDENTES (pct >= {SAT_THRESHOLD_PCT:.1f}%) | CASO: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
+        print(f"INCIDENTS (pct >= {SAT_THRESHOLD_PCT:.1f}%) | CASE: {case_name} | ROOT: {root} | Day: {DAY_NAMES_7[DAY_TO_SHOW_INDEX]}")
         print("=" * 120)
         for s in S_FOLDERS:
             an = anomalies_by_s[s]
@@ -610,12 +610,12 @@ def run_one_case(case_name: str, out_dir: Path):
             print(f"\n--- {s} ---")
             for t in sorted(an.keys()):
                 hits = sorted(an[t], key=lambda x: x[1], reverse=True)
-                print(f"{int(t):02d}:00 -> {len(hits)} línea(s) (top 8)")
+                print(f"{int(t):02d}:00 -> {len(hits)} line(s) (top 8)")
                 for (lname, pct, flow, pmax) in hits[:8]:
                     print(f"  - {lname}: {pct:.1f}%  (P={flow:.3f} MW, Pmax={pmax:.3f} MW)")
 
     # Heatmaps
-    title = f"{case_name} — Saturación líneas [%] (cap 100) — root {root} — + movilidad ({DAY_NAMES_7[DAY_TO_SHOW_INDEX]})"
+    title = f"{case_name} — Line saturation [%] (cap 100) — root {root} — + mobility ({DAY_NAMES_7[DAY_TO_SHOW_INDEX]})"
     fig = plot_heatmap_panel_5(mats=mats, s_order=S_FOLDERS, title=title, vmin=0.0, vmax=100.0)
 
     if SAVE_FIGS:
@@ -631,7 +631,7 @@ def run_one_case(case_name: str, out_dir: Path):
 def main():
     desks = candidate_desktops()
     if not desks:
-        raise RuntimeError("No encuentro Desktop/Escritorio en rutas típicas.")
+        raise RuntimeError("Desktop not found in the usual paths.")
     out_dir = desks[0] / OUT_DIR_NAME
     out_dir.mkdir(parents=True, exist_ok=True)
 
