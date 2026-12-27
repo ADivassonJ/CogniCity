@@ -1,7 +1,7 @@
 """
 Repeat the simulation with different seeds, to measure how much the results vary by chance.
 
-    python replications.py --area "Oog in Al" --scenario s01 --n 20
+    python replications.py --area Otxarkoaga --n 20
 
 The population is the same in all of them. If it is interrupted, the next run continues
 where it stopped.

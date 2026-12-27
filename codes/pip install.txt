@@ -1,1 +1,0 @@
-pip install pandas numpy scipy shapely pyproj haversine tqdm pyarrow openpyxl xlsxwriter python-calamine geopandas osmnx matplotlib

@@ -6,6 +6,7 @@ boundary (study_area.py) and the buildings (osm_buildings.py) are downloaded.
 """
 from __future__ import annotations
 
+import filecmp
 import itertools
 import random
 import shutil
@@ -35,6 +36,7 @@ except ImportError:
     from tools_stats import ArchetypeSampler, assign_data, to_log_scale
 
 CLASS_MATRIX = 'Class matrix for ESeC 2008 rev.xlsx'
+BASE_CASE = 'the base case (Kanaleneiland, Utrecht, the Netherlands)'
 
 # =============================================================================
 # PATHS
@@ -45,7 +47,7 @@ def paths_initialization(study_area, scenario):
 
     paths['main'] = Path(__file__).resolve().parent.parent.parent
     paths['system'] = paths['main'] / 'system'
-    paths['defaults'] = paths['system'] / 'defaults'      # tables for areas without their own
+    paths['base_case'] = paths['system'] / 'base_case'      # tables for areas without their own
     paths['codes'] = paths['main'] / 'codes'
 
     # Base folders
@@ -248,18 +250,34 @@ def create_stats_class(archetypes_path, _, family_archetypes):
 # =============================================================================
 # STUDY AREA AND BUILDINGS
 # =============================================================================
-def prepare_area_folder(paths, study_area):
-    """Create the folders of the area and copy the default tables that are missing."""
+def prepare_area_folder(paths, study_area, base_case):
+    """
+    Create the folders of the area. If it has no tables of its own, copy those of the base case.
+
+    base_case: True to accept them, False to refuse, or a function that asks the user:
+               base_case(study_area, names of the missing tables) -> True or False.
+    """
+    tables = sorted((paths['base_case'] / 'archetypes').glob('*.xlsx'))
+    missing = [t for t in tables if not (paths['archetypes'] / t.name).exists()]
+    if missing:
+        accepted = base_case(study_area, [t.stem for t in missing]) if callable(base_case) else base_case
+        if not accepted:
+            raise StudyAreaError(
+                f"{study_area} has no data yet, and the base case was not accepted.\n"
+                f"    To use your own data, save these tables in {paths['archetypes']}:\n        "
+                + "\n        ".join(t.name for t in missing)
+                + f"\n    The ones in {paths['base_case'] / 'archetypes'} show the format.")
+
     for key in ('archetypes', 'population', 'maps', 'new_POIs'):
         paths[key].mkdir(parents=True, exist_ok=True)
-    copied = [f for f in sorted((paths['defaults'] / 'archetypes').glob('*.xlsx'))
-              if not (paths['archetypes'] / f.name).exists()]
-    for file in copied:
-        shutil.copy(file, paths['archetypes'] / file.name)
-    if copied:
-        print(f"    [NOTE] {study_area} has no tables of its own for {', '.join(f.stem for f in copied)}.")
-        print("           The default ones have been copied. They describe Kanaleneiland (Utrecht): for results that")
-        print(f"           represent {study_area}, edit them with local data in {paths['archetypes']}")
+    for table in missing:
+        shutil.copy(table, paths['archetypes'] / table.name)
+
+    # Said in every run, until the user edits the tables
+    unchanged = [t.stem for t in tables if filecmp.cmp(t, paths['archetypes'] / t.name, shallow=False)]
+    if unchanged:
+        print(f"    [NOTE] {study_area} uses the data of {BASE_CASE} for: {', '.join(unchanged)}.")
+        print(f"           Edit them in {paths['archetypes']}")
 
 
 def load_or_find_area(paths, study_area, city=None, boundary=None, radius_m=None):
@@ -287,7 +305,7 @@ def load_or_download_buildings(paths, study_area, building_archetypes, area_opti
         area.surroundings = find_surroundings(area.boundary, area.city)
         area.save(paths['maps'] / 'area.geojson')
     own_matrix = paths[study_area] / CLASS_MATRIX
-    matrix = read_excel(own_matrix if own_matrix.exists() else paths['defaults'] / CLASS_MATRIX)
+    matrix = read_excel(own_matrix if own_matrix.exists() else paths['base_case'] / CLASS_MATRIX)
     buildings = download_buildings(area, matrix, building_archetypes, paths['maps'] / 'cache', map_server)
     return add_electrical_nodes(buildings, paths['maps'] / 'electric_system.xlsx')
 
@@ -746,7 +764,7 @@ def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, st
 # MAIN ENTRY POINT
 # =============================================================================
 def Documents_initialisation(population: int, study_area: str, scenario: str = None, city: str = None,
-                             boundary: str = None, radius_m: float = None, map_server: str = None):
+                             boundary: str = None, radius_m: float = None, map_server: str = None, base_case=False):
     """
     Load the data of the study area or, the first time, create them.
     Return the paths, the weekly activity rules, the archetypes and the populations.
@@ -759,7 +777,7 @@ def Documents_initialisation(population: int, study_area: str, scenario: str = N
     if is_new:
         # The place is checked before creating any folder
         load_or_find_area(paths, study_area, **area_options)
-    prepare_area_folder(paths, study_area)
+    prepare_area_folder(paths, study_area, base_case)
 
     pop_archetypes, stats = Archetype_documentation_initialization(paths)
     agent_populations = Geodata_initialization(study_area, paths, pop_archetypes, area_options, map_server)

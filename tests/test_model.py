@@ -1,7 +1,8 @@
 """
 Quick checks of the model (less than a minute). Run with:
     python -m unittest discover tests
-They use the data in data/s01 and write nothing to results/.
+They use a small imaginary town and the tables of the base case. They need no internet
+and write nothing to data/ or results/.
 """
 import json
 import random
@@ -14,40 +15,75 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 import requests
+import shapely
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'codes'))
 
+import CogniCity as program  # noqa: E402
+from subcodes import Documents_initialisation as initialisation  # noqa: E402
 from subcodes import osm_buildings, osm_server, study_area, tools_excel  # noqa: E402
 from subcodes.results_clean import quantify_schedule_keep_all_columns  # noqa: E402
 from subcodes.todo_list import todolist_family_creation  # noqa: E402
 from subcodes.tools_excel import read_excel  # noqa: E402
 from subcodes.tools_spatial import BuildingIndex, haversine_m  # noqa: E402
-from subcodes.tools_stats import ArchetypeSampler  # noqa: E402
+from subcodes.tools_stats import ArchetypeSampler, seed_everything  # noqa: E402
 from subcodes.vehicle_choice_model import TripCalculator, vehicle_choice_model  # noqa: E402
 from subcodes.wp3_model import WP3Model  # noqa: E402
 
-AREA = 'Oog in Al'
-DATA = ROOT / 'data' / 's01' / AREA
+BASE_CASE = ROOT / 'system' / 'base_case'
+CITY = shapely.box(5.00, 52.03, 5.20, 52.13)
+DISTRICT_LIMITS = shapely.box(5.09, 52.07, 5.11, 52.08)
+
+
+def imaginary_town(archetypes, population=300):
+    """Buildings scattered at random over a city, and the population of one of its districts."""
+    rng = np.random.default_rng(0)
+    amounts = {'Home': 400, 'study': 40, 'Dutties': 300, 'private_transportation': 200, 'public_transportation': 300,
+               'charging_station': 30, 'Salariat': 200, 'Intermediate': 200, 'Working': 200}
+    tables = []
+    for kind, n in amounts.items():
+        west, south, east, north = (DISTRICT_LIMITS if kind == 'Home' else CITY).bounds
+        table = pd.DataFrame({'building_type': f'building_{kind}', 'osm_id': [f'W{kind}{i}' for i in range(n)],
+                              'lat': rng.uniform(south, north, n), 'lon': rng.uniform(west, east, n)})
+        kinds = [kind, 'work'] if kind in ('study', 'Dutties', 'Salariat', 'Intermediate', 'Working') else [kind]
+        tables += [table.assign(archetype=k) for k in kinds]
+    buildings = osm_buildings.add_opening_hours(pd.concat(tables, ignore_index=True), archetypes['building'])
+    buildings['node'] = 'unknown'
+
+    stats = {k: read_excel(BASE_CASE / 'archetypes' / f'stats_{k}.xlsx') for k in ('synpop', 'class', 'trans')}
+    people = initialisation.Citizen_inventory_creation(archetypes['citizen'].copy(), population)
+    _, citizens, families = initialisation.Citizen_distribution_in_families(
+        archetypes['family'], people, stats['synpop'], archetypes)
+    families = initialisation.social_class_assingment(families, stats['class'])
+    _, citizens, vehicles = initialisation.Utilities_assignment(
+        citizens, families, archetypes, buildings, stats['trans'], DISTRICT_LIMITS)
+    return {'building': buildings, 'citizen': citizens, 'transport': vehicles}
 
 
 class TestModel(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.pops = {k: pd.read_parquet(DATA / 'population' / f'pop_{k}.parquet')
-                    for k in ('citizen', 'building', 'transport')}
-        cls.arch = {k: read_excel(DATA / 'archetypes' / f'pop_archetypes_{k}.xlsx').query("state != 'inactive'")
-                    for k in ('citizen', 'building', 'transport')}
+        cls.arch = {k: read_excel(BASE_CASE / 'archetypes' / f'pop_archetypes_{k}.xlsx').query("state != 'inactive'")
+                    for k in ('citizen', 'building', 'transport', 'family')}
+        seed_everything(1, 'imaginary town')
+        cls.pops = imaginary_town(cls.arch)
         cls.system = read_excel(ROOT / 'system' / 'system_management.xlsx')
-        cls.paths = {'archetypes': DATA / 'archetypes', 'new_POIs': DATA / 'maps' / 'new_POIs'}
         cls.buildings = BuildingIndex(cls.pops['building'])
+
+        folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(folder.cleanup)
+        stations = cls.pops['building'].query("archetype == 'charging_station'")
+        for file in ('charging_station.xlsx', 'share_mob_hubs.xlsx'):
+            tools_excel.write_excel(stations, Path(folder.name) / file)
+        cls.paths = {'archetypes': BASE_CASE / 'archetypes', 'new_POIs': Path(folder.name)}
 
     def run_day(self, day='Tu', wp3=False, n_jobs=1, seed=7):
         todo = todolist_family_creation(self.pops['citizen'], self.buildings, self.system, day,
                                         self.arch['citizen'], self.arch['building'], n_jobs, seed)
-        vehicles, citizens = vehicle_choice_model(todo, self.pops, self.paths, AREA, self.arch, day, wp3,
+        vehicles, citizens = vehicle_choice_model(todo, self.pops, self.paths, 'Imaginary', self.arch, day, wp3,
                                                   self.buildings, n_jobs, seed)
         return todo, vehicles, citizens
 
@@ -84,7 +120,7 @@ class TestModel(unittest.TestCase):
         self.assertEqual(out['time_slot'].tolist(), ['00:00', '01:00', '02:00', '03:00'])
         self.assertEqual(out['todo'].tolist(), ['x', 'x', 'y', 'y'])
 
-    # --- One test for each corrected bug (see docs/CORRECTED_BUGS.md) ---
+    # --- One test for each corrected bug ---
     def test_B1_east_west_distances(self):
         """0.01 degrees of longitude in Utrecht are about 683 m, not 1,112."""
         b = pd.DataFrame({'osm_id': ['a', 'b', 'c'], 'archetype': 'x', 'node': 0,
@@ -279,7 +315,8 @@ class TestStudyArea(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(tools_excel, 'MAX_EXCEL_ROWS', 11):
             file = Path(folder) / 'long.xlsx'
             tools_excel.write_sheets(file, {'quantified': table, 'other': table.head(3)})
-            self.assertEqual(pd.ExcelFile(file).sheet_names, ['quantified', 'quantified_part2', 'quantified_part3', 'other'])
+            with pd.ExcelFile(file) as book:
+                self.assertEqual(book.sheet_names, ['quantified', 'quantified_part2', 'quantified_part3', 'other'])
             pd.testing.assert_frame_equal(tools_excel.read_table(file, 'quantified'), table)
 
     def test_a_town_without_car_parks_does_not_stop_the_model(self):
@@ -287,6 +324,52 @@ class TestStudyArea(unittest.TestCase):
         index = BuildingIndex(places)
         self.assertEqual(index.nearest('W1', 'private_transportation'), 'W1')
         self.assertEqual(len(index.poi_set('Dutties')), 0)
+
+
+class TestBaseCase(unittest.TestCase):
+    """A district without data uses those of the base case, but only if the user accepts it."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        area = Path(folder.name) / 'data' / 'Otxarkoaga'
+        self.paths = {'base_case': BASE_CASE, 'archetypes': area / 'archetypes', 'population': area / 'population',
+                      'maps': area / 'maps', 'new_POIs': area / 'maps' / 'new_POIs'}
+
+    def prepare(self, base_case):
+        with mock.patch('builtins.print') as printed:
+            initialisation.prepare_area_folder(self.paths, 'Otxarkoaga', base_case)
+        return str(printed.call_args_list)
+
+    def ask(self, *answers):
+        with mock.patch('builtins.input', side_effect=answers) as asked, mock.patch('builtins.print') as printed:
+            return program.ask_base_case('Otxarkoaga', ['stats_class']), asked.call_count, str(printed.call_args_list)
+
+    def test_without_permission_nothing_is_copied(self):
+        for refuse in (False, lambda *_: False):
+            with self.assertRaises(study_area.StudyAreaError):
+                self.prepare(refuse)
+        self.assertFalse(self.paths['archetypes'].exists())
+
+    def test_with_permission_the_tables_are_copied_and_it_is_said_every_time(self):
+        self.assertIn('Kanaleneiland', self.prepare(True))
+        self.assertEqual(len(list(self.paths['archetypes'].glob('*.xlsx'))), 8)
+        self.assertIn('Kanaleneiland', self.prepare(False))          # there are tables now: nothing to ask
+
+    def test_only_the_missing_tables_are_asked_for_and_own_ones_are_kept(self):
+        self.paths['archetypes'].mkdir(parents=True)
+        own = self.paths['archetypes'] / 'stats_class.xlsx'
+        own.write_text('mine')
+        asked = []
+        printed = self.prepare(lambda area, missing: asked.extend(missing) or True)
+        self.assertEqual((len(asked), own.read_text()), (7, 'mine'))
+        self.assertNotIn('stats_class', printed)
+
+    def test_questions(self):
+        self.assertEqual(self.ask('no')[:2], (False, 1))
+        accepted, questions, printed = self.ask('what?', 'yes', 'no', 'ok')
+        self.assertEqual((accepted, questions), (True, 4))           # it insists until it reads OK
+        self.assertIn('DOI', printed)
 
 
 class TestServers(unittest.TestCase):

@@ -1,7 +1,7 @@
 """
 Maps of the study area inside its city.
 
-    python study_area_map.py --area "Oog in Al"
+    python study_area_map.py --area Otxarkoaga
 
 Two figures: the buildings used by the model (homes, work, errands...), and the places
 where the inhabitants of the district work or study.

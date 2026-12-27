@@ -2,11 +2,11 @@
 Shared by all the scripts of this folder: options, results, colours and maps.
 
 Every script works with any study area:
-    python mode_share.py --area "Oog in Al"
-    python mode_share.py --area "Oog in Al" Kanaleneiland --results results/100
+    python mode_share.py --area Otxarkoaga
+    python mode_share.py --area Otxarkoaga Txurdinaga
 
 --results can be the folder of one simulation, or a folder with the parts of a
-population in subfolders (s01, s02...). In that case the parts are added up.
+population in subfolders (part1, part2...). In that case the parts are added up.
 """
 import argparse
 import re
@@ -44,16 +44,11 @@ MODES = {"walk": "Walk", "UB_diesel": "Public transport", "PC_petrol": "Combusti
 # One family of colours per study area: main colour first, then lighter ones
 PALETTES = [("#134f5c", "#45818e", "#a2c4c9", "#d0e0e3"), ("#741b47", "#a64d79", "#d5a6bd", "#ead1dc"),
             ("#bf9000", "#f1c232", "#ffe599", "#fff2cc"), ("#38761d", "#6aa84f", "#b6d7a8", "#d9ead3")]
-FIXED_PALETTES = {"Kanaleneiland": PALETTES[0], "Oog in Al": PALETTES[1]}
 
 
 def palette(area, areas):
-    """Colours of a study area. They do not change when other areas are added."""
-    if area in FIXED_PALETTES:
-        return FIXED_PALETTES[area]
-    free = [p for p in PALETTES if p not in [FIXED_PALETTES.get(a) for a in areas]]
-    others = [a for a in areas if a not in FIXED_PALETTES]
-    return free[others.index(area) % len(free)]
+    """Colours of a study area, by its position in the list."""
+    return PALETTES[areas.index(area) % len(PALETTES)]
 
 
 def mode_colours(area, areas):

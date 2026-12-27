@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
-# Downloads, kept only to continue an interrupted one
-cache/
-# Files made by the program
-results/figures/
-results/replications/
+.vscode/
+# Made by the program when it runs
+data/
+results/

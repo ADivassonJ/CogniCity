@@ -1,7 +1,7 @@
 """
 Maps of the energy used by the electric cars, in cells of 100 x 100 m.
 
-    python energy_map.py --area "Oog in Al" Kanaleneiland
+    python energy_map.py --area Otxarkoaga Txurdinaga
 
 The energy of each car goes to the building where it is parked at the end of the day.
 Two figures per area: a flat map, and a 3D one whose height is the energy and whose

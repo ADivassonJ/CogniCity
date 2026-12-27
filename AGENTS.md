@@ -6,9 +6,8 @@ CogniCity is an agent-based model of the weekly mobility of a district. Start wi
 
 ```bash
 pip install -r requirements.txt
-python -m unittest discover tests        # under a minute; uses data/s01, writes nothing to results/
-python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000        # new area: needs the internet
-python codes/CogniCity.py "Oog in Al" --scenario s01 --results-folder /tmp/x  # existing area: offline
+python -m unittest discover tests        # under a minute; offline, with an imaginary town
+python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000 --base-case
 ```
 
 ## Code map (`codes/subcodes/`)
@@ -43,14 +42,13 @@ Flow: `CogniCity()` -> `Documents_initialisation` -> `Daily_schedule_definition`
 | `c_arch_0` to `c_arch_4` | Adult man, adult woman, child, elderly, youth |
 | `f_arch_N` | Family type |
 | `PC_`, `UB_`, `CS_` | Private car, urban bus, shared car |
-| `s01` to `s010` | Ten parts of one population |
 | `mjkm` in the schedules | Energy of the trip in MJ (not per km) |
 | `TEA [kWh]` | Energy used by the vehicle in the day, in kWh |
 | `ubication` | Location (a column name in the data) |
 
 ## Rules that are easy to break
 
-- **Parts are added up, not averaged.** Each person is in one part. The last one is `s010`.
+- **Parts are added up, not averaged.** If a population was simulated in parts (subfolders of `--results`), each person is in only one.
 - **Schedules are weekly.** Always group by `day` too; `in` and `out` are minutes from midnight of that day.
 - **`*_quantified_24` files are cumulative.** The daily total is the last slot, not the sum.
 - **Coordinates are `(lat, lon)`** in `haversine_m`, but `(lon, lat)` in shapely and GeoJSON.
@@ -58,7 +56,8 @@ Flow: `CogniCity()` -> `Documents_initialisation` -> `Daily_schedule_definition`
 - **Random order matters.** The same seed must give the same result with any number of processes. Adding or removing a random draw changes every later result.
 - **Column names, Excel sheet names and archetype names are data.** Renaming one breaks the saved populations and the analysis scripts.
 - **Existing results are not recomputed.** Use a new `results_folder` when testing a change.
-- The model rewrites `data/<scenario>/<area>/population/pop_building.parquet` when it runs; do not commit that by accident.
+- `data/` and `results/` are made by the program and are not in the repository. Do not add them.
+- **The base case never replaces data silently.** Copying it needs `base_case=True`, `--base-case` or the answer of the user.
 
 ## Conventions
 
@@ -66,7 +65,7 @@ Flow: `CogniCity()` -> `Documents_initialisation` -> `Daily_schedule_definition`
 - Loop over plain dictionaries and lists inside the family loop; build the DataFrame at the end. Appending rows or filtering DataFrames per trip makes the model thousands of times slower.
 - When you fix a bug, add a test that fails without the fix.
 - No study area, city or path may be written in the code: they are options.
-- The model must never wait for an answer or open a window. Figures belong in `Tests/`.
+- Only `CogniCity.py` asks questions, before the work starts. The model never waits for an answer or opens a window. Figures belong in `Tests/`.
 - Every request to Overpass goes through `osm_server.ask`, one at a time. The servers are shared: do not call them in tests or in parallel.
 - Problems that the user can solve raise `StudyAreaError` with a message that says what to do.
 - Compare before and after with the same seed when a change should not alter results.

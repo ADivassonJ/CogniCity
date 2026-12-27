@@ -9,7 +9,7 @@ CogniCity simulates what every inhabitant of a district does during a week: wher
 ## Quick start
 
 ```bash
-git clone --depth 1 https://github.com/ADivassonJ/CogniCity.git
+git clone https://github.com/ADivassonJ/CogniCity.git
 cd CogniCity
 pip install -r requirements.txt
 python codes/CogniCity.py "Otxarkoaga" --city Bilbao --population 1000
@@ -27,7 +27,20 @@ If the place cannot be used, the program says why:
 | No district boundary | Give one with `--boundary limits.geojson --city Name` (draw it at [geojson.io](https://geojson.io)), or use a circle: `--radius 500` |
 | Other places have the same name | Add `--city` |
 
-**Before trusting the numbers of a new area,** edit the tables in `data/<area>/archetypes/` with local data: age groups, family types, vehicles, distances and habits. A new area starts with the values of Kanaleneiland (Utrecht, the Netherlands). Delete its `data/<area>/population/pop_*.parquet` files, except `pop_building`, to create the population again.
+### The base case
+
+A new district has a map but no data about its people. The program says so and asks:
+
+```
+No data has been found for Otxarkoaga. Missing tables: ...
+Do you want to use the base case? (yes/no):
+```
+
+The base case is Kanaleneiland (Utrecht, the Netherlands), the case study for which the model was developed (paper: [DOI TO BE ADDED HERE]). If you accept, its ages, families, vehicles, habits and distances are copied to `data/<area>/archetypes/`. **The results then show how the model works, but they do not represent your district** until you edit those tables with local data. In every run, the program lists the tables that are still those of the base case.
+
+After editing the tables, delete the `pop_*.parquet` files in `data/<area>/population/`, except `pop_building`, and the old results, so that both are created again.
+
+To run without questions, add `--base-case`.
 
 ## How it works
 
@@ -63,6 +76,7 @@ CogniCity(
     seed=42,                 # same seed, same results
     WP3_active=False,        # V2G adoption module
     scenario=None,           # optional: a name, to keep several versions of the same area
+    base_case=True,          # use the data of the base case if the area has none
 )
 ```
 
@@ -110,14 +124,12 @@ Common options: several areas (`--area A B`), another results folder (`--results
 | `codes/CogniCity.py` | The program |
 | `codes/subcodes/` | The model |
 | `codes/subcodes/Tests/` | Figures and analysis |
-| `system/defaults/` | Tables copied to each new area |
+| `system/base_case/` | Tables of the base case |
 | `system/system_management.xlsx` | Which activities take place on each day |
-| `data/<area>/` | Tables, map and population of each area |
-| `results/<area>/` | Results |
+| `data/<area>/` | Tables, map and population of each area. Created when the program runs |
+| `results/<area>/` | Results. Created when the program runs |
 | `tests/` | Automatic checks: `python -m unittest discover tests` |
 | `AGENTS.md` | Guide for AI coding assistants, also useful for people |
-
-`data/s01` to `data/s010` are **ten parts of the same population** of two districts of Utrecht (Kanaleneiland and Oog in Al), not ten scenarios: add them up to get the whole district. The scripts do it when `--results` is a folder with the parts inside.
 
 ## Limits
 

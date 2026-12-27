@@ -1,7 +1,7 @@
 """
 Interactive map (HTML) that shows where the people are at each hour of one day.
 
-    python hourly_map.py --area "Oog in Al" --day We
+    python hourly_map.py --area Otxarkoaga --day We
 
 It needs the package folium (pip install folium).
 """

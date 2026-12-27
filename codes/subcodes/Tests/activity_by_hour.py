@@ -1,8 +1,8 @@
 """
 What people (or vehicles) are doing at each hour of an average day.
 
-    python activity_by_hour.py --area "Oog in Al"
-    python activity_by_hour.py --area "Oog in Al" --who vehicles
+    python activity_by_hour.py --area Otxarkoaga
+    python activity_by_hour.py --area Otxarkoaga --who vehicles
 """
 import matplotlib.pyplot as plt
 import numpy as np

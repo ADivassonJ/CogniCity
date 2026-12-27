@@ -1,7 +1,7 @@
 """
 Compare the daily travel time of each type of citizen with a travel survey.
 
-    python travel_time_validation.py --area "Oog in Al" Kanaleneiland
+    python travel_time_validation.py --area Otxarkoaga Txurdinaga
     python travel_time_validation.py --area Otxarkoaga --survey my_survey.csv
 
 The survey file has one row per type of citizen, with the columns archetype, mean, low
