@@ -84,6 +84,9 @@ for s in S_FOLDERS:
 # y calculamos el crosstab UNA SOLA VEZ sobre el total acumulado
 # (esto es una suma real de conteos, no un promedio de porcentajes)
 # -----------------------------
+if not any(raw_by_scenario.values()):
+    raise SystemExit(f"No hay resultados que dibujar en {BASE_PATH}")
+
 modal_combined = {}
 
 for scen in SCENARIOS:

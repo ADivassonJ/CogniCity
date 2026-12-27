@@ -119,6 +119,9 @@ for s in S_FOLDERS:
         }
 
 
+if not citizen_metrics:
+    raise SystemExit(f"No se ha cargado ningún Excel de {BASE_PATH}")
+
 print("✔ Data loaded automatically")
 
 

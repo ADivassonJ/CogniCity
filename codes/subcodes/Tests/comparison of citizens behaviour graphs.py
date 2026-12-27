@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import os
 import pandas as pd
-from comun import DOWNLOADS, REPO, RESULTS
+from comun import DOWNLOADS, REPO, SIM_RESULTS
 
 # ==========================================
 # CONFIGURACIÓN
@@ -41,7 +41,7 @@ zone_colors = {
 # RUTAS — WP3 TRUE (nuevo) y WP3 FALSE (baseline/original)
 # ==========================================
 
-BASE_PATH_TRUE  = str(RESULTS)
+BASE_PATH_TRUE  = str(SIM_RESULTS)
 BASE_PATH_FALSE = str(REPO / "results (wp3 false)")
 
 S_FOLDERS = ["s01", "s02", "s03", "s04", "s05"]
@@ -103,6 +103,11 @@ cit_false, veh_false = load_metrics(BASE_PATH_FALSE)
 print("Loading wp3 true...")
 cit_true, veh_true = load_metrics(BASE_PATH_TRUE)
 
+missing = [f"{name} {s}/{z}" for name, data in (("wp3 false", cit_false), ("wp3 true", cit_true))
+           for s in S_FOLDERS for z in SCENARIOS if (s, z) not in data]
+if missing:
+    raise SystemExit(f"Faltan resultados para comparar: {missing}\n"
+                     f"  wp3 true:  {BASE_PATH_TRUE}\n  wp3 false: {BASE_PATH_FALSE}")
 print("✔ Data loaded")
 
 # ==========================================

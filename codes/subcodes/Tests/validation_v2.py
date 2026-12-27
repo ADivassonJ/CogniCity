@@ -63,7 +63,7 @@ def schedule_path(part, case, kind):
 
 
 def read_schedule(path, part):
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     df.columns = [str(c).strip() for c in df.columns]
     for c in ("in", "out"):
         df[c] = pd.to_numeric(df[c], errors="coerce")

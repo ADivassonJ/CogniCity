@@ -6,9 +6,10 @@ Este documento es también la memoria del trabajo: qué se ha hecho, qué falta 
 ## 1. Resumen
 
 - El modelo hace lo mismo en una fracción del tiempo. Una semana completa tarda **17 s en Oog in Al** (408 personas) y **63 s en Kanaleneiland** (1.765 personas), Excel incluidos.
-- Con las mismas semillas, los resultados son **idénticos** a los del código original (sección 6).
+- La optimización por sí sola no cambia nada: con las mismas semillas, resultados **idénticos** a los del código original (sección 6).
 - La población real de Kanaleneiland (17.649 personas) ya se puede simular: 10 s para crearla y 24 s por día, sin contar los Excel.
-- He encontrado **fallos de lógica que no he corregido**, porque cambiarían tus resultados. El más importante (B1) mueve la energía total entre un 6 % y un 10 %. **Míralos antes de cerrar el paper** (sección 2).
+- Después he **corregido los fallos de lógica** del modelo y de los scripts de gráficas (secciones 2 y 5). Esto **sí cambia los resultados**: los de `results/100` son anteriores a los arreglos.
+- Con los arreglos, el modelo se acerca más a OdiN: el error medio del tiempo de viaje baja del 21,1 % al 13,6 % en Kanaleneiland y del 18,0 % al 15,6 % en Oog in Al.
 
 | Paso | Antes | Ahora |
 |---|---|---|
@@ -19,52 +20,46 @@ Este documento es también la memoria del trabajo: qué se ha hecho, qué falta 
 
 Medido en una máquina de 2 núcleos que a la vez ejecutaba otras pruebas. "Antes" es el código original en un solo proceso. Los tiempos en tu ordenador serán otros; la proporción debería parecerse.
 
-## 2. Fallos de lógica: decisiones tuyas
+## 2. Fallos de lógica del modelo
 
-El código nuevo **reproduce** estos fallos a propósito. Los cuatro primeros afectan a resultados.
+### Efecto de todos los arreglos juntos
+Las 10 partes de la población (s01 a s010), semana completa, mismas semillas antes y después:
 
-### B1. Latitud y longitud intercambiadas al calcular distancias (importante)
-- **Dónde:** original `distime_calculation`, llamada a `haversine_vectorized(lon, lat, lon, lat)`; la función espera `(lat, lon, lat, lon)`. Ahora está en `TripCalculator.km`.
-- **Qué pasa:** en Utrecht las distancias este-oeste salen hasta un 60 % más largas de lo real. Las norte-sur salen bien.
-- **Efecto** (escenario s01, sin WP3, media de 3 semillas y 3 días):
-
-| | Oog in Al: actual → corregido | Kanaleneiland: actual → corregido |
+| | Oog in Al | Kanaleneiland |
 |---|---|---|
-| Usuarios que van a pie | 2,6 % → 9,0 % | 1,6 % → 5,6 % |
-| Usuarios en transporte público | 66,4 % → 61,4 % | 79,4 % → 76,9 % |
-| Energía (MJ) | −5,6 % | −9,6 % |
-| CO2 | −6,1 % | −9,5 % |
+| Energía total, sin WP3 | 1.071 → 1.153 GJ (+7,7 %) | 3.767 → 3.740 GJ (−0,7 %) |
+| CO2, sin WP3 | 67,2 → 72,5 t (+7,9 %) | 240,7 → 238,8 t (−0,8 %) |
+| Energía de los eléctricos, sin WP3 | 12,96 → 13,74 MWh | 19,91 → 19,43 MWh |
+| A pie | 2,8 % → 1,7 % | 1,5 % → 1,4 % |
+| Minutos de viaje por persona y día | 78,4 → 76,1 | 82,1 → 80,1 |
+| Recados dentro del mapa | 33 % → 25 % | 34 % → 29 % |
+| V2G: usuarios que enchufan (WP3) | 58 % → 79 % | 71 % → 78 % |
 
-- **Arreglo:** una línea en `TripCalculator.km`: `haversine_m(lat0, lon0, lat1, lon1)`.
+Los arreglos se compensan en parte: B1 acorta los trayectos y B4 aleja los recados.
 
-### B2. Faltan paréntesis en las fórmulas de WP3 (importante si usas WP3)
-- **Dónde:** `V3 += (A + B + C * 1 if INCOME == "Working" else 0)` y la fórmula de `V_plugin`.
-- **Qué pasa:** Python entiende "si es Working, todo; si no, 0". Tener eléctrico o hijos solo cuenta para la clase `Working`. En la decisión de enchufar, `Intermediate` sale siempre al 50 %, y `Salariat` depende solo de un coeficiente.
-- **Arreglo:** poner entre paréntesis cada `(C if ... else 0)`. Está señalado en `wp3_model.py`.
+### Corregidos
 
-### B3. El máximo de 14 personas por lugar de trabajo no se aplica
-- **Qué pasa:** el recuento se guardaba en una copia de la tabla que nadie consultaba. En s01 Kanaleneiland hay un sitio con 18 personas.
-- He quitado el recuento, porque no tenía efecto. Si quieres el límite, hay que programarlo en `assign_workplaces`.
+| Código | Qué pasaba | Ahora |
+|---|---|---|
+| **B1** | Latitud y longitud intercambiadas: los trayectos este-oeste salían hasta un 60 % más largos | Distancia correcta (`TripCalculator.km`) |
+| **B2** | WP3: por un paréntesis, tener eléctrico o hijos solo contaba para la clase `Working`, y la fórmula de enchufar solo se usaba entera para esa clase | Fórmulas completas para todas las clases |
+| **B4** | Los recados se buscaban con la distancia al trabajo (`dist_wos`) | Con la suya (`dist_poi`) |
+| **B5** | Al descargar datos se pedía siempre Utrecht y Kanaleneiland | Se pide la zona elegida |
+| **B6** | La columna `dist` de las filas de trabajo medía otra cosa o ponía "Error" | Distancia en línea recta de casa al trabajo |
+| **B7** | Volver de un recado fuera del mapa usaba la distancia al trabajo | La misma distancia que a la ida |
+| **B10** | Con sigma 0, una hora de cierre (1440) se trataba como probabilidad y salía 0 o 1 | Sale la hora |
+| **B12** | En Linux, los procesos paralelos compartían la misma secuencia de azar | Cada uno la suya |
 
-### B4. Los recados se buscan con la distancia al trabajo
-- **Dónde:** `ring_from_poi` usa siempre `dist_wos`, también para recados, mientras que la distribución que recibe es la de `dist_poi`.
-- **Efecto de usar `dist_poi`:** energía +4,6 % en Oog in Al y +3,9 % en Kanaleneiland. Los recados dentro del mapa bajan del 34 % al 24 % y del 32 % al 28 %.
+Cada uno (salvo B12) tiene su prueba en `tests/test_modelo.py`. Comprobado: fallan con el código anterior y pasan con el nuevo.
 
-### B5. Zonas fijas al descargar datos
-`download_pois` descarga siempre "Utrecht", y la red se descarga siempre de "Kanaleneiland", sea cual sea la zona. Para Aradas o Annelinn bajaría datos equivocados.
+### Se dejan como estaban
 
-### B6. La columna `dist` de las filas de trabajo no es fiable
-Mide la distancia al último sitio de *otro* miembro de la familia, o pone "Error". En los resultados de s01 hay 1.105 filas con "Error". El modelo no usa esa columna, pero **no la uses en análisis**; usa `dist_real`.
-
-### Menores
-| Código | Qué pasa |
-|---|---|
-| B7 | Al volver a casa desde un recado "virtual" se usa la distancia al trabajo, no la del recado. |
-| B8 | Los niños (`c_arch_2`) tienen el tercer umbral de distancia a 0, así que la zona intermedia público/privado no existe para ellos. ¿Es a propósito? |
-| B9 | En `pop_archetypes_building.xlsx`, `Service_closing` tiene `max = -120` y `min = 0` (al revés). El ajuste del cierre sale siempre 0. |
-| B10 | Una sigma de 0 se interpreta como probabilidad sí/no. Con horarios (p. ej. cierre 2880) da 0 o 1 en vez de la hora. Hoy solo afecta a tipos cuyo horario no se consulta. |
-| B11 | En WP3, el tiempo del transporte actual incluye andar, y el de las alternativas no. Además, `IS_Bike` nunca se activa. |
-| B12 | En Linux, los procesos paralelos del original compartían la misma secuencia de azar. En Windows no ocurría. Ya no pasa. |
+| Código | Qué es | Por qué |
+|---|---|---|
+| B3 | Máximo de 14 personas por lugar de trabajo | No se usa, según has confirmado. Quitado del código |
+| B8 | Tercer umbral de los niños a 0 | No tiene efecto: no conducen, así que acaban en transporte público |
+| B9 | `Service_closing` con máximo y mínimo al revés en el Excel | No tiene efecto: ese horario no se consulta para esos edificios |
+| B11 | WP3: el tiempo del transporte actual incluye andar y el de las alternativas no | Decisión de modelado: cámbialo si no era lo que querías |
 
 ## 3. Por qué iba lento: la visión de conjunto
 
@@ -150,35 +145,44 @@ Los días se pasan en memoria. Cada día terminado se guarda en un `.pkl` tempor
 ### Repetido en varios archivos
 `get_vehicle_stats` tenía cuatro copias con dos comportamientos distintos (ver B10). Ahora es una clase con la opción `bernoulli`.
 
-## 5. Scripts de `Tests/` (revisados por encima, sin modificar)
+## 5. Scripts de `Tests/` (gráficas y análisis)
 
-Son 61 scripts de análisis y figuras. No afectan a la velocidad del modelo. He revisado su estructura, no cada línea.
+### Fallos que cambian figuras o tablas
 
-**No funcionan ahora mismo**
-- `Node assignation to POIs - Kanaleneiland.py`: error de sintaxis en la línea 20 (`boundary_latlon =` está vacío).
-- `reiterated_WoS_assignation.py` y `_v2.py`: buscan `CognitiCity.py`; el archivo se llama `CogniCity.py`.
-
-**Problemas comunes**
-- 50 scripts llevan rutas fijas de tu ordenador (`C:\Users\asier...`). Solución: calcular la ruta desde `__file__`.
-- Mucho código copiado: `haversine_km` está 10 veces (4 versiones), `to_node_label` 9 (4 versiones) y el árbol de red (`dijkstra_tree`, `build_weighted_graph`...) 6. Si corriges una copia, las otras siguen mal.
-
-| Grupo | Scripts | Recomendación |
+| Script | Qué pasaba | Efecto |
 |---|---|---|
-| Reparto modal | `Choice modeling changing`, `... graph`, `... graph_v2` (4 variantes), `vehicle choice model stasts`, `fuzzy test` | Un script con opciones: día, escenario y arquetipos |
-| Mapas de calor | `Mapa de calor` (5 variantes), `imagenes de tesis` (2), `muesreo de red sobre mapa`, `curva de carga` | Pasar la red eléctrica a un módulo común |
-| Carga de vehículos | `no rules charging optimization` (v1, v2, v3), `charging_mix_home_vs_work`, `Estudio consumos actuales`, `plot_grid_figures` | Quedarse con v3. El optimizador simula toda la flota en cada prueba y crea 10.080 valores por agente: es el mejor candidato para acelerar con Numba |
-| Gráficos de comportamiento | `citizens`/`families behaviour graphs` (y `_micro`), `comparison of citizens...`, `franjas horarias` (2) | Las parejas ciudadanos/familias difieren en unas 20 líneas: unirlas |
-| POIs y nodos | `Node assignation...` (3), `all POIs showing...` (3), `plot home-wos` (2), `visualization of...` (2), `tests_2` | Uno de cada, con la zona como opción |
-| Mapas generales | `Map splitting`, `mapa de kanal y ogg`, `muestreo del mapa de utrecht...`, `paper imagen mapa consumos grid`, `Schedule visualization` | Sin urgencia |
-| Validación | `Validation with seeds`, `validation_v2`, `WoS_assignation_evaluation`, `reiterated_WoS_assignation` (2) | Con la opción `seed`, las repeticiones no necesitan lanzar el programa entero 100 veces |
-| Utilidades | `Multiply population`, `Multipli pop - Only vehicles`, `delete populations`, `amount vehicles`, `emission total`, `datos reduccion emisiones`, `reuse of vehicles`, `reuso vehiculos`, `see data from TUGRAZ` | `delete populations` borra archivos: conviene que pida confirmación |
-| Obsoleto | `WP3 integration test` | Copia antigua del bloque WP3; ahora está en `wp3_model.py` |
+| `paper imagen mapa consumos grid` | En Oog in Al, la energía se repartía entre los 106.000 edificios sin nodo eléctrico de toda la ciudad | **El mapa publicado marca un máximo de 8,5 kWh por celda; el correcto, 800** |
+| `no rules charging optimization_v3` (y v2) | Tomaba como hora de salida la llegada al primer destino, y contaba los días sin usar el coche como salidas a medianoche | Con un máximo del 3 % de sesiones omitidas, el pico de Kanaleneiland baja de 701 a 281 kW (antes, de 702 a 359) |
+| `charging_mix_home_vs_work` | Comparaba "WOS" con "WoS" y nunca encontraba a nadie trabajando. Además, dividía entre 10 y perdía `s010` | El pico pasa de 45,5 a 488 kW. Ver nota |
+| `no rules charging optimization` (v1, v2) | Buscaban `s10` (es `s010`) y promediaban las partes en vez de sumarlas | Perdían una décima parte de la población |
+| `citizens` / `families behaviour graphs` | Buscaban `s10` | Faltaba una de las 10 partes |
+| `Choice modeling` (4) y `vehicle choice model stasts` | Usaban un solo día por persona | Cambia poco (décimas) |
+| `Mapa de calor` (4) | Buscaban los datos en una carpeta que ya no existe; dos seguían con movilidad 0 | Ahora los encuentran, y avisan si faltan |
+| `franjas horarias` | Sumaba 7 días como si fueran uno | Porcentajes 7 veces mayores |
+| `reuso vehiculos` | Mezclaba días distintos, y la ocupación salía siempre 0 | Corregido |
+| `Validation with seeds` | Restaba 7 días de 1440 minutos y solo contaba el último trayecto en coste y CO2 | Totales por persona y día |
+| `WoS_assignation_evaluation` | Metros multiplicados por 1000 | Unidades correctas |
 
-`paper-v2` añade un script más, `sensitivity_cycling_access.py`, que no está en esta rama ni he revisado.
+**Nota sobre `charging_mix`:** corregido, los tres casos siguen siendo iguales en Oog in Al, pero ahora por un motivo real: ninguna de las 719 sesiones de trabajo en coche eléctrico cae dentro del barrio. La comparación casa/trabajo no dice nada en ese barrio.
+
+### Fallos que impedían ejecutar
+
+- `Node assignation to POIs - Kanaleneiland`: faltaba el límite del barrio y leía los datos de Aradas.
+- `Mapa de calor - Solo domestico`, `imagenes de tesis_v2` y `comparison of citizens behaviour graphs`: variables o zonas sin definir.
+- `reiterated_WoS_assignation` (2): buscaban `CognitiCity.py`. Ahora usan una semilla por réplica, guardan cada una en su carpeta y no borran nada.
+- 50 scripts con rutas fijas de tu ordenador.
+
+### Cambios comunes
+
+- `comun.py`: rutas, lista de partes (`PARTS`), búsqueda de resultados y lector rápido de Excel para todos los scripts. Busca primero en `results/sXX` y, si no hay nada, en `results/100/sXX`.
+- `delete populations.py` pide escribir BORRAR antes de borrar.
+- Las funciones de red (`haversine_km`, `dijkstra_tree`...) siguen copiadas en varios scripts.
 
 ## 6. Cómo se ha comprobado
 
 Se ejecutaron el código original y el nuevo con las mismas semillas y se compararon todas las filas y columnas (tolerancia de una parte en mil millones).
+
+**Optimización** (antes de corregir los fallos, commit `f36a06f`):
 
 | Parte | Casos | Resultado |
 |---|---|---|
@@ -191,7 +195,11 @@ Se ejecutaron el código original y el nuevo con las mismas semillas y se compar
 
 Para poder comparar, en la copia del original solo se cambió la semilla y el orden de los miembros de cada familia, que antes dependía del azar interno de Python.
 
-Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segundos).
+**Scripts de `Tests/`:** ejecutados todos menos `delete populations.py`, y todos terminan sin error. Para lo que no está en la rama (Annelinn, Aradas, escenarios s0 a s4, demanda eléctrica, mapa del JRC y respuestas de OpenStreetMap) se usaron datos simulados: eso prueba que funcionan, no que sus cifras sean correctas.
+
+Las cifras de la sección 5 se han calculado con tus resultados de `results/100`. Para las de carga, la malla de 100 m se ha reconstruido (los scripts solo usan la posición de las celdas).
+
+Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segundos, 15 pruebas).
 
 **Sin comprobar:** la descarga desde OpenStreetMap (sin acceso desde aquí), Aradas y Annelinn (no hay datos en la rama) y la ejecución en Windows.
 
@@ -205,14 +213,13 @@ Pruebas rápidas para el futuro: `python -m unittest discover tests` (unos segun
 
 ## 8. Pendiente
 
-**Decisiones tuyas**
-- [ ] B1: corregir latitud/longitud y volver a lanzar los escenarios
-- [ ] B2: paréntesis de WP3
-- [ ] B3 y B4: límite de ocupación y distancia de los recados
-- [ ] B5 a B11: revisar
+**Necesita algo tuyo**
+- [ ] **Red eléctrica de Oog in Al.** `node_data_Oog in Al.csv` y `Oog in Al_line_data.csv` son copias exactas de los de Kanaleneiland, y ningún nodo cae en el barrio. La figura `03_perfil_red_Oog_in_Al` no es válida hasta poner los buenos.
+- [ ] **Volver a lanzar los escenarios** y regenerar figuras y tablas del paper. No he tocado `results/`.
+- [ ] Nodo raíz de Kanaleneiland: el script del paper usa `Node_20` y los mapas de calor `Node_67`. ¿Cuál es el bueno?
+- [ ] B11: tiempos de WP3.
 
 **Mejoras posibles**
-- [ ] Guardar en Parquet además de Excel. Casi todo el tiempo que queda se va en Excel, y una hoja admite 1.048.576 filas: con las 17.649 personas, el archivo por horas tendría unos 2,8 millones.
-- [ ] Aligerar el repositorio: `results/` ocupa 600 MB y el historial 1,5 GB. Mejor guardar los resultados fuera de git.
-- [ ] Módulo común para la red eléctrica y las rutas de `Tests/`.
-- [ ] Acelerar la optimización de carga (v3) con Numba.
+- [ ] Guardar en Parquet además de Excel. Una hoja admite 1.048.576 filas: con las 17.649 personas, el archivo por horas tendría unos 2,8 millones.
+- [ ] Aligerar el repositorio: `results/` ocupa 600 MB y el historial 1,5 GB.
+- [ ] Unir los scripts casi iguales y sacar la red eléctrica a un módulo común.

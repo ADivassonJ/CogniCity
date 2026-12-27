@@ -6,7 +6,14 @@ Las rutas se calculan a partir de dónde está este archivo, así que funcionan 
 cualquier ordenador. Uso:   from comun import DATA, RESULTS, PARTS
 """
 import sys
+from importlib.util import find_spec
 from pathlib import Path
+
+import pandas as pd
+
+# pd.read_excel usa el lector rápido (unas 5 veces más) en todos los scripts
+if find_spec("python_calamine"):
+    pd.options.io.excel.xlsx.reader = "calamine"
 
 REPO = Path(__file__).resolve().parents[3]      # carpeta CogniCity
 DATA = REPO / "data"
@@ -24,7 +31,7 @@ PARTS = [f"s0{i}" for i in range(1, 11)]
 
 # Resultados por parte: results/sXX si existen; si no, los archivados en results/100/sXX
 SIM_RESULTS = RESULTS
-if not any((RESULTS / p).is_dir() for p in PARTS) and (RESULTS / "100").is_dir():
+if not any(any((RESULTS / p).glob("*_schedule_vehicle.xlsx")) for p in PARTS) and (RESULTS / "100").is_dir():
     SIM_RESULTS = RESULTS / "100"
 
 sys.path.insert(0, str(REPO / "codes"))         # para poder usar los módulos del modelo
@@ -56,8 +63,8 @@ def find_result(filename, part=None, area=None, base=None):
 def population_dir(area, scenario=None):
     """Carpeta de población de un barrio, con o sin carpeta de escenario."""
     scenarios = [scenario] if scenario else [None, "s0", PARTS[0]]
-    return _first_existing([(DATA / s if s else DATA) / area / "population" for s in scenarios],
-                           f"la población de {area}")
+    folders = [(DATA / s if s else DATA) / area / "population" for s in scenarios]
+    return _first_existing([f / "pop_building.parquet" for f in folders], f"la población de {area}").parent
 
 
 def first_trip(df):

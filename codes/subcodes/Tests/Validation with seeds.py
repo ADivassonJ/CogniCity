@@ -1,10 +1,9 @@
-import os
 import glob
 import numpy as np
 import pandas as pd
-from pathlib import Path
 from scipy.stats import norm
 import matplotlib.pyplot as plt
+from comun import RESULTS
 
 # ============================================================
 # VALIDACIÓN (OdIN: mean + CI95) vs SIMULACIÓN (archivada)
@@ -30,16 +29,7 @@ import matplotlib.pyplot as plt
 # -----------------------------
 STUDY_AREA = "Kanaleneiland"
 
-# Raíz del repo (ajusta si lo ejecutas desde otro sitio):
-# - por defecto asume que el script vive dentro del repo y sube niveles si hace falta
-# - si lo prefieres fijo, pon: REPO_ROOT = Path("C:/.../tu_repo")
-REPO_ROOT = Path(__file__).resolve()
-for _ in range(6):
-    if (REPO_ROOT / "results").exists():
-        break
-    REPO_ROOT = REPO_ROOT.parent
-
-RESULTS_DIR = REPO_ROOT / "results"
+RESULTS_DIR = RESULTS
 REPLICATES_ROOT = RESULTS_DIR / "replicates" / STUDY_AREA
 
 # Patrón a los excels archivados por iteración
@@ -136,7 +126,7 @@ def compute_target_per_agent(df_activities: pd.DataFrame, target: str) -> pd.Dat
     return df_agent[["agent", "archetype", "value"]].dropna()
 
 def load_sim_from_excel(path: str, target: str) -> pd.DataFrame:
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     if "archetype" not in df.columns or "agent" not in df.columns:
         raise ValueError(f"El Excel {path} debe tener columnas 'agent' y 'archetype'.")
     return compute_target_per_agent(df, target=target)
@@ -148,7 +138,7 @@ def get_sim_replicates_from_archives(glob_pattern: str):
         raise FileNotFoundError(
             "No se encontraron réplicas archivadas.\n"
             f"Patrón buscado:\n  {glob_pattern}\n"
-            "Revisa STUDY_AREA, REPO_ROOT o si el pipeline archivó las iteraciones."
+            "Ejecuta antes reiterated_WoS_assignation_v2.py para generarlas."
         )
     reps = [load_sim_from_excel(p, target=TARGET) for p in paths]
     return reps, paths
@@ -387,7 +377,7 @@ def compute_extra_metrics_per_agent(df_activities: pd.DataFrame) -> pd.DataFrame
     return df_agent_extra.dropna(subset=["agent", "archetype"])
 
 def load_sim_all_data(path: str, target: str):
-    df = pd.read_excel(path, engine="openpyxl")
+    df = pd.read_excel(path)
     # Datos para Tabla 1 y 2
     df_target = compute_target_per_agent(df, target=target)
     # Datos para Tabla 3
@@ -574,8 +564,8 @@ def compute_vehicle_time_per_user(df_vehicle: pd.DataFrame):
 
 def load_vehicle_rep(vehicle_path: str, citizen_path: str):
 
-    df_vehicle = pd.read_excel(vehicle_path, engine="openpyxl")
-    df_citizen = pd.read_excel(citizen_path, engine="openpyxl")
+    df_vehicle = pd.read_excel(vehicle_path)
+    df_citizen = pd.read_excel(citizen_path)
 
     # calcular tiempo por usuario
     df_vehicle_user = compute_vehicle_time_per_user(df_vehicle)

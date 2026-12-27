@@ -196,7 +196,7 @@ def load_agents(study_case):
     df = df.dropna(subset=["day_idx"])
     df["day_idx"] = df["day_idx"].astype(int)
     df["b_norm"] = df["osm_id" if "osm_id" in df.columns else "building_id"].apply(normalize_id)
-    df["todo_u"] = df["todo"].astype(str).str.strip().str.upper()
+    df["todo"] = df["todo"].astype(str).str.strip()
 
     keys = ["scenario", "agent", "day_idx"]
     df = df.sort_values(keys + ["minute_in"])
@@ -215,7 +215,7 @@ def load_agents(study_case):
     dep["agent"] = dep["scenario"] + "_" + dep["agent"].astype(str)
 
     # --- Sesiones de trabajo DENTRO del distrito ---
-    w = df[df["todo_u"].isin(WORK_TODOS)].copy()
+    w = df[df["todo"].isin(WORK_TODOS)].copy()
     n_w_total = len(w)
     w["w_cell"] = w["b_norm"].map(b_to_c)           # virtual_*, sin id, fuera de malla -> NaN
     w = w[w["w_cell"].notna()].copy()
