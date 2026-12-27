@@ -47,6 +47,10 @@ population_scenario = "s01"
 # Raíz de la red
 root = "Node_20"
 
+# Figura 03 (perfil de la red). Apagada: la red no se usa en el análisis y los archivos de
+# red de Oog in Al son una copia de los de Kanaleneiland.
+DIBUJAR_PERFIL_RED = False
+
 
 # ========================================================
 # ESTÉTICA "ACADÉMICA" (estilo paper / MIT)
@@ -355,38 +359,18 @@ def process_study_case(study_case):
     pop_building["osm_id"] = pop_building["osm_id"].astype(str)
 
     # ----------------------------------------------------
-    # I) NODE -> kWh
+    # I) ENERGÍA POR EDIFICIO (media diaria)
     # ----------------------------------------------------
+    # La energía de cada coche va al edificio donde queda aparcado al acabar el día. No se
+    # usa la red eléctrica: solo hay datos de Kanaleneiland, y repartirla entre todos los
+    # edificios de un nodo la sacaba de su celda. Mismo criterio que la rama paper-v2.
 
-    kwh_by_node = pd.DataFrame({
-        "node": [normalize_id(k) for k in kwh_map.keys()],
-        "kWh_total": list(kwh_map.values())
-    })
-
-    # ----------------------------------------------------
-    # J) NODE -> EDIFICIOS
-    # ----------------------------------------------------
-
-    poi_df = kwh_by_node.merge(pop_building, on="node", how="inner")
-
-    # ----------------------------------------------------
-    # K) REPARTIR KWH ENTRE EDIFICIOS
-    # ----------------------------------------------------
-
-    edificios_por_node = poi_df.groupby("node")["node"].transform("count")
-    poi_df["kWh_total"] = poi_df["kWh_total"] / edificios_por_node
-
-    # Vehículos sin nodo eléctrico: su energía va al edificio donde están. Antes se
-    # repartía entre TODOS los edificios sin nodo de la ciudad y el barrio salía vacío.
-    poi_df = poi_df[poi_df["node"] != "unknown"]
-    sin_nodo = df_last_per_agent[df_last_per_agent["node"].astype(str) == "unknown"]
-    if not sin_nodo.empty:
-        kwh_edificio = (sin_nodo.groupby(sin_nodo["osm_id"].astype(str))["mjkm"].sum() / 3.6).rename("kWh_total")
-        directos = pop_building.drop_duplicates("osm_id").merge(
-            kwh_edificio, left_on="osm_id", right_index=True, how="inner")
-        poi_df = pd.concat([poi_df, directos], ignore_index=True)
-        print(f"[AVISO] {study_case}: {len(sin_nodo)} registros sin nodo eléctrico, situados por su edificio "
-              f"({directos['kWh_total'].sum():.0f} de {total_kwh:.0f} kWh).")
+    n_days = df_last_per_agent["day"].nunique()
+    kwh_by_building = (
+        df_last_per_agent.groupby(df_last_per_agent["osm_id"].astype(str))["mjkm"].sum() / 3.6 / n_days
+    ).rename("kWh_total")
+    poi_df = pop_building.drop_duplicates("osm_id").merge(
+        kwh_by_building, left_on="osm_id", right_index=True, how="inner")
 
     # ----------------------------------------------------
     # L) CONVERTIR A GEODATAFRAME
@@ -402,7 +386,15 @@ def process_study_case(study_case):
         pop_building,
         geometry=gpd.points_from_xy(pop_building["lon"], pop_building["lat"]),
         crs=CRS_WGS84,
-    ).to_crs(CRS_METRIC)
+    ).to_crs(CRS_METRIC).drop_duplicates("osm_id")
+
+    # Viviendas = hogares simulados en cada edificio, sumando todas las partes. Antes se
+    # contaban filas de la tabla de edificios (también oficinas, aparcamientos, etc.).
+    hogares = pd.concat([
+        pd.read_parquet(project_root / "data" / sc / study_case / "population" / "pop_family.parquet")
+        for sc in scenarios
+    ])["Home"].astype(str).value_counts()
+    buildings_gdf["n_viviendas"] = buildings_gdf["osm_id"].map(hogares).fillna(0)
 
     # ----------------------------------------------------
     # M) OBTENER MALLA DESDE EL ARCHIVO TIF
@@ -492,19 +484,21 @@ def process_study_case(study_case):
 
     kwh_by_cell = join.groupby("cell_id")["kWh_total"].sum()
     grid_gdf["kWh_total"] = grid_gdf["cell_id"].map(kwh_by_cell).fillna(0.0)
+    print(f"[COMPROBACIÓN] {study_case}: {total_kwh / n_days:.0f} kWh/día, de los que "
+          f"{kwh_by_cell.sum():.0f} caen dentro de la malla.")
 
     # ----------------------------------------------------
     # N-bis) AGREGAR Nº DE VIVIENDAS A CADA CELDA
     # ----------------------------------------------------
 
     join_viviendas = gpd.sjoin(
-        buildings_gdf[["osm_id", "geometry"]],
+        buildings_gdf[["n_viviendas", "geometry"]],
         grid_gdf[["cell_id", "geometry"]],
         predicate="within",
         how="left",
     )
 
-    viviendas_by_cell = join_viviendas.groupby("cell_id")["osm_id"].count()
+    viviendas_by_cell = join_viviendas.groupby("cell_id")["n_viviendas"].sum()
     grid_gdf["num_viviendas"] = grid_gdf["cell_id"].map(viviendas_by_cell).fillna(0).astype(int)
 
     # ----------------------------------------------------
@@ -512,7 +506,7 @@ def process_study_case(study_case):
     # ----------------------------------------------------
 
     dentro = sum(boundary_poly.contains(Point(x, y)) for x, y in zip(nodes["lon"], nodes["lat"]))
-    if dentro == 0:
+    if dentro == 0 and DIBUJAR_PERFIL_RED:
         print(f"[AVISO] {study_case}: ningún nodo de node_data_{study_case}.csv está dentro del barrio. "
               "El archivo parece ser de otra zona: el perfil de red de este barrio no es válido.")
 
@@ -631,6 +625,8 @@ print("RESUMEN")
 print("=" * 70)
 
 for study_case in study_cases:
+    results[study_case]["grid"][["cell_id", "ix", "iy", "kWh_total", "num_viviendas"]].to_csv(
+        output_dir / f"cells_energy_{study_case.replace(' ', '_')}.csv", index=False)
     total = results[study_case]["total_kwh"]
     print(f"{study_case}: {total:,.2f} kWh")
 
@@ -714,7 +710,7 @@ def plot_district_map_2d(study_case, result, save=True):
     cbar = fig.colorbar(sm, ax=ax, fraction=0.046, pad=0.04)
     cbar.outline.set_edgecolor("#4d4d4d")
     cbar.outline.set_linewidth(0.6)
-    cbar.set_label("kWh per cell", fontsize=9.5)
+    cbar.set_label("kWh per cell and day", fontsize=9.5)
 
     cbar.set_ticks([0, district_max / 2, district_max])
     cbar.set_ticklabels(["0", f"{district_max / 2:,.1f}", f"Max = {district_max:,.1f}"])
@@ -841,7 +837,7 @@ def plot_district_map_3d(
     ax.set_xlabel("Longitude", fontsize=10)
     ax.set_ylabel("Latitude", fontsize=10)
 
-    zlabel = "Consumption (kWh)"
+    zlabel = "Charging energy (kWh/day)"
     if max_height is not None:
         zlabel += f" (techo = {max_height:g})"
 
@@ -1012,8 +1008,9 @@ def plot_district_network_profile(study_case, result, save=True):
     plt.show()
 
 
-for study_case in study_cases:
-    plot_district_network_profile(study_case, results[study_case])
+if DIBUJAR_PERFIL_RED:
+    for study_case in study_cases:
+        plot_district_network_profile(study_case, results[study_case])
 
 
 # ========================================================

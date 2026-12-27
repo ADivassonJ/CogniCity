@@ -179,6 +179,26 @@ class TestModelo(unittest.TestCase):
                                'si_no_mu': 1, 'si_no_sigma': 0, 'si_no_max': 1, 'si_no_min': 0}])
         self.assertEqual(ArchetypeSampler(table, bernoulli=True).sample('x'), {'cierre': 1440, 'si_no': 1})
 
+    def test_carga_en_la_celda_donde_aparca_cada_dia(self):
+        import importlib.util
+        for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):
+            if importlib.util.find_spec(lib) is None:
+                self.skipTest(f'falta {lib}')
+        tests = ROOT / 'codes' / 'subcodes' / 'Tests'
+        sys.path.insert(0, str(tests))
+        spec = importlib.util.spec_from_file_location('carga', tests / 'no rules charging optimization_v3.py')
+        v3 = importlib.util.module_from_spec(spec)
+        with mock.patch.object(Path, 'mkdir'):      # no crear carpetas en results/
+            spec.loader.exec_module(v3)
+        car = {'agent': 'a', 'cells': ['A', 'B'] + [None] * 5, 'batt': 60.0, 'soc0': 0.8,
+               'arr': np.array([1080, 1080] + [-1] * 5), 'e': np.array([3.7, 7.4] + [0.0] * 5),
+               'dep': np.array([480, 480] + [-1] * 5)}
+        r = v3.run_fleet([car], v3.MODES['corrected'], 0, 0, 1, collect=True)
+        kwh = {c: p.sum() / 60 for c, p in r['cell_power'].items()}
+        self.assertAlmostEqual(kwh['A'], 3.7, places=6)
+        self.assertAlmostEqual(kwh['B'], 7.4, places=6)
+        np.testing.assert_allclose(sum(r['cell_power'].values()), r['fleet'], atol=1e-9)
+
 
 if __name__ == '__main__':
     unittest.main()

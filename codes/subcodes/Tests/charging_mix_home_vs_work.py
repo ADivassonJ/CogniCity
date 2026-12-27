@@ -260,17 +260,19 @@ def prep_tables(daily, dep, work):
     tables = []
     for agent, g in valid.groupby("agent"):
         arr, e, d_arr = np.full(N_DAYS, -1), np.zeros(N_DAYS), np.full(N_DAYS, -1)
-        for d, m_in, ek in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"]):
+        cells = [None] * N_DAYS              # celda donde queda aparcado cada día
+        for d, m_in, ek, cell in zip(g["day_idx"], g["start_minute"], g["e_daily_kwh"], g["cell_id"]):
             d = int(d)
             if 0 <= d < N_DAYS and arr[d] < 0:
                 arr[d], e[d] = min(int(m_in), 1439), 0.0 if pd.isna(ek) else float(ek)
+                cells[d] = cell
         w_in, w_out, w_cell = np.full(N_DAYS, -1), np.full(N_DAYS, -1), [None] * N_DAYS
         for d in range(N_DAYS):
             d_arr[d] = dep_l.get((agent, d), -1)
             if (agent, d) in work_l:
                 w_in[d], w_out[d], w_cell[d] = work_l[(agent, d)]
         tables.append({
-            "agent": agent, "scenario": str(g.iloc[0]["scenario"]), "cell": g.iloc[0]["cell_id"],
+            "agent": agent, "scenario": str(g.iloc[0]["scenario"]), "cells": cells,
             "batt": float(g.iloc[0]["batt"]), "soc0": float(g.iloc[0]["soc0"]),
             "arr": arr, "e": e, "dep": d_arr,
             "w_in": w_in, "w_out": w_out, "w_cell": w_cell,
@@ -356,7 +358,7 @@ def sim_agent(tb, x_bins, acc, cnt):
 
         # ---- Carga en casa (Home_in): cubre todo lo que falte hasta SOC_TARGET ----
         need = max(0.0, (SOC_TARGET - soc) * batt)
-        add_h = charge(acc, tb["cell"], False, t_home, t_dep, need)
+        add_h = charge(acc, tb["cells"][d], False, t_home, t_dep, need)
         soc += add_h / batt
 
         if has_next and t_dep >= WARMUP_MINUTES:
