@@ -1,5 +1,14 @@
 # Guide for AI coding assistants
 
+## STOP: checks before publishing
+
+Requested by the author on 2026-12-28. Before creating the public repository, a release, or merging into `main`, **stop and tell the author** if any item is pending. Do not publish first and correct later. Delete this section once everything is done.
+
+- [ ] **Base case = data of the paper.** The tables of `system/base_case/` must be the final archetype tables of Kanaleneiland used in the published paper. They are being improved in the paper branch (`paper-v2` on 2026-12-28, `data/s0*/Kanaleneiland/archetypes/`), and those in this branch have not been updated. Ask the author which branch and folder are final, compare the 8 tables value by value, report the differences, and copy them after the author agrees.
+- [ ] **Model = model of the paper.** Changes made to the model in the paper branch must also be here, or the same data would give other results. Compare the code of both branches and report the differences. Known on 2026-12-28: children attend school only from Monday to Friday (`b698ac4`), and the calibrated mode-choice thresholds are read from `system/mode_choice_thresholds.csv` (`1da7a7f`, `4f3d805`).
+- [ ] **Data of the paper available to anyone.** The exact inputs, code version, seeds and results of the paper must be public in one place (a `paper` branch, a DOI, or both), linked from the README, so that every number can be traced.
+- [ ] **DOI and licence.** Replace `[DOI TO BE ADDED HERE]` (README and `BASE_CASE_NOTICE` in `CogniCity.py`) and add a licence.
+
 CogniCity is an agent-based model of the weekly mobility of a district. Start with `README.md` for the purpose; this file has what you need to change the code safely.
 
 ## Commands
