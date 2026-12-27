@@ -167,7 +167,15 @@ def find_municipality(query, inside):
 
 
 def find_surroundings(boundary, query, km=MAX_DISTANCE_KM):
-    """Municipality around the district, without what is too far away to be visited."""
+    """
+    Municipality around the district, without what is too far away to be visited.
+
+    FUTURE WORK: use a buffer around the district instead of the municipality, whose limits
+    have little to do with where people go. Its radius would come from the input tables:
+    (mean + 2 standard deviations of dist_wos and dist_poi) / ROUTE_FACTOR, the longest of
+    all the citizens. 'virtual' places would then be only for exceptionally long trips.
+    Errands are searched from the previous place, not from home, so some margin is needed.
+    """
     town = find_municipality(query, boundary.representative_point()) if query else None
     if town is None:
         print(f"    [WARNING] No municipality boundary found. Places up to {FALLBACK_DISTANCE_KM} km away will be used.")

@@ -142,6 +142,7 @@ Common options: several areas (`--area A B`), another results folder (`--results
 ## Future work
 
 - **More flexible family archetypes.** The model creates more one-person households than the input tables ask for (71 % instead of 54 % in Kanaleneiland), and more households in total. The numbers of people by age and the shares of family types cannot both be met with the current archetypes, because young people never live with their parents and there are no families with one child. As vehicles are assigned by household, this may also affect the number of cars.
+- **Download area based on travel distances.** The model now downloads the municipality of the district, whose limits have little to do with where people go. In small municipalities, most destinations are left outside the map and become "virtual" places without coordinates: 87 % of the errands in a test with a district of Bilbao. A buffer around the district would make more sense, with a radius calculated from the distances in the input tables, so that only exceptionally long trips are virtual. With the base case it would be about 14 km. That is roughly 14 times the area of Bilbao, so it also needs a lighter source of map data than the public servers, such as regional OpenStreetMap extracts.
 
 ## Citation
 
