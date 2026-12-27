@@ -179,17 +179,21 @@ class TestModelo(unittest.TestCase):
                                'si_no_mu': 1, 'si_no_sigma': 0, 'si_no_max': 1, 'si_no_min': 0}])
         self.assertEqual(ArchetypeSampler(table, bernoulli=True).sample('x'), {'cierre': 1440, 'si_no': 1})
 
-    def test_colegio_de_lunes_a_viernes(self):
-        citizens = self.pops['citizen']
-        children = set(citizens.loc[citizens['archetype'] == 'c_arch_2', 'name'])
+    def test_semana_laboral(self):
+        """Todos van de lunes a viernes; en sábado solo parte de los trabajadores, y nadie en domingo."""
+        citizens = self.pops['citizen'].set_index('name')
+        outside = citizens[citizens['WoS_subgroup'] != 'Home']
         hours = {}
         for day in ('Tu', 'Fr', 'Sa', 'Su'):
             todo, _, _ = self.run_day(day)
-            school = todo[(todo['todo'] == 'WoS') & todo['agent'].isin(children)]
-            hours[day] = school.set_index('agent')['time2spend'].to_dict()
-        self.assertEqual(set(hours['Tu']), children)
+            hours[day] = todo[todo['todo'] == 'WoS'].set_index('agent')['time2spend'].to_dict()
+        self.assertEqual(set(hours['Tu']), set(outside.index))
         self.assertEqual(hours['Fr'], hours['Tu'])
-        self.assertEqual((hours['Sa'], hours['Su']), ({}, {}))
+        self.assertEqual(hours['Su'], {})
+        workers = outside[outside['WoS_fixed'] == 0]
+        self.assertTrue(set(hours['Sa']) <= set(workers.index))
+        self.assertTrue(0 < len(hours['Sa']) < 0.3 * len(workers))
+        self.assertTrue(all(h == hours['Tu'][a] / 2 for a, h in hours['Sa'].items()))
 
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util

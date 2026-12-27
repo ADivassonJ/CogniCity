@@ -1,4 +1,4 @@
-"""Charging results over repeated mode choices, for the calibrated thresholds and for 80 % and 120 % of their values.
+"""Charging results over repeated mode choices, for the survey averages as thresholds and for 80 % and 120 % of their values.
 
     python replications.py --work DIR --n 100        (DIR: folder filled by 'calibrate.py options')
 The daily schedules are fixed; each replication repeats the mode choice of the whole population and the charging model.
@@ -8,11 +8,11 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from calibrate import CASES, FINAL, OBS, PARTS, ROOT, Model
+from calibrate import CASES, OBS, PARTS, ROOT, SURVEY, Model
 
 ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--n", type=int, default=100)
-ap.add_argument("--results", default="paper_v3"); ap.add_argument("--out", default="results/calibration/charging_replications.csv"); A = ap.parse_args()
-SETS = {"base": FINAL, "80": FINAL * .8, "120": FINAL * 1.2}
+ap.add_argument("--results", default="paper_v3_survey"); ap.add_argument("--out", default="results/calibration/charging_replications.csv"); A = ap.parse_args()
+SETS = {"base": SURVEY, "80": SURVEY * .8, "120": SURVEY * 1.2}
 
 
 def ev_rows(job):
@@ -45,7 +45,7 @@ def ev_rows(job):
 
 
 def charging():
-    S = ROOT / "codes/subcodes/Tests/sensitivity_cycling_access.py"; keep, sys.argv = sys.argv, ["x", "--out", str(Path(A.work) / "tmp")]
+    S = ROOT / "codes/subcodes/Tests/sensitivity_cycling_access.py"; keep, sys.argv = sys.argv, ["x", "--results", A.results, "--out", str(Path(A.work) / "tmp")]
     g = {"__name__": "x", "__file__": str(S)}; exec(S.read_text().split("out = {}\n# =====")[0], g); sys.argv = keep; g["N_DRAWS"] = 8; return g
 
 

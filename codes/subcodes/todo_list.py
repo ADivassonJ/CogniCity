@@ -4,6 +4,9 @@ Lista de tareas diaria (nivel 1): qué hace cada ciudadano, dónde y con qué ho
 Entrada:  población de ciudadanos y de edificios, y tablas de arquetipos.
 Salida:   una fila por ciudadano y actividad (Home_out, WoS, Dutties, Home_in).
 """
+import random
+from pathlib import Path
+
 import pandas as pd
 from haversine import Unit, haversine
 
@@ -18,18 +21,22 @@ except ImportError:
 
 DAY_MINUTES = 24 * 60
 WEEKEND = ('Sa', 'Su')
-CHILD = 'c_arch_2'
+# Parte de los ocupados que trabaja siempre o casi siempre en sábado, por clase
+# (CBS 86254NED, 2023; la clase se aproxima por el nivel de estudios)
+SATURDAY_WORK = pd.read_csv(Path(__file__).resolve().parents[2] / 'system' / 'saturday_work.csv'
+                            ).set_index('s_class')['share'].to_dict()
 
 
 class DayRules:
     """Qué actividades tocan un día concreto, según system_management.xlsx."""
 
-    def __init__(self, day, system_management):
+    def __init__(self, day, system_management, seed=None):
         def is_off(part):
             column = f'{day}_{part}'
             return column in system_management and system_management[column].iloc[0] == False  # noqa: E712
 
         self.day = day
+        self.seed = seed
         self.is_weekend = day in WEEKEND
         # Con la tarde libre se trabaja media jornada
         self.half_day = day in ('Fr', *WEEKEND) and is_off('afternoon')
@@ -39,18 +46,19 @@ class DayRules:
     def works_today(self, citizen):
         if citizen['WoS_subgroup'] == 'Home':
             return False                      # no trabaja, o lo hace desde casa
-        if self.is_weekend:
-            # Clase alta y oficinas no trabajan en fin de semana
-            sector = citizen['WoS_subgroup'].split('_', 1)[0]
-            return not (citizen['s_class'] == 'Salariat' or sector == 'office')
-        return True
+        if not self.is_weekend:
+            return True
+        if citizen['WoS_fixed'] == 1:
+            return False                      # los centros de estudio cierran en fin de semana
+        with own_random_stream(self.seed, self.day, citizen['name']):
+            return random.random() < SATURDAY_WORK[citizen['s_class']]
 
 
 class TodoContext:
     """Datos comunes a todas las familias. Se preparan una sola vez por día."""
 
     def __init__(self, day, system_management, buildings, citizen_archetypes, building_archetypes, seed=None):
-        self.rules = DayRules(day, system_management)
+        self.rules = DayRules(day, system_management, seed)
         self.buildings = buildings
         self.citizen_stats = ArchetypeSampler(citizen_archetypes)
         self.building_stats = ArchetypeSampler(building_archetypes)
@@ -112,11 +120,6 @@ def create_family_todolist(ctx, item):
 
         agent_rows += duty_rows(ctx, citizen, agent_rows)
 
-        if ctx.rules.is_weekend and citizen['archetype'] == CHILD and any(r['todo'] == 'WoS' for r in agent_rows):
-            # Los niños no tienen colegio en fin de semana: solo recados, desde casa
-            with own_random_stream(ctx.seed, ctx.rules.day, citizen['name']):
-                agent_rows = duty_rows(ctx, citizen, [])
-
         home = citizen['Home']
         home_args = (home, buildings.node[home], 0, DAY_MINUTES, False, 0)
         if agent_rows:
@@ -141,7 +144,7 @@ def work_row(ctx, citizen):
         opening, closing = (service_open, service_close) if fixed else (wos_open, wos_close)
 
     time2spend = int(citizen['WoS_time'])
-    if ctx.rules.half_day and citizen['archetype'] != CHILD:     # el colegio es completo de lunes a viernes
+    if ctx.rules.half_day:
         time2spend = time2spend / 2
 
     return build_row(citizen, 'WoS', osm_id, ctx.buildings.node.get(osm_id, 'unknown'), opening, closing,

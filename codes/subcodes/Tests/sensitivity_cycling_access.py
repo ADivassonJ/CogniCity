@@ -17,7 +17,7 @@ from shapely.geometry import box
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
 ap.add_argument("--out", default=None)
-ap.add_argument("--results", default="paper_v3")
+ap.add_argument("--results", default="paper_v3_survey")
 ap.add_argument("--charging", default="results/paper_v3_outputs/grid_results_summary_min.json",
                 help="output of the charging optimisation, relative to the repository")
 A = ap.parse_args()

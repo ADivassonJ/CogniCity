@@ -1,6 +1,6 @@
 """Regenerate the figures and charging results of the paper with the scripts of subcodes/Tests, unmodified.
 
-    python paper_outputs.py --results paper_v3 --out results/paper_v3_outputs [--only charging maps violins]
+    python paper_outputs.py --results paper_v3_survey --out results/paper_v3_outputs [--only charging maps violins]
 The JRC census raster is not in the repository: a raster with the same 100 m EPSG:3035 cells is used instead.
 """
 import argparse, os, sys, tempfile
@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 TESTS = ROOT / "codes" / "subcodes" / "Tests"
 ap = argparse.ArgumentParser()
-ap.add_argument("--results", default="paper_v3"); ap.add_argument("--out", default="results/paper_v3_outputs")
+ap.add_argument("--results", default="paper_v3_survey"); ap.add_argument("--out", default="results/paper_v3_outputs")
 ap.add_argument("--only", nargs="*", default=["charging", "maps", "violins"])
 A = ap.parse_args()
 OUT = (ROOT / A.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
