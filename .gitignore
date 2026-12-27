@@ -1,2 +1,4 @@
 /data/Kanaleneiland/maps/cache
 /data/Kanaleneiland/_maps/cache
+__pycache__/
+*.pyc
