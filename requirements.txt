@@ -1,0 +1,18 @@
+# Model
+pandas>=2.0
+numpy
+scipy
+shapely
+pyproj
+haversine
+tqdm
+pyarrow
+openpyxl
+xlsxwriter
+python-calamine
+# Download new areas and draw maps
+geopandas
+osmnx
+matplotlib
+# Charging and map scripts in codes/subcodes/Tests
+rasterio
