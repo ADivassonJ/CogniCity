@@ -8,10 +8,10 @@ import pandas as pd
 
 try:
     from subcodes.results_clean import normalize_numeric
-    from subcodes.tools_excel import READ_ENGINE, write_sheets
+    from subcodes.tools_excel import read_table, write_sheets
 except ImportError:
     from results_clean import normalize_numeric
-    from tools_excel import READ_ENGINE, write_sheets
+    from tools_excel import read_table, write_sheets
 
 
 # ============================================================
@@ -52,9 +52,7 @@ def infer_resolution_from_time_slot(df: pd.DataFrame, time_col: str = TIME_COL) 
 
 
 def read_quantified_excel(path: Path) -> pd.DataFrame:
-    with pd.ExcelFile(path, engine=READ_ENGINE) as xls:      # opened only once
-        sheet = "quantified" if "quantified" in xls.sheet_names else xls.sheet_names[0]
-        return xls.parse(sheet)
+    return read_table(path, "quantified")
 
 
 def ensure_required_columns(df: pd.DataFrame, cols: list[str], context: str) -> None:

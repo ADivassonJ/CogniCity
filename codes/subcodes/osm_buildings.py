@@ -13,18 +13,19 @@ import shapely
 
 try:
     from subcodes import osm_server
-    from subcodes.study_area import StudyAreaError
+    from subcodes.study_area import StudyAreaError, buffer_km
     from subcodes.tools_spatial import local_crs
     from subcodes.tools_stats import ArchetypeSampler
 except ImportError:
     import osm_server
-    from study_area import StudyAreaError
+    from study_area import StudyAreaError, buffer_km
     from tools_spatial import local_crs
     from tools_stats import ArchetypeSampler
 
 COLUMNS = ['building_type', 'osm_id', 'lat', 'lon', 'archetype']
 MIN_HOME_M2 = 40                  # smaller unclassified buildings are sheds, not homes
-MAX_VALUES = 8
+MAX_VALUES = 8                    # keys with more useful values are downloaded whole
+MARGIN_KM = 0.5
 
 
 def tags_by_type(matrix, building_types):
@@ -93,7 +94,13 @@ def download_elements(polygon, wanted, cache_folder, servers):
     projected = elements.geometry.to_crs(local_crs(centre.y, centre.x))
     centres = projected.centroid.to_crs("EPSG:4326")
     elements['lat'], elements['lon'], elements['m2'] = centres.y, centres.x, projected.area
-    return elements.reset_index(drop=True)
+    return near(elements, polygon).reset_index(drop=True)
+
+
+def near(elements, polygon):
+    """Without the elements that only touch the area, such as a bay whose centre is far away at sea."""
+    zone = buffer_km(polygon, MARGIN_KM)
+    return elements[shapely.contains_xy(zone, elements['lon'], elements['lat'])]
 
 
 def classify(elements, tags):

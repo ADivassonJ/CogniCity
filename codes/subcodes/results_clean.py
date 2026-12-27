@@ -7,9 +7,9 @@ import numpy as np
 import pandas as pd
 
 try:
-    from subcodes.tools_excel import read_excel, write_sheets
+    from subcodes.tools_excel import read_table, write_sheets
 except ImportError:
-    from tools_excel import read_excel, write_sheets
+    from tools_excel import read_table, write_sheets
 
 
 # =============================================================================
@@ -216,7 +216,7 @@ def quantify_one_excel_to_xlsx(
     5) remove irrelevant columns (COLUMNS_TO_DROP)
     6) export to xlsx
     """
-    df = read_excel(input_path)
+    df = read_table(input_path)
 
     # Exclude unwanted agents (at input row level)
     if "agent" in df.columns:

@@ -8,6 +8,7 @@ The cell contents are the same with either. If the fast packages are not
 installed everything still works, only more slowly.
 """
 import math
+import re
 from importlib.util import find_spec
 
 import pandas as pd
@@ -21,17 +22,27 @@ def read_excel(path, **kwargs):
     return pd.read_excel(path, engine=READ_ENGINE, **kwargs)
 
 
+def read_table(path, sheet=None):
+    """One table (the first one by default), joining the sheets into which write_sheets may have split it."""
+    with pd.ExcelFile(path, engine=READ_ENGINE) as book:
+        first = sheet if sheet in book.sheet_names else book.sheet_names[0]
+        names = [first] + [n for n in book.sheet_names if re.fullmatch(re.escape(first) + r"_part\d+", n)]
+        return pd.concat([book.parse(n) for n in names], ignore_index=True)
+
+
 def write_excel(df, path):
     """One table in one file."""
     write_sheets(path, {'Sheet1': df})
 
 
 def write_sheets(path, sheets):
-    """Several tables in one file. sheets: {sheet name: DataFrame}."""
-    for name, df in sheets.items():
-        if len(df) >= MAX_EXCEL_ROWS:
-            raise ValueError(f"Sheet '{name}' has {len(df)} rows and Excel allows {MAX_EXCEL_ROWS}. "
-                             "Reduce the population or save as parquet.")
+    """
+    Several tables in one file. sheets: {sheet name: DataFrame}. A table with more rows
+    than Excel allows continues in the sheets <name>_part2, <name>_part3...
+    """
+    rows = MAX_EXCEL_ROWS - 1                 # the first one is the header
+    sheets = {name if start == 0 else f"{name}_part{start // rows + 1}": df.iloc[start:start + rows]
+              for name, df in sheets.items() for start in range(0, max(len(df), 1), rows)}
 
     if not HAS_XLSXWRITER:
         with pd.ExcelWriter(path, engine="openpyxl") as writer:

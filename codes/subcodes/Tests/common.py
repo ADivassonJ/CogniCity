@@ -24,6 +24,7 @@ RESULTS = REPO / "results"
 sys.path.insert(0, str(REPO / "codes"))         # to use the modules of the model
 
 from subcodes.study_area import StudyArea, to_metres  # noqa: E402
+from subcodes.tools_excel import read_table  # noqa: E402
 from subcodes.tools_spatial import local_crs  # noqa: E402
 
 # pd.read_excel uses the fast reader (about 5 times faster) in all the scripts
@@ -110,7 +111,7 @@ def load(args, area, kind, **read_options):
     """All the parts of one type of result, in one table. Agents get the name of their part."""
     tables = []
     for part, file in files_of(args, area, kind):
-        table = pd.read_excel(file, **read_options)
+        table = pd.read_excel(file, **read_options) if read_options else read_table(file)
         table["part"] = part
         for column in ("agent", "user", "family"):
             if column in table and part:

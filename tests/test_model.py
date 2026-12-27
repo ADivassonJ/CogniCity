@@ -19,7 +19,7 @@ from shapely.geometry import shape
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'codes'))
 
-from subcodes import osm_buildings, osm_server, study_area  # noqa: E402
+from subcodes import osm_buildings, osm_server, study_area, tools_excel  # noqa: E402
 from subcodes.results_clean import quantify_schedule_keep_all_columns  # noqa: E402
 from subcodes.todo_list import todolist_family_creation  # noqa: E402
 from subcodes.tools_excel import read_excel  # noqa: E402
@@ -268,6 +268,19 @@ class TestStudyArea(unittest.TestCase):
             result = osm_buildings.add_unclassified_homes(classified, elements, boundary)
         homes = result.loc[result['archetype'] == 'Home', 'osm_id']
         self.assertEqual(sorted(homes), ['W1', 'W2', 'W4'])       # W3 is a shed and W5 a shop
+
+    def test_a_bay_that_touches_the_city_is_left_out(self):
+        elements = pd.DataFrame({'osm_id': ['W1', 'R7156290'], 'lat': [43.26, 45.23], 'lon': [-2.93, -3.97]})
+        kept = osm_buildings.near(elements, shape(BILBAO['geojson']))
+        self.assertEqual(kept['osm_id'].tolist(), ['W1'])
+
+    def test_a_table_too_long_for_excel_is_split_and_joined(self):
+        table = pd.DataFrame({'a': range(25), 'b': 'x'})
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(tools_excel, 'MAX_EXCEL_ROWS', 11):
+            file = Path(folder) / 'long.xlsx'
+            tools_excel.write_sheets(file, {'quantified': table, 'other': table.head(3)})
+            self.assertEqual(pd.ExcelFile(file).sheet_names, ['quantified', 'quantified_part2', 'quantified_part3', 'other'])
+            pd.testing.assert_frame_equal(tools_excel.read_table(file, 'quantified'), table)
 
     def test_a_town_without_car_parks_does_not_stop_the_model(self):
         places = pd.DataFrame({'osm_id': ['W1'], 'lat': [43.26], 'lon': [-2.9], 'archetype': ['Home']})
