@@ -1,43 +1,17 @@
+"""Estadísticos de los totales diarios, a partir de los horarios cuantificados."""
 from __future__ import annotations
 
-# estándar
-import itertools
-import os
-import math
-import random
-import shutil
-import sys
 from pathlib import Path
-from scipy.stats import norm
 
-# terceros
-import folium
-import matplotlib.patches as mpatches
-from matplotlib.lines import Line2D
-import geopandas as gpd
-import matplotlib.pyplot as plt
 import numpy as np
-import osmnx as ox
 import pandas as pd
-from scipy.stats import lognorm
-import pyproj
-from itertools import cycle
-from tqdm import tqdm
-from haversine import Unit, haversine
-from scipy.spatial import Voronoi, cKDTree
-from shapely.errors import ShapelyDeprecationWarning
-from functools import partial
-from concurrent.futures import ProcessPoolExecutor, as_completed
-from shapely.geometry import box, MultiPolygon, Point, Polygon
-from shapely.ops import clip_by_rect, transform, unary_union, voronoi_diagram
 
-from pathlib import Path
-import pandas as pd
-import numpy as np
-
-from pathlib import Path
-import pandas as pd
-import numpy as np
+try:
+    from subcodes.results_clean import normalize_numeric
+    from subcodes.tools_excel import READ_ENGINE, write_sheets
+except ImportError:
+    from results_clean import normalize_numeric
+    from tools_excel import READ_ENGINE, write_sheets
 
 
 # ============================================================
@@ -53,14 +27,6 @@ DAY_COL = "day"
 # ============================================================
 # Helpers
 # ============================================================
-def normalize_numeric(series: pd.Series) -> pd.Series:
-    """Convierte a float manejando coma decimal."""
-    if series.dtype == object:
-        s = series.astype(str).str.replace(",", ".", regex=False)
-        return pd.to_numeric(s, errors="coerce")
-    return pd.to_numeric(series, errors="coerce")
-
-
 def hhmm_to_minutes(hhmm: str) -> int:
     h, m = hhmm.split(":")
     return int(h) * 60 + int(m)
@@ -86,9 +52,9 @@ def infer_resolution_from_time_slot(df: pd.DataFrame, time_col: str = TIME_COL) 
 
 
 def read_quantified_excel(path: Path) -> pd.DataFrame:
-    xls = pd.ExcelFile(path)
-    sheet = "quantified" if "quantified" in xls.sheet_names else xls.sheet_names[0]
-    return pd.read_excel(path, sheet_name=sheet)
+    with pd.ExcelFile(path, engine=READ_ENGINE) as xls:      # se abre una sola vez
+        sheet = "quantified" if "quantified" in xls.sheet_names else xls.sheet_names[0]
+        return xls.parse(sheet)
 
 
 def ensure_required_columns(df: pd.DataFrame, cols: list[str], context: str) -> None:
@@ -109,7 +75,8 @@ def reduce_to_daily_last_row(
     ensure_required_columns(df, [agent_col, day_col, time_col], context="reduce_to_daily_last_row")
 
     out = df.copy()
-    out["_tmin"] = out[time_col].astype(str).map(hhmm_to_minutes)
+    minutes = {t: hhmm_to_minutes(str(t)) for t in out[time_col].unique()}
+    out["_tmin"] = out[time_col].map(minutes)
 
     # ordenar para que la "última" quede al final
     out = out.sort_values([day_col, agent_col, "_tmin"], ascending=[True, True, True])
@@ -228,75 +195,18 @@ def build_daily_total_stats_from_constructed_outputs(
 
     out_path = results_dir / f"{study_area}_daily_total_stats_inferred_{resolution}.xlsx"
 
-    with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
+    sheets = {
         # Control: los diarios
-        cit_daily.to_excel(writer, index=False, sheet_name="citizen_daily_last")
-        veh_daily.to_excel(writer, index=False, sheet_name="vehicle_daily_last")
-
+        "citizen_daily_last": cit_daily,
+        "vehicle_daily_last": veh_daily,
         # Global diario
-        compute_overall_stats(cit_daily.copy(), metrics).to_excel(writer, index=False, sheet_name="cit_overall_daily")
-        compute_overall_stats(veh_daily.copy(), metrics).to_excel(writer, index=False, sheet_name="veh_overall_daily")
-
-        # Por grupo (sobre diarios)
-        for gcol in groups:
-            compute_group_stats(cit_daily.copy(), gcol, metrics).to_excel(
-                writer, index=False, sheet_name=f"cit_by_{gcol}"[:31]
-            )
-            compute_group_stats(veh_daily.copy(), gcol, metrics).to_excel(
-                writer, index=False, sheet_name=f"veh_by_{gcol}"[:31]
-            )
+        "cit_overall_daily": compute_overall_stats(cit_daily.copy(), metrics),
+        "veh_overall_daily": compute_overall_stats(veh_daily.copy(), metrics),
+    }
+    # Por grupo (sobre diarios)
+    for gcol in groups:
+        sheets[f"cit_by_{gcol}"[:31]] = compute_group_stats(cit_daily.copy(), gcol, metrics)
+        sheets[f"veh_by_{gcol}"[:31]] = compute_group_stats(veh_daily.copy(), gcol, metrics)
+    write_sheets(out_path, sheets)
 
     return out_path
-
-def paths_initialization(study_area):
-    # Paths initialization
-    paths = {}
-    
-    paths['main'] = Path(__file__).resolve().parent.parent.parent
-    paths['system'] = paths['main'] / 'system'
-    paths['desktop'] = Path.home() / "Desktop"
-    
-    system_management = pd.read_excel(paths['system'] / 'system_management.xlsx')
-    
-    file_management = system_management[['file_1', 'file_2', 'pre']]
-    # Paso 2: Bucle sobre filas del mini DF
-    for index, row in file_management.iterrows():
-        file_1 = paths[study_area] if row['file_1'] == 'study_area' else paths[row['file_1']]
-        file_2 = study_area if row['file_2'] == 'study_area' else row['file_2']
-        paths[file_2] = file_1 / file_2
-        if not paths[file_2].exists():
-            if row['pre'] == 'y':
-                print(f"[Error] Critical file not detected:")
-                print(f"{paths[file_2]}")
-                print(f"Please solve the mentioned issue and reestart the model.")
-                sys.exit()
-            elif row['pre'] == 'p':
-                user_is_stupid = True
-                while user_is_stupid:    
-                    response = input(f"Data for the case study '{study_area}' was not found.\nDo you want to copy data from standar scenario or do you want to create your own? [Y/N]\n")
-                    if response == 'Y':
-                        user_is_stupid = False
-                        shutil.copytree(paths['base_scenario'], paths[file_2])
-                    elif response == 'N':
-                        user_is_stupid = False
-                        os.makedirs(paths[file_2], exist_ok=True)
-                    else:
-                        print(f"Your response was not valid, please respond Y (yes) or N (no).")
-            else:
-                os.makedirs(paths[file_2], exist_ok=True)
-    return paths, system_management
-
-
-# ============================================================
-# Ejecución típica
-# ============================================================
-if __name__ == "__main__":
-    study_area = "Aradas"
-    paths, _ = paths_initialization(study_area)
-
-    out = build_daily_total_stats_from_constructed_outputs(
-        paths=paths,
-        study_area=study_area,
-    )
-
-    print(f"[OK] Estadísticos diarios (último slot por agente/día) en: {out}")
