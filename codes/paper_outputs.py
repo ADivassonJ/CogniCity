@@ -41,6 +41,7 @@ def script(name, *rep, main=True):
     s = (TESTS / name).read_text(encoding="utf-8")
     for a, b in rep:
         assert a in s, (name, a); s = s.replace(a, b)
+    matplotlib.rcdefaults(); matplotlib.use("Agg")  # each script sets its own style
     print("==", name, flush=True)
     exec(compile(s, name, "exec"), {"__name__": "__main__" if main else "module", "__file__": str(TESTS / name)})
 
