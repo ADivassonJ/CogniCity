@@ -348,9 +348,8 @@ def download_pois(study_area, paths, building_archetypes_df, special_areas_coord
         
     # User Interface
     print(f'        Processing data (it might take a while)...')
-    # OJO (informe, B5): se descarga siempre Utrecht, sea cual sea study_area
-    gdf = ox.geocode_to_gdf("Utrecht")
-    #gdf = ox.geocode_to_gdf('Kanaleneiland')
+    # Se descarga la ciudad entera: la gente trabaja y compra fuera del barrio
+    gdf = ox.geocode_to_gdf(city_district[study_area])
 
     polygon = gdf.iloc[0].geometry
     # Crear si no existe
@@ -633,16 +632,15 @@ def load_or_download_networks(study_area, maps_path, networks, city_district):
     for net in networks:
         if not files[f"{net}_map"].is_file():
             print(f'    [WARNING] {net} map is missing. Downloading ...')
-            download_network(net, files[f"{net}_map"])
+            download_network(net, files[f"{net}_map"], f"{study_area}, {city_district[study_area]}")
     return LazyNetworks(files)
 
 
-def download_network(net_type, filepath):
+def download_network(net_type, filepath, place):
     import geopandas as gpd
     import osmnx as ox
 
-    # OJO (informe, B5): se descarga siempre Kanaleneiland, sea cual sea study_area
-    area = ox.geocode_to_gdf('Kanaleneiland').geometry.iloc[0]
+    area = ox.geocode_to_gdf(place).geometry.iloc[0]
     margin = 300 if net_type == 'walk' else 1000
     buffered = gpd.GeoSeries([area], crs="EPSG:4326").to_crs(3857).buffer(margin).to_crs(4326).iloc[0]
     ox.save_graphml(ox.graph_from_polygon(buffered, network_type=net_type), filepath)
@@ -1169,9 +1167,7 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
     estudio (WoS). Si nadie encaja en el anillo de distancia, el WoS es 'virtual'
     (fuera del mapa).
 
-    OJO (informe, B3): el código original contaba los trabajadores por edificio
-    (máximo 14), pero ese recuento nunca se llegaba a consultar. Aquí se ha
-    quitado el recuento, así que el resultado no cambia.
+    No hay límite de trabajadores por edificio.
     """
     sampler = ArchetypeSampler(citizen_archetypes, bernoulli=True)
     distances = citizen_archetypes.drop_duplicates('name').set_index('name')[

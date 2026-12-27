@@ -103,18 +103,13 @@ def create_family_todolist(ctx, item):
 
     buildings = ctx.buildings
     rows = []
-    # Último edificio desde el que se eligió un recado. Se arrastra entre
-    # miembros de la familia igual que en el código original (ver informe, B6).
-    last_poi = None
-
     for citizen in citizens:
         agent_rows = []
 
         if 'WoS' in ctx.rules.activities and ctx.rules.works_today(citizen):
-            agent_rows.append(work_row(ctx, citizen, last_poi))
+            agent_rows.append(work_row(ctx, citizen))
 
-        duties, last_poi = duty_rows(ctx, citizen, agent_rows, last_poi)
-        agent_rows += duties
+        agent_rows += duty_rows(ctx, citizen, agent_rows)
 
         home = citizen['Home']
         home_args = (home, buildings.node[home], 0, DAY_MINUTES, False, 0)
@@ -126,7 +121,7 @@ def create_family_todolist(ctx, item):
     return rows
 
 
-def work_row(ctx, citizen, last_poi):
+def work_row(ctx, citizen):
     """Fila de trabajo o estudio (WoS)."""
     osm_id = citizen['WoS']
     fixed = citizen['WoS_fixed'] == 1
@@ -144,10 +139,10 @@ def work_row(ctx, citizen, last_poi):
         time2spend = time2spend / 2
 
     return build_row(citizen, 'WoS', osm_id, ctx.buildings.node.get(osm_id, 'unknown'), opening, closing,
-                     fixed, time2spend, trip=1, dist=distance_from(ctx.buildings, osm_id, last_poi))
+                     fixed, time2spend, trip=1, dist=straight_distance(ctx.buildings, citizen['Home'], osm_id))
 
 
-def duty_rows(ctx, citizen, previous_rows, last_poi):
+def duty_rows(ctx, citizen, previous_rows):
     """Filas de recados (Dutties). Cada uno se busca desde el sitio anterior."""
     stats = ctx.citizen_stats.sample(citizen['archetype'], ['Dutties_amount', 'Dutties_time'])
     amount, time2spend = int(round(stats['Dutties_amount'])), int(round(stats['Dutties_time']))
@@ -159,11 +154,10 @@ def duty_rows(ctx, citizen, previous_rows, last_poi):
     for n in range(amount):
         osm_id = None
         if not here.startswith('virtual'):       # desde un sitio virtual no hay coordenadas
-            last_poi = here
             mu_log, sigma_log = to_log_scale(float(citizen['dist_poi_mu']) / ROUTE_FACTOR,
                                              float(citizen['dist_poi_sigma']) / ROUTE_FACTOR)
             osm_id = pick_in_ring(buildings.poi_set('Dutties'), *buildings.coords[here],
-                                  citizen['dist_wos'], mu_log, sigma_log, exclude=here)
+                                  citizen['dist_poi'], mu_log, sigma_log, exclude=here)
         if osm_id is None:
             osm_id = f"virtual_Dutties_{citizen['name']}_{n}"
 
@@ -173,18 +167,17 @@ def duty_rows(ctx, citizen, previous_rows, last_poi):
             opening, closing = buildings.hours[osm_id, 'Dutties'][:2]
 
         rows.append(build_row(citizen, 'Dutties', osm_id, buildings.node.get(osm_id, 'unknown'), opening, closing,
-                              False, time2spend, trip=2, dist=distance_from(buildings, osm_id, last_poi)))
+                              False, time2spend, trip=2, dist=straight_distance(buildings, here, osm_id)))
         here = osm_id
 
-    return rows, last_poi
+    return rows
 
 
-def distance_from(buildings, osm_id, last_poi):
-    if osm_id.startswith('virtual'):
+def straight_distance(buildings, start, end):
+    """Metros en línea recta; 'virtual' si algún sitio está fuera del mapa."""
+    if start.startswith('virtual') or end.startswith('virtual'):
         return 'virtual'
-    if last_poi is None:
-        return 'Error'
-    return haversine(buildings.coords[osm_id], buildings.coords[last_poi], unit=Unit.METERS)
+    return haversine(buildings.coords[start], buildings.coords[end], unit=Unit.METERS)
 
 
 def todolist_family_creation(df_citizens, pop_building, system_management, day,

@@ -6,7 +6,8 @@ distintas. Aquí hay una sola clase y la regla se elige al crearla:
 
 - bernoulli=False: siempre normal(mu, sigma) recortada a [min, max].
   (la usaban todo_list.py y la parte general de vehicle_choice_model.py)
-- bernoulli=True: si sigma no existe o es 0, mu es una probabilidad y sale 0/1.
+- bernoulli=True: si sigma no existe o es 0 y mu está entre 0 y 1, mu es una
+  probabilidad y sale 0/1. Si mu es otro número (p. ej. una hora), sale mu.
   (la usaban Documents_initialisation.py y el bloque de WP3)
 """
 import math
@@ -50,7 +51,10 @@ class ArchetypeSampler:
         for var in variables:
             mu, sigma, vmax, vmin = params[var]
             if self.bernoulli and not sigma:      # sigma es None o 0
-                out[var] = 1 if random.random() < mu else 0
+                if 0 <= mu <= 1:
+                    out[var] = 1 if random.random() < mu else 0
+                else:
+                    out[var] = max(min(mu, vmax), vmin)
                 continue
             out[var] = max(min(np.random.normal(mu, sigma), vmax), vmin)
         return out

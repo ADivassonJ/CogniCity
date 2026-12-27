@@ -3,10 +3,14 @@ Comprobaciones rápidas del modelo (menos de un minuto). Ejecutar con:
     python -m unittest discover tests
 Usan los datos de data/s01 y no escriben nada en results/.
 """
+import random
 import sys
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +20,9 @@ from subcodes.results_clean import quantify_schedule_keep_all_columns  # noqa: E
 from subcodes.todo_list import todolist_family_creation  # noqa: E402
 from subcodes.tools_excel import read_excel  # noqa: E402
 from subcodes.tools_spatial import BuildingIndex, haversine_m  # noqa: E402
-from subcodes.vehicle_choice_model import vehicle_choice_model  # noqa: E402
+from subcodes.tools_stats import ArchetypeSampler  # noqa: E402
+from subcodes.vehicle_choice_model import TripCalculator, vehicle_choice_model  # noqa: E402
+from subcodes.wp3_model import WP3Model  # noqa: E402
 
 AREA = 'Oog in Al'
 DATA = ROOT / 'data' / 's01' / AREA
@@ -73,6 +79,105 @@ class TestModelo(unittest.TestCase):
         out = quantify_schedule_keep_all_columns(df, 24)
         self.assertEqual(out['time_slot'].tolist(), ['00:00', '01:00', '02:00', '03:00'])
         self.assertEqual(out['todo'].tolist(), ['x', 'x', 'y', 'y'])
+
+    # --- Una prueba por cada fallo corregido (ver docs/INFORME_OPTIMIZACION.md) ---
+    def test_B1_distancias_este_oeste(self):
+        """0,01 grados de longitud en Utrecht son unos 683 m, no 1.112."""
+        b = pd.DataFrame({'osm_id': ['a', 'b', 'c'], 'archetype': 'x', 'node': 0,
+                          'lat': [52.08, 52.08, 52.09], 'lon': [5.10, 5.11, 5.10]})
+        calc = TripCalculator(BuildingIndex(b), self.arch['transport'])
+        self.assertAlmostEqual(calc.km('a', 'b') / 1.293, 0.683, places=3)    # este-oeste
+        self.assertAlmostEqual(calc.km('a', 'c') / 1.293, 1.112, places=3)    # norte-sur
+
+    def test_B1_coincide_con_la_libreria_haversine(self):
+        from haversine import haversine
+        calc = TripCalculator(self.buildings, self.arch['transport'])
+        homes = self.pops['citizen']['Home'].drop_duplicates().tolist()[:40]
+        for a, b in zip(homes, homes[1:]):
+            real = haversine(self.buildings.coords[a], self.buildings.coords[b]) * 1.293
+            self.assertAlmostEqual(calc.km(a, b), real, places=4)
+
+    def wp3_probabilities(self, method, *args):
+        """Llama a una decisión de WP3 y devuelve los pesos con los que sortea."""
+        wp3 = WP3Model(self.paths, self.arch['transport'], self.buildings)
+        with mock.patch.object(random, 'choices', side_effect=lambda options, weights: [weights]):
+            return getattr(wp3, method)(*args)
+
+    def test_B2_tener_electrico_cuenta_para_todas_las_clases(self):
+        trip = {'cost': 1, 'conmu_time': 20, 'walk_time': 5}
+        offer = (None, 15, 5, 1)
+        for income in ('Salariat', 'Intermediate', 'Working'):
+            for three_modes in (True, False):
+                base = dict(pt=True, ev=False, gaso=False, kids=False, older=1, income=income)
+                without = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': False}, trip, offer, offer)
+                with_ev = self.wp3_probabilities('choose_mode', three_modes, {**base, 'has_ev': True}, trip, offer, offer)
+                # cociente compartido/actual: exp(coeficiente de tener eléctrico)
+                b = 0.481 if three_modes else 0.594
+                self.assertAlmostEqual(with_ev[2] / with_ev[0] / (without[2] / without[0]), np.exp(b), places=6)
+
+    def test_B2_enchufar_usa_la_formula_completa(self):
+        activity = {'todo': 'WoS', 'in': 480, 'out': 960}
+        common = 0.7327 - 0.2127 + 0.0731 * 8 + 0.1287 * 2 + 0.004 * 50 - 0.048 - 0.0076 * 70
+        for income, extra in (('Working', 0.1735), ('Intermediate', 0), ('Salariat', 0.2687)):
+            plug, _ = self.wp3_probabilities('choose_plug', {'older': 1, 'income': income}, activity, 2)
+            self.assertAlmostEqual(plug, 1 / (1 + np.exp(-(common + extra))), places=9)
+
+    def test_B4_recados_a_la_distancia_de_recados(self):
+        """La distancia de los recados sigue a dist_poi y no cambia con dist_wos."""
+        def duties(**changes):
+            citizens = self.pops['citizen'].assign(**changes)
+            todo = todolist_family_creation(citizens, self.buildings, self.system, 'Su', self.arch['citizen'],
+                                            self.arch['building'], 1, 7)
+            return todo[todo['todo'] == 'Dutties'].reset_index(drop=True)
+        base = duties()
+        pd.testing.assert_frame_equal(base, duties(dist_wos=1000.0))
+        near = pd.to_numeric(duties(dist_poi=3000.0)['dist'], errors='coerce').mean()
+        far = pd.to_numeric(base['dist'], errors='coerce').mean()
+        self.assertLess(near, far)
+
+    def test_B5_se_descarga_la_zona_pedida(self):
+        from subcodes import Documents_initialisation as D
+        for area in D.SPECIAL_AREAS_COORDS:
+            self.assertIn(area, D.CITY_DISTRICT)
+        asked = []
+
+        class Stop(Exception):
+            pass
+
+        def geocode(place):
+            asked.append(place)
+            raise Stop
+
+        with mock.patch.dict(sys.modules, {'osmnx': types.SimpleNamespace(geocode_to_gdf=geocode),
+                                           'geopandas': types.SimpleNamespace()}):
+            with self.assertRaises(Stop):
+                D.load_or_download_networks('Aradas', '/no/existe', ['walk'], D.CITY_DISTRICT)
+        self.assertEqual(asked, ['Aradas, Aveiro'])
+
+    def test_B6_distancia_al_trabajo_desde_casa(self):
+        from haversine import Unit, haversine
+        todo, _, _ = self.run_day('Tu')
+        self.assertFalse((todo['dist'].astype(str) == 'Error').any())
+        work = todo[(todo['todo'] == 'WoS') & (todo['dist'].astype(str) != 'virtual')]
+        homes = self.pops['citizen'].set_index('name')['Home']
+        for agent, place, dist in zip(work['agent'], work['osm_id'], work['dist']):
+            self.assertAlmostEqual(
+                dist, haversine(self.buildings.coords[homes[agent]], self.buildings.coords[place], unit=Unit.METERS))
+
+    def test_B7_ida_y_vuelta_de_un_recado_virtual_miden_igual(self):
+        calc = TripCalculator(self.buildings, self.arch['transport'])
+        citizen = self.pops['citizen'].iloc[0].to_dict()
+        walk = {'name': 'walk', 'archetype': 'walk', 'v': 80}
+        home, duty = citizen['Home'], 'virtual_Dutties_citizen_0_0'
+        there = calc.evaluate((home, duty), walk, citizen)['distance']
+        back = calc.evaluate((duty, home), walk, citizen)['distance']
+        self.assertEqual(there, back)
+        self.assertAlmostEqual(there, citizen['dist_poi'] / 1000)
+
+    def test_B10_una_hora_fija_no_es_una_probabilidad(self):
+        table = pd.DataFrame([{'name': 'x', 'cierre_mu': 1440, 'cierre_sigma': 0, 'cierre_max': 1440, 'cierre_min': 0,
+                               'si_no_mu': 1, 'si_no_sigma': 0, 'si_no_max': 1, 'si_no_min': 0}])
+        self.assertEqual(ArchetypeSampler(table, bernoulli=True).sample('x'), {'cierre': 1440, 'si_no': 1})
 
 
 if __name__ == '__main__':

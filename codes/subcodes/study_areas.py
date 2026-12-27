@@ -278,5 +278,6 @@ SPECIAL_AREAS_COORDS = {
 CITY_DISTRICT = {
     "Aradas": "Aveiro",
     "Kanaleneiland": "Utrecht",
+    "Oog in Al": "Utrecht",
     "Annelinn": "Tartu",
 }

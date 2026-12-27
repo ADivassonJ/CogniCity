@@ -82,9 +82,7 @@ class TripCalculator:
         if (start, end) not in self._km:
             lat0, lon0 = self.buildings.coords[start]
             lat1, lon1 = self.buildings.coords[end]
-            # OJO (informe, B1): el código original pasa lon donde va lat y
-            # viceversa. Se mantiene para no cambiar los resultados.
-            self._km[start, end] = float(haversine_m(lon0, lat0, lon1, lat1)) / 1000.0 * ROUTE_FACTOR
+            self._km[start, end] = float(haversine_m(lat0, lon0, lat1, lon1)) / 1000.0 * ROUTE_FACTOR
         return self._km[start, end]
 
     def evaluate(self, trip, vehicle, citizen):
@@ -94,7 +92,8 @@ class TripCalculator:
 
         is_virtual = any('virtual' in place for leg in legs for place in leg)
         if is_virtual:      # sin coordenadas: se usa la distancia media del ciudadano
-            is_duty = 'Dutties' in legs[-1][-1]
+            # Vale tanto para ir a un recado como para volver de él
+            is_duty = any('Dutties' in place for leg in legs for place in leg)
             virtual_km = citizen['dist_poi' if is_duty else 'dist_wos'] / 1000
 
         total = dict.fromkeys(('distance', *TRIP_METRICS), 0.0)

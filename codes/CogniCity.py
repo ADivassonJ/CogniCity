@@ -7,6 +7,7 @@ Uso: ajustar los valores de main() y ejecutar
 import subprocess
 import sys
 from importlib.util import find_spec
+from pathlib import Path
 
 # nombre para pip -> nombre para import
 PACKAGES = {
@@ -35,7 +36,8 @@ def ensure_packages():
 
 
 def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str = None,
-              days=('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'), n_jobs: int = None, seed: int = None):
+              days=('Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'), n_jobs: int = None, seed: int = None,
+              results_folder: str = None):
     """
     Simulación completa de un barrio, desde los datos hasta los estadísticos.
 
@@ -46,6 +48,7 @@ def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str 
     days:        días que se simulan
     n_jobs:      procesos en paralelo (None = lo decide el programa)
     seed:        número entero para que la simulación sea repetible (None = al azar)
+    results_folder: carpeta de resultados (None = results/<scenario>)
     """
     # Aquí dentro para que los procesos paralelos no carguen todo de nuevo
     from subcodes.Daily_schedule_definition import Daily_schedule_definition
@@ -60,6 +63,9 @@ def CogniCity(population: int, study_area: str, WP3_active: bool, scenario: str 
     # 1. Rutas, arquetipos, edificios y población
     paths, system_management, pop_archetypes, agent_populations, _ = Documents_initialisation(
         population, study_area, scenario)
+    if results_folder is not None:
+        paths['results'] = Path(results_folder)
+        paths['results'].mkdir(parents=True, exist_ok=True)
 
     # 2. Simulación de cada día
     already_done = Daily_schedule_definition(study_area, paths, system_management, pop_archetypes,

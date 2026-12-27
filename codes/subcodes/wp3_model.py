@@ -29,7 +29,8 @@ class Coefficients(dict):
 
     def __init__(self, path, sheet):
         table = read_excel(path, sheet_name=sheet)
-        super().__init__(zip(table['Parameter'], table['Value']))
+        # strip: en el Excel hay nombres con espacios al final ('B_AGE ')
+        super().__init__(zip(table['Parameter'].str.strip(), table['Value']))
 
     def __missing__(self, key):
         return 0
@@ -137,11 +138,11 @@ class WP3Model:
             + b['B_TravelTime_V2G_PTBikeUser'] * shared_time * p['pt']
             + b['B_WalkTime_all'] * shared_walk
         )
-        # OJO (informe, B2): por un paréntesis que falta en el original, tener
-        # eléctrico o hijos solo cuenta si la clase es 'Working'. Se mantiene.
-        if p['income'] == 'Working':
-            v_shared += (b['B_EV_OWNERSHIP_CSV2G'] * p['has_ev'] + b['B_HAVING_KIDS_V2G'] * p['kids']
-                         + b['B_INCOME_LOW_CSV2G'])
+        v_shared += (
+            b['B_EV_OWNERSHIP_CSV2G'] * p['has_ev']
+            + b['B_HAVING_KIDS_V2G'] * p['kids']
+            + b['B_INCOME_LOW_CSV2G'] * (p['income'] == 'Working')
+        )
 
         weights = [math.exp(v_current), math.exp(v_private) if three_modes else 0, math.exp(v_shared)]
         total = sum(weights)
@@ -150,21 +151,16 @@ class WP3Model:
     def choose_plug(self, p, activity, cost):
         b = self.plug
         at_work = activity['todo'] == 'WoS'
-        # OJO (informe, B2): mismo paréntesis. Solo 'Working' usa la fórmula completa.
-        if p['income'] == 'Working':
-            v = (
-                b['ASC_PLUGIN']
-                + b['B_LOCATION_WORK'] * at_work
-                + b['B_LOCATION_SHOPPING'] * (not at_work)
-                + b['B_PARK_TIME'] * ((activity['out'] - activity['in']) / 60)
-                + b['B_COST_SAVING'] * cost
-                + sum(b[name] * value for name, value in PLUG_DEFAULTS.items())
-                + b['B_AGE'] * p['older']
-                + b['B_INCOME_LOW']
-            )
-        elif p['income'] == 'Salariat':
-            v = b['B_INCOME_HIGH']
-        else:
-            v = 0
+        v = (
+            b['ASC_PLUGIN']
+            + b['B_LOCATION_WORK'] * at_work
+            + b['B_LOCATION_SHOPPING'] * (not at_work)
+            + b['B_PARK_TIME'] * ((activity['out'] - activity['in']) / 60)
+            + b['B_COST_SAVING'] * cost
+            + sum(b[name] * value for name, value in PLUG_DEFAULTS.items())
+            + b['B_AGE'] * p['older']
+            + b['B_INCOME_LOW'] * (p['income'] == 'Working')
+            + b['B_INCOME_HIGH'] * (p['income'] == 'Salariat')
+        )
         p_plug = math.exp(v) / (math.exp(v) + 1.0)
         return random.choices([True, False], weights=[p_plug, 1 - p_plug])[0]
