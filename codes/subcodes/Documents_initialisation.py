@@ -613,8 +613,8 @@ def building_schedule_adding(osm_elements_df, building_archetypes_df, round_to=3
 class LazyNetworks(dict):
     """
     Mapas de calles que se cargan solo si alguien los pide.
-    Hoy el modelo calcula las distancias en línea recta y no los usa: leerlos
-    en cada arranque costaba tiempo y memoria para nada.
+    Hoy el modelo calcula las distancias en línea recta y no los usa, pero antes
+    se cargaban siempre y se copiaban a los procesos con cada familia.
     """
 
     def __init__(self, files):
