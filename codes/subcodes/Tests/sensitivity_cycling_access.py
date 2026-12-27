@@ -1,11 +1,11 @@
 """Restricted validation, cycling scenarios and charging-access scenarios.
 
-Works on the schedules already stored in results/100; the simulation is not repeated.
+Works on the schedules already stored in results/<results>; the simulation is not repeated.
   1) Table 4 with adult men/women restricted to those working more than 30 h/week.
   2) Cycling: electric-car days are converted into cycling days with a probability that
      depends on the mean trip distance of the day (the variable used by the mode choice).
   3) Charging access: vehicles without home charging, and chargers shared within a 100 m cell.
-Usage: python sensitivity_cycling_access.py [--root REPO] [--out FOLDER]
+Usage: python sensitivity_cycling_access.py [--root REPO] [--out FOLDER] [--results 100] [--charging JSON]
 """
 import argparse, heapq, json, math
 from pathlib import Path
@@ -17,6 +17,9 @@ from shapely.geometry import box
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))
 ap.add_argument("--out", default=None)
+ap.add_argument("--results", default="100")
+ap.add_argument("--charging", default="results/figures_academic/charging_optimization/grid_results_summary_min.json",
+                help="output of the charging optimisation, relative to the repository")
 A = ap.parse_args()
 ROOT = Path(A.root); OUT = Path(A.out) if A.out else ROOT / "results" / "sensitivity_cycling_access"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -45,7 +48,7 @@ def census_grid(_tif, b):
 def read(case, kind):
     r = []
     for p in PARTS:
-        d = pd.read_excel(ROOT / f"results/100/{p}/{case}_schedule_{kind}.xlsx"); d["scenario"] = p
+        d = pd.read_excel(ROOT / f"results/{A.results}/{p}/{case}_schedule_{kind}.xlsx"); d["scenario"] = p
         r.append(d)
     return pd.concat(r, ignore_index=True)
 
@@ -139,7 +142,7 @@ for case in CASES:
     print(case, "MAE", (x["mean"] - x.obs).abs().mean(), "MAPE", x.rel.abs().mean(), "bias", (x["mean"] - x.obs).mean())
 
 # ================= 2 and 3. charging =================
-J = json.loads((ROOT / "results/figures_academic/charging_optimization/grid_results_summary_min.json").read_text())
+J = json.loads((ROOT / A.charging).read_text())
 CYC = {"Reference": (0, 0, 0, 0), "National shares": (.5, .5, .15 / .85, .15 / .85),
        "High cycling": (1, 1, .30 / .85, .30 / .85), "Bound: all <=10 km": (1, 1, 1, 0)}   # <=5, 5-7.5, 7.5-10, 10-15 km
 rc, ra = [], []

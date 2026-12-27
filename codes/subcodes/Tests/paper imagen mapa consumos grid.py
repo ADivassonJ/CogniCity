@@ -364,23 +364,28 @@ def process_study_case(study_case):
     # I) NODE -> kWh
     # ----------------------------------------------------
 
-    kwh_by_node = pd.DataFrame({
-        "node": [normalize_id(k) for k in kwh_map.keys()],
-        "kWh_total": list(kwh_map.values())
-    })
+    # The energy of each car is placed at its home building (osm_id), as in the charging model.
+    # Splitting it over all the buildings of an electrical node is not valid where the node is
+    # unknown (98 % of the buildings of Oog in Al), as it spreads the energy over the whole city.
+    n_days = df_last_per_agent["day"].nunique()
+    kwh_by_building = (
+        df_last_per_agent.assign(osm_id=df_last_per_agent["osm_id"].astype(str))
+        .groupby("osm_id", as_index=False)["mjkm"].sum()
+    )
+    kwh_by_building["kWh_total"] = kwh_by_building["mjkm"] / 3.6 / n_days  # mean daily energy
 
     # ----------------------------------------------------
     # J) NODE -> EDIFICIOS
     # ----------------------------------------------------
 
-    poi_df = kwh_by_node.merge(pop_building, on="node", how="inner")
+    poi_df = kwh_by_building.merge(
+        pop_building.drop_duplicates("osm_id"), on="osm_id", how="inner"
+    )
 
     # ----------------------------------------------------
     # K) REPARTIR KWH ENTRE EDIFICIOS
     # ----------------------------------------------------
 
-    edificios_por_node = poi_df.groupby("node")["node"].transform("count")
-    poi_df["kWh_total"] = poi_df["kWh_total"] / edificios_por_node
 
     # ----------------------------------------------------
     # L) CONVERTIR A GEODATAFRAME
@@ -397,6 +402,15 @@ def process_study_case(study_case):
         geometry=gpd.points_from_xy(pop_building["lon"], pop_building["lat"]),
         crs=CRS_WGS84,
     ).to_crs(CRS_METRIC)
+
+    # Dwellings: homes of the synthetic households of all population parts
+    homes = pd.concat([
+        pd.read_parquet(project_root / "data" / sc / study_case / "population" / "pop_family.parquet")
+        for sc in scenarios
+    ])["Home"].astype(str)
+    n_homes = homes.value_counts()
+    buildings_gdf = buildings_gdf.drop_duplicates("osm_id")
+    buildings_gdf["n_dwellings"] = buildings_gdf["osm_id"].map(n_homes).fillna(0)
 
     # ----------------------------------------------------
     # M) OBTENER MALLA DESDE EL ARCHIVO TIF
@@ -485,6 +499,7 @@ def process_study_case(study_case):
     )
 
     kwh_by_cell = join.groupby("cell_id")["kWh_total"].sum()
+    print(f"[CHECK] {study_case}: {total_kwh / n_days:.0f} kWh/day, of which {kwh_by_cell.sum():.0f} within the grid")
     grid_gdf["kWh_total"] = grid_gdf["cell_id"].map(kwh_by_cell).fillna(0.0)
 
     # ----------------------------------------------------
@@ -492,13 +507,13 @@ def process_study_case(study_case):
     # ----------------------------------------------------
 
     join_viviendas = gpd.sjoin(
-        buildings_gdf[["osm_id", "geometry"]],
+        buildings_gdf[["osm_id", "n_dwellings", "geometry"]],
         grid_gdf[["cell_id", "geometry"]],
         predicate="within",
         how="left",
     )
 
-    viviendas_by_cell = join_viviendas.groupby("cell_id")["osm_id"].count()
+    viviendas_by_cell = join_viviendas.groupby("cell_id")["n_dwellings"].sum()
     grid_gdf["num_viviendas"] = grid_gdf["cell_id"].map(viviendas_by_cell).fillna(0).astype(int)
 
     # ----------------------------------------------------
@@ -620,6 +635,8 @@ print("RESUMEN")
 print("=" * 70)
 
 for study_case in study_cases:
+    _g = results[study_case]["grid"]
+    _g[["cell_id", "ix", "iy", "kWh_total", "num_viviendas"]].to_csv(output_dir / f"cells_{study_case.replace(' ', '_')}.csv", index=False)
     total = results[study_case]["total_kwh"]
     print(f"{study_case}: {total:,.2f} kWh")
 
@@ -703,7 +720,7 @@ def plot_district_map_2d(study_case, result, save=True):
     cbar = fig.colorbar(sm, ax=ax, fraction=0.046, pad=0.04)
     cbar.outline.set_edgecolor("#4d4d4d")
     cbar.outline.set_linewidth(0.6)
-    cbar.set_label("kWh per cell", fontsize=9.5)
+    cbar.set_label("kWh per cell and day", fontsize=9.5)
 
     cbar.set_ticks([0, district_max / 2, district_max])
     cbar.set_ticklabels(["0", f"{district_max / 2:,.1f}", f"Max = {district_max:,.1f}"])
@@ -830,7 +847,7 @@ def plot_district_map_3d(
     ax.set_xlabel("Longitude", fontsize=10)
     ax.set_ylabel("Latitude", fontsize=10)
 
-    zlabel = "Consumption (kWh)"
+    zlabel = "Charging energy (kWh/day)"
     if max_height is not None:
         zlabel += f" (techo = {max_height:g})"
 
@@ -850,7 +867,7 @@ def plot_district_map_3d(
     sm = mpl.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
 
-    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.08, shrink=0.6)
+    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.12, shrink=0.6)
     cbar.outline.set_edgecolor("#4d4d4d")
     cbar.outline.set_linewidth(0.6)
     cbar.set_label("Number of dwellings per cell", fontsize=9.5)
