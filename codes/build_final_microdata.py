@@ -129,8 +129,8 @@ if __name__ == "__main__":
     charging(); calibration()
     r = pd.read_csv(RES / "calibration/charging_replications.csv"); r["set"] = r["set"].astype(str).replace({"base": "100"})
     lab = {f"tt{i}": f"time_{n}" for i, n in enumerate(ARCH.values())}
-    for a, b in (("1", "limit_1pct"), ("3", "limit_3pct"), ("U", "unconstrained")): lab |= {"red" + a: f"peak_reduction_pct_{b}", "skip" + a: f"skipped_pct_{b}", "below" + a: f"departures_below_80_pct_{b}"}
-    save(r.rename(columns=lab | {"set": "thresholds_pct", "run": "repetition", "case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "kwh": "energy_wed_sun_kwh"}), "sensitivity/thresholds_100_repetitions.csv")
+    for a, b in (("1", "limit_1pct"), ("3", "limit_3pct"), ("U", "unconstrained"), ("F", "fewer_skips")): lab |= {"red" + a: f"peak_reduction_pct_{b}", "wk" + a: f"weekday_peak_reduction_pct_{b}", "skip" + a: f"skipped_pct_{b}", "below" + a: f"departures_below_80_pct_{b}"}
+    save(r.rename(columns=lab | {"set": "thresholds_pct", "run": "repetition", "case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "peak_weekday": "uncontrolled_weekday_peak_kw", "peak_saturday": "uncontrolled_saturday_peak_kw", "peak_sunday": "uncontrolled_sunday_peak_kw", "kwh": "energy_wed_sun_kwh"}), "sensitivity/thresholds_100_repetitions.csv")
     a = pd.read_csv(RES / "paper_v3_outputs/sensitivity/access.csv").rename(columns={"case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "energy": "energy_wed_sun_kwh",
         "skipped_unc": "skipped_pct_uncontrolled", "peak_delay": "delayed_peak_kw", "red": "peak_reduction_pct", "red_sd": "peak_reduction_sd", "skipped": "skipped_pct", "below80": "departures_below_80_pct"})
     save(a, "sensitivity/charging_access.csv")

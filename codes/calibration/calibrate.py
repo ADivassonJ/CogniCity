@@ -109,7 +109,7 @@ def objective(x, M, f, seeds):
 
 def select(M, seeds, mask=None):
     """Children: among the values within one point of the lowest error and without all-day walking, the closest to the survey."""
-    r = np.array([(b, 100 * abs(m[:, 2] / OBS[2] - 1).mean(), 100 * l[:, 2].max()) for b in np.arange(1.5, 6.01, .25)
+    r = np.array([(b, 100 * abs(m[:, 2] / OBS[2] - 1).mean(), 100 * l[:, 2].max()) for b in np.arange(1.5, 6.01, .5)
                   for m, _, _, l, _ in [M.stats(T1([b]), seeds, mask)]])
     return r[(r[:, 1] < r[:, 1].min() + 1) & (r[:, 2] < .05), 0].max()
 

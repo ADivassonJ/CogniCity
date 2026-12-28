@@ -1,8 +1,8 @@
 row,kanaleneiland_not_calibrated,kanaleneiland_calibrated,oog_in_al_not_calibrated,oog_in_al_calibrated
-Adult male,-5.0,-5.0,-5.1,-5.1
-Adult female,+4.1,+4.1,-7.8,-7.8
-Child,+120.1,+15.6,+120.9,+12.9
-Elderly,+6.2,+6.2,-8.5,-8.5
-Youth,-13.9,-13.9,-11.4,-11.4
-All archetypes,29.9,9.0,30.8,9.2
-All except children,7.3,7.3,8.2,8.2
+Adult male,-3.7,-3.7,-3.9,-3.9
+Adult female,-4.9,-4.9,-16.1,-16.1
+Child,+101.2,+6.2,+101.5,+2.8
+Elderly,+3.8,+3.8,+6.4,+6.4
+Youth,-12.7,-12.7,-11.8,-11.8
+All archetypes,25.3,6.3,27.9,8.2
+All except children,6.3,6.3,9.5,9.5
