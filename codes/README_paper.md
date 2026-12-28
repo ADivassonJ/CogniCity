@@ -1,6 +1,6 @@
 # Reproducing the results of the paper
 
-0. `python codes/update_social_class.py` and `python codes/build_population.py`: shares of social class by district (CBS 85618NED, 2023) and synthetic population of the ten parts, with the number of households and cars of each district. Already applied to `data/`. The share of workers of each class who work on Saturdays, for their usual hours, is in `system/saturday_work.csv` (CBS 86254NED, 2023).
+0. `python codes/update_social_class.py`: social class of every household from the level of education per neighbourhood (CBS 85618NED, 2023). Already applied to the populations in `data/`. The share of workers of each class who work on Saturdays, for their usual hours, is in `system/saturday_work.csv` (CBS 86254NED, 2023).
 1. `python codes/run_paper.py --thresholds survey --results paper_v3_survey`: complete model with the survey averages as mode-choice thresholds (ten population parts, both districts; about 8 min on two cores).
 2. `python codes/calibration/calibrate.py options --results paper_v3_survey --work WORK`, then `de --free 1|3|14`, `profile`, `compare` and `cv`: calibration.
 3. `python codes/run_paper.py --thresholds calibrated --results paper_v3`: complete model with the calibrated thresholds.

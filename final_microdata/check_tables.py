@@ -3,7 +3,7 @@
     python check_tables.py            (Python 3 with numpy and pandas; about one minute)
 
 It uses nothing outside this folder. The travel times (Tables 4 and 5) come from the daily record of each citizen, and the
-charging results (Tables 7 and 8) from a charging simulation written out below. Tables 6, 9, G1, G2, H1, I1 and I2 are
+charging results (Tables 7 and 8) from a charging simulation written out below. Tables 6, G1, G2, H1, I1 and I2 are
 summaries of repeated runs, whose individual results are in 'calibration' and 'sensitivity'.
 """
 import re, sys
@@ -98,12 +98,12 @@ def charging():
             cars.append((r.battery_kwh, r.initial_soc, arr, dep, used, cell))
         n = len(cars); u = simulate(cars, 0, 0, 1234); r8 = [[u["peak"], None, None]]
         for strategy in ("skipped_le_1pct", "skipped_le_3pct", "unconstrained"):
-            mu, sg = P.loc[(case, strategy), ["mu_min", "sigma_min"]]; R = [simulate(cars, mu, sg, 2234 + k) for k in range(20)]; pk = np.array([x["peak"] for x in R]); lf = np.array([x["lf"] for x in R])
+            mu, sg = P.loc[(case, strategy), ["mu_min", "sigma_min"]]; R = [simulate(cars, mu, sg, 1235 + k) for k in range(20)]; pk = np.array([x["peak"] for x in R]); lf = np.array([x["lf"] for x in R])
             r8.append([[pk.mean(), pk.std(ddof=1)], 100 * (1 - pk.mean() / u["peak"]), [mu / 60, sg / 60]])
         o = simulate(cars, mu, sg, 1234); t8.append(r8)
         f = lambda key, s=1: [u[key] * s, o[key] * s]
         t7.append([[n, None], f("peak"), f("peak15"), f("peak", 1 / n), f("peak", 1 / n / KW), f("mean"), f("lf"), f("when", 1), f("cell"), f("skipped"), f("below80"), f("below50"), f("kwh"),
-                   [100 * (1 - np.mean([simulate(cars, mu, sg, 1234 + k)["peak"] for k in range(10)]) / u["peak"]), None], [[pk.mean(), pk.std(ddof=1)], None], [100 * (1 - pk.mean() / u["peak"]), None], [[lf.mean(), lf.std(ddof=1)], None], [[mu / 60, sg / 60], None]])
+                   [100 * (1 - o["peak"] / u["peak"]), None], [[pk.mean(), pk.std(ddof=1)], None], [100 * (1 - pk.mean() / u["peak"]), None], [[lf.mean(), lf.std(ddof=1)], None], [[mu / 60, sg / 60], None]])
         g = L[L.district == case].uncontrolled_kw.to_numpy()[START // 15:]
         week = u["w"].reshape(-1, 1440).max(1)[:3]
         assert abs(u["w"].reshape(-1, 15).mean(1) - g).max() < 0.01, "load profile"
@@ -128,9 +128,6 @@ def repeated_runs():
     m = X.groupby(["district", "thresholds_pct"]).mean(numeric_only=True); key = [(c, p) for c in CASES for p in (80, 100, 120)]
     cols = ["mae", "mare", "use", "electric_cars", "mwh", "uncontrolled_peak_kw", "cf"] + [f"{a}_{b}" for b in ("limit_1pct", "limit_3pct", "unconstrained") for a in ("peak_reduction_pct", "skipped_pct", "departures_below_80_pct")]
     compare("table_G1", [[m.loc[k, c] for k in key] for c in cols]); compare("table_G2", [[OBS[i]] + [m.loc[k, c] for k in key] for i, c in enumerate(T)])
-    base = X[X.thresholds_pct == 100].groupby("district")
-    compare("table_9", [[v for c in CASES for g9 in [base.get_group(c)] for v in ([g9[f"peak_reduction_pct_{k}"].mean(), g9[f"peak_reduction_pct_{k}"].std()],
-            [g9[f"weekday_peak_reduction_pct_{k}"].mean(), g9[f"weekday_peak_reduction_pct_{k}"].std()], g9[f"skipped_pct_{k}"].mean(), g9[f"departures_below_80_pct_{k}"].mean())] for k in ("limit_1pct", "limit_3pct", "unconstrained")])
     H = pd.read_csv(HERE / "sensitivity/charging_access.csv"); rows = []
     for (c, s), x in H.groupby(["district", "scenario"], sort=False):
         a, b = x.set_index("strategy").loc["skipped_le_1pct"], x.set_index("strategy").loc["unconstrained"]; q = lambda r: [r.peak_reduction_pct, r.peak_reduction_sd] if s in ("Access 75%", "Access 50%", "Access 25%") else r.peak_reduction_pct

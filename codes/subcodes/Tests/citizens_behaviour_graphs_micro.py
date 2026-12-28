@@ -22,7 +22,7 @@ ARQUETIPOS = [
     "Adult male",
     "Adult female",
     "Children",
-    "Elderly",
+    "Elder",
     "Youth"
 ]
 

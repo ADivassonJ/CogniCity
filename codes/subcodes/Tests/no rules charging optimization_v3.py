@@ -56,11 +56,10 @@ BATT_SEED = 123
 
 # Optimización
 DE_BOUNDS = [(0, 23 * 60), (0, 12 * 60)]  # Límite de retrasos en minutos
-DE_MAXITER = 30
-DE_POPSIZE = 10
+DE_MAXITER = 15
+DE_POPSIZE = 5
 DE_SEED = 412
 SIM_SEED = 1234
-N_OPT_SEEDS = 10        # sorteos del retraso con que se evalúa cada (mu, sigma) al optimizar
 MAX_UNMET_SHARE = 0.01
 PENALTY_KW = 1e6
 
@@ -310,22 +309,18 @@ def run_fleet(tables, cfg, mu, sigma, seed, collect=False):
         fleet += sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power if collect else None)
     return {"fleet": fleet, "cnt": cnt, "eng": eng, "cell_power": cell_power}
 
-def mean_run(tables, cfg, mu, sigma):
-    """Pico medio y contadores de (mu, sigma) sobre N_OPT_SEEDS sorteos, siempre los mismos."""
-    runs = [run_fleet(tables, cfg, mu, sigma, SIM_SEED + k) for k in range(N_OPT_SEEDS)]
-    return float(np.mean([r["fleet"][WARMUP_MINUTES:].max() for r in runs])), sum(r["cnt"] for r in runs)
-
-
 def delay_sweep(tables, cfg, scale, base_peak):
     rows = []
     for mu in SWEEP_MU:
         for sg in SWEEP_SIGMA:
-            peak, cnt = mean_run(tables, cfg, mu, sg)
+            r = run_fleet(tables, cfg, mu, sg, SIM_SEED)
+            fleet_kw = r["fleet"][WARMUP_MINUTES:] * scale
+            # cnt[3] registra las sesiones que se saltan por falta de tiempo
+            skipped = r["cnt"][3] / max(r["cnt"][0], 1)
             rows.append({
                 "mu_mins": mu, "sigma_mins": sg,
-                "peak_kw": peak * scale,
-                # cnt[3] registra las sesiones que se saltan por falta de tiempo
-                "share_sessions_skipped": float(cnt[3] / max(cnt[0], 1))
+                "peak_kw": float(fleet_kw.max()),
+                "share_sessions_skipped": float(skipped)
             })
     return rows
 
@@ -334,7 +329,7 @@ def evaluate_seeds(tables, cfg, mu, sigma, scale):
     """Reevalua (mu, sigma) con N_EVAL_SEEDS semillas distintas (estimacion fuera de muestra)."""
     peaks, lfs, skipped, below_target = [], [], [], []
     for k in range(N_EVAL_SEEDS):
-        r = run_fleet(tables, cfg, mu, sigma, SIM_SEED + 1000 + k)
+        r = run_fleet(tables, cfg, mu, sigma, SIM_SEED + 1 + k)
         w = r["fleet"][WARMUP_MINUTES:] * scale
         peaks.append(w.max()); lfs.append(w.mean() / w.max() * 100)
         skipped.append(r["cnt"][3] / max(r["cnt"][0], 1))
@@ -349,16 +344,17 @@ def evaluate_seeds(tables, cfg, mu, sigma, scale):
 
 def optimize(tables, cfg, max_unmet, max_skipped=None):
     def obj(p):
-        val, cnt = mean_run(tables, cfg, p[0], p[1])
+        r = run_fleet(tables, cfg, p[0], p[1], SIM_SEED)
+        val = r["fleet"][WARMUP_MINUTES:].max()
         if cfg["feasibility_constraint"]:
-            u = cnt[6] / max(cnt[5], 1)
+            u = r["cnt"][6] / max(r["cnt"][5], 1)
             val += PENALTY_KW * max(0.0, u - max_unmet)
         if max_skipped is not None:
-            sk = cnt[3] / max(cnt[0], 1)
+            sk = r["cnt"][3] / max(r["cnt"][0], 1)
             val += PENALTY_KW * max(0.0, sk - max_skipped)
         return val
     return differential_evolution(obj, bounds=DE_BOUNDS, maxiter=DE_MAXITER, popsize=DE_POPSIZE,
-                                  seed=DE_SEED, disp=False, polish=False, tol=1e-3)
+                                  seed=DE_SEED, disp=False, polish=False)
 
 def summarize(r, scale, n_ev, households):
     fl = r["fleet"] * scale
@@ -453,20 +449,19 @@ def generate_academic_figures(results_dict, output_folder):
         if len(fx) > 0:
             ax.step(fx + [max(x.max(), 20)], fy + [fy[-1]], where="post", color=C_UNC, lw=1.6, zorder=3, label="Grid frontier")
         
-        # Las soluciones, con la media de los mismos sorteos que la malla
-        point = lambda o: (o["mean_share_skipped"] * 100, (1 - o["obj"] / base_peak) * 100)
-        ox, oy = point(M["optima"]["unconstrained"])
+        ox = M["optimized"]["share_sessions_skipped"] * 100
+        oy = (1 - M["optimized"]["peak_kw"] / base_peak) * 100
         ax.scatter([ox], [oy], s=46, color=C_DEL, edgecolor="white", linewidth=1.2, zorder=4, label="Optimiser solution")
 
         for name, mk in (("skipped_le_3pct", "s"), ("skipped_le_1pct", "^")):
             O = M["optima"][name]
-            px, py = point(O)
-            ax.scatter([px], [py], s=40, marker=mk,
+            so_ = O["summary"]
+            ax.scatter([so_["share_sessions_skipped"] * 100], [(1 - so_["peak_kw"] / base_peak) * 100], s=40, marker=mk,
                        color=C_DEL, edgecolor="white", linewidth=1.0, zorder=4,
                        label=f"Optimiser, ≤{int(round(O['limit'] * 100))} % skipped")
         
         ax.set_xlabel("Sessions skipped (%)"); ax.set_title(n, fontsize=10, loc="left")
-        ax.set_xlim(-0.5, max(25, ox + 2)); ax.set_ylim(-5, max(70, y.max() + 10))
+        ax.set_xlim(-0.5, 25); ax.set_ylim(-5, max(70, y.max() + 10))
     
     axes[0].set_ylabel("Peak reduction vs. uncontrolled (%)")
     axes[0].legend(loc="lower right", fontsize=8.5)
@@ -508,7 +503,7 @@ def main():
             "SOC_MIN_DEPARTURE": SOC_MIN_DEPARTURE, "BATT": [BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX],
             "SOC0": [SOC0_LOW, SOC0_HIGH], "N_DAYS": N_DAYS, "WARMUP_MINUTES": WARMUP_MINUTES,
             "DE": {"bounds": DE_BOUNDS, "maxiter": DE_MAXITER, "popsize": DE_POPSIZE, "seed": DE_SEED},
-            "SIM_SEED": SIM_SEED, "N_OPT_SEEDS": N_OPT_SEEDS, "N_EVAL_SEEDS": N_EVAL_SEEDS, "MAX_UNMET_SHARE": MAX_UNMET_SHARE,
+            "SIM_SEED": SIM_SEED, "N_EVAL_SEEDS": N_EVAL_SEEDS, "MAX_UNMET_SHARE": MAX_UNMET_SHARE,
             "SWEEP_MU_STEP_MIN": SWEEP_MU[1] - SWEEP_MU[0] if len(SWEEP_MU) > 1 else None,
             "SWEEP_SIGMA_STEP_MIN": SWEEP_SIGMA[1] - SWEEP_SIGMA[0] if len(SWEEP_SIGMA) > 1 else None,
             "OPT_CASES": OPT_CASES, "MODES": MODES, "HOUSEHOLD_COL": HOUSEHOLD_COL,
@@ -557,9 +552,7 @@ def main():
                 mu, sigma = float(res.x[0]), float(res.x[1])
                 ro = run_fleet(tables, cfg, mu, sigma, SIM_SEED, collect=True)
                 cell_runs[name] = ro
-                cnt_ = mean_run(tables, cfg, mu, sigma)[1]
                 optima[name] = {
-                    "mean_share_skipped": float(cnt_[3] / max(cnt_[0], 1)),
                     "limit": lim, "mu_mins": mu, "sigma_mins": sigma, "obj": float(res.fun),
                     "nfev": int(res.nfev), "success": bool(res.success),
                     "summary": summarize(ro, scale, n_ev, households),

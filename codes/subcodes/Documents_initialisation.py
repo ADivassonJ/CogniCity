@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import shapely
 from haversine import Unit, haversine
+from scipy.special import ndtr, ndtri
 from shapely.geometry import MultiPolygon, Polygon
 from tqdm import tqdm
 
@@ -31,9 +32,6 @@ except ImportError:
     from tools_excel import read_excel, write_excel
     from tools_spatial import ROUTE_FACTOR, PoiSet, pick_in_ring
     from tools_stats import ArchetypeSampler, assign_data, to_log_scale
-
-
-MAX_OCCUPANCY = 14          # personas por lugar de trabajo
 
 
 # =============================================================================
@@ -914,100 +912,162 @@ def Citizen_inventory_creation(df, population):
     return df[['name', 'population']].copy()
 
 
-class HouseholdBuilder:
+def get_stats_value(value, stats_synpop, family_arch, citizen_arch):
     """
-    Reparte a todos los ciudadanos en hogares.
-
-    Los hogares salen de los datos del barrio ('presence') y se crean todos antes de
-    llenarlos, así que su número no depende de cómo se vaya agotando la población. Se
-    respetan los tres grupos que publica el CBS: una persona, con hijos y varias personas
-    sin hijos. Dentro de cada hogar:
-      1. Los progenitores y las parejas, según la composición del arquetipo.
-      2. Los hijos: primero niños (al menos uno por hogar), luego jóvenes y, si faltan,
-         adultos (hijos mayores que viven en casa).
-      3. Los mayores se reparten entre hogares de una persona, en la misma proporción que
-         el resto de la población, y parejas. El número de parejas sin hijos completa el grupo.
-      4. Quien sobra se añade a los hogares con hijos, como hijo mayor u otro familiar.
+    Número de ciudadanos de un tipo en una familia. Si pone '*', se usa la
+    media de stats_synpop (o el mínimo, o 1 si no hay datos).
     """
-    MAN, WOMAN, CHILD, ELDERLY, YOUTH = (f'c_arch_{i}' for i in range(5))
+    if not (isinstance(value, str) and value.strip() == '*'):
+        try:
+            return max(int(value), 0)
+        except (TypeError, ValueError):
+            return 0
+    subset = stats_synpop[(stats_synpop['item_1'] == family_arch) & (stats_synpop['item_2'] == citizen_arch)]
+    for column, convert in (('mu', round), ('min', int)):
+        known = subset[column].dropna()
+        if not known.empty:
+            return max(int(convert(known.iloc[0])), 0)
+    return 1
 
-    def __init__(self, family_archetypes, distribution, stats_synpop, pop_archetypes, single):
-        self.single = single
-        self.left = {k: int(v) for k, v in zip(distribution['name'], distribution['population'])}
-        citizens = pop_archetypes['citizen']
-        self.citizen_text = dict(zip(citizens['name'], citizens['description']))
-        self.family_text = dict(zip(family_archetypes['name'], family_archetypes['description']))
-        scale = sum(self.left.values()) / citizens['presence'].sum()
-        self.target = {r['name']: self.whole(r['presence'] * scale) for r in family_archetypes.to_dict('records')}
-        mean = {(r['item_1'], r['item_2']): r['mu'] for r in stats_synpop.to_dict('records')}
-        self.needs = {}
+
+class FamilyBuilder:
+    """
+    Reparte a los ciudadanos en familias.
+
+    En cada vuelta elige el tipo de familia más alejado de su porcentaje
+    objetivo y crea una, mientras queden ciudadanos para formarla.
+
+    Antes todo esto se hacía añadiendo filas a DataFrames, que se copian
+    enteros cada vez. Con listas y diccionarios el resultado es el mismo.
+    """
+
+    def __init__(self, family_archetypes, distribution, stats_synpop, pop_archetypes, ind_arch):
+        self.ind_arch = ind_arch
+        self.stats = stats_synpop
+        self.population = dict(zip(distribution['name'], distribution['population'].astype(float)))
+
+        needs_cols = family_archetypes.columns[4:]
+        arch_cols = [c for c in family_archetypes.columns if 'arch' in c.lower()]
+        total = family_archetypes['presence'].sum()
+        self.available = {}
         for r in family_archetypes.to_dict('records'):
-            if r['name'] != single:
-                self.needs[r['name']] = {c: int(round(mean.get((r['name'], c), 1))) if r[c] == '*' else int(r[c])
-                                         for c in self.citizen_text if pd.notna(r.get(c)) and r[c] != 0}
-        self.households = []
+            self.available[r['name']] = {
+                'presence': r['presence'],
+                'percentage': r['presence'] / total * 100,
+                'needs': {c for c in needs_cols if pd.notna(r[c]) and r[c] != 0},
+                'members': {c: r[c] for c in arch_cols},
+                'has_star': any(v == '*' for v in r.values()),
+            }
 
-    @staticmethod
-    def whole(x):
-        """Redondeo al azar que conserva la media."""
-        return int(x) + int(np.random.random() < x - int(x))
+        # Valores ya resueltos, para no filtrar stats_synpop en cada familia
+        self.resolved = {
+            (family, citizen): get_stats_value(value, stats_synpop, family, citizen)
+            for family, info in self.available.items()
+            for citizen, value in info['members'].items() if pd.notna(value)
+        }
+        alone = stats_synpop[stats_synpop['item_1'] == ind_arch]
+        self.alone_mu = dict(zip(alone['item_2'], alone['mu']))
 
-    def take(self, options, n=1):
-        """Saca n personas de los tipos indicados, por orden de preferencia."""
-        out = []
-        for c in options:
-            k = min(n - len(out), self.left.get(c, 0))
-            self.left[c] = self.left.get(c, 0) - k
-            out += [c] * k
-        return out
-
-    def draw(self, options, n):
-        """Saca n personas al azar entre todas las que quedan de esos tipos."""
-        pool = [c for c in options for _ in range(self.left.get(c, 0))]
-        out = [str(c) for c in np.random.permutation(pool)[:n]]
-        for c in out:
-            self.left[c] -= 1
-        return out
+        self.citizen_text = dict(zip(pop_archetypes['citizen']['name'], pop_archetypes['citizen']['description']))
+        self.family_text = dict(zip(pop_archetypes['family']['name'], pop_archetypes['family']['description']))
+        self.citizens, self.families, self.counts = [], [], {}
+        self.pending = []           # miembros de la familia que se está formando
 
     def run(self):
-        M, W, C, E, Y = self.MAN, self.WOMAN, self.CHILD, self.ELDERLY, self.YOUTH
-        kinds = self.needs
-        with_children = [k for k in kinds if C in kinds[k]]
-        elderly = next((k for k in kinds if set(kinds[k]) == {E}), None)
-        couple = next((k for k in kinds if set(kinds[k]) == {M, W}), None)
-        shared = [k for k in kinds if set(kinds[k]) == {Y}]
+        while True:
+            self.discard_impossible()
+            if not self.available:
+                break
+            name = self.next_archetype()
+            members = self.single_person() if name == self.ind_arch else self.collective(name)
+            if members is None:
+                continue
+            self.commit(name, members)
+            if sum(v for v in self.population.values() if pd.notna(v)) == 0:
+                break
 
-        # Mayores: solos o en pareja; las parejas sin hijos completan el grupo
-        singles = self.target.get(self.single, 0)
-        grown = sum(n for c, n in self.left.items() if c != C)
-        alone = min(self.whole(singles * self.left[E] / grown), self.left[E]) if grown else 0
-        if elderly and couple:
-            group = self.target[elderly] + self.target[couple]
-            self.target[elderly] = min((self.left[E] - alone) // 2, group)
-            self.target[couple] = group - self.target[elderly]
+    def discard_impossible(self):
+        """Quita los tipos de familia que necesitan ciudadanos agotados."""
+        exhausted = {c for c, n in self.population.items() if pd.isna(n) or n == 0}
+        if exhausted:
+            self.available = {k: v for k, v in self.available.items()
+                              if k == self.ind_arch or not (v['needs'] & exhausted)}
 
-        families = [{'archetype': k, 'members': self.take([M], kinds[k].get(M, 0)) + self.take([W], kinds[k].get(W, 0)),
-                     'slots': kinds[k][C]} for k in with_children for _ in range(self.target[k])]
-        others = [{'archetype': k, 'members': [m for c, n in kinds[k].items() for m in self.take([c], n)]}
-                  for k in [couple, elderly, *shared] if k for _ in range(self.target[k])]
-        lone = [{'archetype': self.single, 'members': [m]} for m in self.take([E], alone)]
+    def next_archetype(self):
+        counts = {k: self.counts.get(k, 0) for k in self.available}
+        total = sum(counts.values())
+        if total == 0:
+            return max(self.available, key=lambda k: self.available[k]['presence'])
 
-        order = [families[i] for i in np.random.permutation(len(families))]
-        for kind in (C, Y):                             # una plaza por vuelta: todos reciben un niño antes que un segundo
-            while self.left[kind] and any(f['slots'] for f in order):
-                for f in order:
-                    if f['slots'] and self.left[kind]:
-                        f['members'] += self.take([kind]); f['slots'] -= 1
-        lone += [{'archetype': self.single, 'members': [m]} for m in self.draw([M, W, Y, E], singles - len(lone))]
+        def error(k):
+            target = self.available[k]['percentage']
+            return (counts[k] / total * 100 - target) / target if target != 0 else 0
+        return min(self.available, key=error)
 
-        rest = self.draw([M, W, Y, E, C], sum(self.left.values()))
-        order.sort(key=lambda f: -f['slots'])           # primero, los hogares a los que les falta algún hijo
-        if rest and not order:
-            raise ValueError('No hay hogares con hijos a los que añadir la población restante')
-        for i, m in enumerate(rest):
-            order[i % len(order)]['members'].append(m)
-        self.households = [h for h in lone + families + others if h['members']]
-        self.households = [self.households[i] for i in np.random.permutation(len(self.households))]
+    def add_pending(self, archetype, amount):
+        for _ in range(int(amount)):
+            self.pending.append({'name': f'citizen_{len(self.pending) + len(self.citizens)}',
+                                 'archetype': archetype, 'description': self.citizen_text[archetype]})
+
+    def drop_archetype(self, name):
+        self.available = {k: v for k, v in self.available.items() if k != name}
+
+    def single_person(self):
+        """Hogar de una persona: se sortea el tipo de ciudadano."""
+        members = self.available[self.ind_arch]['members']
+        options = [c for c, n in self.population.items()
+                   if isinstance(members.get(c), str) and '*' in members[c]
+                   and c in self.alone_mu and pd.notna(n) and n != 0]
+        if not options:
+            self.drop_archetype(self.ind_arch)
+            return None
+        weights = pd.Series([self.alone_mu[c] for c in options])
+        chosen = str(np.random.choice(options, p=weights / weights.sum()))
+        self.add_pending(chosen, 1)
+        return {chosen: 1}
+
+    def collective(self, name):
+        """Familia de varias personas. None si no se ha podido completar."""
+        info = self.available[name]
+        members = {c: info['members'][c] for c in self.population if pd.notna(info['members'].get(c))}
+        minimum = {}                # valores '*' rebajados al mínimo
+        failed = False
+
+        for citizen in members:
+            left = self.population[citizen]
+            amount = minimum.get(citizen, self.resolved[name, citizen])
+            members[citizen] = amount
+            if amount <= left:
+                self.add_pending(citizen, amount)
+                continue
+            if failed or not info['has_star']:
+                self.drop_archetype(name)
+                self.pending = []
+                return None
+
+            # No caben: se prueba con los valores mínimos de las columnas '*'
+            starred = [c for c, v in info['members'].items() if v == '*']
+            options = self.stats[(self.stats['item_1'] == name) & self.stats['item_2'].isin(starred)]
+            for other, low in zip(options['item_2'], options['min']):
+                if low <= left:
+                    if other in members:
+                        members[other] = minimum[other] = get_stats_value(low, self.stats, name, other)
+                    self.add_pending(citizen, members[citizen])
+                else:
+                    self.drop_archetype(name)
+                    self.pending = []
+                    failed = True
+                    break
+        return None if failed else members
+
+    def commit(self, name, members):
+        for citizen, amount in members.items():
+            self.population[citizen] -= amount
+        self.families.append({'name': f'family_{len(self.families)}', 'archetype': name,
+                              'description': self.family_text[name], 'members': [c['name'] for c in self.pending]})
+        self.counts[name] = self.counts.get(name, 0) + 1
+        self.citizens += self.pending
+        self.pending = []
 
 
 def Citizen_distribution_in_families(archetype_to_fill, df_distribution, stats_synpop, pop_archetypes, ind_arch='f_arch_0'):
@@ -1015,18 +1075,14 @@ def Citizen_distribution_in_families(archetype_to_fill, df_distribution, stats_s
     Crea las familias y sus ciudadanos.
     'ind_arch' es el tipo de familia de una sola persona.
 
-    Devuelve: ciudadanos que han quedado sin familia (ninguno), ciudadanos y familias.
+    Devuelve: ciudadanos que han quedado sin familia, ciudadanos y familias.
     """
-    builder = HouseholdBuilder(archetype_to_fill, df_distribution, stats_synpop, pop_archetypes, ind_arch)
+    builder = FamilyBuilder(archetype_to_fill, df_distribution, stats_synpop, pop_archetypes, ind_arch)
     builder.run()
-    citizens, families = [], []
-    for i, h in enumerate(builder.households):
-        names = [f'citizen_{len(citizens) + k}' for k in range(len(h['members']))]
-        citizens += [{'name': n, 'archetype': m, 'description': builder.citizen_text[m]} for n, m in zip(names, h['members'])]
-        families.append({'name': f'family_{i}', 'archetype': h['archetype'],
-                         'description': builder.family_text[h['archetype']], 'members': names})
-    left = df_distribution.assign(population=[builder.left[c] for c in df_distribution['name']])
-    return left, pd.DataFrame(citizens), pd.DataFrame(families)
+    left = df_distribution.assign(population=list(builder.population.values()))
+    citizens = pd.DataFrame(builder.citizens, columns=['name', 'archetype', 'description'])
+    families = pd.DataFrame(builder.families, columns=['name', 'archetype', 'description', 'members'])
+    return left, citizens, families
 
 
 def social_class_assingment(families, stats_class):
@@ -1081,10 +1137,7 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
 
         petrol = stats[archetype, 'PC_petrol']
         electric_share = float(stats[archetype, 'PC_electric']['mu'])
-        # 'PC_petrol' es la media de coches por hogar y 'PC_electric', la parte de ellos que es eléctrica.
-        # Se sortea con esa media: con 0.85, el 85 % de los hogares tiene coche.
-        cars = float(petrol['mu'])
-        for _ in range(int(cars) + int(random.random() < cars - int(cars))):
+        for _ in range(int(round(truncated_normal(petrol['mu'], petrol['sigma'], petrol['min'], petrol['max'])))):
             kind = 'PC_electric' if random.random() < electric_share else 'PC_petrol'
             add_vehicle(f"priv_vehicle_{len(vehicles)}", kind)
         add_vehicle('Public_transport', 'UB_diesel')
@@ -1095,6 +1148,12 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
     return pd.DataFrame(vehicles, columns=columns), df_families
 
 
+def truncated_normal(mu, sigma, low, high):
+    """Un valor de una normal(mu, sigma) limitada a [low, high]."""
+    p_low, p_high = ndtr((low - mu) / sigma), ndtr((high - mu) / sigma)
+    return mu + sigma * ndtri(p_low + np.random.uniform() * (p_high - p_low))
+
+
 def assign_family_attributes(df_citizens, df_families):
     """Copia a cada ciudadano la familia, la casa y la clase social."""
     members = df_families[['name', 'archetype', 'Home', 's_class', 'members']].explode('members')
@@ -1102,14 +1161,13 @@ def assign_family_attributes(df_citizens, df_families):
     return df_citizens.merge(members[['name', 'family', 'family_archetype', 'Home', 's_class']], on='name', how='left')
 
 
-def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types, occupancy=None):
+def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types):
     """
     Sortea las características de cada ciudadano y su lugar de trabajo o
     estudio (WoS). Si nadie encaja en el anillo de distancia, el WoS es 'virtual'
     (fuera del mapa).
 
-    Cada lugar de trabajo admite MAX_OCCUPANCY personas; los centros de estudio no tienen
-    límite. 'occupancy' (lugar -> personas) permite contar juntas varias partes de la población.
+    No hay límite de trabajadores por edificio.
     """
     sampler = ArchetypeSampler(citizen_archetypes, bernoulli=True)
     distances = citizen_archetypes.drop_duplicates('name').set_index('name')[
@@ -1120,8 +1178,6 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
 
     workplaces = {kind: poi_set(kind) for kind in ('Salariat', 'Intermediate', 'Working')}
     schools = poi_set('study')
-    occupancy = {} if occupancy is None else occupancy
-    full = {k: np.array([occupancy.get(i, 0) >= MAX_OCCUPANCY for i in p.ids], bool) for k, p in workplaces.items()}
     homes = poi_set('Home')
     unique = buildings.drop_duplicates('osm_id')
     coords = dict(zip(unique['osm_id'], zip(unique['lat'].tolist(), unique['lon'].tolist())))
@@ -1147,24 +1203,17 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
         candidates = schools if fixed else workplaces[citizen['s_class']]
 
         stays_home = random.random() < citizen['homestay']
-        wos = home if stays_home else (family_school.get((citizen['family'], citizen['archetype'])) if fixed else None)
+        wos = home if stays_home else (family_school.get(citizen['family']) if fixed else None)
         if wos is None:
             mu_log, sigma_log = to_log_scale(dist['dist_wos_mu'] / ROUTE_FACTOR, dist['dist_wos_sigma'] / ROUTE_FACTOR)
-            wos = pick_in_ring(candidates, *coords[home], citizen['dist_wos'], mu_log, sigma_log,
-                               closed=None if fixed else full[citizen['s_class']])
+            wos = pick_in_ring(candidates, *coords[home], citizen['dist_wos'], mu_log, sigma_log)
 
         found = wos is not None
         if not found:
             wos = f"virtual_WoS_{citizen['name']}"
         citizen['WoS'] = wos
         if fixed:
-            family_school.setdefault((citizen['family'], citizen['archetype']), wos)
-
-        elif found and wos != home:
-            occupancy[wos] = occupancy.get(wos, 0) + 1
-            if occupancy[wos] >= MAX_OCCUPANCY:
-                for k, pois in workplaces.items():
-                    full[k][pois.positions(wos)] = True
+            family_school.setdefault(citizen['family'], wos)
 
         # Distancia real y tipo de lugar
         if wos.startswith('virtual'):
@@ -1182,13 +1231,13 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
     return pd.DataFrame(rows)
 
 
-def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, stats_trans, district, occupancy=None):
+def Utilities_assignment(df_citizens, df_families, pop_archetypes, buildings, stats_trans, district):
     """Casas, vehículos, y lugar de trabajo o estudio de toda la población."""
     building_types = BuildingTypes(buildings)
     df_vehicles, df_families = generate_private_vehicles(
         df_families, pop_archetypes['transport'], stats_trans, buildings, building_types, district)
     df_citizens = assign_family_attributes(df_citizens, df_families)
-    df_citizens = assign_workplaces(df_citizens, pop_archetypes['citizen'], buildings, building_types, occupancy)
+    df_citizens = assign_workplaces(df_citizens, pop_archetypes['citizen'], buildings, building_types)
     return df_families, df_citizens, df_vehicles
 
 

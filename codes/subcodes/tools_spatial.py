@@ -131,7 +131,7 @@ def ring_radii(distance, mu_log, sigma_log):
     return low, high
 
 
-def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=None, closed=None):
+def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=None):
     """
     1) Calcula el anillo de distancias alrededor de (lat, lon).
     2) Sortea un punto dentro (radio lognormal truncado, ángulo uniforme).
@@ -140,7 +140,6 @@ def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=Non
 
     'routed_distance' es distancia por calle; se pasa a línea recta.
     'exclude' es un osm_id que no se puede elegir (el sitio donde ya está).
-    'closed' marca los candidatos que ya están completos.
     """
     radii = ring_radii(None if routed_distance is None else routed_distance / ROUTE_FACTOR, mu_log, sigma_log)
     if radii is None:
@@ -164,9 +163,6 @@ def pick_in_ring(pois, lat, lon, routed_distance, mu_log, sigma_log, exclude=Non
     dist2 = (xs - px)**2 + (ys - py)**2
     if exclude is not None:
         dist2[pois.positions(exclude)] = np.inf
-
-    if closed is not None:
-        dist2[closed] = np.inf
 
     center = shapely.Point(x0, y0)
     outer, inner = shapely.buffer(center, [max(low, high), min(low, high)], quad_segs=16)
