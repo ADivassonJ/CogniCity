@@ -25,12 +25,12 @@ try:
     from subcodes.study_areas import CITY_DISTRICT, SPECIAL_AREAS_COORDS
     from subcodes.tools_excel import read_excel, write_excel
     from subcodes.tools_spatial import ROUTE_FACTOR, PoiSet, pick_in_ring
-    from subcodes.tools_stats import ArchetypeSampler, assign_data, to_log_scale
+    from subcodes.tools_stats import ArchetypeSampler, assign_data, random_count, to_log_scale
 except ImportError:
     from study_areas import CITY_DISTRICT, SPECIAL_AREAS_COORDS
     from tools_excel import read_excel, write_excel
     from tools_spatial import ROUTE_FACTOR, PoiSet, pick_in_ring
-    from tools_stats import ArchetypeSampler, assign_data, to_log_scale
+    from tools_stats import ArchetypeSampler, assign_data, random_count, to_log_scale
 
 
 # =============================================================================
@@ -150,12 +150,12 @@ def load_or_create_stats(archetypes_path, filename, creation_func, creation_args
         print(f'Loading statistical data from {filename} ...')
         df_stats = read_excel(filepath)
         if df_stats.isnull().sum().sum() != 0:
-            print(f"    [ERROR] {filename} is incomplete.\n    Please fill μ,  sigma, max, min values on this file on the following path and rerun:\n{filepath}")
+            print(f"    [ERROR] {filename} is incomplete.\n    Please fill in every empty cell (see docs/INPUT_DATA.md) and rerun:\n{filepath}")
             sys.exit()
     except Exception:
         # Si falla, crear archivo vacío y lanzar error para que el usuario lo rellene
         creation_func(archetypes_path, *creation_args)
-        print(f"    [ERROR] {filename} is incomplete.\n    Please fill μ,  sigma, max, min values on this file on the following path and rerun:\n{filepath}")
+        print(f"    [ERROR] {filename} is incomplete.\n    Please fill in every empty cell (see docs/INPUT_DATA.md) and rerun:\n{filepath}")
         sys.exit()
     return df_stats
 
@@ -187,7 +187,7 @@ def add_matches_to_stats_synpop(stats_synpop, df, name_column='name'):
                 # Obtener el valor de 'name' y la columna actual, manejando posibles valores NaN
                 name_value = df.loc[index, name_column] if pd.notna(df.loc[index, name_column]) else "Unknown"
                 # Añadir al DataFrame stats_synpop
-                stats_synpop.loc[len(stats_synpop)] = [name_value, col, None, None, None, None]
+                stats_synpop.loc[len(stats_synpop)] = [name_value, col, None, None]
     return stats_synpop
 
 
@@ -203,7 +203,7 @@ def create_stats_synpop(archetypes_path, citizen_archetypes, family_archetypes):
         family_archetypes (DataFrame): df with all families' archetype data
     """
     
-    stats_synpop = pd.DataFrame(columns=['item_1', 'item_2', 'mu', 'sigma', 'min', 'max'])
+    stats_synpop = pd.DataFrame(columns=['item_1', 'item_2', 'mu', 'min'])
     stats_synpop = add_matches_to_stats_synpop(stats_synpop, citizen_archetypes)
     stats_synpop = add_matches_to_stats_synpop(stats_synpop, family_archetypes)
     write_excel(stats_synpop, archetypes_path/'stats_synpop.xlsx')
@@ -220,9 +220,6 @@ def create_stats_trans(archetypes_path, transport_archetypes, family_archetypes)
     stats_trans = stats_trans[~stats_trans['item_2'].isin(['walk', 'public'])] #estos no se requiere de asignacion a las familias
     # Agregar columnas vacías para los valores estadísticos
     stats_trans['mu'] = ''
-    stats_trans['sigma'] = ''
-    stats_trans['min'] = ''
-    stats_trans['max'] = ''
 
     write_excel(stats_trans, archetypes_path/'stats_trans.xlsx')
 
@@ -1139,7 +1136,7 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
         # 'PC_petrol' es la media de coches por hogar (con 0.85, el 85 % de los hogares tiene coche)
         # y 'PC_electric', la parte de esos coches que es eléctrica. No se redondea la media.
         cars = float(petrol['mu'])
-        for _ in range(int(cars) + int(random.random() < cars - int(cars))):
+        for _ in range(random_count(cars)):
             kind = 'PC_electric' if random.random() < electric_share else 'PC_petrol'
             add_vehicle(f"priv_vehicle_{len(vehicles)}", kind)
         add_vehicle('Public_transport', 'UB_diesel')
@@ -1166,6 +1163,8 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
     No hay límite de trabajadores por edificio.
     """
     sampler = ArchetypeSampler(citizen_archetypes, bernoulli=True)
+    # Los recados se sortean cada día (todo_list.py), no son una característica de la persona
+    personal = [v for v in sampler.variables if not v.startswith('Dutties')]
     distances = citizen_archetypes.drop_duplicates('name').set_index('name')[
         ['dist_poi_mu', 'dist_poi_sigma', 'dist_wos_mu', 'dist_wos_sigma']].astype(float).to_dict('index')
 
@@ -1185,7 +1184,7 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
     family_school = {}       # los hijos con WoS fijo van al mismo centro
     rows = []
     for citizen in tqdm(df_citizens.to_dict('records'), desc="                Utilities assignation"):
-        citizen = assign_data(sampler.variables, sampler.sample(citizen['archetype']), citizen)
+        citizen = assign_data(personal, sampler.sample(citizen['archetype'], personal), citizen)
         rows.append(citizen)
 
         home = citizen['Home']

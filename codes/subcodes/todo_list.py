@@ -13,11 +13,11 @@ from haversine import Unit, haversine
 try:
     from subcodes.tools_parallel import run_by_family
     from subcodes.tools_spatial import ROUTE_FACTOR, BuildingIndex, pick_in_ring
-    from subcodes.tools_stats import ArchetypeSampler, own_random_stream, seed_everything, to_log_scale
+    from subcodes.tools_stats import ArchetypeSampler, own_random_stream, random_count, seed_everything, to_log_scale
 except ImportError:
     from tools_parallel import run_by_family
     from tools_spatial import ROUTE_FACTOR, BuildingIndex, pick_in_ring
-    from tools_stats import ArchetypeSampler, own_random_stream, seed_everything, to_log_scale
+    from tools_stats import ArchetypeSampler, own_random_stream, random_count, seed_everything, to_log_scale
 
 DAY_MINUTES = 24 * 60
 WEEKEND = ('Sa', 'Su')
@@ -153,8 +153,9 @@ def work_row(ctx, citizen):
 
 def duty_rows(ctx, citizen, previous_rows):
     """Filas de recados (Dutties). Cada uno se busca desde el sitio anterior."""
-    stats = ctx.citizen_stats.sample(citizen['archetype'], ['Dutties_amount', 'Dutties_time'])
-    amount, time2spend = int(round(stats['Dutties_amount'])), int(round(stats['Dutties_time']))
+    # Número de recados del día: entero al azar con la media de la tabla
+    amount = random_count(ctx.citizen_stats.mean(citizen['archetype'], 'Dutties_amount'))
+    time2spend = int(round(ctx.citizen_stats.sample(citizen['archetype'], ['Dutties_time'])['Dutties_time']))
 
     buildings = ctx.buildings
     here = previous_rows[-1]['osm_id'] if previous_rows else citizen['Home']

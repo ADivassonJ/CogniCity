@@ -41,6 +41,10 @@ class ArchetypeSampler:
                 for var in self.variables
             })
 
+    def mean(self, archetype, variable):
+        """Valor medio (mu) de una variable."""
+        return self._params[archetype][variable][0]
+
     def sample(self, archetype, variables=None):
         """Devuelve {variable: valor sorteado} para un arquetipo."""
         if archetype not in self._params:
@@ -79,6 +83,15 @@ def assign_data(variables, values, row_old):
             val = int(round(val / 30.0) * 30)
         row[var] = val
     return row
+
+
+def random_count(mean):
+    """
+    Número entero al azar cuya media es 'mean': la parte entera, más uno con
+    probabilidad igual a los decimales. Con 2.58 sale 3 el 58 % de las veces y 2 el resto.
+    """
+    whole = int(mean)
+    return whole + int(random.random() < mean - whole)
 
 
 def to_log_scale(mu, sigma):

@@ -1,6 +1,10 @@
 # Reproducing the results of the paper
 
-0. `python codes/update_social_class.py`: social class of every household from the level of education per neighbourhood (CBS 85618NED, 2023). Already applied to the populations in `data/`. The share of workers of each class who work on Saturdays, for their usual hours, is in `system/saturday_work.csv` (CBS 86254NED, 2023).
+0. Input data, already applied to the populations in `data/` (meaning of every column: `docs/INPUT_DATA.md`):
+   - `python codes/update_social_class.py`: social class of every household from the level of education per neighbourhood (CBS 85618NED, 2023). The share of workers of each class who work on Saturdays, for their usual hours, is in `system/saturday_work.csv` (CBS 86254NED, 2023).
+   - `python codes/update_employment.py`: people without a place of work outside the home, from `system/employment.csv` (CBS 86089NED, 2023).
+   - `python codes/update_licences.py`: people who can drive, with the shares of `pop_archetypes_citizen.xlsx`.
+   - `python codes/update_cars.py`: cars of each household, with the values of `stats_trans.xlsx`.
 1. `python codes/run_paper.py --thresholds survey --results paper_v3_survey`: complete model with the survey averages as mode-choice thresholds (ten population parts, both districts; about 8 min on two cores).
 2. `python codes/calibration/calibrate.py options --results paper_v3_survey --work WORK`, then `de --free 1|3|14`, `profile`, `compare` and `cv`: calibration.
 3. `python codes/run_paper.py --thresholds calibrated --results paper_v3`: complete model with the calibrated thresholds.

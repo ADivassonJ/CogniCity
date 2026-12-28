@@ -211,6 +211,24 @@ class TestModelo(unittest.TestCase):
             place = homes.set_index(['part', 'name'])['Home']
             self.assertTrue((pd.MultiIndex.from_frame(cars[['part', 'family']]).map(place) == cars['ubication'].values).all())
 
+    def test_recados_con_la_media_de_la_tabla(self):
+        """El número de recados es entero y su media es la de la tabla."""
+        todo = pd.concat([todolist_family_creation(self.pops['citizen'], self.buildings, self.system, day, self.arch['citizen'],
+                                                   self.arch['building'], 1, 7) for day in ('Mo', 'Tu', 'We', 'Th', 'Fr')])
+        people = self.pops['citizen'].groupby('archetype').size()
+        done = todo[todo['todo'] == 'Dutties'].groupby('archetype').size() / people / 5
+        target = self.arch['citizen'].set_index('name')['Dutties_amount_mu']
+        for archetype in people.index:
+            error = 4 * np.sqrt(0.25 / (5 * people[archetype]))
+            self.assertAlmostEqual(done[archetype], target[archetype], delta=error)
+
+    def test_carnet_segun_la_tabla(self):
+        """La parte de cada grupo que puede conducir es la de la tabla."""
+        people = pd.concat([pd.read_parquet(ROOT / 'data' / f's0{i}' / AREA / 'population/pop_citizen.parquet') for i in range(1, 11)])
+        share = people.groupby('archetype')['independent_type'].mean()
+        for name, target in self.arch['citizen'].set_index('name')['independent_type_mu'].items():
+            self.assertAlmostEqual(share[name], target, delta=0.01)
+
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):

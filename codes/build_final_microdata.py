@@ -47,7 +47,7 @@ def district(case, name):
     save(pd.DataFrame(dict(population_part=z.population_part, citizen_id=z.name, household_id=z.family, archetype_code=z.archetype, archetype=z.archetype.map(ARCH),
          household_type=z.family_archetype.map(FAM), social_class=z.s_class, home_building=z.Home, work_or_study_place=z.WoS, place_type=z.WoS_subgroup,
          activity_min_per_day=z.WoS_time, activity_hours_per_week=z.weekly_hours, in_survey_comparison=z.in_survey_comparison, prob_staying_home=z.homestay,
-         errands_per_day=z.Dutties_amount, errand_min=z.Dutties_time, walk_speed_km_min=z.walk_speed, dist_work_or_study_m=z.dist_wos, dist_errands_m=z.dist_poi)), base + "citizens.csv")
+         walk_speed_km_min=z.walk_speed, dist_work_or_study_m=z.dist_wos, dist_errands_m=z.dist_poi)), base + "citizens.csv")
     save(pd.DataFrame(dict(population_part=h.population_part, household_id=h.name, household_type_code=h.archetype, household_type=h.archetype.map(FAM),
          n_members=h.members.map(len), social_class=h.s_class, home_building=h.Home, building_type=h.Home_type)), base + "households.csv")
     car = t[t.archetype.isin(["PC_petrol", "PC_electric"])]

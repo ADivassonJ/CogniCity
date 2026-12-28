@@ -44,7 +44,7 @@ The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at
 
 ## Columns
 
-**`microdata/<district>/citizens.csv`**, one row per citizen: archetype, household, social class, home, place of work or study (`place_type` is `Home` for those who do not work or study outside), `activity_hours_per_week`, `in_survey_comparison` (included in Table 4), `prob_staying_home`, `errands_per_day`, `errand_min`, `walk_speed_km_min`, `dist_work_or_study_m`, `dist_errands_m`.
+**`microdata/<district>/citizens.csv`**, one row per citizen: archetype, household, social class, home, place of work or study (`place_type` is `Home` for those who do not work or study outside), `activity_hours_per_week`, `in_survey_comparison` (included in Table 4), `prob_staying_home`, `walk_speed_km_min`, `dist_work_or_study_m`, `dist_errands_m`.
 
 **`households.csv`**: type, number of members, social class and home building. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`) and consumption.
 
