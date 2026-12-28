@@ -5,11 +5,11 @@
 Requested by the author on 2026-12-28. Before creating the public repository, a release, or merging into `main`, **stop and tell the author** if any item is pending. Do not publish first and correct later. Delete this section once everything is done.
 
 - [ ] **Base case = data of the paper.** The tables of `system/base_case/` must be the final archetype tables of Kanaleneiland used in the published paper. They are being improved in the paper branch (`paper-v2` on 2026-12-28, `data/s0*/Kanaleneiland/archetypes/`), and those in this branch have not been updated. Ask the author which branch and folder are final, compare the 8 tables value by value, report the differences, and copy them after the author agrees.
-- [ ] **Model = model of the paper.** Changes made to the model in the paper branch must also be here, or the same data would give other results. Compare the code of both branches and report the differences. Known on 2026-12-28: children attend school only from Monday to Friday (`b698ac4`), and the calibrated mode-choice thresholds are read from `system/mode_choice_thresholds.csv` (`1da7a7f`, `4f3d805`).
+- [ ] **Model = model of the paper.** Changes made to the model in the paper branch must also be here, or the same data would give other results. Compare the code of both branches and report the differences. Known on 2026-12-28: children attend school only from Monday to Friday (`b698ac4`), and the calibrated mode-choice thresholds are read from `system/mode_choice_thresholds.csv` (`1da7a7f`, `4f3d805`). Then update `docs/MODEL.md` (sections 6.1, 7.2 and 14).
 - [ ] **Data of the paper available to anyone.** The exact inputs, code version, seeds and results of the paper must be public in one place (a `paper` branch, a DOI, or both), linked from the README, so that every number can be traced.
 - [ ] **DOI and licence.** Replace `[DOI TO BE ADDED HERE]` (README and `BASE_CASE_NOTICE` in `CogniCity.py`) and add a licence.
 
-CogniCity is an agent-based model of the weekly mobility of a district. Start with `README.md` for the purpose; this file has what you need to change the code safely.
+CogniCity is an agent-based model of the weekly mobility of a district. Start with `README.md` for the purpose and `docs/MODEL.md` for the methods and assumptions; this file has what you need to change the code safely.
 
 ## Commands
 
@@ -72,8 +72,9 @@ Flow: `CogniCity()` -> `Documents_initialisation` -> `Daily_schedule_definition`
 
 - Code, comments, messages and commits in English.
 - Loop over plain dictionaries and lists inside the family loop; build the DataFrame at the end. Appending rows or filtering DataFrames per trip makes the model thousands of times slower.
+- When the behaviour changes, update `docs/MODEL.md` in the same commit. It describes what the code does, with its values.
 - When you fix a bug, add a test that fails without the fix.
-- No study area, city or path may be written in the code: they are options.
+- No study area, city or path may be written in the code: they are options. (`AREA_THRESHOLDS` is an old exception: do not add more.)
 - Only `CogniCity.py` asks questions, before the work starts. The model never waits for an answer or opens a window. Figures belong in `Tests/`.
 - Every request to Overpass goes through `osm_server.ask`, one at a time. The servers are shared: do not call them in tests or in parallel.
 - Problems that the user can solve raise `StudyAreaError` with a message that says what to do.

@@ -38,7 +38,7 @@ Do you want to use the base case? (yes/no):
 
 The base case is Kanaleneiland (Utrecht, the Netherlands), the case study for which the model was developed (paper: [DOI TO BE ADDED HERE]). If you accept, its ages, families, vehicles, habits and distances are copied to `data/<area>/archetypes/`. In the example above they are the data of the district itself. **In any other district, the results show how the model works, but they do not represent it** until you edit those tables with local data. In every run, the program lists the tables that are still those of the base case.
 
-After editing the tables, delete the `pop_*.parquet` files in `data/<area>/population/`, except `pop_building`, and the old results, so that both are created again.
+After editing the tables, delete the `pop_*.parquet` files in `data/<area>/population/`, except `pop_building`, and the old results, so that both are created again. If you change the opening hours (`pop_archetypes_building`), delete `pop_building` too.
 
 To run without questions, add `--base-case`.
 
@@ -62,6 +62,8 @@ flowchart LR
 5. **Optional V2G module (WP3).** Decides who would switch to an electric vehicle with vehicle-to-grid and plug it in.
 
 The scripts in `codes/subcodes/Tests/` draw maps and figures from the results, and study the charging of the electric cars per minute and per 100 m cell.
+
+**[How CogniCity works](docs/MODEL.md)** explains every step in detail: the methods and the reasons for them, the input tables, the output columns, the assumptions and how to change the model.
 
 ## Using it from Python
 
@@ -127,10 +129,13 @@ Common options: several areas (`--area A B`), another results folder (`--results
 | `system/system_management.xlsx` | Which activities take place on each day |
 | `data/<area>/` | Tables, map and population of each area. Created when the program runs |
 | `results/<area>/` | Results. Created when the program runs |
+| `docs/MODEL.md` | Complete description of the model |
 | `tests/` | Automatic checks: `python -m unittest discover tests` |
 | `AGENTS.md` | Guide for AI coding assistants, also useful for people |
 
 ## Limits
+
+The most important ones. The complete list is in [docs/MODEL.md](docs/MODEL.md#14-assumptions-and-known-behaviour).
 
 - Distances are straight lines multiplied by a street factor (1.293); there is no traffic or congestion.
 - Charging results are demand in kW and kWh. The model does not compute voltages or tell whether the local grid is overloaded.
