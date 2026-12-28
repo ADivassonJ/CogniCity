@@ -110,7 +110,6 @@ python codes/subcodes/Tests/mode_share.py --area Kanaleneiland
 | `energy_map.py` | Energy of the electric cars in each 100 m cell |
 | `charging_optimization.py` | Charging power per minute, with immediate and with optimised charging |
 | `charging_home_vs_work.py` | Charging at home, at work, and the best mix |
-| `travel_time_validation.py` | Travel times against a travel survey |
 | `compare_results.py` | Change between two simulations |
 | `replications.py` | How much the results vary by chance |
 | `electrical_grid_map.py` | Optional: area supplied by each node, if you have the electrical grid |

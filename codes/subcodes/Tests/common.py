@@ -23,7 +23,7 @@ DATA = REPO / "data"
 RESULTS = REPO / "results"
 sys.path.insert(0, str(REPO / "codes"))         # to use the modules of the model
 
-from subcodes.study_area import StudyArea, to_metres  # noqa: E402
+from subcodes.study_area import StudyArea  # noqa: E402
 from subcodes.tools_excel import read_table  # noqa: E402
 from subcodes.tools_spatial import local_crs  # noqa: E402
 
@@ -233,11 +233,6 @@ def electric_cars(args, area):
         ["agent", "part", "day_idx", "start_minute", "e_daily_kwh", "cell_id"]].reset_index(drop=True)
     daily["cell_id"] = daily["cell_id"].fillna("unassigned")
     return df, daily, home_departures(df, keys), grid, households
-
-
-def district_metres(boundary):
-    """The district in metres, to draw it."""
-    return to_metres(boundary, boundary)
 
 
 def to_python(value):
