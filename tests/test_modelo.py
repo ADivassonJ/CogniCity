@@ -188,6 +188,7 @@ class TestModelo(unittest.TestCase):
             todo, _, _ = self.run_day(day)
             hours[day] = todo[todo['todo'] == 'WoS'].set_index('agent')['time2spend'].to_dict()
         self.assertEqual(set(hours['Tu']), set(outside.index))
+        self.assertTrue((citizens.loc[citizens['WoS_fixed'] == 1, 'WoS_subgroup'] != 'Home').all())
         self.assertEqual(hours['Fr'], hours['Tu'])
         self.assertEqual(hours['Su'], {})
         workers = outside[outside['WoS_fixed'] == 0]

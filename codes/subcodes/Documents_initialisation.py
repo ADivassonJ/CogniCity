@@ -1198,7 +1198,8 @@ def assign_workplaces(df_citizens, citizen_archetypes, buildings, building_types
         fixed = citizen['WoS_fixed'] == 1
         candidates = schools if fixed else workplaces[citizen['s_class']]
 
-        stays_home = random.random() < citizen['homestay']
+        # 'homestay': sin trabajo fuera de casa. Quien estudia va siempre a su centro.
+        stays_home = not fixed and random.random() < citizen['homestay']
         wos = home if stays_home else (family_school.get(citizen['family']) if fixed else None)
         if wos is None:
             mu_log, sigma_log = to_log_scale(dist['dist_wos_mu'] / ROUTE_FACTOR, dist['dist_wos_sigma'] / ROUTE_FACTOR)

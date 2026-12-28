@@ -1,0 +1,9 @@
+district,archetype,group,population,employed,not_working_outside,source
+Kanaleneiland,c_arch_0,men 25-65,5460,4090,0.25,CBS 86089NED 2023 (Kanaleneiland-Noord + Kanaleneiland-Zuid)
+Kanaleneiland,c_arch_1,women 25-65,4750,2950,0.38,CBS 86089NED 2023 (Kanaleneiland-Noord + Kanaleneiland-Zuid)
+Kanaleneiland,c_arch_3,65 and over,1340,80,0.94,employed aged 65-75 (CBS 86089NED 2023) over all residents aged 65 and over
+Kanaleneiland,c_arch_4,15-25 (applied to youth who do not study),3250,2140,0.34,CBS 86089NED 2023 (Kanaleneiland-Noord + Kanaleneiland-Zuid)
+Oog in Al,c_arch_0,men 25-65,1060,1010,0.05,CBS 86089NED 2023
+Oog in Al,c_arch_1,women 25-65,1120,1040,0.07,CBS 86089NED 2023
+Oog in Al,c_arch_3,65 and over,535,90,0.83,employed aged 65-75 (CBS 86089NED 2023) over all residents aged 65 and over
+Oog in Al,c_arch_4,15-25 (applied to youth who do not study),450,270,0.39,CBS 86089NED 2023 (published participation: 61 %)
