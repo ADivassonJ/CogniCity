@@ -19,12 +19,12 @@ S_FOLDERS = PARTS
 DISTRICTS = ["Kanaleneiland", "Oog in Al"]
 
 ARQUETIPOS = [
-    "Unipersonal",
-    "Egemonic",
-    "Single pather",
+    "Single person",
+    "Nuclear",
+    "Single father",
     "Single mother",
-    "Polinuclear",
-    "Ageing family",
+    "Shared/student",
+    "Elderly",
     "Large family",
     "DINK"
 ]

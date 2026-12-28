@@ -195,6 +195,21 @@ class TestModelo(unittest.TestCase):
         self.assertTrue(0 < len(hours['Sa']) < 0.3 * len(workers))
         self.assertTrue(all(h == hours['Tu'][a] for a, h in hours['Sa'].items()))
 
+    def test_coches_segun_su_probabilidad(self):
+        """La parte de hogares con coche es la de stats_trans, sin redondear, y los coches están en su casa."""
+        for area in ('Kanaleneiland', 'Oog in Al'):
+            folders = [ROOT / 'data' / f's0{i}' / area for i in range(1, 11)]
+            get = lambda k: pd.concat([pd.read_parquet(f / 'population' / f'pop_{k}.parquet').assign(part=f.parts[-2]) for f in folders])
+            homes, cars = get('family'), get('transport')
+            cars = cars[cars['archetype'].str.startswith('PC_')]
+            mu = read_excel(folders[0] / 'archetypes' / 'stats_trans.xlsx').set_index(['item_1', 'item_2'])['mu'].astype(float)
+            expected = homes['archetype'].map(lambda k: mu[k, 'PC_petrol']).mean()
+            self.assertAlmostEqual(len(cars) / len(homes), expected, delta=0.03)
+            electric = (cars['archetype'] == 'PC_electric').sum() / sum(mu[k, 'PC_petrol'] * mu[k, 'PC_electric'] for k in homes['archetype'])
+            self.assertAlmostEqual(electric, 1, delta=0.15)
+            place = homes.set_index(['part', 'name'])['Home']
+            self.assertTrue((pd.MultiIndex.from_frame(cars[['part', 'family']]).map(place) == cars['ubication'].values).all())
+
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):

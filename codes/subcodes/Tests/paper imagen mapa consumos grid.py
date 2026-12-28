@@ -834,8 +834,13 @@ def plot_district_map_3d(
             zorder=10,
         )
 
-    ax.set_xlabel("Longitude", fontsize=10)
-    ax.set_ylabel("Latitude", fontsize=10)
+    # Coordenadas relativas a la esquina del barrio: en metros absolutos no se leen
+    for axis, (low, high) in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())):
+        step = 500 if high - low > 1500 else 200
+        marks = np.arange(0, high - low, step)
+        axis.set_ticks(low + marks, [f"{m:.0f}" for m in marks])
+    ax.set_xlabel("West-east (m)", fontsize=10, labelpad=8)
+    ax.set_ylabel("South-north (m)", fontsize=10, labelpad=8)
 
     zlabel = "Charging energy (kWh/day)"
     if max_height is not None:
@@ -857,7 +862,7 @@ def plot_district_map_3d(
     sm = mpl.cm.ScalarMappable(cmap=cmap, norm=norm)
     sm.set_array([])
 
-    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.08, shrink=0.6)
+    cbar = fig.colorbar(sm, ax=ax, fraction=0.04, pad=0.16, shrink=0.6)
     cbar.outline.set_edgecolor("#4d4d4d")
     cbar.outline.set_linewidth(0.6)
     cbar.set_label("Number of dwellings per cell", fontsize=9.5)

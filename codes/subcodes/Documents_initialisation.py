@@ -18,7 +18,6 @@ import numpy as np
 import pandas as pd
 import shapely
 from haversine import Unit, haversine
-from scipy.special import ndtr, ndtri
 from shapely.geometry import MultiPolygon, Polygon
 from tqdm import tqdm
 
@@ -1137,7 +1136,10 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
 
         petrol = stats[archetype, 'PC_petrol']
         electric_share = float(stats[archetype, 'PC_electric']['mu'])
-        for _ in range(int(round(truncated_normal(petrol['mu'], petrol['sigma'], petrol['min'], petrol['max'])))):
+        # 'PC_petrol' es la media de coches por hogar (con 0.85, el 85 % de los hogares tiene coche)
+        # y 'PC_electric', la parte de esos coches que es eléctrica. No se redondea la media.
+        cars = float(petrol['mu'])
+        for _ in range(int(cars) + int(random.random() < cars - int(cars))):
             kind = 'PC_electric' if random.random() < electric_share else 'PC_petrol'
             add_vehicle(f"priv_vehicle_{len(vehicles)}", kind)
         add_vehicle('Public_transport', 'UB_diesel')
@@ -1146,12 +1148,6 @@ def generate_private_vehicles(df_families, transport_archetypes, stats_trans, bu
     df_families['Home_type'] = [building_types[h] for h in family_homes]
     columns = ['name', 'archetype', 'family', 'ubication'] + sampler.variables
     return pd.DataFrame(vehicles, columns=columns), df_families
-
-
-def truncated_normal(mu, sigma, low, high):
-    """Un valor de una normal(mu, sigma) limitada a [low, high]."""
-    p_low, p_high = ndtr((low - mu) / sigma), ndtr((high - mu) / sigma)
-    return mu + sigma * ndtri(p_low + np.random.uniform() * (p_high - p_low))
 
 
 def assign_family_attributes(df_citizens, df_families):
