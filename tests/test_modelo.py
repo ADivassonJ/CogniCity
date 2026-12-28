@@ -193,7 +193,7 @@ class TestModelo(unittest.TestCase):
         workers = outside[outside['WoS_fixed'] == 0]
         self.assertTrue(set(hours['Sa']) <= set(workers.index))
         self.assertTrue(0 < len(hours['Sa']) < 0.3 * len(workers))
-        self.assertTrue(all(h == hours['Tu'][a] / 2 for a, h in hours['Sa'].items()))
+        self.assertTrue(all(h == hours['Tu'][a] for a, h in hours['Sa'].items()))
 
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util

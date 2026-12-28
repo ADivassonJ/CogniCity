@@ -20,7 +20,7 @@ Correspondencia código -> etiqueta: c_arch_0 -> Adult male, c_arch_1 -> Adult f
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Kanaleneiland | Adult male | 37030 | 0.04 | 1.84 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 297.26 | 99.86 | 0.05 |
-| Kanaleneiland | Adult female | 35700 | 15.18 | 36.03 | 0.00 | 0.00 | 0.00 | 19.04 | 71.89 | 473.70 | 67.83 | 0.94 |
+| Kanaleneiland | Adult female | 35700 | 15.18 | 36.02 | 0.00 | 0.00 | 0.00 | 19.04 | 71.89 | 473.70 | 67.83 | 0.94 |
 | Kanaleneiland | Children | 18830 | 114.26 | 106.50 | 0.00 | 21.29 | 47.03 | 220.20 | 297.22 | 413.72 | 0.15 | 1.14 |
 | Kanaleneiland | Elder | 9450 | 26.49 | 58.59 | 0.00 | 0.00 | 0.00 | 20.90 | 161.30 | 389.05 | 52.72 | 2.64 |
 | Kanaleneiland | Youth | 22540 | 1.84 | 16.02 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 418.27 | 95.98 | 0.55 |
@@ -33,7 +33,7 @@ Correspondencia código -> etiqueta: c_arch_0 -> Adult male, c_arch_1 -> Adult f
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 24.17 | 62.77 | 0.00 | 0.00 | 0.00 | 14.84 | 199.51 | 473.70 | 71.09 |
+| Kanaleneiland | 123550 | 24.17 | 62.77 | 0.00 | 0.00 | 0.00 | 14.84 | 199.46 | 473.70 | 71.09 |
 | Oog in Al | 28560 | 29.77 | 73.48 | 0.00 | 0.00 | 0.00 | 11.59 | 242.55 | 377.82 | 72.86 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
@@ -190,7 +190,7 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
 | Adult male | 3.81 | 3.81 | 0.000955 | 7.07 | 0.30 |
-| Adult female | 4.42 | 4.76 | 7.62 | 2.80 | 0.18 |
+| Adult female | 4.42 | 4.76 | 7.64 | 2.80 | 0.18 |
 | Children | 2.86 | 2.86 | -0.000125 | -2.49 | -0.03 |
 | Elder | 2.86 | 2.86 | 5.04e-05 | -0.49 | -0.02 |
 | Youth | 3.81 | 3.81 | 0.00141 | 7.16 | 0.33 |
