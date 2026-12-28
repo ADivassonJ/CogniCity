@@ -26,12 +26,12 @@ The script uses only the files of this folder. It recomputes the result tables o
 | Figures 13 and 14 | `charging/cells_<district>.csv` (demand per 100 m cell) and `microdata/<district>/households.csv` |
 | Figure 15 | `charging/load_profiles_15min.csv` |
 | Figure 16 | `charging/delay_grid.csv` |
-| Tables G.1 and G.2 | `sensitivity/thresholds_100_repetitions.csv` |
+| Table 9 (main results), Tables G.1 and G.2 | `sensitivity/thresholds_100_repetitions.csv` |
 | Table H.1 | `sensitivity/charging_access.csv` |
 | Table I.2 | `calibration/beta_child_profile.csv` |
 | Appendix I, evaluation outside the calibration sample | `calibration/random_partitions.csv` |
 
-Tables 4, 5, 7 and 8 are recomputed from the microdata. Tables 6, G.1, G.2 and I.1 to I.2 are recomputed from the result of each repetition, and Table H.1 from the stored result of each scenario; repeating those runs requires the code of the repository (`codes/README_paper.md`).
+Tables 4, 5, 7 and 8 are recomputed from the microdata. Tables 6, 9, G.1, G.2 and I.1 to I.2 are recomputed from the result of each repetition, and Table H.1 from the stored result of each scenario; repeating those runs requires the code of the repository (`codes/README_paper.md`).
 
 The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at 23:00, whereas `citizen_days.csv` covers the whole day. The means by group differ by less than 0.3 % in travel time, cost and emissions.
 
@@ -46,7 +46,7 @@ The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at
 
 **`microdata/<district>/citizens.csv`**, one row per citizen: archetype, household, social class, home, place of work or study (`place_type` is `Home` for those who do not work or study outside), `activity_hours_per_week`, `in_survey_comparison` (included in Table 4), `prob_staying_home`, `errands_per_day`, `errand_min`, `walk_speed_km_min`, `dist_work_or_study_m`, `dist_errands_m`.
 
-**`households.csv`**: type, number of members, social class and home building. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`) and consumption.
+**`households.csv`**: type, number of members, social class and home building. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`) and consumption. `household_type` is the archetype with which the household was created; households with children may include youth or adults as grown-up children or relatives.
 
 **`citizen_days.csv`**, one row per citizen and day: `mode` (single mode of the day: `walk`, `public_transport`, `petrol_car`, `electric_car` or `no_trips`), `car_id`, `trips`, `distance_km`, `travel_time_min` (time between the end of an activity and the start of the next, the indicator of Tables 4 and 5), `walking_min`, `in_vehicle_min`, `cost_eur`, `co2_g`.
 
@@ -56,7 +56,7 @@ The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at
 
 **`charging/ev_fleet.csv`**: battery capacity and initial state of charge of each electric car. **`ev_days.csv`**: departure from home, arrival at home, energy used and 100 m cell where it parks, per day. Charging power 3.7 kW, target 80 %, results evaluated from Wednesday to Sunday. **`optimised_delays.csv`**: mean and standard deviation of the delay (minutes) for each limit of skipped sessions.
 
-**`calibration/`** and **`sensitivity/`**: one row per repetition and district. `time_<archetype>` is the mean daily travel time in minutes.
+**`calibration/`** and **`sensitivity/`**: one row per repetition and district. `time_<archetype>` is the mean daily travel time in minutes. In `thresholds_100_repetitions.csv`, `peak_reduction_pct_...` refers to the highest peak of the window and `weekday_peak_reduction_pct_...` to the highest weekday peak; `fewer_skips` is a delay with practically the same reduction as the unconstrained optimum and fewer skipped sessions.
 
 ## Sources
 

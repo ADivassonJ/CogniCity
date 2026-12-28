@@ -1,7 +1,7 @@
 district,strategy,max_share_skipped,mu_min,sigma_min
-Kanaleneiland,unconstrained,,1002.233,273.7271
-Kanaleneiland,skipped_le_3pct,0.03,286.5246,278.5666
-Kanaleneiland,skipped_le_1pct,0.01,267.9914,269.6908
-Oog in Al,unconstrained,,760.5687,275.659
-Oog in Al,skipped_le_3pct,0.03,365.3189,220.2215
-Oog in Al,skipped_le_1pct,0.01,231.0417,279.0598
+Kanaleneiland,unconstrained,,998.7974,202.3137
+Kanaleneiland,skipped_le_3pct,0.03,386.2108,262.8771
+Kanaleneiland,skipped_le_1pct,0.01,272.3317,254.3629
+Oog in Al,unconstrained,,677.1478,329.7506
+Oog in Al,skipped_le_3pct,0.03,364.9999,303.16
+Oog in Al,skipped_le_1pct,0.01,258.9954,230.9284

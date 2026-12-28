@@ -1,11 +1,11 @@
 district,archetype_code,q10,q50,q90,sd,iqr,n_agents,n_agent_days
-Kanaleneiland,c_arch_0,56,75,100,17.5,23,5290,37030
-Kanaleneiland,c_arch_1,60,79,113,35.5,26,5100,35700
-Kanaleneiland,c_arch_2,44,85,276,92.3,165,2690,18830
-Kanaleneiland,c_arch_3,41,55,110,51.2,21,1350,9450
-Kanaleneiland,c_arch_4,52,70,95,20.9,23,3220,22540
-Oog in Al,c_arch_0,58,77,102,17.8,23,1080,7560
-Oog in Al,c_arch_1,58,75,100,23.9,21,1070,7490
-Oog in Al,c_arch_2,44,96,278,93.6,175,930,6510
-Oog in Al,c_arch_3,40,50,73,39.4,15,530,3710
-Oog in Al,c_arch_4,52,72,98,20.1,24,470,3290
+Kanaleneiland,c_arch_0,56,75,99,17.5,23,5290,37030
+Kanaleneiland,c_arch_1,59,77,109,31.2,24,5100,35700
+Kanaleneiland,c_arch_2,44,84,277,92.9,168,2690,18830
+Kanaleneiland,c_arch_3,41,55,100,51.1,19,1350,9450
+Kanaleneiland,c_arch_4,52,70,96,21.0,23,3220,22540
+Oog in Al,c_arch_0,58,77,100,17.0,23,1080,7560
+Oog in Al,c_arch_1,58,74,98,24.5,21,1060,7420
+Oog in Al,c_arch_2,44,86,272,92.1,170,940,6580
+Oog in Al,c_arch_3,40,51,73,40.1,15,530,3710
+Oog in Al,c_arch_4,53,73,98,19.4,23,470,3290

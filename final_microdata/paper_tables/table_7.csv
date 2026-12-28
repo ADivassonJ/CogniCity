@@ -1,19 +1,19 @@
 indicator,kanaleneiland_uncontrolled,kanaleneiland_delay,oog_in_al_uncontrolled,oog_in_al_delay
-Simulated EVs,321,,232,
-Peak power Pmax (kW),640.3,188.7,432.9,133.2
-"Peak, 15-min mean (kW)",637.9,187.9,427.5,133.2
-Peak per EV (kW),1.99,0.59,1.87,0.57
-Coincidence factor,0.54,0.16,0.50,0.16
-Mean power P (kW),97.1,98.0,70.1,72.0
-Load factor (%),15.2,51.9,16.2,54.0
-Time of peak,Sun 12:32,Wed 00:00,Sun 12:29,Wed 19:31
-Largest cell peak (kW),44.4,22.2,44.4,18.5
-Sessions skipped (%),0.0,26.1,0.0,15.1
-Departures with SoC <80% (%),0.0,30.2,0.0,19.8
+Simulated EVs,259,,129,
+Peak power Pmax (kW),508.9,162.8,262.7,125.8
+"Peak, 15-min mean (kW)",504.0,160.9,260.8,125.4
+Peak per EV (kW),1.96,0.63,2.04,0.98
+Coincidence factor,0.53,0.17,0.55,0.26
+Mean power P (kW),78.5,78.7,42.3,43.2
+Load factor (%),15.4,48.3,16.1,34.4
+Time of peak,Sun 12:26,Fri 20:03,Sun 12:30,Fri 21:07
+Largest cell peak (kW),25.9,14.8,25.9,18.5
+Sessions skipped (%),0.0,25.3,0.0,15.8
+Departures with SoC <80% (%),0.0,28.3,0.0,21.2
 Departures with SoC <50% (%),0.0,0.0,0.0,0.0
-Energy delivered in 168h (kWh),18984,17301,13705,12753
-"Peak reduction, optimisation run (%)",70.5,,69.2,
-"Peak, 20 draws (kW)",211.2 ± 15.5,,158.0 ± 11.3,
-"Peak reduction, 20 draws (%)",67.0,,63.5,
-"Load factor, 20 draws (%)",46.7 ± 3.6,,46.1 ± 3.3,
-"Optimal mu, sigma (h)","16.7, 4.6",,"12.7, 4.6",
+Energy delivered in 168h (kWh),15374,13836,8152,7658
+"Peak reduction, optimisation draws (%)",68.1,,62.7,
+"Peak, 20 draws (kW)",174.5 ± 10.2,,104.2 ± 9.8,
+"Peak reduction, 20 draws (%)",65.7,,60.4,
+"Load factor, 20 draws (%)",45.5 ± 2.5,,42.7 ± 4.0,
+"Optimal mu, sigma (h)","16.6, 3.4",,"11.3, 5.5",

@@ -195,6 +195,38 @@ class TestModelo(unittest.TestCase):
         self.assertTrue(0 < len(hours['Sa']) < 0.3 * len(workers))
         self.assertTrue(all(h == hours['Tu'][a] for a, h in hours['Sa'].items()))
 
+    def population(self, area):
+        """Las diez partes juntas."""
+        folders = [ROOT / 'data' / f's0{i}' / area / 'population' for i in range(1, 11)]
+        return {k: pd.concat([pd.read_parquet(f / f'pop_{k}.parquet').assign(part=f.parts[-3]) for f in folders])
+                for k in ('citizen', 'family', 'transport')}
+
+    def test_hogares_como_en_el_barrio(self):
+        """Hogares de una persona, con hijos y sin hijos, y coches por hogar (allecijfers.nl, 2025)."""
+        real = {'Kanaleneiland': (4755, 2315, 1795, 17649, 0.52), 'Oog in Al': (325, 770, 440, 4108, 0.85)}
+        for area, (single, children, couples, people, cars) in real.items():
+            pop = self.population(area)
+            kind, scale = pop['family']['archetype'], len(pop['citizen']) / people
+            groups = [kind.isin(k).sum() for k in (['f_arch_0'], ['f_arch_1', 'f_arch_2', 'f_arch_3', 'f_arch_6'],
+                                                   ['f_arch_4', 'f_arch_5', 'f_arch_7'])]
+            for n, target in zip(groups, (single, children, couples)):
+                self.assertAlmostEqual(n / (target * scale), 1, delta=0.03)
+            private = pop['transport']['archetype'].str.startswith('PC_').sum()
+            self.assertAlmostEqual(private / len(kind), cars, delta=0.03)
+
+    def test_composicion_de_los_hogares(self):
+        for area in ('Kanaleneiland', 'Oog in Al'):
+            pop = self.population(area)
+            c = pop['citizen']
+            self.assertFalse(c['family'].isna().any())
+            n = c.groupby(['part', 'family', 'archetype']).size().unstack(fill_value=0)
+            kind = c.groupby(['part', 'family'])['family_archetype'].first()
+            self.assertTrue((n[kind == 'f_arch_0'].sum(axis=1) == 1).all())
+            self.assertTrue((n.loc[kind.isin(['f_arch_1', 'f_arch_2', 'f_arch_3', 'f_arch_6']), 'c_arch_2'] >= 1).all())
+            self.assertTrue((n.loc[~kind.isin(['f_arch_1', 'f_arch_2', 'f_arch_3', 'f_arch_6']), 'c_arch_2'] == 0).all())
+            work = c[(c['WoS_fixed'] == 0) & (c['WoS_subgroup'] != 'Home') & ~c['WoS'].str.startswith('virtual')]
+            self.assertLessEqual(work.groupby('WoS').size().max(), 14)
+
     def test_carga_en_la_celda_donde_aparca_cada_dia(self):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):
