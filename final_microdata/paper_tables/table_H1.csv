@@ -1,0 +1,15 @@
+district,scenario,electric_cars,uncontrolled_peak_kw,peak_limit_1pct_kw,reduction_limit_1pct,skipped_limit_1pct,reduction_unconstrained,skipped_unconstrained
+Kanaleneiland,One charger per vehicle (base),321,640,248,61.3,0.9,66.8,25.5
+Kanaleneiland,Access for 75%,241,485,188,61.1 ± 2.8,1.0,66.4 ± 2.3,25.7
+Kanaleneiland,Access for 50%,160,328,136,58.4 ± 3.6,1.2,64.9 ± 4.1,25.8
+Kanaleneiland,Access for 25%,80,165,73,55.4 ± 4.5,1.0,61.2 ± 5.0,25.2
+Kanaleneiland,Two vehicles per charger,321,581,247,57.4,1.0,63.7,25.6
+Kanaleneiland,Four vehicles per charger,321,396,223,43.8,1.0,49.3,25.4
+Kanaleneiland,"Two per charger, until departure",321,387,269,30.4,20.3,36.7,31.1
+Oog in Al,One charger per vehicle (base),232,433,209,51.6,0.8,64.9,14.9
+Oog in Al,Access for 75%,174,331,161,51.5 ± 4.1,0.7,63.5 ± 3.4,15.0
+Oog in Al,Access for 50%,116,227,114,49.8 ± 4.7,0.6,62.6 ± 2.8,15.2
+Oog in Al,Access for 25%,58,123,61,49.9 ± 7.6,0.8,59.2 ± 4.7,13.8
+Oog in Al,Two vehicles per charger,232,384,208,45.8,0.8,60.6,15.0
+Oog in Al,Four vehicles per charger,232,259,183,29.3,1.0,43.9,15.1
+Oog in Al,"Two per charger, until departure",232,263,215,18.1,25.5,30.8,28.8

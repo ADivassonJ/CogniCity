@@ -1,0 +1,11 @@
+set,archetype,alpha_km,beta_km,gamma_km
+survey,adult_male,1.893,8.697,21.313
+survey,adult_female,1.75,7.688,13.938
+survey,child,1.255,8.725,0
+survey,elderly,1.965,7.63,15.48
+survey,youth,1.345,8.41,18.865
+calibrated,adult_male,1.893,8.697,21.313
+calibrated,adult_female,1.75,7.688,13.938
+calibrated,child,1.255,4,0
+calibrated,elderly,1.965,7.63,15.48
+calibrated,youth,1.345,8.41,18.865

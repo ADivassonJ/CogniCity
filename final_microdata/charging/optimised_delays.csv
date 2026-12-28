@@ -1,0 +1,7 @@
+district,strategy,max_share_skipped,mu_min,sigma_min
+Kanaleneiland,unconstrained,,1002.233,273.7271
+Kanaleneiland,skipped_le_3pct,0.03,286.5246,278.5666
+Kanaleneiland,skipped_le_1pct,0.01,267.9914,269.6908
+Oog in Al,unconstrained,,760.5687,275.659
+Oog in Al,skipped_le_3pct,0.03,365.3189,220.2215
+Oog in Al,skipped_le_1pct,0.01,231.0417,279.0598

@@ -1,0 +1,63 @@
+# Final microdata
+
+Microdata behind the results of the paper: two neighbourhoods of Utrecht (Kanaleneiland and Oog in Al), 21,730 synthetic citizens, seven days, mode-choice thresholds taken from the survey averages, **without calibration**.
+
+All citizens, households and cars are **synthetic**. No record corresponds to a real person. The buildings are those of OpenStreetMap.
+
+> Provisional version. It may change until the paper is accepted.
+
+## Check the paper yourself
+
+```
+pip install numpy pandas
+python check_tables.py
+```
+
+The script uses only the files of this folder. It recomputes the result tables of the paper and compares them, number by number, with the printed values in `paper_tables/`. To check a single figure by hand, open `microdata/<district>/citizen_days.csv` in Excel: for example, the mean of `travel_time_min` for `archetype = child`, compared with 61.3 min in `inputs/survey_travel_time.csv`, gives the error of children in Table 4. For adults, first keep the rows with `in_survey_comparison = True` (more than 30 h of work per week, as in the survey).
+
+## Where each result comes from
+
+| Result | File |
+|---|---|
+| Table 1 | `inputs/mode_choice_thresholds.csv` (set `survey`) |
+| Tables 4 and 5; Figures 10, 11, 12 and F.1 to F.3 | `microdata/<district>/citizen_days.csv` |
+| Table 6 and Table I.1 | `calibration/repetitions_300.csv` |
+| Tables 7 and 8 | `charging/ev_fleet.csv`, `ev_days.csv`, `optimised_delays.csv` |
+| Figures 13 and 14 | `charging/cells_<district>.csv` (demand per 100 m cell) and `microdata/<district>/households.csv` |
+| Figure 15 | `charging/load_profiles_15min.csv` |
+| Figure 16 | `charging/delay_grid.csv` |
+| Tables G.1 and G.2 | `sensitivity/thresholds_100_repetitions.csv` |
+| Table H.1 | `sensitivity/charging_access.csv` |
+| Table I.2 | `calibration/beta_child_profile.csv` |
+| Appendix I, evaluation outside the calibration sample | `calibration/random_partitions.csv` |
+
+Tables 4, 5, 7 and 8 are recomputed from the microdata. Tables 6, G.1, G.2 and I.1 to I.2 are recomputed from the result of each repetition, and Table H.1 from the stored result of each scenario; repeating those runs requires the code of the repository (`codes/README_paper.md`).
+
+The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at 23:00, whereas `citizen_days.csv` covers the whole day. The means by group differ by less than 0.3 % in travel time, cost and emissions.
+
+## Conventions
+
+- `population_part` (`s01` to `s010`): the population of each district is simulated in ten parts. Identifiers such as `citizen_12` are repeated between parts, so an individual is identified by **`population_part` + identifier** within a district.
+- Days: `Mo` to `Su`. Times are minutes from midnight (`arrival_min` = 510 is 08:30).
+- Files ending in `.csv.zip` are ordinary CSV files, compressed because of their size. pandas and R read them directly.
+- `virtual_...` in a place means a destination outside the mapped area.
+
+## Columns
+
+**`microdata/<district>/citizens.csv`**, one row per citizen: archetype, household, social class, home, place of work or study (`place_type` is `Home` for those who do not work or study outside), `activity_hours_per_week`, `in_survey_comparison` (included in Table 4), `prob_staying_home`, `errands_per_day`, `errand_min`, `walk_speed_km_min`, `dist_work_or_study_m`, `dist_errands_m`.
+
+**`households.csv`**: type, number of members, social class and home building. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`) and consumption.
+
+**`citizen_days.csv`**, one row per citizen and day: `mode` (single mode of the day: `walk`, `public_transport`, `petrol_car`, `electric_car` or `no_trips`), `car_id`, `trips`, `distance_km`, `travel_time_min` (time between the end of an activity and the start of the next, the indicator of Tables 4 and 5), `walking_min`, `in_vehicle_min`, `cost_eur`, `co2_g`.
+
+**`citizen_schedule.csv.zip`**, one row per activity: `activity` (`home_start`, `work_or_study`, `errand`, `home_end`), `place`, `arrival_min`, `departure_min`, and the trip made to reach it (`trip_...`).
+
+**`car_schedule.csv.zip`**: the same for the private cars that are used, with their driver. `cumulative_energy_kwh` accumulates during the day.
+
+**`charging/ev_fleet.csv`**: battery capacity and initial state of charge of each electric car. **`ev_days.csv`**: departure from home, arrival at home, energy used and 100 m cell where it parks, per day. Charging power 3.7 kW, target 80 %, results evaluated from Wednesday to Sunday. **`optimised_delays.csv`**: mean and standard deviation of the delay (minutes) for each limit of skipped sessions.
+
+**`calibration/`** and **`sensitivity/`**: one row per repetition and district. `time_<archetype>` is the mean daily travel time in minutes.
+
+## Sources
+
+Places and buildings: © OpenStreetMap contributors, ODbL. Survey and neighbourhood statistics: Statistics Netherlands (CBS), tables 84713ENG, 84755NED, 85618NED and 86254NED, data for 2023. The folder is generated by `codes/build_final_microdata.py`.

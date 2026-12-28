@@ -1,0 +1,11 @@
+district,archetype_code,sim_mean,sim_ci95_low,sim_ci95_high,sim_se,survey_mean,survey_ci95_low,survey_ci95_high,survey_se,relative_error_pct
+Kanaleneiland,c_arch_0,81.8,81.3,82.4,0.28,86.1,82.5,89.8,1.85,-5.0
+Kanaleneiland,c_arch_1,91.3,90.3,92.4,0.54,87.8,83.4,92.3,2.26,+3.9
+Kanaleneiland,c_arch_2,134.7,133.3,136.0,0.67,61.3,55.1,67.6,3.18,+119.6
+Kanaleneiland,c_arch_3,70.8,69.1,72.5,0.87,66.5,60.9,72.2,2.87,+6.4
+Kanaleneiland,c_arch_4,72.6,72.1,73.2,0.28,84.4,79.3,89.6,2.63,-14.0
+Oog in Al,c_arch_0,82.1,81.1,83.1,0.51,86.1,82.5,89.8,1.85,-4.6
+Oog in Al,c_arch_1,80.8,79.8,82.0,0.57,87.8,83.4,92.3,2.26,-8.0
+Oog in Al,c_arch_2,137.7,135.5,140.0,1.16,61.3,55.1,67.6,3.18,+124.5
+Oog in Al,c_arch_3,61.0,58.7,63.4,1.18,66.5,60.9,72.2,2.87,-8.4
+Oog in Al,c_arch_4,74.7,73.3,76.2,0.73,84.4,79.3,89.6,2.63,-11.5
