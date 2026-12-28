@@ -116,7 +116,7 @@ def select(M, seeds, mask=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("step", choices=["options", "de", "profile", "compare", "cv"])
-    ap.add_argument("--results", default="100"); ap.add_argument("--work", required=True); ap.add_argument("--free", type=int, default=1, choices=[1, 3, 14])
+    ap.add_argument("--results", default="paper_v3_survey"); ap.add_argument("--work", required=True); ap.add_argument("--free", type=int, default=1, choices=[1, 3, 14])
     ap.add_argument("--n", type=int, default=300); A = ap.parse_args(); os.makedirs(A.work, exist_ok=True)
     if A.step == "options":
         with ProcessPoolExecutor(2) as ex:

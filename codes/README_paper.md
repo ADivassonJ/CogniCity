@@ -9,4 +9,4 @@
 6. `python codes/calibration/replications.py --work WORK --n 100`: repeated mode choices, base thresholds and +-20 %.
 7. `python codes/build_final_microdata.py --work WORK`: collects the microdata of the paper in `final_microdata/`; `python final_microdata/check_tables.py` recomputes its tables from them.
 
-The paper reports the results of `paper_v3_survey` (no calibration); `paper_v3` is the calibrated reference. Thresholds: `system/mode_choice_thresholds.csv`. `results/100` was obtained with an earlier version of the code and is superseded; see `results/README.md`.
+The paper reports the results of `paper_v3_survey` (no calibration); `paper_v3` is the calibrated reference. Thresholds: `system/mode_choice_thresholds.csv`. See `results/README.md` for the content of each folder.

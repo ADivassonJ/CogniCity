@@ -29,10 +29,10 @@ CENSUS_TIF = REPO.parent / "SUMODO" / "planet_data" / "JRC-ESTAT_Census_Populati
 # una sola parte: el barrio es la SUMA de todas. Ojo, la última es s010, no s10.
 PARTS = [f"s0{i}" for i in range(1, 11)]
 
-# Resultados por parte: results/sXX si existen; si no, los archivados en results/100/sXX
+# Resultados por parte: results/sXX si existen; si no, los archivados en results/paper_v3_survey/sXX
 SIM_RESULTS = RESULTS
-if not any(any((RESULTS / p).glob("*_schedule_vehicle.xlsx")) for p in PARTS) and (RESULTS / "100").is_dir():
-    SIM_RESULTS = RESULTS / "100"
+if not any(any((RESULTS / p).glob("*_schedule_vehicle.xlsx")) for p in PARTS) and (RESULTS / "paper_v3_survey").is_dir():
+    SIM_RESULTS = RESULTS / "paper_v3_survey"
 
 sys.path.insert(0, str(REPO / "codes"))         # para poder usar los módulos del modelo
 
