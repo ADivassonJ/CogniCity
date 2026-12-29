@@ -88,7 +88,7 @@ One row per type of vehicle.
 
 ## pop_archetypes_building.xlsx: places
 
-Opening hours of each type of place. The hours of every building are drawn once, rounded to half an hour. `Salariat`, `Intermediate` and `Working` are the workplaces of each social class; `work` is used for workplaces outside the map. A person's day starts so as to arrive at the opening of the first place; the following activities are done one after another. Closing times are written in the results, but the model does not cut an activity that ends later.
+Opening hours of each type of place. The hours of every mapped building are drawn once, rounded to half an hour; those of places outside the map are drawn for each person and day. `Salariat`, `Intermediate` and `Working` are the workplaces of each social class; The hours that the simulation uses for every workplace and every school, mapped or not, are those of `work`; the rows of `study` and of the social classes only define which places exist. A person's day starts so as to arrive at the opening of the first place; the following activities are done one after another. Closing times are written in the results, but the model does not cut an activity that ends later.
 
 One row per type of place.
 
@@ -98,7 +98,7 @@ One row per type of place.
 | `state` | `active` or `inactive` | Rows marked `inactive` are ignored. |  |
 | `WoS_opening_mu`, `WoS_opening_sigma`, `WoS_opening_min`, `WoS_opening_max` | minutes from midnight | Opening time for those who work or study there (480 = 08:00). `_mu` is the mean and `_sigma` the standard deviation of a normal distribution; values outside `_min` and `_max` are moved to the nearest limit. | Harmonised European Time Use Survey (Belgium), Eurostat |
 | `WoS_closing_mu`, `WoS_closing_sigma`, `WoS_closing_min`, `WoS_closing_max` | minutes from midnight | Closing time for those who work or study there (1260 = 21:00). | Same source |
-| `Service_opening_mu`, `Service_opening_sigma`, `Service_opening_min`, `Service_opening_max` | minutes | Added to the opening time for visitors: 60 means that the place opens to them one hour later. | Same source |
+| `Service_opening_mu`, `Service_opening_sigma`, `Service_opening_min`, `Service_opening_max` | minutes | Added to the opening time for visitors: 60 means that the place opens to them one hour later. The simulation applies it only to errands at places outside the map; mapped places use the opening time of their workers. | Same source |
 | `Service_closing_mu`, `Service_closing_sigma`, `Service_closing_min`, `Service_closing_max` | minutes, negative | Added to the closing time for visitors: -60 means one hour earlier. `_min` must be the lower number (-120) and `_max` the higher (0). In the files of Utrecht they are the other way round, so visitors have the same closing time as workers; this does not change any result. | Same source |
 
 ## stats_synpop.xlsx: members of variable households

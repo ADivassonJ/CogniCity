@@ -1,2401 +1,2351 @@
 district,mu_min,sigma_min,peak_kw,share_skipped
 Kanaleneiland,0,0,532.8,0
-Kanaleneiland,0,30,523.6838,0
-Kanaleneiland,0,60,498.6654,0
-Kanaleneiland,0,90,470.0707,0
-Kanaleneiland,0,120,439.5034,0
-Kanaleneiland,0,150,415.8701,0
-Kanaleneiland,0,180,395.7019,0
-Kanaleneiland,0,210,381.9839,0.0001
-Kanaleneiland,0,240,366.6433,0.0005
-Kanaleneiland,0,270,364.1734,0.0007
-Kanaleneiland,0,300,359.2013,0.0019
-Kanaleneiland,0,330,364.5873,0.0034
-Kanaleneiland,0,360,354.356,0.0059
-Kanaleneiland,0,390,341.3484,0.0077
-Kanaleneiland,0,420,334.9563,0.0098
-Kanaleneiland,0,450,331.2308,0.0142
-Kanaleneiland,0,480,322.4523,0.0189
-Kanaleneiland,0,510,320.05,0.0223
-Kanaleneiland,0,540,325.9322,0.0281
-Kanaleneiland,0,570,319.7068,0.0335
-Kanaleneiland,0,600,313.1649,0.0401
-Kanaleneiland,0,630,308.4779,0.0443
-Kanaleneiland,0,660,307.7379,0.0469
-Kanaleneiland,0,690,312.9803,0.0532
-Kanaleneiland,0,720,317.757,0.0586
+Kanaleneiland,0,30,522.2471,0
+Kanaleneiland,0,60,494.924,0
+Kanaleneiland,0,90,463.5339,0
+Kanaleneiland,0,120,435.1363,0
+Kanaleneiland,0,150,409.7384,0
+Kanaleneiland,0,180,395.3161,0
+Kanaleneiland,0,210,381.3622,0.0001
+Kanaleneiland,0,240,366.3679,0.0001
+Kanaleneiland,0,270,347.3707,0.0003
+Kanaleneiland,0,300,347.8,0.0007
+Kanaleneiland,0,330,330.6722,0.0016
+Kanaleneiland,0,360,325.1706,0.0025
+Kanaleneiland,0,390,336.8813,0.0059
+Kanaleneiland,0,420,323.6028,0.006
+Kanaleneiland,0,450,321.632,0.0087
+Kanaleneiland,0,480,327.45,0.0122
+Kanaleneiland,0,510,328.7533,0.015
+Kanaleneiland,0,540,323.0362,0.02
+Kanaleneiland,0,570,331.89,0.024
+Kanaleneiland,0,600,322.7739,0.0298
+Kanaleneiland,0,630,313.39,0.0324
+Kanaleneiland,0,660,306.1833,0.0365
+Kanaleneiland,0,690,313.1539,0.0386
+Kanaleneiland,0,720,314.5214,0.0445
 Kanaleneiland,30,0,532.8,0
-Kanaleneiland,30,30,513.1591,0
-Kanaleneiland,30,60,480.132,0
-Kanaleneiland,30,90,446.7177,0
-Kanaleneiland,30,120,414.421,0
-Kanaleneiland,30,150,391.8903,0
-Kanaleneiland,30,180,372.742,0
-Kanaleneiland,30,210,361.7504,0.0001
-Kanaleneiland,30,240,350.1659,0.0003
-Kanaleneiland,30,270,347.1367,0.0018
-Kanaleneiland,30,300,351.6207,0.0026
-Kanaleneiland,30,330,342.2946,0.0041
-Kanaleneiland,30,360,339.8034,0.0074
-Kanaleneiland,30,390,323.4789,0.0091
-Kanaleneiland,30,420,315.308,0.0129
-Kanaleneiland,30,450,316.3594,0.0154
-Kanaleneiland,30,480,312.5754,0.0206
-Kanaleneiland,30,510,322.2204,0.0265
-Kanaleneiland,30,540,310.7096,0.0313
-Kanaleneiland,30,570,300.9696,0.0378
-Kanaleneiland,30,600,300.81,0.0419
-Kanaleneiland,30,630,303.5759,0.0462
-Kanaleneiland,30,660,305.8822,0.0525
-Kanaleneiland,30,690,306.9922,0.0568
-Kanaleneiland,30,720,305.2073,0.0632
+Kanaleneiland,30,30,506.2141,0
+Kanaleneiland,30,60,476.2822,0
+Kanaleneiland,30,90,439.8459,0
+Kanaleneiland,30,120,406.6347,0
+Kanaleneiland,30,150,386.6779,0
+Kanaleneiland,30,180,365.6663,0
+Kanaleneiland,30,210,358.3671,0.0001
+Kanaleneiland,30,240,344.2863,0.0001
+Kanaleneiland,30,270,336.7602,0.0004
+Kanaleneiland,30,300,321.503,0.0012
+Kanaleneiland,30,330,311.5152,0.0018
+Kanaleneiland,30,360,316.9633,0.0037
+Kanaleneiland,30,390,319.6359,0.0068
+Kanaleneiland,30,420,311.4314,0.0082
+Kanaleneiland,30,450,315.61,0.0108
+Kanaleneiland,30,480,319.68,0.0128
+Kanaleneiland,30,510,314.8141,0.019
+Kanaleneiland,30,540,321.3293,0.0215
+Kanaleneiland,30,570,319.68,0.0289
+Kanaleneiland,30,600,305.4215,0.0318
+Kanaleneiland,30,630,303.1639,0.034
+Kanaleneiland,30,660,301.0691,0.0375
+Kanaleneiland,30,690,306.5517,0.0435
+Kanaleneiland,30,720,308.214,0.0483
 Kanaleneiland,60,0,536.5,0
-Kanaleneiland,60,30,510.3021,0
-Kanaleneiland,60,60,467.3992,0
-Kanaleneiland,60,90,423.9588,0
-Kanaleneiland,60,120,384.728,0
-Kanaleneiland,60,150,366.4155,0
-Kanaleneiland,60,180,349.9487,0.0001
-Kanaleneiland,60,210,340.5944,0.0004
-Kanaleneiland,60,240,336.2744,0.0006
-Kanaleneiland,60,270,331.6951,0.0015
-Kanaleneiland,60,300,335.4434,0.0029
-Kanaleneiland,60,330,325.6925,0.0057
-Kanaleneiland,60,360,311.2776,0.008
-Kanaleneiland,60,390,309.4263,0.0102
-Kanaleneiland,60,420,307.7892,0.014
-Kanaleneiland,60,450,298.22,0.0187
-Kanaleneiland,60,480,297.0212,0.0229
-Kanaleneiland,60,510,304.3742,0.0304
-Kanaleneiland,60,540,294.8306,0.0361
-Kanaleneiland,60,570,294.5241,0.0405
-Kanaleneiland,60,600,294.3467,0.0465
-Kanaleneiland,60,630,300.0169,0.0504
-Kanaleneiland,60,660,299.8183,0.0559
-Kanaleneiland,60,690,293.6033,0.0622
-Kanaleneiland,60,720,302.4918,0.0667
+Kanaleneiland,60,30,503.5287,0
+Kanaleneiland,60,60,459.7613,0
+Kanaleneiland,60,90,417.3385,0
+Kanaleneiland,60,120,382.2569,0
+Kanaleneiland,60,150,361.0423,0
+Kanaleneiland,60,180,343.1533,0.0001
+Kanaleneiland,60,210,331.644,0.0001
+Kanaleneiland,60,240,324.9184,0.0003
+Kanaleneiland,60,270,320.0827,0.0005
+Kanaleneiland,60,300,306.6208,0.0013
+Kanaleneiland,60,330,298.3056,0.0023
+Kanaleneiland,60,360,309.1728,0.0046
+Kanaleneiland,60,390,303.7962,0.006
+Kanaleneiland,60,420,299.9998,0.0086
+Kanaleneiland,60,450,301.7591,0.0122
+Kanaleneiland,60,480,305.4495,0.0161
+Kanaleneiland,60,510,305.4246,0.0203
+Kanaleneiland,60,540,309.4048,0.0258
+Kanaleneiland,60,570,300.7022,0.0304
+Kanaleneiland,60,600,298.2428,0.0346
+Kanaleneiland,60,630,292.7867,0.0359
+Kanaleneiland,60,660,290.723,0.0415
+Kanaleneiland,60,690,303.4,0.0472
+Kanaleneiland,60,720,301.1756,0.0532
 Kanaleneiland,90,0,536.5,0
-Kanaleneiland,90,30,510.9955,0
-Kanaleneiland,90,60,456.2232,0
-Kanaleneiland,90,90,397.0365,0
-Kanaleneiland,90,120,361.5841,0
-Kanaleneiland,90,150,340.0667,0
-Kanaleneiland,90,180,330.2946,0.0001
-Kanaleneiland,90,210,316.5669,0.0004
-Kanaleneiland,90,240,320.8433,0.0014
-Kanaleneiland,90,270,313.9337,0.0021
-Kanaleneiland,90,300,314.9509,0.0041
-Kanaleneiland,90,330,307.8416,0.0069
-Kanaleneiland,90,360,301.7518,0.0088
-Kanaleneiland,90,390,286.7946,0.0135
-Kanaleneiland,90,420,286.092,0.0165
-Kanaleneiland,90,450,283.2433,0.0209
-Kanaleneiland,90,480,288.8717,0.0271
-Kanaleneiland,90,510,287.614,0.0332
-Kanaleneiland,90,540,279.9169,0.0404
-Kanaleneiland,90,570,281.7124,0.0463
-Kanaleneiland,90,600,289.0975,0.0492
-Kanaleneiland,90,630,291.0989,0.0553
-Kanaleneiland,90,660,286.3815,0.0616
-Kanaleneiland,90,690,296.522,0.0666
-Kanaleneiland,90,720,300.7767,0.0712
-Kanaleneiland,120,0,532.8,0
-Kanaleneiland,120,30,507.2955,0
-Kanaleneiland,120,60,445.6172,0
-Kanaleneiland,120,90,380.2509,0
-Kanaleneiland,120,120,340.1802,0
-Kanaleneiland,120,150,314.4258,0
-Kanaleneiland,120,180,308.9391,0.0003
-Kanaleneiland,120,210,301.4543,0.0003
-Kanaleneiland,120,240,290.0305,0.0015
-Kanaleneiland,120,270,301.6698,0.0028
-Kanaleneiland,120,300,297.448,0.0053
-Kanaleneiland,120,330,283.4945,0.0083
-Kanaleneiland,120,360,277.2216,0.0111
-Kanaleneiland,120,390,275.0242,0.0141
-Kanaleneiland,120,420,271.0298,0.0192
-Kanaleneiland,120,450,282.4851,0.0245
-Kanaleneiland,120,480,277.8106,0.0312
-Kanaleneiland,120,510,273.3706,0.0393
-Kanaleneiland,120,540,278.01,0.0446
-Kanaleneiland,120,570,276.39,0.0494
-Kanaleneiland,120,600,283.3349,0.0544
-Kanaleneiland,120,630,276.8984,0.0595
-Kanaleneiland,120,660,286.5547,0.0658
-Kanaleneiland,120,690,294.2434,0.0714
-Kanaleneiland,120,720,300.735,0.0731
-Kanaleneiland,150,0,525.4,0
-Kanaleneiland,150,30,502.1155,0
-Kanaleneiland,150,60,438.0158,0
-Kanaleneiland,150,90,368.0886,0
-Kanaleneiland,150,120,320.9549,0
-Kanaleneiland,150,150,291.6702,0
-Kanaleneiland,150,180,289.5352,0.0003
-Kanaleneiland,150,210,284.5494,0.0007
-Kanaleneiland,150,240,271.4802,0.0021
-Kanaleneiland,150,270,280.6754,0.0038
-Kanaleneiland,150,300,274.6566,0.007
-Kanaleneiland,150,330,267.7785,0.009
-Kanaleneiland,150,360,259.7166,0.0132
-Kanaleneiland,150,390,254.988,0.0172
-Kanaleneiland,150,420,268.1513,0.023
-Kanaleneiland,150,450,265.4497,0.0288
-Kanaleneiland,150,480,265.0539,0.0372
-Kanaleneiland,150,510,265.2354,0.0425
-Kanaleneiland,150,540,271.4779,0.0486
-Kanaleneiland,150,570,275.0827,0.0546
-Kanaleneiland,150,600,273.8709,0.0589
-Kanaleneiland,150,630,278.0126,0.0632
-Kanaleneiland,150,660,282.2873,0.0705
-Kanaleneiland,150,690,292.3694,0.073
-Kanaleneiland,150,720,283.9833,0.079
-Kanaleneiland,180,0,525.4,0
-Kanaleneiland,180,30,500.6355,0
-Kanaleneiland,180,60,436.771,0
-Kanaleneiland,180,90,365.1014,0
-Kanaleneiland,180,120,310.7287,0
-Kanaleneiland,180,150,279.1635,0.0001
-Kanaleneiland,180,180,267.9426,0.0003
-Kanaleneiland,180,210,253.3924,0.0014
-Kanaleneiland,180,240,263.0623,0.0025
-Kanaleneiland,180,270,258.5423,0.0048
-Kanaleneiland,180,300,244.679,0.0081
-Kanaleneiland,180,330,243.4135,0.0116
-Kanaleneiland,180,360,243.7982,0.0149
-Kanaleneiland,180,390,251.1121,0.0204
-Kanaleneiland,180,420,252.2518,0.0273
-Kanaleneiland,180,450,251.2249,0.0352
-Kanaleneiland,180,480,253.0033,0.0415
-Kanaleneiland,180,510,254.418,0.0471
-Kanaleneiland,180,540,261.781,0.053
-Kanaleneiland,180,570,262.8933,0.0574
-Kanaleneiland,180,600,266.4286,0.0633
-Kanaleneiland,180,630,274.2091,0.0699
-Kanaleneiland,180,660,283.3591,0.0722
-Kanaleneiland,180,690,276.4248,0.0786
-Kanaleneiland,180,720,280.46,0.083
-Kanaleneiland,210,0,525.4,0
-Kanaleneiland,210,30,499.8955,0
-Kanaleneiland,210,60,435.759,0
-Kanaleneiland,210,90,364.2183,0
-Kanaleneiland,210,120,305.5355,0
-Kanaleneiland,210,150,269.0327,0.0003
-Kanaleneiland,210,180,255.4147,0.0005
-Kanaleneiland,210,210,249.9133,0.0019
-Kanaleneiland,210,240,243.2789,0.0037
-Kanaleneiland,210,270,234.6766,0.0071
-Kanaleneiland,210,300,231.8125,0.01
-Kanaleneiland,210,330,233.0104,0.0141
-Kanaleneiland,210,360,231.5611,0.0187
-Kanaleneiland,210,390,240.8492,0.026
-Kanaleneiland,210,420,246.05,0.0333
-Kanaleneiland,210,450,243.9244,0.04
-Kanaleneiland,210,480,240.8111,0.046
-Kanaleneiland,210,510,247.9755,0.0515
-Kanaleneiland,210,540,251.5772,0.0564
-Kanaleneiland,210,570,258.4384,0.0621
-Kanaleneiland,210,600,265.9595,0.0676
-Kanaleneiland,210,630,267.4603,0.0736
-Kanaleneiland,210,660,264.7182,0.0783
-Kanaleneiland,210,690,272.6049,0.0821
-Kanaleneiland,210,720,273.498,0.0863
-Kanaleneiland,240,0,518,0
-Kanaleneiland,240,30,496.0825,0
-Kanaleneiland,240,60,430.9433,0
-Kanaleneiland,240,90,358.7128,0
-Kanaleneiland,240,120,302.5887,0
-Kanaleneiland,240,150,273.0752,0.0001
-Kanaleneiland,240,180,245.2164,0.0012
-Kanaleneiland,240,210,239.3128,0.0022
-Kanaleneiland,240,240,228.6182,0.0043
-Kanaleneiland,240,270,225.1103,0.0079
-Kanaleneiland,240,300,221.63,0.0123
-Kanaleneiland,240,330,219.37,0.0165
-Kanaleneiland,240,360,229.7613,0.0226
-Kanaleneiland,240,390,234.3471,0.031
-Kanaleneiland,240,420,227.079,0.0364
-Kanaleneiland,240,450,231.365,0.0447
-Kanaleneiland,240,480,234.0436,0.05
-Kanaleneiland,240,510,241.9249,0.0546
-Kanaleneiland,240,540,249.01,0.0609
-Kanaleneiland,240,570,263.6592,0.0648
-Kanaleneiland,240,600,254.3049,0.0739
-Kanaleneiland,240,630,258.7617,0.0776
-Kanaleneiland,240,660,262.1509,0.0831
-Kanaleneiland,240,690,262.33,0.0878
-Kanaleneiland,240,720,262.311,0.0932
-Kanaleneiland,270,0,518,0
-Kanaleneiland,270,30,493.2355,0
-Kanaleneiland,270,60,429.371,0
-Kanaleneiland,270,90,357.6166,0
-Kanaleneiland,270,120,301.4787,0.0001
-Kanaleneiland,270,150,272.5474,0.0004
-Kanaleneiland,270,180,236.8599,0.0018
-Kanaleneiland,270,210,229.666,0.0027
-Kanaleneiland,270,240,217.5978,0.006
-Kanaleneiland,270,270,219.04,0.0109
-Kanaleneiland,270,300,212.4274,0.0146
-Kanaleneiland,270,330,220.0807,0.0202
-Kanaleneiland,270,360,223.2163,0.0288
-Kanaleneiland,270,390,222.9817,0.0351
-Kanaleneiland,270,420,224.5083,0.0428
-Kanaleneiland,270,450,221.1778,0.0493
-Kanaleneiland,270,480,227.9139,0.0542
-Kanaleneiland,270,510,240.7212,0.0602
-Kanaleneiland,270,540,239.6215,0.0669
-Kanaleneiland,270,570,246.9239,0.0739
-Kanaleneiland,270,600,251.244,0.0764
-Kanaleneiland,270,630,252.8479,0.0835
-Kanaleneiland,270,660,251.23,0.0872
-Kanaleneiland,270,690,256.8716,0.0916
-Kanaleneiland,270,720,263.5675,0.0968
-Kanaleneiland,300,0,518,0
-Kanaleneiland,300,30,493.2355,0
-Kanaleneiland,300,60,429.371,0
-Kanaleneiland,300,90,357.1883,0
-Kanaleneiland,300,120,302.6531,0.0002
-Kanaleneiland,300,150,268.7308,0.0012
-Kanaleneiland,300,180,248.8818,0.0018
-Kanaleneiland,300,210,223.155,0.0041
-Kanaleneiland,300,240,214.9556,0.0079
-Kanaleneiland,300,270,206.6601,0.0125
-Kanaleneiland,300,300,204.5051,0.0176
-Kanaleneiland,300,330,218.2235,0.0268
-Kanaleneiland,300,360,216.4725,0.0321
-Kanaleneiland,300,390,220.3662,0.0406
-Kanaleneiland,300,420,221.0325,0.0458
-Kanaleneiland,300,450,221.26,0.0532
-Kanaleneiland,300,480,232.3329,0.0592
-Kanaleneiland,300,510,232.5792,0.0673
-Kanaleneiland,300,540,237.6243,0.0715
-Kanaleneiland,300,570,244.57,0.076
-Kanaleneiland,300,600,240.3492,0.0832
-Kanaleneiland,300,630,243.8402,0.0863
-Kanaleneiland,300,660,252.5151,0.093
-Kanaleneiland,300,690,256.2257,0.0981
-Kanaleneiland,300,720,261.1618,0.1028
-Kanaleneiland,330,0,518,0
-Kanaleneiland,330,30,493.2355,0
-Kanaleneiland,330,60,429.371,0
-Kanaleneiland,330,90,364.1321,0
-Kanaleneiland,330,120,301.9384,0.0002
-Kanaleneiland,330,150,273.4131,0.0011
-Kanaleneiland,330,180,247.431,0.0025
-Kanaleneiland,330,210,217.8691,0.0058
-Kanaleneiland,330,240,208.8592,0.0102
-Kanaleneiland,330,270,199.8,0.0152
-Kanaleneiland,330,300,203.0933,0.0226
-Kanaleneiland,330,330,212.523,0.0306
-Kanaleneiland,330,360,217.0239,0.0377
-Kanaleneiland,330,390,225.7,0.045
-Kanaleneiland,330,420,219.4028,0.0517
-Kanaleneiland,330,450,226.4244,0.0583
-Kanaleneiland,330,480,224.5787,0.0673
-Kanaleneiland,330,510,229.3635,0.0699
-Kanaleneiland,330,540,235.8346,0.0779
-Kanaleneiland,330,570,229.3429,0.0824
-Kanaleneiland,330,600,240.9206,0.0872
-Kanaleneiland,330,630,242.4006,0.0926
-Kanaleneiland,330,660,251.23,0.0982
-Kanaleneiland,330,690,251.8933,0.1031
-Kanaleneiland,330,720,251.8854,0.108
-Kanaleneiland,360,0,518,0
-Kanaleneiland,360,30,493.2355,0
-Kanaleneiland,360,60,429.371,0
-Kanaleneiland,360,90,363.4074,0
-Kanaleneiland,360,120,306.8884,0.0007
-Kanaleneiland,360,150,275.2972,0.0016
-Kanaleneiland,360,180,239.1583,0.0046
-Kanaleneiland,360,210,208.7,0.0068
-Kanaleneiland,360,240,206.2113,0.0123
-Kanaleneiland,360,270,197.7748,0.0197
-Kanaleneiland,360,300,204.0146,0.0283
-Kanaleneiland,360,330,214.9628,0.0346
-Kanaleneiland,360,360,217.1828,0.0444
-Kanaleneiland,360,390,216.0687,0.0509
-Kanaleneiland,360,420,219.0215,0.0581
-Kanaleneiland,360,450,218.0626,0.0646
-Kanaleneiland,360,480,221.7183,0.0695
-Kanaleneiland,360,510,227.6596,0.0759
-Kanaleneiland,360,540,227.7615,0.0819
-Kanaleneiland,360,570,234.4935,0.0865
-Kanaleneiland,360,600,235.69,0.0927
-Kanaleneiland,360,630,243.2654,0.1
-Kanaleneiland,360,660,236.9058,0.1051
-Kanaleneiland,360,690,240.2216,0.109
-Kanaleneiland,360,720,239.4668,0.1122
-Kanaleneiland,390,0,518,0
-Kanaleneiland,390,30,493.2355,0
-Kanaleneiland,390,60,434.9265,0
-Kanaleneiland,390,90,357.6655,0.0002
-Kanaleneiland,390,120,307.2685,0.0008
-Kanaleneiland,390,150,269.6313,0.0026
-Kanaleneiland,390,180,224.9662,0.0053
-Kanaleneiland,390,210,216.8683,0.009
-Kanaleneiland,390,240,200.5838,0.0169
-Kanaleneiland,390,270,200.54,0.025
-Kanaleneiland,390,300,200.17,0.032
-Kanaleneiland,390,330,209.4251,0.0411
-Kanaleneiland,390,360,210.6036,0.049
-Kanaleneiland,390,390,213.1884,0.057
-Kanaleneiland,390,420,215.0161,0.0623
-Kanaleneiland,390,450,214.9111,0.0677
-Kanaleneiland,390,480,219.5988,0.0745
-Kanaleneiland,390,510,217.9388,0.0811
-Kanaleneiland,390,540,223.9574,0.087
-Kanaleneiland,390,570,230.88,0.0934
-Kanaleneiland,390,600,235.0574,0.1007
-Kanaleneiland,390,630,228.0242,0.1049
-Kanaleneiland,390,660,233.0635,0.1102
-Kanaleneiland,390,690,233.0233,0.1133
-Kanaleneiland,390,720,243.9902,0.1187
-Kanaleneiland,420,0,518,0
-Kanaleneiland,420,30,494.7155,0
-Kanaleneiland,420,60,434.0403,0
-Kanaleneiland,420,90,360.4136,0.0004
-Kanaleneiland,420,120,306.3145,0.0018
-Kanaleneiland,420,150,258.9225,0.0039
-Kanaleneiland,420,180,232.2053,0.0073
-Kanaleneiland,420,210,218.2434,0.0148
-Kanaleneiland,420,240,207.3074,0.0224
-Kanaleneiland,420,270,196.5755,0.0312
-Kanaleneiland,420,300,202.39,0.0384
-Kanaleneiland,420,330,198.9412,0.0481
-Kanaleneiland,420,360,205.35,0.0545
-Kanaleneiland,420,390,204.5235,0.0623
-Kanaleneiland,420,420,209.79,0.0669
-Kanaleneiland,420,450,214.6148,0.0765
-Kanaleneiland,420,480,216.82,0.0828
-Kanaleneiland,420,510,222.2929,0.087
-Kanaleneiland,420,540,223.85,0.0923
-Kanaleneiland,420,570,229.4506,0.0998
-Kanaleneiland,420,600,228.1808,0.1064
-Kanaleneiland,420,630,225.7916,0.111
-Kanaleneiland,420,660,226.07,0.113
-Kanaleneiland,420,690,233.716,0.1199
-Kanaleneiland,420,720,231.99,0.1263
-Kanaleneiland,450,0,518,0
-Kanaleneiland,450,30,495.5344,0
-Kanaleneiland,450,60,428.9567,0
-Kanaleneiland,450,90,357.0807,0.0004
-Kanaleneiland,450,120,297.6299,0.0026
-Kanaleneiland,450,150,258.2872,0.0049
-Kanaleneiland,450,180,235.4377,0.0109
-Kanaleneiland,450,210,214.4509,0.0195
-Kanaleneiland,450,240,198.6864,0.0282
-Kanaleneiland,450,270,203.13,0.0363
-Kanaleneiland,450,300,196.84,0.0455
-Kanaleneiland,450,330,199.3774,0.0536
-Kanaleneiland,450,360,199.7994,0.0623
-Kanaleneiland,450,390,210.162,0.069
-Kanaleneiland,450,420,208.68,0.0775
-Kanaleneiland,450,450,214.4325,0.0813
-Kanaleneiland,450,480,217.9692,0.0884
-Kanaleneiland,450,510,224.5535,0.0942
-Kanaleneiland,450,540,229.77,0.1011
-Kanaleneiland,450,570,223.8514,0.1075
-Kanaleneiland,450,600,220.52,0.1118
-Kanaleneiland,450,630,224.3957,0.115
-Kanaleneiland,450,660,226.0595,0.121
-Kanaleneiland,450,690,227.1834,0.1271
-Kanaleneiland,450,720,236.5896,0.1295
-Kanaleneiland,480,0,518,0
-Kanaleneiland,480,30,490.0128,0
-Kanaleneiland,480,60,420.1712,0.0001
-Kanaleneiland,480,90,352.9386,0.0009
-Kanaleneiland,480,120,298.0852,0.0033
-Kanaleneiland,480,150,263.7724,0.0088
-Kanaleneiland,480,180,233.4428,0.0159
-Kanaleneiland,480,210,209.1914,0.0256
-Kanaleneiland,480,240,199.9715,0.0343
-Kanaleneiland,480,270,194.62,0.0454
-Kanaleneiland,480,300,194.8819,0.053
-Kanaleneiland,480,330,196.4335,0.0608
-Kanaleneiland,480,360,200.91,0.0688
-Kanaleneiland,480,390,199.8,0.0781
-Kanaleneiland,480,420,204.98,0.082
-Kanaleneiland,480,450,219.78,0.0905
-Kanaleneiland,480,480,222.384,0.095
-Kanaleneiland,480,510,221.1019,0.1039
-Kanaleneiland,480,540,214.9151,0.1088
-Kanaleneiland,480,570,214.5106,0.113
-Kanaleneiland,480,600,218.4627,0.1153
-Kanaleneiland,480,630,217.574,0.1221
-Kanaleneiland,480,660,222.2022,0.1265
-Kanaleneiland,480,690,228.8122,0.1318
-Kanaleneiland,480,720,232.3113,0.1367
-Kanaleneiland,510,0,518,0
-Kanaleneiland,510,30,489.5534,0
-Kanaleneiland,510,60,424.2693,0.0002
-Kanaleneiland,510,90,357.0175,0.0016
-Kanaleneiland,510,120,295.1654,0.0072
-Kanaleneiland,510,150,263.3657,0.0132
-Kanaleneiland,510,180,223.8868,0.0238
-Kanaleneiland,510,210,209.3763,0.0321
-Kanaleneiland,510,240,197.2072,0.0438
-Kanaleneiland,510,270,196.7378,0.0521
-Kanaleneiland,510,300,195.031,0.0611
-Kanaleneiland,510,330,194.62,0.0675
-Kanaleneiland,510,360,197.2865,0.0755
-Kanaleneiland,510,390,200.7192,0.0826
-Kanaleneiland,510,420,216.82,0.0896
-Kanaleneiland,510,450,219.0104,0.0978
-Kanaleneiland,510,480,212.7928,0.1051
-Kanaleneiland,510,510,212.2211,0.1115
-Kanaleneiland,510,540,208.68,0.1133
-Kanaleneiland,510,570,213.49,0.1169
-Kanaleneiland,510,600,212.6729,0.1245
-Kanaleneiland,510,630,217.5527,0.1308
-Kanaleneiland,510,660,224.0027,0.1362
-Kanaleneiland,510,690,223.11,0.1402
-Kanaleneiland,510,720,228.343,0.1433
-Kanaleneiland,540,0,514.3,0
-Kanaleneiland,540,30,489.3003,0
-Kanaleneiland,540,60,433.5029,0.0011
-Kanaleneiland,540,90,367.6296,0.0042
-Kanaleneiland,540,120,299.8605,0.0109
-Kanaleneiland,540,150,264.2603,0.0197
-Kanaleneiland,540,180,227.1293,0.0282
-Kanaleneiland,540,210,215.2348,0.0418
-Kanaleneiland,540,240,202.6098,0.0485
-Kanaleneiland,540,270,189.4905,0.0585
-Kanaleneiland,540,300,186.1645,0.068
-Kanaleneiland,540,330,198.6416,0.0787
-Kanaleneiland,540,360,193.0464,0.0833
-Kanaleneiland,540,390,203.5,0.0907
-Kanaleneiland,540,420,211.5084,0.0996
-Kanaleneiland,540,450,210.3344,0.1068
-Kanaleneiland,540,480,210.914,0.1116
-Kanaleneiland,540,510,213.1128,0.1176
-Kanaleneiland,540,540,205.364,0.1216
-Kanaleneiland,540,570,207.57,0.1274
-Kanaleneiland,540,600,214.6,0.1349
-Kanaleneiland,540,630,219.6033,0.1389
-Kanaleneiland,540,660,222.9938,0.1435
-Kanaleneiland,540,690,224.8092,0.1462
-Kanaleneiland,540,720,228.3532,0.1521
-Kanaleneiland,570,0,514.3,0
-Kanaleneiland,570,30,497.1978,0.0004
-Kanaleneiland,570,60,423.3905,0.0026
-Kanaleneiland,570,90,354.6257,0.0082
-Kanaleneiland,570,120,302.6872,0.0168
-Kanaleneiland,570,150,260.773,0.0274
-Kanaleneiland,570,180,239.7392,0.0401
-Kanaleneiland,570,210,215.713,0.0478
-Kanaleneiland,570,240,199.4784,0.0575
-Kanaleneiland,570,270,190.2828,0.0668
-Kanaleneiland,570,300,187.5453,0.0773
-Kanaleneiland,570,330,193.0535,0.0866
-Kanaleneiland,570,360,197.8734,0.0921
-Kanaleneiland,570,390,202.7528,0.0989
-Kanaleneiland,570,420,196.0563,0.1091
-Kanaleneiland,570,450,203.5545,0.1135
-Kanaleneiland,570,480,210.2335,0.1182
-Kanaleneiland,570,510,209.3012,0.1237
-Kanaleneiland,570,540,206.7601,0.132
-Kanaleneiland,570,570,206.4556,0.1386
-Kanaleneiland,570,600,214.1807,0.1419
-Kanaleneiland,570,630,217.4877,0.1454
-Kanaleneiland,570,660,218.5781,0.1487
-Kanaleneiland,570,690,213.86,0.1546
-Kanaleneiland,570,720,219.1761,0.1556
-Kanaleneiland,600,0,514.3,0.0009
-Kanaleneiland,600,30,491.7598,0.0011
-Kanaleneiland,600,60,433.3101,0.0042
-Kanaleneiland,600,90,359.7252,0.013
-Kanaleneiland,600,120,308.2438,0.0257
-Kanaleneiland,600,150,271.0693,0.0362
-Kanaleneiland,600,180,231.5517,0.0466
-Kanaleneiland,600,210,205.72,0.057
-Kanaleneiland,600,240,194.0454,0.0687
-Kanaleneiland,600,270,186.9619,0.0792
-Kanaleneiland,600,300,189.44,0.0874
-Kanaleneiland,600,330,193.3166,0.0942
-Kanaleneiland,600,360,191.336,0.1017
-Kanaleneiland,600,390,193.2474,0.109
-Kanaleneiland,600,420,194.99,0.1157
-Kanaleneiland,600,450,205.35,0.1215
-Kanaleneiland,600,480,206.09,0.1289
-Kanaleneiland,600,510,205.8473,0.1343
-Kanaleneiland,600,540,206.4084,0.1388
-Kanaleneiland,600,570,210.174,0.1449
-Kanaleneiland,600,600,211.6035,0.1495
-Kanaleneiland,600,630,211.2381,0.1518
-Kanaleneiland,600,660,211.3889,0.1588
-Kanaleneiland,600,690,215.2276,0.1611
-Kanaleneiland,600,720,216.45,0.1614
-Kanaleneiland,630,0,510.6,0.0035
-Kanaleneiland,630,30,490.9394,0.0044
-Kanaleneiland,630,60,437.1726,0.0126
-Kanaleneiland,630,90,367.4004,0.0235
-Kanaleneiland,630,120,316.0882,0.0349
-Kanaleneiland,630,150,269.2316,0.0487
-Kanaleneiland,630,180,231.6285,0.06
-Kanaleneiland,630,210,205.5965,0.0696
-Kanaleneiland,630,240,195.6249,0.0804
-Kanaleneiland,630,270,187.59,0.0896
-Kanaleneiland,630,300,187.59,0.0988
-Kanaleneiland,630,330,191.8697,0.1034
-Kanaleneiland,630,360,190.55,0.1105
-Kanaleneiland,630,390,197.21,0.1166
-Kanaleneiland,630,420,202.76,0.1264
-Kanaleneiland,630,450,205.7754,0.1316
-Kanaleneiland,630,480,203.141,0.1376
-Kanaleneiland,630,510,203.1888,0.1414
-Kanaleneiland,630,540,207.6108,0.149
-Kanaleneiland,630,570,208.227,0.1549
-Kanaleneiland,630,600,208.2837,0.158
-Kanaleneiland,630,630,210.836,0.1611
-Kanaleneiland,630,660,214.6102,0.163
-Kanaleneiland,630,690,223.1956,0.1632
-Kanaleneiland,630,720,218.3,0.1667
-Kanaleneiland,660,0,514.3,0.007
-Kanaleneiland,660,30,487.4728,0.0103
-Kanaleneiland,660,60,429.4394,0.0212
-Kanaleneiland,660,90,360.7709,0.0365
-Kanaleneiland,660,120,310.9445,0.0483
-Kanaleneiland,660,150,269.2122,0.0595
-Kanaleneiland,660,180,228.6087,0.0718
-Kanaleneiland,660,210,200.1352,0.0856
-Kanaleneiland,660,240,192.9834,0.0912
-Kanaleneiland,660,270,187.59,0.1019
-Kanaleneiland,660,300,187.7966,0.1084
-Kanaleneiland,660,330,190.6488,0.1154
-Kanaleneiland,660,360,200.3403,0.122
-Kanaleneiland,660,390,201.65,0.1305
-Kanaleneiland,660,420,199.8461,0.1352
-Kanaleneiland,660,450,197.399,0.1396
-Kanaleneiland,660,480,198.69,0.1446
-Kanaleneiland,660,510,203.5556,0.1519
-Kanaleneiland,660,540,205.7608,0.1568
-Kanaleneiland,660,570,202.3491,0.1609
-Kanaleneiland,660,600,206.83,0.1622
-Kanaleneiland,660,630,210.53,0.1651
-Kanaleneiland,660,660,213.6722,0.1673
-Kanaleneiland,660,690,212.38,0.1716
-Kanaleneiland,660,720,213.1128,0.174
-Kanaleneiland,690,0,514.3,0.0228
-Kanaleneiland,690,30,487.4652,0.0246
-Kanaleneiland,690,60,423.7886,0.0388
-Kanaleneiland,690,90,354.1128,0.0526
-Kanaleneiland,690,120,297.6919,0.0659
-Kanaleneiland,690,150,255.9693,0.0783
-Kanaleneiland,690,180,223.8348,0.0915
-Kanaleneiland,690,210,204.399,0.0999
-Kanaleneiland,690,240,190.55,0.1072
-Kanaleneiland,690,270,181.801,0.1158
-Kanaleneiland,690,300,189.3102,0.1234
-Kanaleneiland,690,330,195.36,0.1273
-Kanaleneiland,690,360,195.5731,0.134
-Kanaleneiland,690,390,190.0231,0.1385
-Kanaleneiland,690,420,191.66,0.1462
-Kanaleneiland,690,450,194.1919,0.153
-Kanaleneiland,690,480,194.99,0.1583
-Kanaleneiland,690,510,200.7418,0.1596
-Kanaleneiland,690,540,196.5161,0.163
-Kanaleneiland,690,570,199.667,0.1675
-Kanaleneiland,690,600,203.13,0.1708
-Kanaleneiland,690,630,209.42,0.1722
-Kanaleneiland,690,660,213.12,0.1753
-Kanaleneiland,690,690,214.97,0.178
-Kanaleneiland,690,720,219.5226,0.1824
-Kanaleneiland,720,0,492.1,0.0394
-Kanaleneiland,720,30,463.8142,0.0463
-Kanaleneiland,720,60,401.7202,0.0595
-Kanaleneiland,720,90,331.1122,0.0761
-Kanaleneiland,720,120,279.2836,0.0857
-Kanaleneiland,720,150,236.3182,0.097
-Kanaleneiland,720,180,220.1442,0.104
-Kanaleneiland,720,210,194.6681,0.1134
-Kanaleneiland,720,240,183.52,0.1197
-Kanaleneiland,720,270,185.6017,0.1274
-Kanaleneiland,720,300,185.74,0.132
-Kanaleneiland,720,330,185.37,0.1384
-Kanaleneiland,720,360,186.5178,0.1462
-Kanaleneiland,720,390,188.4691,0.1514
-Kanaleneiland,720,420,186.6902,0.1543
-Kanaleneiland,720,450,199.06,0.1602
-Kanaleneiland,720,480,193.88,0.1646
-Kanaleneiland,720,510,189.81,0.1688
-Kanaleneiland,720,540,197.95,0.1736
-Kanaleneiland,720,570,204.2776,0.1748
-Kanaleneiland,720,600,209.8564,0.1781
-Kanaleneiland,720,630,215.34,0.1794
-Kanaleneiland,720,660,216.9523,0.1836
-Kanaleneiland,720,690,216.08,0.1883
-Kanaleneiland,720,720,215.71,0.19
-Kanaleneiland,750,0,410.7,0.0727
-Kanaleneiland,750,30,393.9149,0.0787
-Kanaleneiland,750,60,356.025,0.0867
-Kanaleneiland,750,90,303.4464,0.0978
-Kanaleneiland,750,120,262.3202,0.1094
-Kanaleneiland,750,150,230.4499,0.117
-Kanaleneiland,750,180,207.268,0.1227
-Kanaleneiland,750,210,190.9775,0.1277
-Kanaleneiland,750,240,184.2392,0.1332
-Kanaleneiland,750,270,182.4478,0.1407
-Kanaleneiland,750,300,182.78,0.1455
-Kanaleneiland,750,330,184.26,0.1519
-Kanaleneiland,750,360,185.6593,0.1578
-Kanaleneiland,750,390,180.8283,0.1606
-Kanaleneiland,750,420,189.4861,0.1664
-Kanaleneiland,750,450,194.25,0.1718
-Kanaleneiland,750,480,195.1602,0.1752
-Kanaleneiland,750,510,199.6362,0.1736
-Kanaleneiland,750,540,206.46,0.179
-Kanaleneiland,750,570,206.0887,0.1827
-Kanaleneiland,750,600,212.2676,0.1844
-Kanaleneiland,750,630,214.8315,0.1884
-Kanaleneiland,750,660,210.53,0.1912
-Kanaleneiland,750,690,211.27,0.1938
-Kanaleneiland,750,720,211.27,0.1951
-Kanaleneiland,780,0,347.8,0.1226
-Kanaleneiland,780,30,335.3223,0.1188
-Kanaleneiland,780,60,291.2905,0.1233
-Kanaleneiland,780,90,265.4077,0.1285
-Kanaleneiland,780,120,237.17,0.1312
-Kanaleneiland,780,150,215.1119,0.1327
-Kanaleneiland,780,180,200.3795,0.1378
-Kanaleneiland,780,210,183.5539,0.146
-Kanaleneiland,780,240,169.83,0.1527
-Kanaleneiland,780,270,180.56,0.1576
-Kanaleneiland,780,300,176.86,0.1589
-Kanaleneiland,780,330,182.04,0.1635
-Kanaleneiland,780,360,184.26,0.1679
-Kanaleneiland,780,390,187.59,0.1707
-Kanaleneiland,780,420,189.44,0.1768
-Kanaleneiland,780,450,190.6277,0.1773
-Kanaleneiland,780,480,198.69,0.1816
-Kanaleneiland,780,510,201.28,0.1841
-Kanaleneiland,780,540,203.5,0.1881
-Kanaleneiland,780,570,209.0135,0.1893
-Kanaleneiland,780,600,213.1128,0.1931
-Kanaleneiland,780,630,210.9,0.1948
-Kanaleneiland,780,660,214.4003,0.1974
-Kanaleneiland,780,690,208.7072,0.1993
-Kanaleneiland,780,720,208.6316,0.2005
-Kanaleneiland,810,0,336.7,0.162
-Kanaleneiland,810,30,316.4414,0.1605
-Kanaleneiland,810,60,282.1343,0.1554
-Kanaleneiland,810,90,239.9831,0.151
-Kanaleneiland,810,120,210.0891,0.155
-Kanaleneiland,810,150,196.5973,0.1546
-Kanaleneiland,810,180,179.837,0.1567
-Kanaleneiland,810,210,177.3034,0.1601
-Kanaleneiland,810,240,176.7017,0.1652
-Kanaleneiland,810,270,182.7728,0.1687
-Kanaleneiland,810,300,181.3,0.1738
-Kanaleneiland,810,330,188.33,0.1752
-Kanaleneiland,810,360,190.8987,0.1788
-Kanaleneiland,810,390,194.25,0.1805
-Kanaleneiland,810,420,196.84,0.1827
-Kanaleneiland,810,450,200.91,0.1877
-Kanaleneiland,810,480,198.8764,0.1912
-Kanaleneiland,810,510,198.2605,0.1933
-Kanaleneiland,810,540,200.17,0.1964
-Kanaleneiland,810,570,203.5,0.1975
-Kanaleneiland,810,600,205.72,0.2017
-Kanaleneiland,810,630,212.75,0.2046
-Kanaleneiland,810,660,212.38,0.2081
-Kanaleneiland,810,690,212.38,0.2074
-Kanaleneiland,810,720,213.49,0.2089
-Kanaleneiland,840,0,314.5,0.204
-Kanaleneiland,840,30,305.9556,0.1951
-Kanaleneiland,840,60,271.9484,0.1891
-Kanaleneiland,840,90,227.5502,0.1792
-Kanaleneiland,840,120,208.1096,0.1771
-Kanaleneiland,840,150,192.0515,0.1735
-Kanaleneiland,840,180,182.4838,0.1765
-Kanaleneiland,840,210,181.8644,0.1752
-Kanaleneiland,840,240,175.5911,0.1809
-Kanaleneiland,840,270,183.52,0.1812
-Kanaleneiland,840,300,184.9635,0.1824
-Kanaleneiland,840,330,189.81,0.188
-Kanaleneiland,840,360,191.0206,0.1917
-Kanaleneiland,840,390,196.3225,0.1921
-Kanaleneiland,840,420,198.0773,0.1985
-Kanaleneiland,840,450,195.7589,0.1997
-Kanaleneiland,840,480,196.1759,0.1993
-Kanaleneiland,840,510,199.0528,0.2025
-Kanaleneiland,840,540,201.28,0.2043
-Kanaleneiland,840,570,205.403,0.2071
-Kanaleneiland,840,600,202.39,0.208
-Kanaleneiland,840,630,208.2395,0.2152
-Kanaleneiland,840,660,211.64,0.2169
-Kanaleneiland,840,690,212.7016,0.2172
-Kanaleneiland,840,720,214.97,0.2184
-Kanaleneiland,870,0,307.1,0.2312
-Kanaleneiland,870,30,295.7739,0.2264
-Kanaleneiland,870,60,260.0837,0.2164
-Kanaleneiland,870,90,224.7995,0.2095
-Kanaleneiland,870,120,198.2066,0.2011
-Kanaleneiland,870,150,181.6005,0.1953
-Kanaleneiland,870,180,175.8806,0.1954
-Kanaleneiland,870,210,173.9,0.192
-Kanaleneiland,870,240,176.86,0.1947
-Kanaleneiland,870,270,186.5547,0.1967
-Kanaleneiland,870,300,177.517,0.1995
-Kanaleneiland,870,330,180.93,0.2006
-Kanaleneiland,870,360,188.33,0.2016
-Kanaleneiland,870,390,190.18,0.2035
-Kanaleneiland,870,420,187.59,0.2072
-Kanaleneiland,870,450,188.8959,0.2056
-Kanaleneiland,870,480,190.55,0.2112
-Kanaleneiland,870,510,196.84,0.2138
-Kanaleneiland,870,540,199.06,0.2154
-Kanaleneiland,870,570,205.3387,0.2188
-Kanaleneiland,870,600,205.3428,0.2215
-Kanaleneiland,870,630,208.31,0.2222
-Kanaleneiland,870,660,209.7035,0.2229
-Kanaleneiland,870,690,209.42,0.2241
-Kanaleneiland,870,720,211.27,0.2264
-Kanaleneiland,900,0,298.3511,0.2478
-Kanaleneiland,900,30,285.0275,0.2469
-Kanaleneiland,900,60,250.9267,0.2386
-Kanaleneiland,900,90,216.314,0.2287
-Kanaleneiland,900,120,192.8566,0.2201
-Kanaleneiland,900,150,177.97,0.2158
-Kanaleneiland,900,180,178.71,0.2153
-Kanaleneiland,900,210,178.0039,0.2095
-Kanaleneiland,900,240,179.82,0.2085
-Kanaleneiland,900,270,182.7435,0.211
-Kanaleneiland,900,300,182.41,0.2091
-Kanaleneiland,900,330,182.04,0.2111
-Kanaleneiland,900,360,189.44,0.2124
-Kanaleneiland,900,390,194.62,0.2167
-Kanaleneiland,900,420,197.2463,0.2151
-Kanaleneiland,900,450,194.7096,0.2158
-Kanaleneiland,900,480,200.0376,0.2187
-Kanaleneiland,900,510,199.8,0.2222
-Kanaleneiland,900,540,198.32,0.2237
-Kanaleneiland,900,570,201.1369,0.2242
-Kanaleneiland,900,600,206.1996,0.2271
-Kanaleneiland,900,630,211.27,0.2274
-Kanaleneiland,900,660,209.42,0.228
-Kanaleneiland,900,690,210.9,0.2273
-Kanaleneiland,900,720,213.2811,0.2283
-Kanaleneiland,930,0,296,0.2653
-Kanaleneiland,930,30,277.8349,0.2609
-Kanaleneiland,930,60,244.3863,0.2554
-Kanaleneiland,930,90,212.2959,0.2475
-Kanaleneiland,930,120,194.6092,0.238
-Kanaleneiland,930,150,183.15,0.2322
-Kanaleneiland,930,180,174.27,0.2285
-Kanaleneiland,930,210,173.53,0.2272
-Kanaleneiland,930,240,176.49,0.2234
-Kanaleneiland,930,270,182.78,0.2229
-Kanaleneiland,930,300,190.1435,0.2209
-Kanaleneiland,930,330,186.11,0.2229
-Kanaleneiland,930,360,186.11,0.2228
-Kanaleneiland,930,390,192.77,0.2264
-Kanaleneiland,930,420,194.3688,0.2261
-Kanaleneiland,930,450,198.32,0.2266
-Kanaleneiland,930,480,200.6673,0.2283
-Kanaleneiland,930,510,200.9028,0.2305
-Kanaleneiland,930,540,199.8,0.23
-Kanaleneiland,930,570,202.5418,0.2328
-Kanaleneiland,930,600,208.68,0.2332
-Kanaleneiland,930,630,208.31,0.2327
-Kanaleneiland,930,660,206.83,0.2337
-Kanaleneiland,930,690,205.35,0.2346
-Kanaleneiland,930,720,206.1172,0.2359
-Kanaleneiland,960,0,288.6,0.2741
-Kanaleneiland,960,30,272.8488,0.2739
-Kanaleneiland,960,60,231.5046,0.2713
-Kanaleneiland,960,90,214.0729,0.2642
-Kanaleneiland,960,120,188.5599,0.2539
-Kanaleneiland,960,150,184.1235,0.2474
-Kanaleneiland,960,180,178.71,0.2435
-Kanaleneiland,960,210,179.82,0.2398
-Kanaleneiland,960,240,181.7078,0.2376
-Kanaleneiland,960,270,184.63,0.2395
-Kanaleneiland,960,300,187.59,0.2394
-Kanaleneiland,960,330,187.59,0.2379
-Kanaleneiland,960,360,192.77,0.2372
-Kanaleneiland,960,390,195.8311,0.2363
-Kanaleneiland,960,420,196.84,0.2372
-Kanaleneiland,960,450,203.5,0.2375
-Kanaleneiland,960,480,202.39,0.2365
-Kanaleneiland,960,510,199.0468,0.2382
-Kanaleneiland,960,540,204.24,0.2384
-Kanaleneiland,960,570,206.9419,0.2383
-Kanaleneiland,960,600,205.72,0.2378
-Kanaleneiland,960,630,206.46,0.2398
-Kanaleneiland,960,660,204.61,0.2409
-Kanaleneiland,960,690,212.5073,0.2422
-Kanaleneiland,960,720,213.12,0.2434
-Kanaleneiland,990,0,288.6,0.2837
-Kanaleneiland,990,30,271.2757,0.2824
-Kanaleneiland,990,60,237.2137,0.2809
-Kanaleneiland,990,90,206.09,0.2758
-Kanaleneiland,990,120,190.7319,0.2687
-Kanaleneiland,990,150,185,0.2607
-Kanaleneiland,990,180,182.04,0.2583
-Kanaleneiland,990,210,180.19,0.256
-Kanaleneiland,990,240,186.3906,0.2518
-Kanaleneiland,990,270,189.44,0.249
-Kanaleneiland,990,300,189.4035,0.2477
-Kanaleneiland,990,330,195.1589,0.2461
-Kanaleneiland,990,360,199.06,0.2469
-Kanaleneiland,990,390,197.95,0.2482
-Kanaleneiland,990,420,202.39,0.2475
-Kanaleneiland,990,450,199.06,0.2452
-Kanaleneiland,990,480,204.98,0.2454
-Kanaleneiland,990,510,206.46,0.2456
-Kanaleneiland,990,540,209.79,0.2439
-Kanaleneiland,990,570,204.0455,0.246
-Kanaleneiland,990,600,206.83,0.2476
-Kanaleneiland,990,630,203.8424,0.248
-Kanaleneiland,990,660,202.76,0.2484
-Kanaleneiland,990,690,209.9722,0.2502
-Kanaleneiland,990,720,214.97,0.2478
-Kanaleneiland,1020,0,288.6,0.2916
-Kanaleneiland,1020,30,271.8767,0.2911
-Kanaleneiland,1020,60,238.631,0.2903
-Kanaleneiland,1020,90,208.5606,0.2873
-Kanaleneiland,1020,120,195.36,0.2811
-Kanaleneiland,1020,150,183.15,0.2759
-Kanaleneiland,1020,180,182.04,0.2722
-Kanaleneiland,1020,210,184.26,0.271
-Kanaleneiland,1020,240,187.6858,0.2665
-Kanaleneiland,1020,270,188.33,0.2615
-Kanaleneiland,1020,300,188.33,0.2576
-Kanaleneiland,1020,330,191.3364,0.2574
-Kanaleneiland,1020,360,195.73,0.2573
-Kanaleneiland,1020,390,197.21,0.2547
-Kanaleneiland,1020,420,199.06,0.2532
-Kanaleneiland,1020,450,205.8851,0.2534
-Kanaleneiland,1020,480,205.2146,0.2525
-Kanaleneiland,1020,510,207.8276,0.2528
-Kanaleneiland,1020,540,207.8015,0.252
-Kanaleneiland,1020,570,206.83,0.2512
-Kanaleneiland,1020,600,203.9973,0.2514
-Kanaleneiland,1020,630,204.24,0.2509
-Kanaleneiland,1020,660,209.79,0.2557
-Kanaleneiland,1020,690,210.6573,0.2548
-Kanaleneiland,1020,720,210.9,0.2557
-Kanaleneiland,1050,0,292.0951,0.2951
-Kanaleneiland,1050,30,276.9807,0.2981
-Kanaleneiland,1050,60,237.7287,0.2968
-Kanaleneiland,1050,90,206.1731,0.2948
-Kanaleneiland,1050,120,199.1091,0.293
-Kanaleneiland,1050,150,192.0572,0.2866
-Kanaleneiland,1050,180,194.99,0.2854
-Kanaleneiland,1050,210,189.07,0.2794
-Kanaleneiland,1050,240,190.55,0.2762
-Kanaleneiland,1050,270,189.44,0.2737
-Kanaleneiland,1050,300,190.92,0.2686
-Kanaleneiland,1050,330,191.8201,0.2699
-Kanaleneiland,1050,360,192.77,0.2654
-Kanaleneiland,1050,390,196.5128,0.2655
-Kanaleneiland,1050,420,202.4024,0.2642
-Kanaleneiland,1050,450,204.61,0.2619
-Kanaleneiland,1050,480,201.1292,0.2595
-Kanaleneiland,1050,510,206.1445,0.2589
-Kanaleneiland,1050,540,206.7364,0.2612
-Kanaleneiland,1050,570,204.61,0.262
-Kanaleneiland,1050,600,204.98,0.2602
-Kanaleneiland,1050,630,205.2146,0.2609
-Kanaleneiland,1050,660,209.05,0.2599
-Kanaleneiland,1050,690,207.94,0.2579
-Kanaleneiland,1050,720,209.42,0.2591
-Kanaleneiland,1080,0,296,0.3074
-Kanaleneiland,1080,30,275.5792,0.3048
-Kanaleneiland,1080,60,244.0158,0.3036
-Kanaleneiland,1080,90,210.3279,0.2999
-Kanaleneiland,1080,120,202.4172,0.2979
-Kanaleneiland,1080,150,198.8656,0.2957
-Kanaleneiland,1080,180,194.1781,0.2949
-Kanaleneiland,1080,210,196.1,0.2907
-Kanaleneiland,1080,240,193.14,0.2856
-Kanaleneiland,1080,270,198.2835,0.2837
-Kanaleneiland,1080,300,192.77,0.2813
-Kanaleneiland,1080,330,191.9565,0.2776
-Kanaleneiland,1080,360,191.6619,0.2746
-Kanaleneiland,1080,390,193.9878,0.2736
-Kanaleneiland,1080,420,194.25,0.2715
-Kanaleneiland,1080,450,200.17,0.2688
-Kanaleneiland,1080,480,203.13,0.2679
-Kanaleneiland,1080,510,204.98,0.2694
-Kanaleneiland,1080,540,207.2,0.2687
-Kanaleneiland,1080,570,207.57,0.2685
-Kanaleneiland,1080,600,213.0717,0.2684
-Kanaleneiland,1080,630,210.9,0.2694
-Kanaleneiland,1080,660,209.1812,0.2688
-Kanaleneiland,1080,690,210.9,0.2691
-Kanaleneiland,1080,720,211.036,0.2685
-Kanaleneiland,1110,0,302.0511,0.3109
-Kanaleneiland,1110,30,281.3779,0.3089
-Kanaleneiland,1110,60,236.7523,0.3072
-Kanaleneiland,1110,90,210.3664,0.3072
-Kanaleneiland,1110,120,200.91,0.3091
-Kanaleneiland,1110,150,198.69,0.3052
-Kanaleneiland,1110,180,198.4801,0.3029
-Kanaleneiland,1110,210,197.8795,0.3004
-Kanaleneiland,1110,240,198.32,0.2976
-Kanaleneiland,1110,270,197.21,0.2943
-Kanaleneiland,1110,300,196.47,0.2916
-Kanaleneiland,1110,330,193.8493,0.2883
-Kanaleneiland,1110,360,194.99,0.2871
-Kanaleneiland,1110,390,191.66,0.2831
-Kanaleneiland,1110,420,196.47,0.281
-Kanaleneiland,1110,450,196.47,0.2792
-Kanaleneiland,1110,480,203.87,0.2783
-Kanaleneiland,1110,510,204.7244,0.2768
-Kanaleneiland,1110,540,206.83,0.2772
-Kanaleneiland,1110,570,210.53,0.2759
-Kanaleneiland,1110,600,211.3525,0.2737
-Kanaleneiland,1110,630,209.05,0.2733
-Kanaleneiland,1110,660,207.9209,0.2732
-Kanaleneiland,1110,690,211.6093,0.2729
-Kanaleneiland,1110,720,214.2195,0.272
-Kanaleneiland,1140,0,283.5511,0.3117
-Kanaleneiland,1140,30,273.8165,0.313
-Kanaleneiland,1140,60,238.5729,0.311
-Kanaleneiland,1140,90,209.9103,0.3142
-Kanaleneiland,1140,120,208.31,0.3139
-Kanaleneiland,1140,150,206.46,0.3191
-Kanaleneiland,1140,180,202.5245,0.3158
-Kanaleneiland,1140,210,199.6331,0.3144
-Kanaleneiland,1140,240,199.43,0.3117
-Kanaleneiland,1140,270,199.3056,0.3076
-Kanaleneiland,1140,300,199.43,0.304
-Kanaleneiland,1140,330,201.28,0.3007
-Kanaleneiland,1140,360,198.3426,0.2952
-Kanaleneiland,1140,390,198.69,0.292
-Kanaleneiland,1140,420,204.98,0.2887
-Kanaleneiland,1140,450,202.02,0.2888
-Kanaleneiland,1140,480,204.0002,0.2885
-Kanaleneiland,1140,510,208.68,0.287
-Kanaleneiland,1140,540,203.13,0.2857
-Kanaleneiland,1140,570,206.7601,0.2792
-Kanaleneiland,1140,600,206.4528,0.2795
-Kanaleneiland,1140,630,206.7646,0.2795
-Kanaleneiland,1140,660,208.31,0.279
-Kanaleneiland,1140,690,210.1215,0.277
-Kanaleneiland,1140,720,215.6617,0.2771
-Kanaleneiland,1170,0,255.3,0.3144
-Kanaleneiland,1170,30,254.19,0.3146
-Kanaleneiland,1170,60,226.7482,0.3171
-Kanaleneiland,1170,90,214.8428,0.3196
-Kanaleneiland,1170,120,207.9082,0.3264
-Kanaleneiland,1170,150,207.3601,0.3251
-Kanaleneiland,1170,180,207.8946,0.3252
-Kanaleneiland,1170,210,207.9275,0.3239
-Kanaleneiland,1170,240,206.83,0.321
-Kanaleneiland,1170,270,210.8323,0.3186
-Kanaleneiland,1170,300,206.46,0.3144
-Kanaleneiland,1170,330,203.87,0.309
-Kanaleneiland,1170,360,196.47,0.306
-Kanaleneiland,1170,390,202.9289,0.3023
-Kanaleneiland,1170,420,202.3683,0.2992
-Kanaleneiland,1170,450,204.98,0.2973
-Kanaleneiland,1170,480,206.83,0.2952
-Kanaleneiland,1170,510,206.83,0.2947
-Kanaleneiland,1170,540,205.35,0.2919
-Kanaleneiland,1170,570,206.8402,0.2898
-Kanaleneiland,1170,600,206.9403,0.2881
-Kanaleneiland,1170,630,205.72,0.287
-Kanaleneiland,1170,660,203.8335,0.2857
-Kanaleneiland,1170,690,205.3135,0.2837
-Kanaleneiland,1170,720,204.61,0.2816
-Kanaleneiland,1200,0,233.1,0.317
-Kanaleneiland,1200,30,223.476,0.3186
-Kanaleneiland,1200,60,217.56,0.3246
-Kanaleneiland,1200,90,217.6602,0.33
-Kanaleneiland,1200,120,217.19,0.3316
-Kanaleneiland,1200,150,212.9741,0.3336
-Kanaleneiland,1200,180,212.75,0.3363
-Kanaleneiland,1200,210,213.4646,0.3302
-Kanaleneiland,1200,240,208.31,0.3286
-Kanaleneiland,1200,270,208.68,0.3263
-Kanaleneiland,1200,300,205.4832,0.322
-Kanaleneiland,1200,330,206.09,0.3195
-Kanaleneiland,1200,360,205.3165,0.3149
-Kanaleneiland,1200,390,207.8485,0.3116
-Kanaleneiland,1200,420,206.83,0.3083
-Kanaleneiland,1200,450,206.46,0.3049
-Kanaleneiland,1200,480,206.7935,0.3021
-Kanaleneiland,1200,510,206.8312,0.2997
-Kanaleneiland,1200,540,204.24,0.298
-Kanaleneiland,1200,570,204.9897,0.2974
-Kanaleneiland,1200,600,206.7502,0.2974
-Kanaleneiland,1200,630,205.35,0.2947
-Kanaleneiland,1200,660,206.46,0.293
-Kanaleneiland,1200,690,208.68,0.2913
-Kanaleneiland,1200,720,210.1198,0.2884
-Kanaleneiland,1230,0,214.6,0.3266
-Kanaleneiland,1230,30,211.1488,0.3279
-Kanaleneiland,1230,60,216.08,0.3325
-Kanaleneiland,1230,90,207.57,0.3365
-Kanaleneiland,1230,120,215.34,0.3401
-Kanaleneiland,1230,150,210.9,0.3412
-Kanaleneiland,1230,180,212.4086,0.3403
-Kanaleneiland,1230,210,211.9895,0.3386
-Kanaleneiland,1230,240,208.68,0.3363
-Kanaleneiland,1230,270,211.301,0.334
-Kanaleneiland,1230,300,209.3717,0.3307
-Kanaleneiland,1230,330,208.31,0.327
-Kanaleneiland,1230,360,206.46,0.3244
-Kanaleneiland,1230,390,204.5185,0.3214
-Kanaleneiland,1230,420,203.13,0.3171
-Kanaleneiland,1230,450,205.35,0.3131
-Kanaleneiland,1230,480,208.2735,0.3097
-Kanaleneiland,1230,510,205.72,0.3046
-Kanaleneiland,1230,540,206.46,0.3044
-Kanaleneiland,1230,570,205.2469,0.3043
-Kanaleneiland,1230,600,204.98,0.3019
-Kanaleneiland,1230,630,206.46,0.2995
-Kanaleneiland,1230,660,203.13,0.299
-Kanaleneiland,1230,690,203.1921,0.2989
-Kanaleneiland,1230,720,204.2565,0.2989
-Kanaleneiland,1260,0,214.6,0.3354
-Kanaleneiland,1260,30,211.6637,0.3377
-Kanaleneiland,1260,60,211.27,0.3426
-Kanaleneiland,1260,90,215.3195,0.3463
-Kanaleneiland,1260,120,217.4119,0.3485
-Kanaleneiland,1260,150,217.9154,0.3497
-Kanaleneiland,1260,180,216.82,0.3518
-Kanaleneiland,1260,210,215.34,0.349
-Kanaleneiland,1260,240,213.4651,0.3445
-Kanaleneiland,1260,270,214.6,0.3398
-Kanaleneiland,1260,300,210.3418,0.3376
-Kanaleneiland,1260,330,213.49,0.3333
-Kanaleneiland,1260,360,211.27,0.331
-Kanaleneiland,1260,390,209.363,0.3267
-Kanaleneiland,1260,420,211.6035,0.3242
-Kanaleneiland,1260,450,207.57,0.3177
-Kanaleneiland,1260,480,211.27,0.3168
-Kanaleneiland,1260,510,207.57,0.3159
-Kanaleneiland,1260,540,205.3428,0.3129
-Kanaleneiland,1260,570,204.61,0.3119
-Kanaleneiland,1260,600,207.4892,0.3094
-Kanaleneiland,1260,630,203.2746,0.3081
-Kanaleneiland,1260,660,203.13,0.3074
-Kanaleneiland,1260,690,205.2278,0.3059
-Kanaleneiland,1260,720,206.8223,0.3053
-Kanaleneiland,1290,0,218.3,0.3538
-Kanaleneiland,1290,30,217.19,0.353
-Kanaleneiland,1290,60,218.3,0.3553
-Kanaleneiland,1290,90,222,0.355
-Kanaleneiland,1290,120,222,0.357
-Kanaleneiland,1290,150,219.04,0.3571
-Kanaleneiland,1290,180,219.3895,0.3554
-Kanaleneiland,1290,210,215.741,0.3561
-Kanaleneiland,1290,240,217.19,0.3509
-Kanaleneiland,1290,270,210.6901,0.3469
-Kanaleneiland,1290,300,213.49,0.3447
-Kanaleneiland,1290,330,213.49,0.3398
-Kanaleneiland,1290,360,215.7598,0.3349
-Kanaleneiland,1290,390,210.1978,0.3334
-Kanaleneiland,1290,420,213.1928,0.3289
-Kanaleneiland,1290,450,210.9,0.3261
-Kanaleneiland,1290,480,206.83,0.3224
-Kanaleneiland,1290,510,208.8508,0.3193
-Kanaleneiland,1290,540,206.09,0.3186
-Kanaleneiland,1290,570,206.46,0.316
-Kanaleneiland,1290,600,207.57,0.3153
-Kanaleneiland,1290,630,210.16,0.313
-Kanaleneiland,1290,660,209.4089,0.3125
-Kanaleneiland,1290,690,205.72,0.3116
-Kanaleneiland,1290,720,210.929,0.3109
-Kanaleneiland,1320,0,225.7,0.3722
-Kanaleneiland,1320,30,224.4814,0.3688
-Kanaleneiland,1320,60,223.7663,0.3688
-Kanaleneiland,1320,90,223.48,0.3669
-Kanaleneiland,1320,120,220.3702,0.3648
-Kanaleneiland,1320,150,222.0843,0.3636
-Kanaleneiland,1320,180,221.26,0.3618
-Kanaleneiland,1320,210,221.26,0.3615
-Kanaleneiland,1320,240,213.4695,0.3592
-Kanaleneiland,1320,270,216.08,0.3561
-Kanaleneiland,1320,300,214.23,0.3525
-Kanaleneiland,1320,330,210.53,0.348
-Kanaleneiland,1320,360,211.27,0.3442
-Kanaleneiland,1320,390,208.6728,0.3386
-Kanaleneiland,1320,420,214.23,0.3361
-Kanaleneiland,1320,450,218.3,0.3316
-Kanaleneiland,1320,480,210.3805,0.3291
-Kanaleneiland,1320,510,211.6519,0.3253
-Kanaleneiland,1320,540,209.42,0.3229
-Kanaleneiland,1320,570,206.7502,0.3223
-Kanaleneiland,1320,600,211.467,0.3206
-Kanaleneiland,1320,630,212.75,0.3195
-Kanaleneiland,1320,660,209.05,0.3174
-Kanaleneiland,1320,690,209.79,0.3176
-Kanaleneiland,1320,720,209.05,0.316
-Kanaleneiland,1350,0,233.1,0.3835
-Kanaleneiland,1350,30,233.8526,0.3831
-Kanaleneiland,1350,60,234.95,0.3799
-Kanaleneiland,1350,90,226.44,0.3749
-Kanaleneiland,1350,120,224.59,0.3718
-Kanaleneiland,1350,150,220.89,0.3718
-Kanaleneiland,1350,180,218.3,0.3702
-Kanaleneiland,1350,210,220.89,0.3658
-Kanaleneiland,1350,240,222.9001,0.3651
-Kanaleneiland,1350,270,215.71,0.3617
-Kanaleneiland,1350,300,215.34,0.3575
-Kanaleneiland,1350,330,213.3848,0.3527
-Kanaleneiland,1350,360,211.2451,0.3508
-Kanaleneiland,1350,390,211.64,0.3461
-Kanaleneiland,1350,420,208.68,0.3408
-Kanaleneiland,1350,450,212.75,0.3373
-Kanaleneiland,1350,480,210.53,0.3338
-Kanaleneiland,1350,510,210.9,0.3321
-Kanaleneiland,1350,540,211.3425,0.3289
-Kanaleneiland,1350,570,210.9,0.3259
-Kanaleneiland,1350,600,208.68,0.3255
-Kanaleneiland,1350,630,210.4789,0.3228
-Kanaleneiland,1350,660,210.53,0.3226
-Kanaleneiland,1350,690,210.16,0.3235
-Kanaleneiland,1350,720,210.16,0.32
-Kanaleneiland,1380,0,244.2,0.3975
-Kanaleneiland,1380,30,241.98,0.3961
-Kanaleneiland,1380,60,239.9323,0.3903
-Kanaleneiland,1380,90,237.0576,0.3834
-Kanaleneiland,1380,120,227.1101,0.3812
-Kanaleneiland,1380,150,224.22,0.3776
-Kanaleneiland,1380,180,224.96,0.3748
-Kanaleneiland,1380,210,218.5173,0.3734
-Kanaleneiland,1380,240,216.45,0.3691
-Kanaleneiland,1380,270,214.6286,0.3663
-Kanaleneiland,1380,300,213.86,0.3646
-Kanaleneiland,1380,330,212.38,0.3613
-Kanaleneiland,1380,360,215.34,0.3566
-Kanaleneiland,1380,390,210.53,0.3532
-Kanaleneiland,1380,420,208.31,0.3499
-Kanaleneiland,1380,450,206.09,0.3445
-Kanaleneiland,1380,480,210.8928,0.3399
-Kanaleneiland,1380,510,209.42,0.3355
-Kanaleneiland,1380,540,206.5494,0.335
-Kanaleneiland,1380,570,207.57,0.3313
-Kanaleneiland,1380,600,208.7609,0.3292
-Kanaleneiland,1380,630,204.98,0.329
-Kanaleneiland,1380,660,210.3204,0.3277
-Kanaleneiland,1380,690,210.16,0.3241
-Kanaleneiland,1380,720,209.05,0.3239
-Kanaleneiland,1410,0,266.4,0.4063
-Kanaleneiland,1410,30,255.5089,0.4025
-Kanaleneiland,1410,60,250.4787,0.3977
-Kanaleneiland,1410,90,241.557,0.3921
-Kanaleneiland,1410,120,231.99,0.388
-Kanaleneiland,1410,150,226.07,0.3854
-Kanaleneiland,1410,180,223.85,0.3799
-Kanaleneiland,1410,210,223.11,0.3774
-Kanaleneiland,1410,240,218.0535,0.3738
-Kanaleneiland,1410,270,215.2257,0.3708
-Kanaleneiland,1410,300,213.86,0.3673
-Kanaleneiland,1410,330,210.9,0.3656
-Kanaleneiland,1410,360,214.97,0.3621
-Kanaleneiland,1410,390,212.01,0.3589
-Kanaleneiland,1410,420,208.4178,0.3543
-Kanaleneiland,1410,450,209.42,0.3523
-Kanaleneiland,1410,480,209.05,0.3467
-Kanaleneiland,1410,510,210.6367,0.3408
-Kanaleneiland,1410,540,208.68,0.3406
-Kanaleneiland,1410,570,206.09,0.3378
-Kanaleneiland,1410,600,206.0651,0.3357
-Kanaleneiland,1410,630,205.72,0.3335
-Kanaleneiland,1410,660,208.68,0.332
-Kanaleneiland,1410,690,208.7553,0.3314
-Kanaleneiland,1410,720,210.9,0.3294
-Oog in Al,0,0,325.0567,0
-Oog in Al,0,30,317.4954,0
-Oog in Al,0,60,309.6454,0
-Oog in Al,0,90,291.3617,0
-Oog in Al,0,120,276.8754,0
-Oog in Al,0,150,261.7068,0
-Oog in Al,0,180,248.4552,0
-Oog in Al,0,210,242.6015,0.0001
-Oog in Al,0,240,236.0218,0.0003
-Oog in Al,0,270,232.2959,0.0004
-Oog in Al,0,300,230.9049,0.0013
-Oog in Al,0,330,228.29,0.0029
-Oog in Al,0,360,227.0821,0.0056
-Oog in Al,0,390,222.7402,0.0094
-Oog in Al,0,420,219.8916,0.0121
-Oog in Al,0,450,217.5599,0.0147
-Oog in Al,0,480,216.3921,0.0186
-Oog in Al,0,510,209.8709,0.024
-Oog in Al,0,540,211.7209,0.03
-Oog in Al,0,570,215.4305,0.0345
-Oog in Al,0,600,208.2973,0.0388
-Oog in Al,0,630,211.1398,0.0456
-Oog in Al,0,660,210.894,0.0494
-Oog in Al,0,690,211.1039,0.0536
-Oog in Al,0,720,212.7665,0.0575
-Oog in Al,30,0,325.0567,0
-Oog in Al,30,30,315.8337,0
-Oog in Al,30,60,300.677,0
-Oog in Al,30,90,279.5407,0
-Oog in Al,30,120,266.4801,0
-Oog in Al,30,150,251.012,0
-Oog in Al,30,180,242.6724,0
-Oog in Al,30,210,233.5932,0.0001
-Oog in Al,30,240,227.4995,0.0003
-Oog in Al,30,270,226.3767,0.0006
-Oog in Al,30,300,226.8519,0.0022
-Oog in Al,30,330,221.278,0.0047
-Oog in Al,30,360,218.2021,0.0071
-Oog in Al,30,390,215.2324,0.0104
-Oog in Al,30,420,213.8322,0.0139
-Oog in Al,30,450,216.7657,0.0166
-Oog in Al,30,480,211.9505,0.0219
-Oog in Al,30,510,206.09,0.0278
-Oog in Al,30,540,208.8596,0.031
-Oog in Al,30,570,206.1967,0.037
-Oog in Al,30,600,206.1693,0.0431
-Oog in Al,30,630,208.143,0.0484
-Oog in Al,30,660,205.8902,0.0529
-Oog in Al,30,690,210.8905,0.0574
-Oog in Al,30,720,202.6867,0.0612
-Oog in Al,60,0,325.0567,0
-Oog in Al,60,30,314.0539,0
-Oog in Al,60,60,289.2544,0
-Oog in Al,60,90,267.272,0
-Oog in Al,60,120,251.1757,0
-Oog in Al,60,150,237.17,0
-Oog in Al,60,180,227.92,0.0001
-Oog in Al,60,210,222,0.0003
-Oog in Al,60,240,219.4509,0.0003
-Oog in Al,60,270,222.837,0.0012
-Oog in Al,60,300,217.5622,0.0026
-Oog in Al,60,330,213.2823,0.0057
-Oog in Al,60,360,207.1457,0.0092
-Oog in Al,60,390,210.5034,0.0125
-Oog in Al,60,420,211.2443,0.0151
-Oog in Al,60,450,210.9,0.0205
-Oog in Al,60,480,202.39,0.0251
-Oog in Al,60,510,203.13,0.03
-Oog in Al,60,540,204.06,0.0371
-Oog in Al,60,570,202.9911,0.0413
-Oog in Al,60,600,206.3667,0.047
-Oog in Al,60,630,201.9455,0.0506
-Oog in Al,60,660,206.7679,0.0564
-Oog in Al,60,690,201.2776,0.0606
-Oog in Al,60,720,198.3218,0.0661
-Oog in Al,90,0,325.0567,0
-Oog in Al,90,30,313.1969,0
-Oog in Al,90,60,281.0611,0
-Oog in Al,90,90,255.691,0
-Oog in Al,90,120,239.39,0
-Oog in Al,90,150,223.9973,0
-Oog in Al,90,180,218.6434,0.0001
-Oog in Al,90,210,212.3886,0.0003
-Oog in Al,90,240,213.3692,0.0004
-Oog in Al,90,270,213.7211,0.0019
-Oog in Al,90,300,208.9879,0.0043
-Oog in Al,90,330,203.9125,0.0077
-Oog in Al,90,360,206.5148,0.011
-Oog in Al,90,390,204.2134,0.0132
-Oog in Al,90,420,206.83,0.0174
-Oog in Al,90,450,200.5134,0.0232
-Oog in Al,90,480,197.3337,0.0279
-Oog in Al,90,510,199.8509,0.0353
-Oog in Al,90,540,197.7045,0.0392
-Oog in Al,90,570,200.7901,0.046
-Oog in Al,90,600,196.3896,0.0492
-Oog in Al,90,630,203.13,0.0562
-Oog in Al,90,660,197.9933,0.0604
-Oog in Al,90,690,197.21,0.0653
-Oog in Al,90,720,196.4197,0.0718
-Oog in Al,120,0,325.0567,0
-Oog in Al,120,30,312.8269,0
-Oog in Al,120,60,278.2756,0
-Oog in Al,120,90,247.247,0
-Oog in Al,120,120,226.9716,0
-Oog in Al,120,150,213.8001,0
-Oog in Al,120,180,207.2,0.0001
-Oog in Al,120,210,202.39,0.0003
-Oog in Al,120,240,208.8957,0.0012
-Oog in Al,120,270,202.2103,0.0025
-Oog in Al,120,300,199.3627,0.0056
-Oog in Al,120,330,197.4332,0.0086
-Oog in Al,120,360,196.47,0.0118
-Oog in Al,120,390,201.3687,0.0158
-Oog in Al,120,420,195.4009,0.0206
-Oog in Al,120,450,197.4411,0.0265
-Oog in Al,120,480,195.2891,0.0335
-Oog in Al,120,510,194.8466,0.0378
-Oog in Al,120,540,196.5261,0.0444
-Oog in Al,120,570,196.8657,0.0484
-Oog in Al,120,600,199.2838,0.0548
-Oog in Al,120,630,194.4159,0.0604
-Oog in Al,120,660,194.6176,0.0643
-Oog in Al,120,690,194.3646,0.0704
-Oog in Al,120,720,196.8298,0.0773
-Oog in Al,150,0,325.0567,0
-Oog in Al,150,30,312.4569,0
-Oog in Al,150,60,276.4256,0
-Oog in Al,150,90,244.0143,0
-Oog in Al,150,120,218.848,0
-Oog in Al,150,150,204.1716,0
-Oog in Al,150,180,200.1671,0.0001
-Oog in Al,150,210,198.4951,0.0003
-Oog in Al,150,240,194.3095,0.0016
-Oog in Al,150,270,192.8109,0.0036
-Oog in Al,150,300,190.18,0.0071
-Oog in Al,150,330,192.7339,0.0116
-Oog in Al,150,360,193.5092,0.0142
-Oog in Al,150,390,190.4595,0.0194
-Oog in Al,150,420,194.1336,0.0248
-Oog in Al,150,450,189.81,0.0294
-Oog in Al,150,480,190.9141,0.0366
-Oog in Al,150,510,192.6602,0.0425
-Oog in Al,150,540,194.5491,0.0491
-Oog in Al,150,570,194.5695,0.0539
-Oog in Al,150,600,193.0983,0.0601
-Oog in Al,150,630,192.8261,0.0636
-Oog in Al,150,660,190.0973,0.0712
-Oog in Al,150,690,193.6872,0.0778
-Oog in Al,150,720,195.1396,0.0818
-Oog in Al,180,0,325.0567,0
-Oog in Al,180,30,312.1002,0
-Oog in Al,180,60,276.2989,0
-Oog in Al,180,90,241.191,0
-Oog in Al,180,120,213.5867,0
-Oog in Al,180,150,198.6611,0.0001
-Oog in Al,180,180,188.497,0.0003
-Oog in Al,180,210,193.0727,0.0008
-Oog in Al,180,240,185.415,0.0027
-Oog in Al,180,270,184.1706,0.0052
-Oog in Al,180,300,184.63,0.009
-Oog in Al,180,330,184.4245,0.0123
-Oog in Al,180,360,185.5797,0.0175
-Oog in Al,180,390,190.8872,0.0226
-Oog in Al,180,420,187.9611,0.0282
-Oog in Al,180,450,186.7287,0.0348
-Oog in Al,180,480,185.222,0.0417
-Oog in Al,180,510,186.48,0.0468
-Oog in Al,180,540,192.3178,0.0512
-Oog in Al,180,570,189.0687,0.0596
-Oog in Al,180,600,187.59,0.0634
-Oog in Al,180,630,186.1076,0.0713
-Oog in Al,180,660,187.7371,0.0769
-Oog in Al,180,690,192.6523,0.0808
-Oog in Al,180,720,195.6035,0.0838
-Oog in Al,210,0,325.0567,0
-Oog in Al,210,30,310.942,0
-Oog in Al,210,60,275.3461,0
-Oog in Al,210,90,238.971,0
-Oog in Al,210,120,209.42,0
-Oog in Al,210,150,194.1651,0.0001
-Oog in Al,210,180,182.1038,0.0003
-Oog in Al,210,210,182.04,0.0012
-Oog in Al,210,240,179.26,0.0036
-Oog in Al,210,270,177.6,0.0069
-Oog in Al,210,300,176.5258,0.0103
-Oog in Al,210,330,177.97,0.0152
-Oog in Al,210,360,182.1728,0.02
-Oog in Al,210,390,177.1757,0.0256
-Oog in Al,210,420,180.93,0.0331
-Oog in Al,210,450,182.7534,0.0394
-Oog in Al,210,480,181.2467,0.0451
-Oog in Al,210,510,187.7591,0.0488
-Oog in Al,210,540,183.15,0.0594
-Oog in Al,210,570,181.1731,0.0632
-Oog in Al,210,600,183.8887,0.0714
-Oog in Al,210,630,182.41,0.0768
-Oog in Al,210,660,189.5424,0.08
-Oog in Al,210,690,191.459,0.0844
-Oog in Al,210,720,193.1478,0.093
+Kanaleneiland,90,30,505.0409,0
+Kanaleneiland,90,60,444.9259,0
+Kanaleneiland,90,90,392.2094,0
+Kanaleneiland,90,120,356.0603,0
+Kanaleneiland,90,150,335.2834,0
+Kanaleneiland,90,180,317.0458,0.0001
+Kanaleneiland,90,210,308.801,0.0001
+Kanaleneiland,90,240,302.3543,0.0003
+Kanaleneiland,90,270,289.5748,0.0009
+Kanaleneiland,90,300,278.3763,0.0015
+Kanaleneiland,90,330,282.6664,0.0039
+Kanaleneiland,90,360,274.1716,0.0061
+Kanaleneiland,90,390,281.7831,0.0077
+Kanaleneiland,90,420,286.2813,0.0105
+Kanaleneiland,90,450,294.244,0.0131
+Kanaleneiland,90,480,284.895,0.0177
+Kanaleneiland,90,510,291.3239,0.0235
+Kanaleneiland,90,540,290.45,0.0292
+Kanaleneiland,90,570,289.7158,0.0332
+Kanaleneiland,90,600,289.5386,0.0328
+Kanaleneiland,90,630,275.3095,0.0401
+Kanaleneiland,90,660,290.6901,0.0456
+Kanaleneiland,90,690,289.4145,0.0508
+Kanaleneiland,90,720,292.9076,0.0561
+Kanaleneiland,120,0,536.5,0
+Kanaleneiland,120,30,503.9309,0
+Kanaleneiland,120,60,435.7621,0
+Kanaleneiland,120,90,375.1235,0
+Kanaleneiland,120,120,334.4906,0
+Kanaleneiland,120,150,305.5563,0
+Kanaleneiland,120,180,295.3951,0.0001
+Kanaleneiland,120,210,285.4154,0.0003
+Kanaleneiland,120,240,284.3544,0.0005
+Kanaleneiland,120,270,274.0851,0.0011
+Kanaleneiland,120,300,267.0345,0.0021
+Kanaleneiland,120,330,262.1622,0.0048
+Kanaleneiland,120,360,264.6374,0.0066
+Kanaleneiland,120,390,274.7422,0.0084
+Kanaleneiland,120,420,283.79,0.0122
+Kanaleneiland,120,450,273.3882,0.0163
+Kanaleneiland,120,480,287.2396,0.0222
+Kanaleneiland,120,510,275.2395,0.0275
+Kanaleneiland,120,540,273.06,0.03
+Kanaleneiland,120,570,275.5969,0.0332
+Kanaleneiland,120,600,272.32,0.0387
+Kanaleneiland,120,630,274.608,0.045
+Kanaleneiland,120,660,280.46,0.0488
+Kanaleneiland,120,690,276.6951,0.0554
+Kanaleneiland,120,720,280.2733,0.0588
+Kanaleneiland,150,0,529.1,0
+Kanaleneiland,150,30,497.6163,0
+Kanaleneiland,150,60,429.766,0
+Kanaleneiland,150,90,364.5322,0
+Kanaleneiland,150,120,314.6509,0
+Kanaleneiland,150,150,285.14,0.0001
+Kanaleneiland,150,180,276.828,0.0002
+Kanaleneiland,150,210,270.9686,0.0003
+Kanaleneiland,150,240,254.694,0.0007
+Kanaleneiland,150,270,244.5563,0.0014
+Kanaleneiland,150,300,250.8083,0.0038
+Kanaleneiland,150,330,245.7687,0.0059
+Kanaleneiland,150,360,259.37,0.007
+Kanaleneiland,150,390,258.63,0.0116
+Kanaleneiland,150,420,262.1082,0.0144
+Kanaleneiland,150,450,265.2574,0.0207
+Kanaleneiland,150,480,262.4363,0.0262
+Kanaleneiland,150,510,265.9327,0.0292
+Kanaleneiland,150,540,259,0.0315
+Kanaleneiland,150,570,260.11,0.0364
+Kanaleneiland,150,600,266.838,0.042
+Kanaleneiland,150,630,268.99,0.0476
+Kanaleneiland,150,660,275.0296,0.0542
+Kanaleneiland,150,690,270.4166,0.0569
+Kanaleneiland,150,720,265.6006,0.0629
+Kanaleneiland,180,0,529.1,0
+Kanaleneiland,180,30,497.2709,0
+Kanaleneiland,180,60,427.981,0
+Kanaleneiland,180,90,362.1613,0
+Kanaleneiland,180,120,307.5598,0
+Kanaleneiland,180,150,274.1966,0.0001
+Kanaleneiland,180,180,257.47,0.0003
+Kanaleneiland,180,210,246.6291,0.0004
+Kanaleneiland,180,240,233.4851,0.0011
+Kanaleneiland,180,270,228.2992,0.0025
+Kanaleneiland,180,300,228.2465,0.0044
+Kanaleneiland,180,330,246.9706,0.0061
+Kanaleneiland,180,360,244.681,0.0089
+Kanaleneiland,180,390,246.9651,0.0119
+Kanaleneiland,180,420,251.7114,0.0174
+Kanaleneiland,180,450,257.89,0.0237
+Kanaleneiland,180,480,253.9056,0.028
+Kanaleneiland,180,510,248.5828,0.0304
+Kanaleneiland,180,540,250.7087,0.0329
+Kanaleneiland,180,570,257.1345,0.0404
+Kanaleneiland,180,600,259.8108,0.0483
+Kanaleneiland,180,630,255.4339,0.0542
+Kanaleneiland,180,660,259.177,0.059
+Kanaleneiland,180,690,266.5933,0.0624
+Kanaleneiland,180,720,271.58,0.0686
+Kanaleneiland,210,0,529.1,0
+Kanaleneiland,210,30,496.9009,0
+Kanaleneiland,210,60,427.611,0
+Kanaleneiland,210,90,359.8551,0
+Kanaleneiland,210,120,301.4651,0
+Kanaleneiland,210,150,273.1729,0.0001
+Kanaleneiland,210,180,245.7993,0.0003
+Kanaleneiland,210,210,230.88,0.0004
+Kanaleneiland,210,240,220.045,0.0014
+Kanaleneiland,210,270,214.3127,0.0039
+Kanaleneiland,210,300,220.9253,0.0054
+Kanaleneiland,210,330,231.62,0.0068
+Kanaleneiland,210,360,227.55,0.0104
+Kanaleneiland,210,390,231.265,0.0161
+Kanaleneiland,210,420,244.3244,0.0222
+Kanaleneiland,210,450,238.5506,0.0262
+Kanaleneiland,210,480,241.1806,0.0292
+Kanaleneiland,210,510,245.7909,0.0327
+Kanaleneiland,210,540,246.2931,0.0393
+Kanaleneiland,210,570,250.1331,0.047
+Kanaleneiland,210,600,244.5168,0.0523
+Kanaleneiland,210,630,253.7075,0.0583
+Kanaleneiland,210,660,266.8445,0.0619
+Kanaleneiland,210,690,262.0886,0.068
+Kanaleneiland,210,720,266.3573,0.0708
+Kanaleneiland,240,0,525.4,0
+Kanaleneiland,240,30,493.5709,0
+Kanaleneiland,240,60,425.021,0
+Kanaleneiland,240,90,358.3275,0
+Kanaleneiland,240,120,301.6552,0.0001
+Kanaleneiland,240,150,263.1178,0.0003
+Kanaleneiland,240,180,231.2254,0.0003
+Kanaleneiland,240,210,221.9171,0.0009
+Kanaleneiland,240,240,212.7632,0.0031
+Kanaleneiland,240,270,203.7804,0.0048
+Kanaleneiland,240,300,214.4534,0.0059
+Kanaleneiland,240,330,212.75,0.0097
+Kanaleneiland,240,360,213.006,0.0139
+Kanaleneiland,240,390,230.9247,0.0203
+Kanaleneiland,240,420,227.1621,0.0243
+Kanaleneiland,240,450,225.4919,0.0283
+Kanaleneiland,240,480,229.4617,0.0304
+Kanaleneiland,240,510,240.4903,0.0379
+Kanaleneiland,240,540,236.5009,0.0463
+Kanaleneiland,240,570,235.4687,0.0507
+Kanaleneiland,240,600,244.4998,0.0568
+Kanaleneiland,240,630,250.0606,0.0609
+Kanaleneiland,240,660,250.6547,0.0661
+Kanaleneiland,240,690,260.3317,0.0715
+Kanaleneiland,240,720,255.7682,0.0776
+Kanaleneiland,270,0,525.4,0
+Kanaleneiland,270,30,493.5709,0
+Kanaleneiland,270,60,424.281,0
+Kanaleneiland,270,90,353.117,0
+Kanaleneiland,270,120,312.1772,0.0001
+Kanaleneiland,270,150,263.6835,0.0002
+Kanaleneiland,270,180,235.5334,0.0003
+Kanaleneiland,270,210,224.0523,0.0011
+Kanaleneiland,270,240,202.02,0.0038
+Kanaleneiland,270,270,199.8874,0.0059
+Kanaleneiland,270,300,197.2161,0.0071
+Kanaleneiland,270,330,201.28,0.0118
+Kanaleneiland,270,360,209.7979,0.0189
+Kanaleneiland,270,390,219.41,0.0236
+Kanaleneiland,270,420,217.5086,0.0271
+Kanaleneiland,270,450,213.5392,0.0296
+Kanaleneiland,270,480,222.6869,0.0359
+Kanaleneiland,270,510,224.3802,0.0443
+Kanaleneiland,270,540,227.8878,0.0487
+Kanaleneiland,270,570,236.9578,0.0556
+Kanaleneiland,270,600,242.6358,0.0611
+Kanaleneiland,270,630,245.3574,0.0647
+Kanaleneiland,270,660,246.6915,0.0724
+Kanaleneiland,270,690,245.1355,0.0761
+Kanaleneiland,270,720,250.5823,0.0817
+Kanaleneiland,300,0,525.4,0
+Kanaleneiland,300,30,493.5709,0
+Kanaleneiland,300,60,424.281,0
+Kanaleneiland,300,90,352.9981,0
+Kanaleneiland,300,120,305.9001,0.0002
+Kanaleneiland,300,150,261.0767,0.0003
+Kanaleneiland,300,180,237.9244,0.0005
+Kanaleneiland,300,210,219.8265,0.0024
+Kanaleneiland,300,240,194.2694,0.0048
+Kanaleneiland,300,270,200.0705,0.0059
+Kanaleneiland,300,300,191.1313,0.0098
+Kanaleneiland,300,330,197.3135,0.0155
+Kanaleneiland,300,360,203.7933,0.022
+Kanaleneiland,300,390,198.9588,0.0245
+Kanaleneiland,300,420,199.2506,0.0286
+Kanaleneiland,300,450,213.9506,0.0341
+Kanaleneiland,300,480,214.9527,0.041
+Kanaleneiland,300,510,219.6725,0.0469
+Kanaleneiland,300,540,223.3751,0.0542
+Kanaleneiland,300,570,234.58,0.0585
+Kanaleneiland,300,600,231.68,0.0612
+Kanaleneiland,300,630,238.28,0.0712
+Kanaleneiland,300,660,226.8423,0.0758
+Kanaleneiland,300,690,240.5,0.0815
+Kanaleneiland,300,720,242.72,0.0845
+Kanaleneiland,330,0,525.4,0
+Kanaleneiland,330,30,493.5709,0
+Kanaleneiland,330,60,424.281,0
+Kanaleneiland,330,90,363.0683,0.0001
+Kanaleneiland,330,120,308.7934,0.0002
+Kanaleneiland,330,150,265.2913,0.0003
+Kanaleneiland,330,180,238.9232,0.0013
+Kanaleneiland,330,210,216.0751,0.0034
+Kanaleneiland,330,240,202.39,0.0053
+Kanaleneiland,330,270,188.9849,0.0076
+Kanaleneiland,330,300,191.7744,0.0139
+Kanaleneiland,330,330,189.8755,0.0192
+Kanaleneiland,330,360,194.4625,0.0232
+Kanaleneiland,330,390,196.1,0.0297
+Kanaleneiland,330,420,203.13,0.0333
+Kanaleneiland,330,450,202.1547,0.0395
+Kanaleneiland,330,480,208.68,0.0459
+Kanaleneiland,330,510,211.4588,0.0527
+Kanaleneiland,330,540,218.4813,0.0572
+Kanaleneiland,330,570,228.7663,0.0646
+Kanaleneiland,330,600,227.1269,0.0706
+Kanaleneiland,330,630,227.3428,0.0748
+Kanaleneiland,330,660,222.345,0.0799
+Kanaleneiland,330,690,230.6212,0.0845
+Kanaleneiland,330,720,237.91,0.0904
+Kanaleneiland,360,0,525.4,0
+Kanaleneiland,360,30,493.5709,0
+Kanaleneiland,360,60,426.2314,0
+Kanaleneiland,360,90,355.6865,0
+Kanaleneiland,360,120,312.7985,0.0002
+Kanaleneiland,360,150,260.5683,0.0005
+Kanaleneiland,360,180,241.7031,0.0022
+Kanaleneiland,360,210,212.6533,0.0044
+Kanaleneiland,360,240,200.5123,0.0061
+Kanaleneiland,360,270,188.5729,0.0121
+Kanaleneiland,360,300,184.1736,0.0171
+Kanaleneiland,360,330,190.5711,0.0227
+Kanaleneiland,360,360,188.7133,0.0282
+Kanaleneiland,360,390,189.07,0.0339
+Kanaleneiland,360,420,190.55,0.0369
+Kanaleneiland,360,450,199.8352,0.043
+Kanaleneiland,360,480,201.9238,0.0521
+Kanaleneiland,360,510,203.5,0.0568
+Kanaleneiland,360,540,210.5867,0.0631
+Kanaleneiland,360,570,214.9303,0.0674
+Kanaleneiland,360,600,217.8117,0.0738
+Kanaleneiland,360,630,213.86,0.0785
+Kanaleneiland,360,660,220.7392,0.0844
+Kanaleneiland,360,690,226.07,0.0884
+Kanaleneiland,360,720,226.6264,0.093
+Kanaleneiland,390,0,525.4,0
+Kanaleneiland,390,30,493.5709,0
+Kanaleneiland,390,60,433.2302,0
+Kanaleneiland,390,90,362.1827,0.0002
+Kanaleneiland,390,120,313.5699,0.0002
+Kanaleneiland,390,150,273.8003,0.0011
+Kanaleneiland,390,180,240.8619,0.0036
+Kanaleneiland,390,210,214.1991,0.0057
+Kanaleneiland,390,240,199.06,0.0097
+Kanaleneiland,390,270,186.738,0.0149
+Kanaleneiland,390,300,186.85,0.0198
+Kanaleneiland,390,330,180.93,0.0271
+Kanaleneiland,390,360,182.8957,0.0311
+Kanaleneiland,390,390,181.0005,0.036
+Kanaleneiland,390,420,184.9037,0.042
+Kanaleneiland,390,450,191.9925,0.0491
+Kanaleneiland,390,480,197.1022,0.0553
+Kanaleneiland,390,510,203.19,0.0615
+Kanaleneiland,390,540,204.2587,0.0695
+Kanaleneiland,390,570,205.6145,0.0703
+Kanaleneiland,390,600,207.697,0.0806
+Kanaleneiland,390,630,210.7233,0.0836
+Kanaleneiland,390,660,213.2569,0.0888
+Kanaleneiland,390,690,223.6584,0.0958
+Kanaleneiland,390,720,225.1351,0.1038
+Kanaleneiland,420,0,525.4,0
+Kanaleneiland,420,30,496.4281,0
+Kanaleneiland,420,60,435.5688,0
+Kanaleneiland,420,90,368.0528,0.0002
+Kanaleneiland,420,120,314.2005,0.0003
+Kanaleneiland,420,150,267.132,0.0016
+Kanaleneiland,420,180,236.1822,0.0042
+Kanaleneiland,420,210,228.3284,0.0071
+Kanaleneiland,420,240,197.1532,0.0124
+Kanaleneiland,420,270,187.1673,0.0186
+Kanaleneiland,420,300,181.3,0.0241
+Kanaleneiland,420,330,178.1625,0.03
+Kanaleneiland,420,360,178.6948,0.0335
+Kanaleneiland,420,390,178.3346,0.0395
+Kanaleneiland,420,420,184.7476,0.0455
+Kanaleneiland,420,450,184.4633,0.0544
+Kanaleneiland,420,480,188.4957,0.0591
+Kanaleneiland,420,510,197.0363,0.0681
+Kanaleneiland,420,540,198.0915,0.0718
+Kanaleneiland,420,570,205.4423,0.0815
+Kanaleneiland,420,600,202.0995,0.0846
+Kanaleneiland,420,630,209.05,0.0877
+Kanaleneiland,420,660,224.1148,0.0961
+Kanaleneiland,420,690,216.4494,0.1036
+Kanaleneiland,420,720,222.808,0.1073
+Kanaleneiland,450,0,525.4,0
+Kanaleneiland,450,30,502.546,0
+Kanaleneiland,450,60,440.0022,0
+Kanaleneiland,450,90,367.349,0.0001
+Kanaleneiland,450,120,308.8209,0.0007
+Kanaleneiland,450,150,273.9817,0.0025
+Kanaleneiland,450,180,245.082,0.0051
+Kanaleneiland,450,210,218.0965,0.0119
+Kanaleneiland,450,240,190.9955,0.0156
+Kanaleneiland,450,270,190.8007,0.022
+Kanaleneiland,450,300,182.1321,0.0291
+Kanaleneiland,450,330,175.9931,0.0342
+Kanaleneiland,450,360,174.3314,0.0384
+Kanaleneiland,450,390,179.8692,0.0462
+Kanaleneiland,450,420,177.1036,0.0542
+Kanaleneiland,450,450,185.37,0.0588
+Kanaleneiland,450,480,190.4397,0.0683
+Kanaleneiland,450,510,193.6781,0.0721
+Kanaleneiland,450,540,198.9479,0.081
+Kanaleneiland,450,570,199.2059,0.0845
+Kanaleneiland,450,600,205.9749,0.091
+Kanaleneiland,450,630,214.8426,0.0984
+Kanaleneiland,450,660,215.1633,0.1034
+Kanaleneiland,450,690,213.4137,0.1084
+Kanaleneiland,450,720,220.4258,0.1108
+Kanaleneiland,480,0,525.4,0
+Kanaleneiland,480,30,498.6543,0
+Kanaleneiland,480,60,446.6534,0.0001
+Kanaleneiland,480,90,377.116,0.0002
+Kanaleneiland,480,120,307.4488,0.0017
+Kanaleneiland,480,150,266.6208,0.0041
+Kanaleneiland,480,180,226.8993,0.0091
+Kanaleneiland,480,210,207.8581,0.0135
+Kanaleneiland,480,240,205.2433,0.0207
+Kanaleneiland,480,270,187.22,0.0264
+Kanaleneiland,480,300,175.6998,0.033
+Kanaleneiland,480,330,174.3935,0.0373
+Kanaleneiland,480,360,173.53,0.0437
+Kanaleneiland,480,390,172.2549,0.0521
+Kanaleneiland,480,420,179.5815,0.0609
+Kanaleneiland,480,450,183.5035,0.0685
+Kanaleneiland,480,480,184.63,0.0734
+Kanaleneiland,480,510,189.2482,0.0793
+Kanaleneiland,480,540,200.1001,0.0857
+Kanaleneiland,480,570,200.17,0.0933
+Kanaleneiland,480,600,205.0086,0.0979
+Kanaleneiland,480,630,203.8327,0.1024
+Kanaleneiland,480,660,205.35,0.1065
+Kanaleneiland,480,690,212.909,0.1157
+Kanaleneiland,480,720,207.8671,0.1168
+Kanaleneiland,510,0,525.4,0
+Kanaleneiland,510,30,504.8806,0
+Kanaleneiland,510,60,435.7967,0.0001
+Kanaleneiland,510,90,369.07,0.0007
+Kanaleneiland,510,120,307.645,0.0029
+Kanaleneiland,510,150,263.4647,0.0081
+Kanaleneiland,510,180,236.7998,0.013
+Kanaleneiland,510,210,217.3372,0.0195
+Kanaleneiland,510,240,186.2498,0.0272
+Kanaleneiland,510,270,177.1915,0.0301
+Kanaleneiland,510,300,175.0528,0.0392
+Kanaleneiland,510,330,171.1771,0.0458
+Kanaleneiland,510,360,173.727,0.051
+Kanaleneiland,510,390,182.7664,0.059
+Kanaleneiland,510,420,176.9811,0.0665
+Kanaleneiland,510,450,177.4609,0.0718
+Kanaleneiland,510,480,183.3303,0.0769
+Kanaleneiland,510,510,185.7971,0.085
+Kanaleneiland,510,540,192.4485,0.0922
+Kanaleneiland,510,570,199.6329,0.0983
+Kanaleneiland,510,600,200.5188,0.1046
+Kanaleneiland,510,630,199.43,0.1085
+Kanaleneiland,510,660,203.3487,0.1157
+Kanaleneiland,510,690,208.4012,0.1211
+Kanaleneiland,510,720,210.9,0.1223
+Kanaleneiland,540,0,521.7,0
+Kanaleneiland,540,30,498.0408,0
+Kanaleneiland,540,60,426.3827,0.0003
+Kanaleneiland,540,90,368.394,0.002
+Kanaleneiland,540,120,306.9571,0.0049
+Kanaleneiland,540,150,263.5234,0.011
+Kanaleneiland,540,180,238.0229,0.0186
+Kanaleneiland,540,210,210.2278,0.0242
+Kanaleneiland,540,240,192.1806,0.0295
+Kanaleneiland,540,270,175.0655,0.0374
+Kanaleneiland,540,300,173.9,0.0437
+Kanaleneiland,540,330,174.7788,0.0491
+Kanaleneiland,540,360,174.7894,0.0556
+Kanaleneiland,540,390,170.5314,0.0682
+Kanaleneiland,540,420,174.0586,0.0712
+Kanaleneiland,540,450,175.38,0.076
+Kanaleneiland,540,480,179.5271,0.0856
+Kanaleneiland,540,510,190.4057,0.0939
+Kanaleneiland,540,540,194.5024,0.1014
+Kanaleneiland,540,570,191.3575,0.1054
+Kanaleneiland,540,600,194.99,0.111
+Kanaleneiland,540,630,197.58,0.1182
+Kanaleneiland,540,660,204.8119,0.1216
+Kanaleneiland,540,690,203.0151,0.1243
+Kanaleneiland,540,720,211.493,0.129
+Kanaleneiland,570,0,521.7,0
+Kanaleneiland,570,30,491.7341,0.0003
+Kanaleneiland,570,60,416.2217,0.001
+Kanaleneiland,570,90,357.6719,0.003
+Kanaleneiland,570,120,306.9382,0.0089
+Kanaleneiland,570,150,273.43,0.0133
+Kanaleneiland,570,180,236.6191,0.0229
+Kanaleneiland,570,210,205.5653,0.03
+Kanaleneiland,570,240,191.2938,0.0367
+Kanaleneiland,570,270,185.2992,0.0431
+Kanaleneiland,570,300,179.2904,0.0487
+Kanaleneiland,570,330,169.6074,0.0583
+Kanaleneiland,570,360,172.9129,0.0652
+Kanaleneiland,570,390,172.2035,0.0717
+Kanaleneiland,570,420,178.9588,0.0792
+Kanaleneiland,570,450,182.9225,0.0861
+Kanaleneiland,570,480,185.1725,0.0928
+Kanaleneiland,570,510,188.5297,0.1009
+Kanaleneiland,570,540,188.3586,0.1061
+Kanaleneiland,570,570,187.1666,0.1136
+Kanaleneiland,570,600,195.0373,0.118
+Kanaleneiland,570,630,198.69,0.1232
+Kanaleneiland,570,660,200.17,0.1268
+Kanaleneiland,570,690,206.5233,0.1286
+Kanaleneiland,570,720,210.3572,0.1343
+Kanaleneiland,600,0,521.7,0
+Kanaleneiland,600,30,496.2759,0.0005
+Kanaleneiland,600,60,432.3486,0.0031
+Kanaleneiland,600,90,361.4454,0.0057
+Kanaleneiland,600,120,312.6466,0.0129
+Kanaleneiland,600,150,264.1392,0.023
+Kanaleneiland,600,180,233.9749,0.0279
+Kanaleneiland,600,210,214.3952,0.0354
+Kanaleneiland,600,240,191.1947,0.0445
+Kanaleneiland,600,270,179.308,0.048
+Kanaleneiland,600,300,168.35,0.0568
+Kanaleneiland,600,330,172.163,0.0633
+Kanaleneiland,600,360,165.1314,0.0739
+Kanaleneiland,600,390,175.3629,0.0806
+Kanaleneiland,600,420,174.6882,0.0848
+Kanaleneiland,600,450,174.8223,0.0918
+Kanaleneiland,600,480,179.08,0.0994
+Kanaleneiland,600,510,187.59,0.108
+Kanaleneiland,600,540,178.71,0.1156
+Kanaleneiland,600,570,184.5088,0.1197
+Kanaleneiland,600,600,185.6917,0.1253
+Kanaleneiland,600,630,193.88,0.1281
+Kanaleneiland,600,660,202.39,0.1284
+Kanaleneiland,600,690,206.0611,0.1337
+Kanaleneiland,600,720,214.23,0.1394
+Kanaleneiland,630,0,518,0.0017
+Kanaleneiland,630,30,502.1033,0.0023
+Kanaleneiland,630,60,424.0377,0.0052
+Kanaleneiland,630,90,356.0684,0.0112
+Kanaleneiland,630,120,307.9597,0.0166
+Kanaleneiland,630,150,260.4437,0.027
+Kanaleneiland,630,180,230.7135,0.0369
+Kanaleneiland,630,210,212.9864,0.0437
+Kanaleneiland,630,240,190.524,0.0501
+Kanaleneiland,630,270,179.82,0.0557
+Kanaleneiland,630,300,175.38,0.0645
+Kanaleneiland,630,330,172.5255,0.0761
+Kanaleneiland,630,360,177.6,0.0805
+Kanaleneiland,630,390,175.803,0.0872
+Kanaleneiland,630,420,179.1086,0.0938
+Kanaleneiland,630,450,175.75,0.1024
+Kanaleneiland,630,480,175.8911,0.1061
+Kanaleneiland,630,510,177.3733,0.1168
+Kanaleneiland,630,540,185.37,0.12
+Kanaleneiland,630,570,185.8026,0.127
+Kanaleneiland,630,600,189.81,0.1272
+Kanaleneiland,630,630,188.33,0.1312
+Kanaleneiland,630,660,197.1783,0.1353
+Kanaleneiland,630,690,203.3023,0.1416
+Kanaleneiland,630,720,206.4195,0.1449
+Kanaleneiland,660,0,521.7,0.0035
+Kanaleneiland,660,30,497.418,0.0051
+Kanaleneiland,660,60,424.9084,0.0115
+Kanaleneiland,660,90,366.8636,0.0173
+Kanaleneiland,660,120,310.6821,0.0265
+Kanaleneiland,660,150,265.7478,0.0314
+Kanaleneiland,660,180,235.32,0.042
+Kanaleneiland,660,210,206.071,0.0501
+Kanaleneiland,660,240,191.025,0.0554
+Kanaleneiland,660,270,179.4529,0.0653
+Kanaleneiland,660,300,174.2534,0.073
+Kanaleneiland,660,330,172.7866,0.0821
+Kanaleneiland,660,360,171.8517,0.0897
+Kanaleneiland,660,390,174.27,0.0961
+Kanaleneiland,660,420,166.5,0.1034
+Kanaleneiland,660,450,177.6,0.1078
+Kanaleneiland,660,480,173.53,0.1154
+Kanaleneiland,660,510,179.45,0.1213
+Kanaleneiland,660,540,179.522,0.1265
+Kanaleneiland,660,570,184.5029,0.1299
+Kanaleneiland,660,600,187.1285,0.1322
+Kanaleneiland,660,630,194.25,0.1395
+Kanaleneiland,660,660,203.2263,0.1433
+Kanaleneiland,660,690,201.65,0.1475
+Kanaleneiland,660,720,200.4322,0.1524
+Kanaleneiland,690,0,521.7,0.0096
+Kanaleneiland,690,30,495.5447,0.0094
+Kanaleneiland,690,60,430.9575,0.0164
+Kanaleneiland,690,90,369.1004,0.0241
+Kanaleneiland,690,120,309.9828,0.0327
+Kanaleneiland,690,150,275.4593,0.0442
+Kanaleneiland,690,180,248.2401,0.0528
+Kanaleneiland,690,210,212.0967,0.0608
+Kanaleneiland,690,240,188.7826,0.0659
+Kanaleneiland,690,270,173.53,0.0737
+Kanaleneiland,690,300,172.05,0.0811
+Kanaleneiland,690,330,170.9628,0.0895
+Kanaleneiland,690,360,168.35,0.0997
+Kanaleneiland,690,390,169.0523,0.1056
+Kanaleneiland,690,420,167.98,0.1091
+Kanaleneiland,690,450,174.6273,0.1156
+Kanaleneiland,690,480,179.9671,0.1225
+Kanaleneiland,690,510,180.6456,0.1286
+Kanaleneiland,690,540,176.86,0.1316
+Kanaleneiland,690,570,186.4815,0.1368
+Kanaleneiland,690,600,188.2174,0.1424
+Kanaleneiland,690,630,189.8902,0.1453
+Kanaleneiland,690,660,194.25,0.1492
+Kanaleneiland,690,690,194.3261,0.1597
+Kanaleneiland,690,720,199.025,0.1622
+Kanaleneiland,720,0,510.6,0.0166
+Kanaleneiland,720,30,495.2964,0.0183
+Kanaleneiland,720,60,425.3536,0.0299
+Kanaleneiland,720,90,368.8677,0.0347
+Kanaleneiland,720,120,303.2103,0.0455
+Kanaleneiland,720,150,272.9829,0.0532
+Kanaleneiland,720,180,242.8798,0.0619
+Kanaleneiland,720,210,209.2824,0.0694
+Kanaleneiland,720,240,195.3502,0.0745
+Kanaleneiland,720,270,181.9247,0.0839
+Kanaleneiland,720,300,167.8365,0.092
+Kanaleneiland,720,330,162.76,0.1029
+Kanaleneiland,720,360,169.83,0.1086
+Kanaleneiland,720,390,174.27,0.1149
+Kanaleneiland,720,420,172.5084,0.1169
+Kanaleneiland,720,450,180.7096,0.1232
+Kanaleneiland,720,480,178.1304,0.1307
+Kanaleneiland,720,510,177.195,0.1376
+Kanaleneiland,720,540,183.1077,0.1411
+Kanaleneiland,720,570,182.2147,0.1439
+Kanaleneiland,720,600,182.78,0.1449
+Kanaleneiland,720,630,186.48,0.1523
+Kanaleneiland,720,660,188.1614,0.1585
+Kanaleneiland,720,690,189.7524,0.1616
+Kanaleneiland,720,720,195.73,0.1655
+Kanaleneiland,750,0,510.6,0.0332
+Kanaleneiland,750,30,488.6958,0.0352
+Kanaleneiland,750,60,426.9686,0.0424
+Kanaleneiland,750,90,347.1257,0.0497
+Kanaleneiland,750,120,300.4073,0.057
+Kanaleneiland,750,150,268.6043,0.0646
+Kanaleneiland,750,180,228.752,0.071
+Kanaleneiland,750,210,202.256,0.0811
+Kanaleneiland,750,240,182.481,0.0865
+Kanaleneiland,750,270,173.1746,0.093
+Kanaleneiland,750,300,171.2329,0.1007
+Kanaleneiland,750,330,166.8059,0.1082
+Kanaleneiland,750,360,169.8888,0.1129
+Kanaleneiland,750,390,168.8699,0.1197
+Kanaleneiland,750,420,173.6599,0.1269
+Kanaleneiland,750,450,178.67,0.1361
+Kanaleneiland,750,480,178.4833,0.1413
+Kanaleneiland,750,510,180.0044,0.1438
+Kanaleneiland,750,540,181.1874,0.1456
+Kanaleneiland,750,570,176.5229,0.1489
+Kanaleneiland,750,600,177.3515,0.1584
+Kanaleneiland,750,630,184.5984,0.1615
+Kanaleneiland,750,660,184.5961,0.164
+Kanaleneiland,750,690,192.4,0.1654
+Kanaleneiland,750,720,191.583,0.1678
+Kanaleneiland,780,0,506.9,0.0534
+Kanaleneiland,780,30,489.7504,0.0537
+Kanaleneiland,780,60,422.5655,0.0568
+Kanaleneiland,780,90,346.0391,0.0638
+Kanaleneiland,780,120,299.6857,0.0696
+Kanaleneiland,780,150,251.3559,0.0787
+Kanaleneiland,780,180,227.0934,0.0817
+Kanaleneiland,780,210,209.6071,0.0901
+Kanaleneiland,780,240,187.3654,0.0948
+Kanaleneiland,780,270,177.1706,0.1033
+Kanaleneiland,780,300,165.7081,0.1095
+Kanaleneiland,780,330,171.2756,0.1166
+Kanaleneiland,780,360,169.54,0.1245
+Kanaleneiland,780,390,170.57,0.1289
+Kanaleneiland,780,420,179.82,0.1375
+Kanaleneiland,780,450,174.27,0.1395
+Kanaleneiland,780,480,175.38,0.1471
+Kanaleneiland,780,510,172.05,0.1498
+Kanaleneiland,780,540,180.56,0.1549
+Kanaleneiland,780,570,179.6988,0.1598
+Kanaleneiland,780,600,179.45,0.1645
+Kanaleneiland,780,630,186.3451,0.1678
+Kanaleneiland,780,660,185.5882,0.1685
+Kanaleneiland,780,690,193.2294,0.1756
+Kanaleneiland,780,720,199.492,0.1804
+Kanaleneiland,810,0,510.6,0.0709
+Kanaleneiland,810,30,481.976,0.0752
+Kanaleneiland,810,60,432.6075,0.0767
+Kanaleneiland,810,90,366.3548,0.0827
+Kanaleneiland,810,120,309.1318,0.0871
+Kanaleneiland,810,150,272.3149,0.092
+Kanaleneiland,810,180,239.4649,0.0974
+Kanaleneiland,810,210,203.8515,0.1051
+Kanaleneiland,810,240,188.054,0.1065
+Kanaleneiland,810,270,172.2238,0.1155
+Kanaleneiland,810,300,162.9166,0.1203
+Kanaleneiland,810,330,169.83,0.1288
+Kanaleneiland,810,360,170.1661,0.1327
+Kanaleneiland,810,390,169.46,0.1391
+Kanaleneiland,810,420,170.1716,0.1437
+Kanaleneiland,810,450,176.86,0.1531
+Kanaleneiland,810,480,179.45,0.1543
+Kanaleneiland,810,510,183.0873,0.1594
+Kanaleneiland,810,540,180.6789,0.161
+Kanaleneiland,810,570,182.8228,0.1651
+Kanaleneiland,810,600,183.89,0.1695
+Kanaleneiland,810,630,187.2818,0.1766
+Kanaleneiland,810,660,190.18,0.176
+Kanaleneiland,810,690,192.4,0.1788
+Kanaleneiland,810,720,195.73,0.1806
+Kanaleneiland,840,0,510.6,0.0954
+Kanaleneiland,840,30,490.7863,0.0963
+Kanaleneiland,840,60,419.4949,0.0975
+Kanaleneiland,840,90,360.2985,0.097
+Kanaleneiland,840,120,299.8903,0.0993
+Kanaleneiland,840,150,263.0115,0.1028
+Kanaleneiland,840,180,242.72,0.1068
+Kanaleneiland,840,210,214.7955,0.1135
+Kanaleneiland,840,240,181.2372,0.1199
+Kanaleneiland,840,270,174.5789,0.1243
+Kanaleneiland,840,300,163.8708,0.131
+Kanaleneiland,840,330,167.9291,0.1375
+Kanaleneiland,840,360,163.9983,0.1444
+Kanaleneiland,840,390,165.1786,0.1465
+Kanaleneiland,840,420,167.24,0.1493
+Kanaleneiland,840,450,173.7704,0.1564
+Kanaleneiland,840,480,178.34,0.1636
+Kanaleneiland,840,510,181.67,0.1676
+Kanaleneiland,840,540,186.831,0.1698
+Kanaleneiland,840,570,187.96,0.1731
+Kanaleneiland,840,600,188.33,0.1783
+Kanaleneiland,840,630,191.3831,0.1808
+Kanaleneiland,840,660,184.63,0.1806
+Kanaleneiland,840,690,185.8827,0.1852
+Kanaleneiland,840,720,195.6183,0.1857
+Kanaleneiland,870,0,506.9,0.1225
+Kanaleneiland,870,30,472.0001,0.1184
+Kanaleneiland,870,60,427.3476,0.1129
+Kanaleneiland,870,90,359.6156,0.1158
+Kanaleneiland,870,120,298.3243,0.1164
+Kanaleneiland,870,150,254.5968,0.1172
+Kanaleneiland,870,180,234.6306,0.1217
+Kanaleneiland,870,210,209.0582,0.1244
+Kanaleneiland,870,240,180.4392,0.1284
+Kanaleneiland,870,270,179.1538,0.1322
+Kanaleneiland,870,300,165.02,0.1402
+Kanaleneiland,870,330,169.6736,0.1451
+Kanaleneiland,870,360,161.6453,0.148
+Kanaleneiland,870,390,168.7248,0.1557
+Kanaleneiland,870,420,174.4917,0.1597
+Kanaleneiland,870,450,177.6,0.1679
+Kanaleneiland,870,480,173.6071,0.1694
+Kanaleneiland,870,510,180.4328,0.173
+Kanaleneiland,870,540,184.26,0.1764
+Kanaleneiland,870,570,186.8799,0.1794
+Kanaleneiland,870,600,195.1894,0.1846
+Kanaleneiland,870,630,187.6857,0.1837
+Kanaleneiland,870,660,189.07,0.1894
+Kanaleneiland,870,690,188.7841,0.1927
+Kanaleneiland,870,720,188.183,0.1928
+Kanaleneiland,900,0,492.1,0.1391
+Kanaleneiland,900,30,476.7165,0.1371
+Kanaleneiland,900,60,423.1546,0.1339
+Kanaleneiland,900,90,361.6534,0.1283
+Kanaleneiland,900,120,306.7082,0.1304
+Kanaleneiland,900,150,251.7312,0.1282
+Kanaleneiland,900,180,228.4994,0.132
+Kanaleneiland,900,210,203.1694,0.1379
+Kanaleneiland,900,240,180.3994,0.1395
+Kanaleneiland,900,270,176.49,0.1445
+Kanaleneiland,900,300,170.2,0.1512
+Kanaleneiland,900,330,175.38,0.1588
+Kanaleneiland,900,360,177.0033,0.164
+Kanaleneiland,900,390,183.003,0.1672
+Kanaleneiland,900,420,180.043,0.1763
+Kanaleneiland,900,450,183.7426,0.1797
+Kanaleneiland,900,480,185.5848,0.184
+Kanaleneiland,900,510,185.37,0.184
+Kanaleneiland,900,540,189.0146,0.1849
+Kanaleneiland,900,570,186.11,0.1848
+Kanaleneiland,900,600,197.1906,0.1914
+Kanaleneiland,900,630,194.2122,0.1915
+Kanaleneiland,900,660,196.4566,0.1941
+Kanaleneiland,900,690,195.6562,0.1971
+Kanaleneiland,900,720,191.66,0.1982
+Kanaleneiland,930,0,492.1,0.1557
+Kanaleneiland,930,30,469.161,0.1517
+Kanaleneiland,930,60,418.4184,0.148
+Kanaleneiland,930,90,356.8398,0.1432
+Kanaleneiland,930,120,305.4606,0.1418
+Kanaleneiland,930,150,259.161,0.1443
+Kanaleneiland,930,180,221.1309,0.143
+Kanaleneiland,930,210,202.4558,0.152
+Kanaleneiland,930,240,188.9029,0.1495
+Kanaleneiland,930,270,169.09,0.153
+Kanaleneiland,930,300,176.49,0.1622
+Kanaleneiland,930,330,176.12,0.1739
+Kanaleneiland,930,360,177.1601,0.1766
+Kanaleneiland,930,390,172.42,0.1791
+Kanaleneiland,930,420,181.7696,0.182
+Kanaleneiland,930,450,187.96,0.1863
+Kanaleneiland,930,480,185.1901,0.1881
+Kanaleneiland,930,510,188.33,0.1902
+Kanaleneiland,930,540,186.8356,0.1916
+Kanaleneiland,930,570,194.25,0.1957
+Kanaleneiland,930,600,192.77,0.199
+Kanaleneiland,930,630,196.47,0.2024
+Kanaleneiland,930,660,198.8518,0.2024
+Kanaleneiland,930,690,196.0895,0.2064
+Kanaleneiland,930,720,193.715,0.2073
+Kanaleneiland,960,0,488.4,0.1627
+Kanaleneiland,960,30,465.1769,0.1642
+Kanaleneiland,960,60,407.2251,0.1628
+Kanaleneiland,960,90,338.5931,0.158
+Kanaleneiland,960,120,305.223,0.1553
+Kanaleneiland,960,150,259.0969,0.156
+Kanaleneiland,960,180,231.7203,0.1577
+Kanaleneiland,960,210,196.4745,0.1607
+Kanaleneiland,960,240,187.8963,0.1647
+Kanaleneiland,960,270,174.6194,0.1729
+Kanaleneiland,960,300,176.12,0.1747
+Kanaleneiland,960,330,176.6608,0.1811
+Kanaleneiland,960,360,180.0056,0.1882
+Kanaleneiland,960,390,177.223,0.1885
+Kanaleneiland,960,420,181.3,0.1962
+Kanaleneiland,960,450,183.52,0.1955
+Kanaleneiland,960,480,181.8418,0.1983
+Kanaleneiland,960,510,180.19,0.199
+Kanaleneiland,960,540,180.0299,0.1975
+Kanaleneiland,960,570,187.55,0.2006
+Kanaleneiland,960,600,191.1512,0.2045
+Kanaleneiland,960,630,193.6865,0.2058
+Kanaleneiland,960,660,199.3222,0.2066
+Kanaleneiland,960,690,202.0619,0.2091
+Kanaleneiland,960,720,193.1287,0.2094
+Kanaleneiland,990,0,492.1,0.1732
+Kanaleneiland,990,30,470.8886,0.1755
+Kanaleneiland,990,60,407.5193,0.1727
+Kanaleneiland,990,90,339.4748,0.1703
+Kanaleneiland,990,120,291.56,0.1695
+Kanaleneiland,990,150,256.1839,0.1672
+Kanaleneiland,990,180,219.7539,0.1712
+Kanaleneiland,990,210,198.1255,0.1751
+Kanaleneiland,990,240,185.4583,0.1824
+Kanaleneiland,990,270,179.4395,0.1842
+Kanaleneiland,990,300,172.0334,0.1843
+Kanaleneiland,990,330,177.8474,0.1903
+Kanaleneiland,990,360,183.15,0.1963
+Kanaleneiland,990,390,181.2882,0.2039
+Kanaleneiland,990,420,181.5966,0.2014
+Kanaleneiland,990,450,180.4793,0.2025
+Kanaleneiland,990,480,184.26,0.2097
+Kanaleneiland,990,510,185.2125,0.2112
+Kanaleneiland,990,540,188.7778,0.2103
+Kanaleneiland,990,570,187.96,0.2144
+Kanaleneiland,990,600,193.47,0.2118
+Kanaleneiland,990,630,195.28,0.2112
+Kanaleneiland,990,660,192.8556,0.2125
+Kanaleneiland,990,690,193.1287,0.214
+Kanaleneiland,990,720,193.2158,0.2174
+Kanaleneiland,1020,0,488.4,0.1872
+Kanaleneiland,1020,30,467.2727,0.1851
+Kanaleneiland,1020,60,409.3628,0.1822
+Kanaleneiland,1020,90,337.1886,0.179
+Kanaleneiland,1020,120,283.9196,0.1794
+Kanaleneiland,1020,150,257.6506,0.1822
+Kanaleneiland,1020,180,228.0319,0.1845
+Kanaleneiland,1020,210,205.1396,0.1928
+Kanaleneiland,1020,240,185.031,0.1952
+Kanaleneiland,1020,270,179.4405,0.1978
+Kanaleneiland,1020,300,176.3003,0.2006
+Kanaleneiland,1020,330,176.3348,0.2024
+Kanaleneiland,1020,360,181.0912,0.205
+Kanaleneiland,1020,390,178.257,0.2066
+Kanaleneiland,1020,420,181.67,0.2108
+Kanaleneiland,1020,450,179.1368,0.2134
+Kanaleneiland,1020,480,181.3,0.2129
+Kanaleneiland,1020,510,180.1845,0.2178
+Kanaleneiland,1020,540,179.45,0.2178
+Kanaleneiland,1020,570,178.9001,0.2145
+Kanaleneiland,1020,600,182.78,0.2196
+Kanaleneiland,1020,630,187.4022,0.2202
+Kanaleneiland,1020,660,186.85,0.2194
+Kanaleneiland,1020,690,189.4497,0.22
+Kanaleneiland,1020,720,191.0157,0.2252
+Kanaleneiland,1050,0,492.1,0.1907
+Kanaleneiland,1050,30,461.4638,0.1902
+Kanaleneiland,1050,60,409.0447,0.1905
+Kanaleneiland,1050,90,337.5646,0.1878
+Kanaleneiland,1050,120,302.7331,0.1899
+Kanaleneiland,1050,150,255.3762,0.1949
+Kanaleneiland,1050,180,229.7931,0.2014
+Kanaleneiland,1050,210,202.6946,0.2026
+Kanaleneiland,1050,240,188.8806,0.2047
+Kanaleneiland,1050,270,185.9811,0.2104
+Kanaleneiland,1050,300,177.6,0.2105
+Kanaleneiland,1050,330,185.6681,0.2122
+Kanaleneiland,1050,360,185,0.214
+Kanaleneiland,1050,390,178.71,0.2129
+Kanaleneiland,1050,420,181.3,0.2184
+Kanaleneiland,1050,450,179.08,0.2198
+Kanaleneiland,1050,480,178.9746,0.2202
+Kanaleneiland,1050,510,179.45,0.2213
+Kanaleneiland,1050,540,187.59,0.2242
+Kanaleneiland,1050,570,184.8087,0.2263
+Kanaleneiland,1050,600,183.15,0.2252
+Kanaleneiland,1050,630,185,0.2277
+Kanaleneiland,1050,660,186.48,0.2271
+Kanaleneiland,1050,690,182.1369,0.2267
+Kanaleneiland,1050,720,187.0399,0.229
+Kanaleneiland,1080,0,495.8,0.1969
+Kanaleneiland,1080,30,462.2286,0.1953
+Kanaleneiland,1080,60,403.6411,0.1968
+Kanaleneiland,1080,90,344.372,0.1997
+Kanaleneiland,1080,120,292.8476,0.2038
+Kanaleneiland,1080,150,247.8726,0.2087
+Kanaleneiland,1080,180,230.4819,0.2133
+Kanaleneiland,1080,210,197.9555,0.2143
+Kanaleneiland,1080,240,185.6292,0.2168
+Kanaleneiland,1080,270,190.18,0.2205
+Kanaleneiland,1080,300,180.6852,0.2254
+Kanaleneiland,1080,330,184.9795,0.2234
+Kanaleneiland,1080,360,181.8803,0.223
+Kanaleneiland,1080,390,181.1048,0.2267
+Kanaleneiland,1080,420,183.4794,0.2271
+Kanaleneiland,1080,450,181.67,0.2284
+Kanaleneiland,1080,480,185.74,0.2328
+Kanaleneiland,1080,510,192.7802,0.2323
+Kanaleneiland,1080,540,187.96,0.2331
+Kanaleneiland,1080,570,187.22,0.2318
+Kanaleneiland,1080,600,189.44,0.2285
+Kanaleneiland,1080,630,187.6857,0.2308
+Kanaleneiland,1080,660,190.5331,0.2309
+Kanaleneiland,1080,690,191.6629,0.2318
+Kanaleneiland,1080,720,196.47,0.2301
+Kanaleneiland,1110,0,488.4,0.1986
+Kanaleneiland,1110,30,460.5488,0.1999
+Kanaleneiland,1110,60,395.8382,0.203
+Kanaleneiland,1110,90,346.3546,0.2107
+Kanaleneiland,1110,120,296.6617,0.2134
+Kanaleneiland,1110,150,251.595,0.2185
+Kanaleneiland,1110,180,210.53,0.2232
+Kanaleneiland,1110,210,196.1101,0.2241
+Kanaleneiland,1110,240,188.6738,0.2292
+Kanaleneiland,1110,270,182.3681,0.2327
+Kanaleneiland,1110,300,182.04,0.2322
+Kanaleneiland,1110,330,179.45,0.2339
+Kanaleneiland,1110,360,180.93,0.236
+Kanaleneiland,1110,390,183.15,0.2354
+Kanaleneiland,1110,420,181.7637,0.2376
+Kanaleneiland,1110,450,180.6216,0.2383
+Kanaleneiland,1110,480,186.11,0.2421
+Kanaleneiland,1110,510,182.5267,0.2416
+Kanaleneiland,1110,540,182.41,0.2396
+Kanaleneiland,1110,570,190.2932,0.2362
+Kanaleneiland,1110,600,189.8331,0.2327
+Kanaleneiland,1110,630,187.1415,0.2358
+Kanaleneiland,1110,660,189.81,0.2405
+Kanaleneiland,1110,690,191.3668,0.2415
+Kanaleneiland,1110,720,192.77,0.2407
+Kanaleneiland,1140,0,473.6,0.203
+Kanaleneiland,1140,30,446.0655,0.2048
+Kanaleneiland,1140,60,378.88,0.2129
+Kanaleneiland,1140,90,315.7456,0.2199
+Kanaleneiland,1140,120,278.3046,0.2258
+Kanaleneiland,1140,150,236.9618,0.2318
+Kanaleneiland,1140,180,207.0799,0.2359
+Kanaleneiland,1140,210,192.03,0.2377
+Kanaleneiland,1140,240,194.1881,0.2409
+Kanaleneiland,1140,270,193.4126,0.2414
+Kanaleneiland,1140,300,186.85,0.2443
+Kanaleneiland,1140,330,187.96,0.2456
+Kanaleneiland,1140,360,185.37,0.243
+Kanaleneiland,1140,390,183.9572,0.2473
+Kanaleneiland,1140,420,187.59,0.2482
+Kanaleneiland,1140,450,189.4209,0.2481
+Kanaleneiland,1140,480,190.5985,0.2485
+Kanaleneiland,1140,510,186.0482,0.2451
+Kanaleneiland,1140,540,187.3157,0.2444
+Kanaleneiland,1140,570,188.5729,0.2444
+Kanaleneiland,1140,600,191.1272,0.2454
+Kanaleneiland,1140,630,191.29,0.2465
+Kanaleneiland,1140,660,192.03,0.2464
+Kanaleneiland,1140,690,197.21,0.2478
+Kanaleneiland,1140,720,198.69,0.2481
+Kanaleneiland,1170,0,440.3,0.2143
+Kanaleneiland,1170,30,409.171,0.2166
+Kanaleneiland,1170,60,352.0245,0.2238
+Kanaleneiland,1170,90,302.66,0.2334
+Kanaleneiland,1170,120,245.31,0.2394
+Kanaleneiland,1170,150,218.3545,0.2507
+Kanaleneiland,1170,180,207.57,0.252
+Kanaleneiland,1170,210,196.4249,0.2549
+Kanaleneiland,1170,240,191.29,0.2524
+Kanaleneiland,1170,270,188.33,0.2557
+Kanaleneiland,1170,300,189.07,0.2538
+Kanaleneiland,1170,330,193.88,0.2555
+Kanaleneiland,1170,360,184.8144,0.2526
+Kanaleneiland,1170,390,189.81,0.2515
+Kanaleneiland,1170,420,188.4302,0.2528
+Kanaleneiland,1170,450,189.81,0.2538
+Kanaleneiland,1170,480,186.9911,0.2556
+Kanaleneiland,1170,510,189.8598,0.2553
+Kanaleneiland,1170,540,190.92,0.2557
+Kanaleneiland,1170,570,197.21,0.252
+Kanaleneiland,1170,600,194.99,0.2519
+Kanaleneiland,1170,630,193.8182,0.2528
+Kanaleneiland,1170,660,188.0145,0.2552
+Kanaleneiland,1170,690,190.92,0.2584
+Kanaleneiland,1170,720,193.8128,0.2576
+Kanaleneiland,1200,0,344.4098,0.2301
+Kanaleneiland,1200,30,328.56,0.2322
+Kanaleneiland,1200,60,306.36,0.2401
+Kanaleneiland,1200,90,270.8094,0.2516
+Kanaleneiland,1200,120,229.6011,0.2595
+Kanaleneiland,1200,150,209.3651,0.2637
+Kanaleneiland,1200,180,198.4151,0.268
+Kanaleneiland,1200,210,193.8831,0.2693
+Kanaleneiland,1200,240,193.0602,0.271
+Kanaleneiland,1200,270,191.1878,0.2724
+Kanaleneiland,1200,300,194.25,0.2703
+Kanaleneiland,1200,330,186.6603,0.2694
+Kanaleneiland,1200,360,189.2503,0.2703
+Kanaleneiland,1200,390,190.55,0.269
+Kanaleneiland,1200,420,190.7195,0.2654
+Kanaleneiland,1200,450,190.7303,0.2634
+Kanaleneiland,1200,480,196.0013,0.2626
+Kanaleneiland,1200,510,196.1204,0.2664
+Kanaleneiland,1200,540,197.5196,0.2635
+Kanaleneiland,1200,570,198.7444,0.2633
+Kanaleneiland,1200,600,195.9503,0.2636
+Kanaleneiland,1200,630,190.2544,0.2603
+Kanaleneiland,1200,660,193.8792,0.2605
+Kanaleneiland,1200,690,197.58,0.2626
+Kanaleneiland,1200,720,197.21,0.262
+Kanaleneiland,1230,0,270.1,0.2493
+Kanaleneiland,1230,30,256.0884,0.2519
+Kanaleneiland,1230,60,248.64,0.26
+Kanaleneiland,1230,90,228.66,0.2696
+Kanaleneiland,1230,120,222,0.2743
+Kanaleneiland,1230,150,207.3012,0.2787
+Kanaleneiland,1230,180,200.9581,0.279
+Kanaleneiland,1230,210,199.7714,0.2809
+Kanaleneiland,1230,240,197.3903,0.2827
+Kanaleneiland,1230,270,200.025,0.2815
+Kanaleneiland,1230,300,197.9295,0.2807
+Kanaleneiland,1230,330,191.3126,0.2761
+Kanaleneiland,1230,360,191.9002,0.2768
+Kanaleneiland,1230,390,191.3673,0.2748
+Kanaleneiland,1230,420,192.4,0.2741
+Kanaleneiland,1230,450,187.0851,0.2721
+Kanaleneiland,1230,480,190.92,0.2707
+Kanaleneiland,1230,510,191.66,0.2713
+Kanaleneiland,1230,540,192.77,0.2706
+Kanaleneiland,1230,570,193.7583,0.267
+Kanaleneiland,1230,600,193.14,0.2665
+Kanaleneiland,1230,630,192.8978,0.2668
+Kanaleneiland,1230,660,192.77,0.2663
+Kanaleneiland,1230,690,195.36,0.266
+Kanaleneiland,1230,720,199.0886,0.2662
+Kanaleneiland,1260,0,210.9,0.2747
+Kanaleneiland,1260,30,207.2,0.2756
+Kanaleneiland,1260,60,207.57,0.2846
+Kanaleneiland,1260,90,204.5895,0.2872
+Kanaleneiland,1260,120,211.9369,0.2916
+Kanaleneiland,1260,150,202.0194,0.2944
+Kanaleneiland,1260,180,199.43,0.2956
+Kanaleneiland,1260,210,200.91,0.2966
+Kanaleneiland,1260,240,196.221,0.2934
+Kanaleneiland,1260,270,196.6,0.2911
+Kanaleneiland,1260,300,196.2803,0.2894
+Kanaleneiland,1260,330,190.55,0.2892
+Kanaleneiland,1260,360,191.0153,0.2844
+Kanaleneiland,1260,390,192.1478,0.2866
+Kanaleneiland,1260,420,194.99,0.2846
+Kanaleneiland,1260,450,190.0204,0.2823
+Kanaleneiland,1260,480,192.4,0.281
+Kanaleneiland,1260,510,193.705,0.2787
+Kanaleneiland,1260,540,191.7602,0.2798
+Kanaleneiland,1260,570,193.5372,0.2769
+Kanaleneiland,1260,600,193.88,0.2784
+Kanaleneiland,1260,630,197.58,0.2736
+Kanaleneiland,1260,660,200.0402,0.2733
+Kanaleneiland,1260,690,197.5059,0.2748
+Kanaleneiland,1260,720,198.69,0.2746
+Kanaleneiland,1290,0,199.8,0.3071
+Kanaleneiland,1290,30,206.5647,0.3072
+Kanaleneiland,1290,60,211.2085,0.3044
+Kanaleneiland,1290,90,210.7203,0.3064
+Kanaleneiland,1290,120,206.8095,0.3066
+Kanaleneiland,1290,150,210.2778,0.309
+Kanaleneiland,1290,180,209.79,0.3054
+Kanaleneiland,1290,210,201.06,0.3015
+Kanaleneiland,1290,240,201.28,0.3026
+Kanaleneiland,1290,270,200.201,0.3036
+Kanaleneiland,1290,300,203.87,0.2976
+Kanaleneiland,1290,330,197.1496,0.2952
+Kanaleneiland,1290,360,194.99,0.2925
+Kanaleneiland,1290,390,196.8,0.2897
+Kanaleneiland,1290,420,196.1,0.29
+Kanaleneiland,1290,450,193.51,0.2893
+Kanaleneiland,1290,480,190.18,0.2894
+Kanaleneiland,1290,510,191.5124,0.287
+Kanaleneiland,1290,540,192.9094,0.2848
+Kanaleneiland,1290,570,193.1209,0.2843
+Kanaleneiland,1290,600,192.77,0.2827
+Kanaleneiland,1290,630,194.99,0.2826
+Kanaleneiland,1290,660,196.84,0.2841
+Kanaleneiland,1290,690,204.24,0.281
+Kanaleneiland,1290,720,199.9657,0.2794
+Kanaleneiland,1320,0,214.6,0.3377
+Kanaleneiland,1320,30,215.0832,0.3364
+Kanaleneiland,1320,60,210.4595,0.3282
+Kanaleneiland,1320,90,212.75,0.326
+Kanaleneiland,1320,120,211.4941,0.3235
+Kanaleneiland,1320,150,209.0295,0.3192
+Kanaleneiland,1320,180,209.05,0.3191
+Kanaleneiland,1320,210,206.4351,0.3175
+Kanaleneiland,1320,240,205.3365,0.3119
+Kanaleneiland,1320,270,205.5288,0.3103
+Kanaleneiland,1320,300,201.65,0.3091
+Kanaleneiland,1320,330,201.28,0.3064
+Kanaleneiland,1320,360,197.21,0.301
+Kanaleneiland,1320,390,200.54,0.2966
+Kanaleneiland,1320,420,202.6912,0.2962
+Kanaleneiland,1320,450,203.6935,0.2968
+Kanaleneiland,1320,480,198.7691,0.2943
+Kanaleneiland,1320,510,198.0064,0.292
+Kanaleneiland,1320,540,194.58,0.2923
+Kanaleneiland,1320,570,191.1281,0.2907
+Kanaleneiland,1320,600,190.7734,0.2865
+Kanaleneiland,1320,630,195.9425,0.2867
+Kanaleneiland,1320,660,198.69,0.2897
+Kanaleneiland,1320,690,198.7671,0.2894
+Kanaleneiland,1320,720,203.13,0.2891
+Kanaleneiland,1350,0,225.7,0.3587
+Kanaleneiland,1350,30,223.85,0.3583
+Kanaleneiland,1350,60,217.56,0.3521
+Kanaleneiland,1350,90,215.5778,0.345
+Kanaleneiland,1350,120,211.4298,0.3351
+Kanaleneiland,1350,150,208.31,0.3337
+Kanaleneiland,1350,180,209.42,0.329
+Kanaleneiland,1350,210,213.49,0.322
+Kanaleneiland,1350,240,202.337,0.322
+Kanaleneiland,1350,270,207.94,0.3186
+Kanaleneiland,1350,300,202.627,0.3172
+Kanaleneiland,1350,330,202.39,0.3152
+Kanaleneiland,1350,360,199.4841,0.3112
+Kanaleneiland,1350,390,194.2099,0.308
+Kanaleneiland,1350,420,198.32,0.3045
+Kanaleneiland,1350,450,194.99,0.3
+Kanaleneiland,1350,480,195.36,0.2973
+Kanaleneiland,1350,510,201.65,0.2948
+Kanaleneiland,1350,540,201.2496,0.2936
+Kanaleneiland,1350,570,195.36,0.2947
+Kanaleneiland,1350,600,198.9455,0.2936
+Kanaleneiland,1350,630,198.32,0.2908
+Kanaleneiland,1350,660,198.69,0.2935
+Kanaleneiland,1350,690,197.3113,0.2932
+Kanaleneiland,1350,720,199.06,0.2945
+Kanaleneiland,1380,0,229.4,0.3753
+Kanaleneiland,1380,30,230.821,0.3759
+Kanaleneiland,1380,60,225.5473,0.367
+Kanaleneiland,1380,90,219.0195,0.3598
+Kanaleneiland,1380,120,219.0847,0.3527
+Kanaleneiland,1380,150,218.67,0.3427
+Kanaleneiland,1380,180,211.6124,0.3371
+Kanaleneiland,1380,210,210.16,0.334
+Kanaleneiland,1380,240,207.2714,0.3292
+Kanaleneiland,1380,270,208.1777,0.3253
+Kanaleneiland,1380,300,209.79,0.323
+Kanaleneiland,1380,330,204.261,0.3204
+Kanaleneiland,1380,360,201.3978,0.3205
+Kanaleneiland,1380,390,199.06,0.3124
+Kanaleneiland,1380,420,199.8,0.3131
+Kanaleneiland,1380,450,198.9427,0.3081
+Kanaleneiland,1380,480,196.1,0.3031
+Kanaleneiland,1380,510,199.43,0.2995
+Kanaleneiland,1380,540,200.91,0.3012
+Kanaleneiland,1380,570,198.69,0.3003
+Kanaleneiland,1380,600,194.62,0.2958
+Kanaleneiland,1380,630,196.1,0.2962
+Kanaleneiland,1380,660,196.47,0.295
+Kanaleneiland,1380,690,195.1897,0.2955
+Kanaleneiland,1380,720,197.95,0.2961
+Oog in Al,0,0,321.3567,0
+Oog in Al,0,30,318.5383,0
+Oog in Al,0,60,307.9803,0
+Oog in Al,0,90,284.8691,0
+Oog in Al,0,120,272.6965,0
+Oog in Al,0,150,256.681,0
+Oog in Al,0,180,246.7357,0
+Oog in Al,0,210,236.3681,0.0001
+Oog in Al,0,240,230.2346,0.0003
+Oog in Al,0,270,229.0489,0.0005
+Oog in Al,0,300,221.6721,0.0017
+Oog in Al,0,330,216.1794,0.0026
+Oog in Al,0,360,213.0249,0.0034
+Oog in Al,0,390,209.7875,0.0062
+Oog in Al,0,420,213.8405,0.0088
+Oog in Al,0,450,208.5847,0.013
+Oog in Al,0,480,204.3637,0.0154
+Oog in Al,0,510,209.5596,0.0202
+Oog in Al,0,540,202.588,0.0254
+Oog in Al,0,570,200.7841,0.027
+Oog in Al,0,600,200.6617,0.0315
+Oog in Al,0,630,199.8266,0.0387
+Oog in Al,0,660,202.39,0.0455
+Oog in Al,0,690,203.0757,0.0468
+Oog in Al,0,720,195.1019,0.0512
+Oog in Al,30,0,321.3567,0
+Oog in Al,30,30,314.599,0
+Oog in Al,30,60,295.3802,0
+Oog in Al,30,90,278.3205,0
+Oog in Al,30,120,260.2666,0
+Oog in Al,30,150,245.8533,0
+Oog in Al,30,180,236.5465,0
+Oog in Al,30,210,227.5054,0.0001
+Oog in Al,30,240,222.6393,0.0003
+Oog in Al,30,270,215.9797,0.0008
+Oog in Al,30,300,209.8672,0.0018
+Oog in Al,30,330,208.3683,0.003
+Oog in Al,30,360,204.9257,0.0038
+Oog in Al,30,390,206.4334,0.0071
+Oog in Al,30,420,201.2257,0.0109
+Oog in Al,30,450,200.139,0.0135
+Oog in Al,30,480,201.5957,0.0178
+Oog in Al,30,510,198.9513,0.0231
+Oog in Al,30,540,198.221,0.0254
+Oog in Al,30,570,195.2188,0.0313
+Oog in Al,30,600,194.0393,0.0375
+Oog in Al,30,630,194.1791,0.0429
+Oog in Al,30,660,196.8088,0.046
+Oog in Al,30,690,193.0857,0.0502
+Oog in Al,30,720,195.73,0.055
+Oog in Al,60,0,321.3567,0
+Oog in Al,60,30,312.772,0
+Oog in Al,60,60,289.9301,0
+Oog in Al,60,90,265.2452,0
+Oog in Al,60,120,246.2904,0
+Oog in Al,60,150,233.9174,0
+Oog in Al,60,180,223.5156,0.0001
+Oog in Al,60,210,215.6821,0.0001
+Oog in Al,60,240,206.7845,0.0003
+Oog in Al,60,270,205.35,0.0013
+Oog in Al,60,300,197.3971,0.0023
+Oog in Al,60,330,194.9811,0.0031
+Oog in Al,60,360,195.6552,0.0058
+Oog in Al,60,390,199.8,0.0092
+Oog in Al,60,420,190.7586,0.0123
+Oog in Al,60,450,194.56,0.016
+Oog in Al,60,480,192.2766,0.0217
+Oog in Al,60,510,188.8548,0.0253
+Oog in Al,60,540,188.4067,0.0306
+Oog in Al,60,570,190.6158,0.0346
+Oog in Al,60,600,189.07,0.0402
+Oog in Al,60,630,192.77,0.0449
+Oog in Al,60,660,188.876,0.049
+Oog in Al,60,690,190.92,0.0525
+Oog in Al,60,720,187.4094,0.0554
+Oog in Al,90,0,321.3567,0
+Oog in Al,90,30,312.0864,0
+Oog in Al,90,60,282.9596,0
+Oog in Al,90,90,255.6167,0
+Oog in Al,90,120,233.3632,0
+Oog in Al,90,150,219.0831,0
+Oog in Al,90,180,209.7488,0.0001
+Oog in Al,90,210,202.3272,0.0003
+Oog in Al,90,240,198.1947,0.0004
+Oog in Al,90,270,191.2323,0.0017
+Oog in Al,90,300,190.5449,0.0031
+Oog in Al,90,330,189.8611,0.0038
+Oog in Al,90,360,197.0838,0.0074
+Oog in Al,90,390,192.4632,0.0118
+Oog in Al,90,420,186.0097,0.0131
+Oog in Al,90,450,183.5579,0.0187
+Oog in Al,90,480,186.5906,0.0245
+Oog in Al,90,510,186.5776,0.0265
+Oog in Al,90,540,186.2202,0.0333
+Oog in Al,90,570,184.8389,0.0385
+Oog in Al,90,600,190.1257,0.0429
+Oog in Al,90,630,189.3857,0.0488
+Oog in Al,90,660,190.8527,0.0519
+Oog in Al,90,690,185.0353,0.0529
+Oog in Al,90,720,194.0839,0.0589
+Oog in Al,120,0,321.3567,0
+Oog in Al,120,30,311.7164,0
+Oog in Al,120,60,280.0437,0
+Oog in Al,120,90,249.3306,0
+Oog in Al,120,120,224.595,0
+Oog in Al,120,150,207.9361,0
+Oog in Al,120,180,198.3583,0.0001
+Oog in Al,120,210,196.992,0.0003
+Oog in Al,120,240,187.5374,0.0008
+Oog in Al,120,270,178.5413,0.0022
+Oog in Al,120,300,180.6194,0.003
+Oog in Al,120,330,185.2823,0.006
+Oog in Al,120,360,186.0557,0.0102
+Oog in Al,120,390,177.9865,0.0121
+Oog in Al,120,420,181.9148,0.0173
+Oog in Al,120,450,186.2741,0.0233
+Oog in Al,120,480,183.3847,0.025
+Oog in Al,120,510,181.536,0.0322
+Oog in Al,120,540,182.496,0.0384
+Oog in Al,120,570,186.1675,0.0431
+Oog in Al,120,600,189.0157,0.0466
+Oog in Al,120,630,187.22,0.0501
+Oog in Al,120,660,185.3244,0.052
+Oog in Al,120,690,193.3531,0.0582
+Oog in Al,120,720,186.8843,0.062
+Oog in Al,150,0,321.3567,0
+Oog in Al,150,30,311.3464,0
+Oog in Al,150,60,278.0621,0
+Oog in Al,150,90,244.7247,0
+Oog in Al,150,120,218.0559,0
+Oog in Al,150,150,199.5933,0
+Oog in Al,150,180,187.9109,0.0001
+Oog in Al,150,210,184.2985,0.0003
+Oog in Al,150,240,177.6687,0.0013
+Oog in Al,150,270,173.7651,0.0026
+Oog in Al,150,300,177.0249,0.004
+Oog in Al,150,330,179.8261,0.0074
+Oog in Al,150,360,172.55,0.0115
+Oog in Al,150,390,174.5857,0.0149
+Oog in Al,150,420,177.1757,0.0211
+Oog in Al,150,450,177.7106,0.0261
+Oog in Al,150,480,175.9691,0.0307
+Oog in Al,150,510,175.329,0.0364
+Oog in Al,150,540,180.93,0.0423
+Oog in Al,150,570,182.4003,0.0453
+Oog in Al,150,600,184.9554,0.0494
+Oog in Al,150,630,185.1407,0.052
+Oog in Al,150,660,186.2678,0.056
+Oog in Al,150,690,183.6419,0.0616
+Oog in Al,150,720,183.353,0.0652
+Oog in Al,180,0,321.3567,0
+Oog in Al,180,30,311.2092,0
+Oog in Al,180,60,277.9054,0
+Oog in Al,180,90,242.5155,0
+Oog in Al,180,120,212.6214,0
+Oog in Al,180,150,190.7416,0.0001
+Oog in Al,180,180,176.8294,0.0003
+Oog in Al,180,210,171.7745,0.0003
+Oog in Al,180,240,166.87,0.0022
+Oog in Al,180,270,169.5548,0.0029
+Oog in Al,180,300,170.94,0.0058
+Oog in Al,180,330,167.2396,0.0109
+Oog in Al,180,360,168.7772,0.0128
+Oog in Al,180,390,174.4397,0.0179
+Oog in Al,180,420,171.2557,0.0237
+Oog in Al,180,450,173.4614,0.0278
+Oog in Al,180,480,170.5881,0.0341
+Oog in Al,180,510,174.0622,0.0403
+Oog in Al,180,540,177.9157,0.0429
+Oog in Al,180,570,183.1476,0.0475
+Oog in Al,180,600,184.3091,0.0524
+Oog in Al,180,630,177.9112,0.0549
+Oog in Al,180,660,179.8389,0.0619
+Oog in Al,180,690,183.4183,0.0659
+Oog in Al,180,720,179.5213,0.0722
+Oog in Al,210,0,321.3567,0
+Oog in Al,210,30,310.6064,0
+Oog in Al,210,60,277.3961,0
+Oog in Al,210,90,241.4222,0
+Oog in Al,210,120,209.6306,0
+Oog in Al,210,150,186.627,0.0001
+Oog in Al,210,180,173.4457,0.0003
+Oog in Al,210,210,167.1008,0.001
+Oog in Al,210,240,161.7637,0.0023
+Oog in Al,210,270,162.8361,0.0036
+Oog in Al,210,300,163.5396,0.008
+Oog in Al,210,330,163.1865,0.0113
+Oog in Al,210,360,164.5107,0.0162
+Oog in Al,210,390,165.656,0.0217
+Oog in Al,210,420,168.6036,0.0257
+Oog in Al,210,450,165.7091,0.0322
+Oog in Al,210,480,167.9423,0.0368
+Oog in Al,210,510,165.76,0.0399
+Oog in Al,210,540,177.4143,0.0475
+Oog in Al,210,570,174.3777,0.0523
+Oog in Al,210,600,175.1206,0.0541
+Oog in Al,210,630,177.6083,0.0599
+Oog in Al,210,660,176.2198,0.0651
+Oog in Al,210,690,176.86,0.0715
+Oog in Al,210,720,173.53,0.0811
 Oog in Al,240,0,321.3567,0
-Oog in Al,240,30,309.5322,0
-Oog in Al,240,60,273.4656,0
-Oog in Al,240,90,237.121,0
-Oog in Al,240,120,207.7657,0
-Oog in Al,240,150,191.6311,0.0001
-Oog in Al,240,180,178.1496,0.0003
-Oog in Al,240,210,177.2178,0.0023
-Oog in Al,240,240,176.0806,0.0053
-Oog in Al,240,270,171.5267,0.0084
-Oog in Al,240,300,165.02,0.013
-Oog in Al,240,330,172.3397,0.0191
-Oog in Al,240,360,170.8421,0.0238
-Oog in Al,240,390,175.8745,0.0314
-Oog in Al,240,420,176.8534,0.0382
-Oog in Al,240,450,176.49,0.0436
-Oog in Al,240,480,181.0545,0.0483
-Oog in Al,240,510,175.01,0.0574
-Oog in Al,240,540,177.9027,0.0629
-Oog in Al,240,570,180.9255,0.0706
-Oog in Al,240,600,180.56,0.076
-Oog in Al,240,630,186.7715,0.0794
-Oog in Al,240,660,189.7206,0.0845
-Oog in Al,240,690,186.223,0.0932
-Oog in Al,240,720,188.7943,0.0987
+Oog in Al,240,30,310.6064,0
+Oog in Al,240,60,277.0261,0
+Oog in Al,240,90,241.0522,0
+Oog in Al,240,120,208.6387,0
+Oog in Al,240,150,185.1916,0.0001
+Oog in Al,240,180,168.5573,0.0004
+Oog in Al,240,210,159.0283,0.0016
+Oog in Al,240,240,157.35,0.0026
+Oog in Al,240,270,156.1961,0.0056
+Oog in Al,240,300,155.0187,0.01
+Oog in Al,240,330,156.5701,0.014
+Oog in Al,240,360,160.21,0.0192
+Oog in Al,240,390,165.9267,0.0226
+Oog in Al,240,420,158.2978,0.0293
+Oog in Al,240,450,159.84,0.0329
+Oog in Al,240,480,162.4373,0.039
+Oog in Al,240,510,167.9536,0.0472
+Oog in Al,240,540,169.7769,0.0502
+Oog in Al,240,570,172.42,0.054
+Oog in Al,240,600,173.3111,0.0591
+Oog in Al,240,630,174.64,0.0625
+Oog in Al,240,660,176.5424,0.0699
+Oog in Al,240,690,176.12,0.0805
+Oog in Al,240,720,179.3891,0.0857
 Oog in Al,270,0,321.3567,0
-Oog in Al,270,30,308.7569,0
-Oog in Al,270,60,272.7256,0
-Oog in Al,270,90,236.381,0
-Oog in Al,270,120,204.61,0
-Oog in Al,270,150,187.1911,0.0003
-Oog in Al,270,180,178.1817,0.0008
-Oog in Al,270,210,172.3236,0.0036
-Oog in Al,270,240,171.2521,0.0073
-Oog in Al,270,270,163.0721,0.0113
-Oog in Al,270,300,158.73,0.0173
-Oog in Al,270,330,166.13,0.0218
-Oog in Al,270,360,170.2334,0.0287
-Oog in Al,270,390,171.31,0.0365
-Oog in Al,270,420,174.27,0.0417
-Oog in Al,270,450,176.49,0.047
-Oog in Al,270,480,171.31,0.0566
-Oog in Al,270,510,175.6005,0.0626
-Oog in Al,270,540,175.6428,0.0708
-Oog in Al,270,570,175.6061,0.0756
-Oog in Al,270,600,180.4832,0.0794
-Oog in Al,270,630,183.5217,0.0853
-Oog in Al,270,660,183.15,0.0934
-Oog in Al,270,690,183.5092,0.0988
-Oog in Al,270,720,187.059,0.1034
+Oog in Al,270,30,310.6064,0
+Oog in Al,270,60,277.0261,0
+Oog in Al,270,90,241.0522,0
+Oog in Al,270,120,208.2687,0
+Oog in Al,270,150,180.93,0.0001
+Oog in Al,270,180,167.1862,0.0009
+Oog in Al,270,210,162.4204,0.0019
+Oog in Al,270,240,150.8304,0.0036
+Oog in Al,270,270,148.5786,0.0079
+Oog in Al,270,300,153.9365,0.0118
+Oog in Al,270,330,153.5018,0.0175
+Oog in Al,270,360,153.0081,0.0213
+Oog in Al,270,390,150.1657,0.027
+Oog in Al,270,420,153.7319,0.032
+Oog in Al,270,450,152.896,0.0392
+Oog in Al,270,480,163.5483,0.0455
+Oog in Al,270,510,163.91,0.0482
+Oog in Al,270,540,167.24,0.0521
+Oog in Al,270,570,164.2689,0.0571
+Oog in Al,270,600,170.2,0.0623
+Oog in Al,270,630,167.98,0.0699
+Oog in Al,270,660,172.3934,0.0789
+Oog in Al,270,690,177.6189,0.0866
+Oog in Al,270,720,178.3144,0.09
 Oog in Al,300,0,321.3567,0
-Oog in Al,300,30,308.7426,0
-Oog in Al,300,60,272.7256,0
-Oog in Al,300,90,236.011,0
-Oog in Al,300,120,203.074,0.0001
-Oog in Al,300,150,189.0411,0.0003
-Oog in Al,300,180,172.605,0.0018
-Oog in Al,300,210,167.8836,0.0049
-Oog in Al,300,240,160.95,0.0088
-Oog in Al,300,270,153.92,0.0132
-Oog in Al,300,300,159.84,0.0199
-Oog in Al,300,330,159.1124,0.0264
-Oog in Al,300,360,169.4021,0.0345
-Oog in Al,300,390,170.4721,0.0396
-Oog in Al,300,420,172.5847,0.0462
-Oog in Al,300,450,176.1725,0.0545
-Oog in Al,300,480,171.68,0.0621
-Oog in Al,300,510,173.9352,0.0694
-Oog in Al,300,540,169.524,0.0747
-Oog in Al,300,570,173.9,0.081
-Oog in Al,300,600,173.53,0.0858
-Oog in Al,300,630,179.4476,0.0938
-Oog in Al,300,660,180.5765,0.1004
-Oog in Al,300,690,183.15,0.1045
-Oog in Al,300,720,187.9829,0.1092
+Oog in Al,300,30,310.6064,0
+Oog in Al,300,60,277.0261,0
+Oog in Al,300,90,241.0522,0
+Oog in Al,300,120,206.0487,0
+Oog in Al,300,150,185.2731,0.0004
+Oog in Al,300,180,163.8557,0.0012
+Oog in Al,300,210,156.14,0.0021
+Oog in Al,300,240,151.6965,0.0071
+Oog in Al,300,270,148.5347,0.0108
+Oog in Al,300,300,143.56,0.0148
+Oog in Al,300,330,147.0197,0.0193
+Oog in Al,300,360,142.9079,0.0241
+Oog in Al,300,390,144.67,0.0314
+Oog in Al,300,420,153.4921,0.0363
+Oog in Al,300,450,156.3798,0.0428
+Oog in Al,300,480,157.25,0.0462
+Oog in Al,300,510,162.1829,0.0519
+Oog in Al,300,540,159.84,0.0546
+Oog in Al,300,570,162.6514,0.0623
+Oog in Al,300,600,165.02,0.0708
+Oog in Al,300,630,164.65,0.0795
+Oog in Al,300,660,172.3908,0.0846
+Oog in Al,300,690,172.7345,0.0899
+Oog in Al,300,720,174.27,0.0953
 Oog in Al,330,0,321.3567,0
-Oog in Al,330,30,307.6469,0
-Oog in Al,330,60,271.6156,0
-Oog in Al,330,90,235.271,0
-Oog in Al,330,120,202.02,0.0001
-Oog in Al,330,150,187.59,0.0005
-Oog in Al,330,180,168.72,0.0032
-Oog in Al,330,210,163.4436,0.0073
-Oog in Al,330,240,154.5878,0.0113
-Oog in Al,330,270,154.3311,0.0186
-Oog in Al,330,300,154.234,0.0236
-Oog in Al,330,330,161.69,0.0316
-Oog in Al,330,360,164.65,0.0381
-Oog in Al,330,390,168.35,0.0458
-Oog in Al,330,420,167.98,0.0534
-Oog in Al,330,450,164.9378,0.0605
-Oog in Al,330,480,171.443,0.0675
-Oog in Al,330,510,166.13,0.0744
-Oog in Al,330,540,167.24,0.0812
-Oog in Al,330,570,169.4765,0.0857
-Oog in Al,330,600,173.9,0.0934
-Oog in Al,330,630,179.7491,0.0997
-Oog in Al,330,660,181.6027,0.1043
-Oog in Al,330,690,184.7546,0.1086
-Oog in Al,330,720,189.1674,0.1131
+Oog in Al,330,30,310.6064,0
+Oog in Al,330,60,277.0261,0
+Oog in Al,330,90,241.4222,0
+Oog in Al,330,120,201.1793,0.0001
+Oog in Al,330,150,183.4544,0.0006
+Oog in Al,330,180,165.2835,0.0013
+Oog in Al,330,210,156.88,0.0045
+Oog in Al,330,240,145.9223,0.0077
+Oog in Al,330,270,142.3921,0.0132
+Oog in Al,330,300,143.0795,0.0185
+Oog in Al,330,330,138.75,0.0236
+Oog in Al,330,360,136.6687,0.0304
+Oog in Al,330,390,142.8458,0.0345
+Oog in Al,330,420,144.35,0.0384
+Oog in Al,330,450,152.44,0.0437
+Oog in Al,330,480,162.06,0.0507
+Oog in Al,330,510,157.99,0.0553
+Oog in Al,330,540,160.58,0.0636
+Oog in Al,330,570,161.0937,0.0695
+Oog in Al,330,600,162.1038,0.0782
+Oog in Al,330,630,164.3942,0.0851
+Oog in Al,330,660,167.8353,0.0894
+Oog in Al,330,690,168.7847,0.0957
+Oog in Al,330,720,163.91,0.0987
 Oog in Al,360,0,321.3567,0
-Oog in Al,360,30,307.2769,0
-Oog in Al,360,60,271.2456,0
-Oog in Al,360,90,234.161,0
-Oog in Al,360,120,201.955,0.0004
-Oog in Al,360,150,178.3954,0.0019
-Oog in Al,360,180,163.2728,0.0049
-Oog in Al,360,210,157.25,0.0097
-Oog in Al,360,240,149.5581,0.0152
-Oog in Al,360,270,149.5581,0.021
-Oog in Al,360,300,155.5509,0.0301
-Oog in Al,360,330,158.5234,0.0368
-Oog in Al,360,360,163.0721,0.0442
-Oog in Al,360,390,159.47,0.0517
-Oog in Al,360,420,164.7478,0.0578
-Oog in Al,360,450,164.0426,0.0688
-Oog in Al,360,480,161.9621,0.0765
-Oog in Al,360,510,162.1118,0.0806
-Oog in Al,360,540,165.6009,0.0873
-Oog in Al,360,570,173.3484,0.0942
-Oog in Al,360,600,179.08,0.1003
-Oog in Al,360,630,175.38,0.1056
-Oog in Al,360,660,180.5334,0.1071
-Oog in Al,360,690,182.6634,0.1121
-Oog in Al,360,720,183.9709,0.1165
+Oog in Al,360,30,310.6064,0
+Oog in Al,360,60,277.0261,0
+Oog in Al,360,90,242.3177,0
+Oog in Al,360,120,205.2493,0.0001
+Oog in Al,360,150,178.5654,0.0012
+Oog in Al,360,180,173.1926,0.0029
+Oog in Al,360,210,153.18,0.0066
+Oog in Al,360,240,145.3445,0.0102
+Oog in Al,360,270,140.23,0.0152
+Oog in Al,360,300,135.5964,0.0211
+Oog in Al,360,330,137.2079,0.0254
+Oog in Al,360,360,137.27,0.0332
+Oog in Al,360,390,140.6,0.0371
+Oog in Al,360,420,143.19,0.0427
+Oog in Al,360,450,159.6333,0.0501
+Oog in Al,360,480,155.3117,0.0543
+Oog in Al,360,510,153.9231,0.0637
+Oog in Al,360,540,157.3101,0.0715
+Oog in Al,360,570,159.1864,0.0765
+Oog in Al,360,600,159.84,0.0852
+Oog in Al,360,630,163.54,0.0886
+Oog in Al,360,660,161.5605,0.096
+Oog in Al,360,690,161.207,0.1052
+Oog in Al,360,720,159.7223,0.1071
 Oog in Al,390,0,321.3567,0
-Oog in Al,390,30,307.2769,0
-Oog in Al,390,60,271.2456,0
-Oog in Al,390,90,229.5176,0
-Oog in Al,390,120,197.3223,0.0006
-Oog in Al,390,150,177.5576,0.0036
-Oog in Al,390,180,164.7874,0.0069
-Oog in Al,390,210,152.44,0.0129
-Oog in Al,390,240,150.59,0.0184
-Oog in Al,390,270,148.9799,0.0268
-Oog in Al,390,300,151.7,0.0374
-Oog in Al,390,330,159.145,0.0432
-Oog in Al,390,360,155.77,0.0512
-Oog in Al,390,390,162.43,0.0579
-Oog in Al,390,420,157.25,0.067
-Oog in Al,390,450,158.1445,0.0764
-Oog in Al,390,480,162.06,0.081
-Oog in Al,390,510,162.06,0.0869
-Oog in Al,390,540,167.9897,0.0931
-Oog in Al,390,570,170.57,0.0982
-Oog in Al,390,600,171.68,0.1034
-Oog in Al,390,630,175.01,0.1079
-Oog in Al,390,660,179.3521,0.111
-Oog in Al,390,690,178.3255,0.1178
-Oog in Al,390,720,179.5149,0.1222
+Oog in Al,390,30,310.6064,0
+Oog in Al,390,60,276.2861,0
+Oog in Al,390,90,232.3484,0
+Oog in Al,390,120,205.3319,0.0006
+Oog in Al,390,150,184.3182,0.0018
+Oog in Al,390,180,173.7762,0.0044
+Oog in Al,390,210,153.8913,0.0073
+Oog in Al,390,240,140.0626,0.0139
+Oog in Al,390,270,138.2801,0.0191
+Oog in Al,390,300,131.72,0.0253
+Oog in Al,390,330,133.6743,0.0304
+Oog in Al,390,360,140.97,0.0361
+Oog in Al,390,390,143.93,0.0438
+Oog in Al,390,420,150.0177,0.0486
+Oog in Al,390,450,151.0201,0.0519
+Oog in Al,390,480,153.0645,0.0643
+Oog in Al,390,510,157.5927,0.0724
+Oog in Al,390,540,158.6627,0.0774
+Oog in Al,390,570,159.8376,0.0818
+Oog in Al,390,600,161.9959,0.0907
+Oog in Al,390,630,160.21,0.0973
+Oog in Al,390,660,157.5023,0.1043
+Oog in Al,390,690,160.3984,0.1096
+Oog in Al,390,720,166.0072,0.1088
 Oog in Al,420,0,321.3567,0
-Oog in Al,420,30,307.2769,0
-Oog in Al,420,60,270.7489,0
-Oog in Al,420,90,232.3561,0.0003
-Oog in Al,420,120,196.5767,0.0016
-Oog in Al,420,150,175.9502,0.0051
-Oog in Al,420,180,162.2165,0.0097
-Oog in Al,420,210,151.1197,0.0168
-Oog in Al,420,240,147.0465,0.0242
-Oog in Al,420,270,147.756,0.0347
-Oog in Al,420,300,151.7,0.0414
-Oog in Al,420,330,153.4827,0.0513
-Oog in Al,420,360,150.7097,0.059
-Oog in Al,420,390,156.4427,0.0675
-Oog in Al,420,420,158.2706,0.0747
-Oog in Al,420,450,156.1134,0.0814
-Oog in Al,420,480,158.36,0.0888
-Oog in Al,420,510,163.1434,0.0949
-Oog in Al,420,540,169.5317,0.0983
-Oog in Al,420,570,169.83,0.1014
-Oog in Al,420,600,169.7679,0.1086
-Oog in Al,420,630,172.79,0.1118
-Oog in Al,420,660,175.8922,0.1177
-Oog in Al,420,690,175.3093,0.1236
-Oog in Al,420,720,176.6591,0.1268
+Oog in Al,420,30,310.6064,0
+Oog in Al,420,60,279.9861,0
+Oog in Al,420,90,239.76,0.0001
+Oog in Al,420,120,199.8804,0.0014
+Oog in Al,420,150,190.1625,0.0031
+Oog in Al,420,180,169.3836,0.0057
+Oog in Al,420,210,151.337,0.0093
+Oog in Al,420,240,143.1949,0.0163
+Oog in Al,420,270,134.3888,0.0233
+Oog in Al,420,300,129.5505,0.0302
+Oog in Al,420,330,134.6881,0.0333
+Oog in Al,420,360,137.5274,0.0429
+Oog in Al,420,390,141.71,0.0464
+Oog in Al,420,420,141.4326,0.0556
+Oog in Al,420,450,144.3,0.0617
+Oog in Al,420,480,149.85,0.0719
+Oog in Al,420,510,153.719,0.0781
+Oog in Al,420,540,158.8616,0.0825
+Oog in Al,420,570,157.7264,0.0905
+Oog in Al,420,600,155.3351,0.0979
+Oog in Al,420,630,155.0027,0.1021
+Oog in Al,420,660,160.5596,0.1075
+Oog in Al,420,690,161.69,0.11
+Oog in Al,420,720,168.35,0.113
 Oog in Al,450,0,321.3567,0
-Oog in Al,450,30,307.3894,0
-Oog in Al,450,60,270.9136,0
-Oog in Al,450,90,233.5194,0.0004
-Oog in Al,450,120,199.525,0.003
-Oog in Al,450,150,178.2367,0.0074
-Oog in Al,450,180,157.9988,0.0145
-Oog in Al,450,210,146.3859,0.0214
-Oog in Al,450,240,145.78,0.0321
-Oog in Al,450,270,144.935,0.0406
-Oog in Al,450,300,148.7831,0.05
-Oog in Al,450,330,146.3924,0.0587
-Oog in Al,450,360,151.4616,0.0658
-Oog in Al,450,390,152.8481,0.0751
-Oog in Al,450,420,152.81,0.0823
-Oog in Al,450,450,155.03,0.0888
-Oog in Al,450,480,162.8,0.0921
-Oog in Al,450,510,162.7021,0.0992
-Oog in Al,450,540,160.8521,0.1052
-Oog in Al,450,570,163.91,0.1101
-Oog in Al,450,600,166.13,0.1142
-Oog in Al,450,630,172.4761,0.121
-Oog in Al,450,660,173.1765,0.1236
-Oog in Al,450,690,175.38,0.1295
-Oog in Al,450,720,174.64,0.1327
+Oog in Al,450,30,311.9309,0
+Oog in Al,450,60,273.7087,0
+Oog in Al,450,90,233.3739,0.0001
+Oog in Al,450,120,207.2495,0.0013
+Oog in Al,450,150,179.0721,0.004
+Oog in Al,450,180,168.8018,0.0079
+Oog in Al,450,210,149.4708,0.0134
+Oog in Al,450,240,137.75,0.0217
+Oog in Al,450,270,134.4785,0.0266
+Oog in Al,450,300,131.35,0.035
+Oog in Al,450,330,135.42,0.0416
+Oog in Al,450,360,139.5435,0.048
+Oog in Al,450,390,133.94,0.0532
+Oog in Al,450,420,135.42,0.0629
+Oog in Al,450,450,142.1604,0.0699
+Oog in Al,450,480,144.3,0.0785
+Oog in Al,450,510,151.33,0.0839
+Oog in Al,450,540,151.0012,0.0912
+Oog in Al,450,570,150.0807,0.0961
+Oog in Al,450,600,155.9085,0.0995
+Oog in Al,450,630,161.5197,0.1058
+Oog in Al,450,660,159.4189,0.1065
+Oog in Al,450,690,166.0627,0.114
+Oog in Al,450,720,170.2,0.1202
 Oog in Al,480,0,321.3567,0
-Oog in Al,480,30,310.2702,0
-Oog in Al,480,60,268.3639,0
-Oog in Al,480,90,234.884,0.0014
-Oog in Al,480,120,197.21,0.0052
-Oog in Al,480,150,177.181,0.011
-Oog in Al,480,180,154.4088,0.0187
-Oog in Al,480,210,148,0.0306
-Oog in Al,480,240,142.4139,0.0413
-Oog in Al,480,270,140.8839,0.0496
-Oog in Al,480,300,141.4697,0.0577
-Oog in Al,480,330,149.11,0.0639
-Oog in Al,480,360,149.2961,0.0756
-Oog in Al,480,390,146.52,0.0809
-Oog in Al,480,420,154.66,0.0861
-Oog in Al,480,450,158.73,0.097
-Oog in Al,480,480,157.5452,0.1017
-Oog in Al,480,510,159.47,0.1069
-Oog in Al,480,540,160.9162,0.1138
-Oog in Al,480,570,163.391,0.1164
-Oog in Al,480,600,165.02,0.1219
-Oog in Al,480,630,168.06,0.1266
-Oog in Al,480,660,171.3022,0.1317
-Oog in Al,480,690,170.865,0.136
-Oog in Al,480,720,171.5498,0.1373
+Oog in Al,480,30,302.6913,0
+Oog in Al,480,60,270.9732,0
+Oog in Al,480,90,241.5741,0.0012
+Oog in Al,480,120,203.87,0.0026
+Oog in Al,480,150,182.6099,0.0064
+Oog in Al,480,180,160.4634,0.0106
+Oog in Al,480,210,149.48,0.0185
+Oog in Al,480,240,138.1396,0.0236
+Oog in Al,480,270,130.4189,0.0313
+Oog in Al,480,300,133.5518,0.0379
+Oog in Al,480,330,134.68,0.0454
+Oog in Al,480,360,131.0856,0.0519
+Oog in Al,480,390,135.2671,0.0599
+Oog in Al,480,420,135.4297,0.0709
+Oog in Al,480,450,143.608,0.0781
+Oog in Al,480,480,142.08,0.082
+Oog in Al,480,510,144.537,0.0879
+Oog in Al,480,540,146.89,0.0953
+Oog in Al,480,570,151.33,0.0987
+Oog in Al,480,600,156.8124,0.1039
+Oog in Al,480,630,163.8157,0.1115
+Oog in Al,480,660,166.87,0.1182
+Oog in Al,480,690,164.65,0.1226
+Oog in Al,480,720,161.3108,0.1292
 Oog in Al,510,0,321.3567,0
-Oog in Al,510,30,307.1893,0
-Oog in Al,510,60,272.6942,0.0004
-Oog in Al,510,90,234.9511,0.0026
-Oog in Al,510,120,203.5786,0.0079
-Oog in Al,510,150,179.3814,0.0152
-Oog in Al,510,180,155.4,0.0281
-Oog in Al,510,210,145.5896,0.0383
-Oog in Al,510,240,140.7767,0.0466
-Oog in Al,510,270,138.6606,0.0575
-Oog in Al,510,300,144.0088,0.0621
-Oog in Al,510,330,142.45,0.074
-Oog in Al,510,360,145.3666,0.0806
-Oog in Al,510,390,145.04,0.0891
-Oog in Al,510,420,153.6852,0.0994
-Oog in Al,510,450,156.3893,0.1039
-Oog in Al,510,480,156.1501,0.1094
-Oog in Al,510,510,157.62,0.1148
-Oog in Al,510,540,160.58,0.1177
-Oog in Al,510,570,156.6254,0.1258
-Oog in Al,510,600,160.95,0.1317
-Oog in Al,510,630,167.1448,0.1365
-Oog in Al,510,660,169.83,0.1388
-Oog in Al,510,690,170.6553,0.141
-Oog in Al,510,720,171.7653,0.1444
+Oog in Al,510,30,304.4964,0
+Oog in Al,510,60,280.8259,0.0001
+Oog in Al,510,90,233.0012,0.0019
+Oog in Al,510,120,205.4941,0.0039
+Oog in Al,510,150,180.8048,0.0091
+Oog in Al,510,180,160.1621,0.0163
+Oog in Al,510,210,147.6596,0.0223
+Oog in Al,510,240,135.2594,0.0291
+Oog in Al,510,270,131.6412,0.0371
+Oog in Al,510,300,128.0471,0.0449
+Oog in Al,510,330,128.7709,0.0533
+Oog in Al,510,360,132.83,0.0615
+Oog in Al,510,390,138.01,0.0702
+Oog in Al,510,420,135.79,0.0752
+Oog in Al,510,450,142.45,0.0837
+Oog in Al,510,480,135.5437,0.0872
+Oog in Al,510,510,142.82,0.0911
+Oog in Al,510,540,148.3793,0.1008
+Oog in Al,510,570,150.8306,0.1056
+Oog in Al,510,600,151.7017,0.1121
+Oog in Al,510,630,156.4514,0.1175
+Oog in Al,510,660,156.7692,0.1224
+Oog in Al,510,690,163.0311,0.1268
+Oog in Al,510,720,161.69,0.1288
 Oog in Al,540,0,321.3567,0
-Oog in Al,540,30,305.8346,0.0004
-Oog in Al,540,60,274.5065,0.0013
-Oog in Al,540,90,237.8732,0.0044
-Oog in Al,540,120,203.13,0.0125
-Oog in Al,540,150,175.7663,0.0221
-Oog in Al,540,180,159.0565,0.0355
-Oog in Al,540,210,142.7554,0.0449
-Oog in Al,540,240,138.8386,0.0548
-Oog in Al,540,270,136.8509,0.0622
-Oog in Al,540,300,142.3199,0.0742
-Oog in Al,540,330,145.04,0.0831
-Oog in Al,540,360,142.08,0.0923
-Oog in Al,540,390,150.5928,0.0973
-Oog in Al,540,420,152.44,0.1042
-Oog in Al,540,450,150.8276,0.1095
-Oog in Al,540,480,157.5416,0.1151
-Oog in Al,540,510,153.92,0.121
-Oog in Al,540,540,157.0453,0.1278
-Oog in Al,540,570,166.5,0.1326
-Oog in Al,540,600,168.72,0.1361
-Oog in Al,540,630,169.83,0.1397
-Oog in Al,540,660,171.6973,0.1419
-Oog in Al,540,690,172.7634,0.1478
-Oog in Al,540,720,175.75,0.1518
-Oog in Al,570,0,321.3567,0.0013
-Oog in Al,570,30,308.7532,0.0008
-Oog in Al,570,60,284.1547,0.0027
-Oog in Al,570,90,235.6825,0.0091
-Oog in Al,570,120,196.9083,0.019
-Oog in Al,570,150,174.0667,0.0321
-Oog in Al,570,180,153.1387,0.0429
-Oog in Al,570,210,140.97,0.0555
-Oog in Al,570,240,135.5015,0.0618
-Oog in Al,570,270,141.34,0.074
-Oog in Al,570,300,139.9897,0.0856
-Oog in Al,570,330,132.09,0.0917
-Oog in Al,570,360,138.75,0.0991
-Oog in Al,570,390,145.7159,0.1065
-Oog in Al,570,420,149.1881,0.1113
-Oog in Al,570,450,152.1132,0.1186
-Oog in Al,570,480,153.372,0.1245
-Oog in Al,570,510,160.58,0.1296
-Oog in Al,570,540,163.54,0.1358
-Oog in Al,570,570,168.3234,0.139
-Oog in Al,570,600,169.09,0.1451
-Oog in Al,570,630,167.61,0.1473
-Oog in Al,570,660,167.5988,0.1508
-Oog in Al,570,690,175.75,0.1561
-Oog in Al,570,720,181.5311,0.1603
-Oog in Al,600,0,321.3567,0.0013
-Oog in Al,600,30,308.4728,0.0036
-Oog in Al,600,60,276.834,0.0078
-Oog in Al,600,90,239.4176,0.0157
-Oog in Al,600,120,201.4651,0.0299
-Oog in Al,600,150,176.7203,0.0422
-Oog in Al,600,180,162.43,0.0552
-Oog in Al,600,210,145.0015,0.0648
-Oog in Al,600,240,133.4114,0.0762
-Oog in Al,600,270,133.2,0.0892
-Oog in Al,600,300,132.774,0.0968
-Oog in Al,600,330,135.42,0.103
-Oog in Al,600,360,140.23,0.1095
-Oog in Al,600,390,148.37,0.1129
-Oog in Al,600,420,150.96,0.1218
-Oog in Al,600,450,154.29,0.1277
-Oog in Al,600,480,155.77,0.1349
-Oog in Al,600,510,159.84,0.1396
-Oog in Al,600,540,164.65,0.1453
-Oog in Al,600,570,167.0781,0.1505
-Oog in Al,600,600,167.24,0.1499
-Oog in Al,600,630,167.6661,0.1575
-Oog in Al,600,660,172.1742,0.16
-Oog in Al,600,690,175.75,0.1644
-Oog in Al,600,720,179.82,0.1679
-Oog in Al,630,0,321.3567,0.0026
-Oog in Al,630,30,313.8932,0.0073
-Oog in Al,630,60,273.4942,0.0142
-Oog in Al,630,90,238.4461,0.0265
-Oog in Al,630,120,202.76,0.0447
-Oog in Al,630,150,170.9305,0.0549
-Oog in Al,630,180,156.3905,0.0668
-Oog in Al,630,210,141.4454,0.0808
-Oog in Al,630,240,134.6106,0.0932
-Oog in Al,630,270,132.09,0.1009
-Oog in Al,630,300,133.94,0.1096
-Oog in Al,630,330,133.2,0.113
-Oog in Al,630,360,140.7844,0.1165
-Oog in Al,630,390,144.67,0.1274
-Oog in Al,630,420,148.6506,0.1342
-Oog in Al,630,450,149.48,0.1396
-Oog in Al,630,480,155.5511,0.1444
-Oog in Al,630,510,155.03,0.1486
-Oog in Al,630,540,163.17,0.1514
-Oog in Al,630,570,161.4442,0.1527
-Oog in Al,630,600,164.65,0.1586
-Oog in Al,630,630,167.8821,0.1642
-Oog in Al,630,660,170.2,0.167
-Oog in Al,630,690,169.7145,0.1708
-Oog in Al,630,720,172.42,0.1744
-Oog in Al,660,0,321.3567,0.013
-Oog in Al,660,30,304.51,0.0157
-Oog in Al,660,60,274.4157,0.0247
-Oog in Al,660,90,220.0907,0.0466
-Oog in Al,660,120,192.2216,0.0583
-Oog in Al,660,150,173.8009,0.0729
-Oog in Al,660,180,155.9184,0.0843
-Oog in Al,660,210,137.64,0.0936
-Oog in Al,660,240,131.8254,0.103
-Oog in Al,660,270,133.2852,0.1099
-Oog in Al,660,300,131.72,0.1127
-Oog in Al,660,330,138.6859,0.1227
-Oog in Al,660,360,141.0481,0.1286
-Oog in Al,660,390,144.5684,0.1362
-Oog in Al,660,420,147.26,0.1425
-Oog in Al,660,450,148.5752,0.1469
-Oog in Al,660,480,146.89,0.1487
-Oog in Al,660,510,153.18,0.1542
-Oog in Al,660,540,156.3059,0.1573
-Oog in Al,660,570,160.2987,0.1594
-Oog in Al,660,600,165.0373,0.1651
-Oog in Al,660,630,163.54,0.1691
-Oog in Al,660,660,165.6412,0.1721
-Oog in Al,660,690,165.6952,0.1758
-Oog in Al,660,720,167.6806,0.1784
-Oog in Al,690,0,317.6567,0.0234
-Oog in Al,690,30,304.187,0.0291
-Oog in Al,690,60,271.362,0.0427
-Oog in Al,690,90,223.8184,0.0586
-Oog in Al,690,120,186.0303,0.0764
-Oog in Al,690,150,170.7626,0.0887
-Oog in Al,690,180,148.6483,0.0995
-Oog in Al,690,210,135.4593,0.1084
-Oog in Al,690,240,133.7026,0.1183
-Oog in Al,690,270,132.1085,0.1253
-Oog in Al,690,300,138.01,0.1292
-Oog in Al,690,330,142.45,0.1382
-Oog in Al,690,360,137.27,0.1426
-Oog in Al,690,390,138.38,0.1475
-Oog in Al,690,420,140.5714,0.1521
-Oog in Al,690,450,140.6,0.1555
-Oog in Al,690,480,150.59,0.1603
-Oog in Al,690,510,153.1147,0.163
-Oog in Al,690,540,160.9234,0.1678
-Oog in Al,690,570,160.8374,0.1717
-Oog in Al,690,600,161.6178,0.1748
-Oog in Al,690,630,161.72,0.1757
-Oog in Al,690,660,159.7759,0.1795
-Oog in Al,690,690,163.3103,0.1817
-Oog in Al,690,720,165.39,0.1843
-Oog in Al,720,0,307.1,0.0481
-Oog in Al,720,30,289.7362,0.0536
-Oog in Al,720,60,251.836,0.0708
-Oog in Al,720,90,219.1896,0.0818
-Oog in Al,720,120,184.9405,0.0956
-Oog in Al,720,150,167.1197,0.1074
-Oog in Al,720,180,149.6549,0.1192
-Oog in Al,720,210,134.5364,0.1258
-Oog in Al,720,240,128.2433,0.1339
-Oog in Al,720,270,135.9405,0.1386
-Oog in Al,720,300,133.4721,0.1431
-Oog in Al,720,330,136.4406,0.1483
-Oog in Al,720,360,137.8601,0.1514
-Oog in Al,720,390,139.86,0.159
-Oog in Al,720,420,140.23,0.1609
-Oog in Al,720,450,145.04,0.166
-Oog in Al,720,480,149.6455,0.1699
-Oog in Al,720,510,150.22,0.1736
-Oog in Al,720,540,152.2536,0.1782
-Oog in Al,720,570,159.47,0.1805
-Oog in Al,720,600,156.8658,0.1821
-Oog in Al,720,630,157.62,0.1842
-Oog in Al,720,660,160.1121,0.1856
-Oog in Al,720,690,165.2511,0.1909
-Oog in Al,720,720,167.24,0.1929
-Oog in Al,750,0,277.5,0.0805
-Oog in Al,750,30,268.5023,0.0871
-Oog in Al,750,60,242.2941,0.1016
-Oog in Al,750,90,211.5002,0.1094
-Oog in Al,750,120,184.8715,0.1208
-Oog in Al,750,150,160.6673,0.1297
-Oog in Al,750,180,145.9096,0.1404
-Oog in Al,750,210,141.7667,0.1442
-Oog in Al,750,240,132.149,0.1481
-Oog in Al,750,270,127.28,0.1494
-Oog in Al,750,300,136.16,0.1562
-Oog in Al,750,330,137.137,0.1591
-Oog in Al,750,360,138.38,0.1658
-Oog in Al,750,390,143.56,0.1682
-Oog in Al,750,420,144.67,0.1712
-Oog in Al,750,450,146.15,0.1765
-Oog in Al,750,480,146.9681,0.179
-Oog in Al,750,510,147.63,0.1803
-Oog in Al,750,540,151.33,0.1813
-Oog in Al,750,570,153.92,0.1858
-Oog in Al,750,600,156.5618,0.1896
-Oog in Al,750,630,156.9929,0.1914
-Oog in Al,750,660,161.32,0.1961
-Oog in Al,750,690,163.17,0.197
-Oog in Al,750,720,169.09,0.1994
-Oog in Al,780,0,281.2,0.1299
-Oog in Al,780,30,263.5467,0.1314
-Oog in Al,780,60,226.15,0.1381
-Oog in Al,780,90,198.1494,0.143
-Oog in Al,780,120,175.4288,0.1457
-Oog in Al,780,150,151.625,0.1504
-Oog in Al,780,180,134.9386,0.1544
-Oog in Al,780,210,130.24,0.1536
-Oog in Al,780,240,136.53,0.1629
-Oog in Al,780,270,133.94,0.1657
-Oog in Al,780,300,139.4181,0.1688
-Oog in Al,780,330,142.08,0.1726
-Oog in Al,780,360,143.93,0.1756
-Oog in Al,780,390,149.11,0.1774
-Oog in Al,780,420,145.78,0.1819
-Oog in Al,780,450,145.04,0.1829
-Oog in Al,780,480,148.74,0.1873
-Oog in Al,780,510,150.4813,0.1899
-Oog in Al,780,540,153.4687,0.1929
-Oog in Al,780,570,152.07,0.1958
-Oog in Al,780,600,154.29,0.1974
-Oog in Al,780,630,160.8859,0.2012
-Oog in Al,780,660,161.8555,0.2018
-Oog in Al,780,690,164.7686,0.2036
-Oog in Al,780,720,169.83,0.2043
-Oog in Al,810,0,270.1,0.1779
-Oog in Al,810,30,254.9555,0.1766
-Oog in Al,810,60,222.3122,0.1714
-Oog in Al,810,90,189.89,0.174
-Oog in Al,810,120,174.3505,0.17
-Oog in Al,810,150,149.1526,0.1699
-Oog in Al,810,180,140.5809,0.1726
-Oog in Al,810,210,139.6216,0.1768
-Oog in Al,810,240,140.6,0.179
-Oog in Al,810,270,135.79,0.1795
-Oog in Al,810,300,141.8405,0.1814
-Oog in Al,810,330,138.23,0.1832
-Oog in Al,810,360,143.19,0.1862
-Oog in Al,810,390,140.97,0.1877
-Oog in Al,810,420,142.82,0.1914
-Oog in Al,810,450,146.15,0.194
-Oog in Al,810,480,149.85,0.1964
-Oog in Al,810,510,150.96,0.1973
-Oog in Al,810,540,155.03,0.2005
-Oog in Al,810,570,157.3864,0.2026
-Oog in Al,810,600,156.9656,0.2038
-Oog in Al,810,630,163.17,0.2053
-Oog in Al,810,660,166.5,0.209
-Oog in Al,810,690,169.8296,0.2096
-Oog in Al,810,720,171.7762,0.2104
-Oog in Al,840,0,262.7,0.226
-Oog in Al,840,30,249.6457,0.2186
-Oog in Al,840,60,222.4767,0.2091
-Oog in Al,840,90,186.2244,0.2023
-Oog in Al,840,120,164.7173,0.1979
-Oog in Al,840,150,150.22,0.1948
-Oog in Al,840,180,141.9946,0.1932
-Oog in Al,840,210,136.9,0.1897
-Oog in Al,840,240,139.86,0.1942
-Oog in Al,840,270,140.23,0.196
-Oog in Al,840,300,143.0883,0.1964
-Oog in Al,840,330,142.45,0.1986
-Oog in Al,840,360,147.452,0.2013
-Oog in Al,840,390,146.2281,0.2029
-Oog in Al,840,420,148.2721,0.2043
-Oog in Al,840,450,150.59,0.2064
-Oog in Al,840,480,152.2152,0.2068
-Oog in Al,840,510,155.3351,0.2078
-Oog in Al,840,540,159.1,0.2104
-Oog in Al,840,570,162.43,0.2116
-Oog in Al,840,600,161.9706,0.2127
-Oog in Al,840,630,165.76,0.2132
-Oog in Al,840,660,169.46,0.214
-Oog in Al,840,690,169.09,0.216
-Oog in Al,840,720,170.94,0.2184
-Oog in Al,870,0,251.6,0.2558
-Oog in Al,870,30,242.1968,0.2477
-Oog in Al,870,60,215.6364,0.2357
-Oog in Al,870,90,181.6257,0.2273
-Oog in Al,870,120,159.8038,0.2243
-Oog in Al,870,150,146.52,0.2166
-Oog in Al,870,180,146.15,0.2142
-Oog in Al,870,210,143.4706,0.2136
-Oog in Al,870,240,143.19,0.2106
-Oog in Al,870,270,145.04,0.2116
-Oog in Al,870,300,150.96,0.2127
-Oog in Al,870,330,150.59,0.2122
-Oog in Al,870,360,144.6659,0.2126
-Oog in Al,870,390,147.63,0.2129
-Oog in Al,870,420,148.37,0.2136
-Oog in Al,870,450,150.96,0.2165
-Oog in Al,870,480,152.07,0.2164
-Oog in Al,870,510,153.55,0.2174
-Oog in Al,870,540,157.99,0.2194
-Oog in Al,870,570,159.47,0.2194
-Oog in Al,870,600,163.91,0.2213
-Oog in Al,870,630,165.3703,0.2227
-Oog in Al,870,660,164.2788,0.2229
-Oog in Al,870,690,166.87,0.2232
-Oog in Al,870,720,168.72,0.2243
-Oog in Al,900,0,246.7233,0.2701
-Oog in Al,900,30,238.4393,0.2678
-Oog in Al,900,60,214.2813,0.2588
-Oog in Al,900,90,184.1348,0.2496
-Oog in Al,900,120,156.8658,0.2429
-Oog in Al,900,150,153.0457,0.2384
-Oog in Al,900,180,149.4806,0.2314
-Oog in Al,900,210,150.59,0.2306
-Oog in Al,900,240,147.1878,0.23
-Oog in Al,900,270,149.3906,0.2314
-Oog in Al,900,300,147.63,0.2296
-Oog in Al,900,330,147.26,0.2287
-Oog in Al,900,360,148.37,0.2268
-Oog in Al,900,390,149.3821,0.2242
-Oog in Al,900,420,150.22,0.2274
-Oog in Al,900,450,152.8786,0.2266
-Oog in Al,900,480,156.14,0.2271
-Oog in Al,900,510,156.51,0.2274
-Oog in Al,900,540,156.14,0.2294
-Oog in Al,900,570,159.1853,0.2295
-Oog in Al,900,600,166.13,0.2299
-Oog in Al,900,630,164.2262,0.2319
-Oog in Al,900,660,172.3914,0.233
-Oog in Al,900,690,174.27,0.2334
-Oog in Al,900,720,174.27,0.2361
-Oog in Al,930,0,239.3233,0.287
-Oog in Al,930,30,224.4484,0.2842
-Oog in Al,930,60,205.7739,0.2821
-Oog in Al,930,90,183.7488,0.2726
-Oog in Al,930,120,157.62,0.2643
-Oog in Al,930,150,151.3358,0.253
-Oog in Al,930,180,149.3504,0.2482
-Oog in Al,930,210,152.81,0.2444
-Oog in Al,930,240,152.44,0.2408
-Oog in Al,930,270,154.2006,0.2378
-Oog in Al,930,300,155.03,0.2382
-Oog in Al,930,330,149.3633,0.2374
-Oog in Al,930,360,150.22,0.2375
-Oog in Al,930,390,151.0296,0.2375
-Oog in Al,930,420,156.51,0.2342
-Oog in Al,930,450,154.66,0.2353
-Oog in Al,930,480,157.5709,0.2357
-Oog in Al,930,510,155.5326,0.2373
-Oog in Al,930,540,163.54,0.2344
-Oog in Al,930,570,165.39,0.2352
-Oog in Al,930,600,164.28,0.2388
-Oog in Al,930,630,166.87,0.2366
-Oog in Al,930,660,172.0214,0.2406
-Oog in Al,930,690,174.2434,0.2404
-Oog in Al,930,720,174.1806,0.2416
-Oog in Al,960,0,235.6233,0.3013
-Oog in Al,960,30,227.687,0.2979
-Oog in Al,960,60,201.8715,0.2947
-Oog in Al,960,90,178.9594,0.2855
-Oog in Al,960,120,164.0827,0.2801
-Oog in Al,960,150,151.4739,0.2708
-Oog in Al,960,180,147.63,0.2601
-Oog in Al,960,210,152.44,0.2556
-Oog in Al,960,240,154.66,0.2486
-Oog in Al,960,270,157.25,0.2492
-Oog in Al,960,300,155.4,0.2501
-Oog in Al,960,330,157.99,0.2494
-Oog in Al,960,360,153.18,0.2482
-Oog in Al,960,390,158.0494,0.2451
-Oog in Al,960,420,158.36,0.2447
-Oog in Al,960,450,160.21,0.243
-Oog in Al,960,480,164.65,0.2418
-Oog in Al,960,510,163.91,0.2413
-Oog in Al,960,540,165.02,0.2431
-Oog in Al,960,570,166.13,0.2431
-Oog in Al,960,600,167.0359,0.2448
-Oog in Al,960,630,165.6706,0.2447
-Oog in Al,960,660,167.24,0.244
-Oog in Al,960,690,166.4021,0.2447
-Oog in Al,960,720,169.83,0.244
-Oog in Al,990,0,235.6233,0.3091
-Oog in Al,990,30,223.1905,0.3083
-Oog in Al,990,60,195.2133,0.3043
-Oog in Al,990,90,176.5976,0.3001
-Oog in Al,990,120,158.9245,0.2932
-Oog in Al,990,150,157.7607,0.283
-Oog in Al,990,180,157.99,0.2756
-Oog in Al,990,210,153.298,0.2734
-Oog in Al,990,240,155.03,0.2677
-Oog in Al,990,270,155.77,0.2606
-Oog in Al,990,300,156.14,0.2621
-Oog in Al,990,330,155.77,0.2597
-Oog in Al,990,360,155.4,0.2606
-Oog in Al,990,390,157.99,0.2603
-Oog in Al,990,420,162.8,0.256
-Oog in Al,990,450,165.0857,0.253
-Oog in Al,990,480,162.8,0.2547
-Oog in Al,990,510,162.0334,0.2555
-Oog in Al,990,540,166.2081,0.2549
-Oog in Al,990,570,166.551,0.2555
-Oog in Al,990,600,167.24,0.254
-Oog in Al,990,630,165.02,0.2525
-Oog in Al,990,660,167.24,0.2522
-Oog in Al,990,690,169.09,0.2503
-Oog in Al,990,720,169.7321,0.2496
-Oog in Al,1020,0,235.6233,0.3195
-Oog in Al,1020,30,219.8104,0.3169
-Oog in Al,1020,60,198.2095,0.3138
-Oog in Al,1020,90,176.7188,0.3091
-Oog in Al,1020,120,162.3584,0.303
-Oog in Al,1020,150,160.58,0.2974
-Oog in Al,1020,180,160.58,0.2892
-Oog in Al,1020,210,162.3578,0.2856
-Oog in Al,1020,240,162.8,0.2812
-Oog in Al,1020,270,160.21,0.279
-Oog in Al,1020,300,157.25,0.2753
-Oog in Al,1020,330,161.4048,0.2719
-Oog in Al,1020,360,160.21,0.2682
-Oog in Al,1020,390,158.3409,0.2679
-Oog in Al,1020,420,160.21,0.2645
-Oog in Al,1020,450,162.43,0.2623
-Oog in Al,1020,480,164.28,0.2629
-Oog in Al,1020,510,167.61,0.2604
-Oog in Al,1020,540,162.905,0.2596
-Oog in Al,1020,570,162.8,0.2609
-Oog in Al,1020,600,161.8226,0.2601
-Oog in Al,1020,630,163.54,0.2599
-Oog in Al,1020,660,169.46,0.2579
-Oog in Al,1020,690,172.79,0.2568
-Oog in Al,1020,720,175.01,0.2549
-Oog in Al,1050,0,235.6233,0.3234
-Oog in Al,1050,30,215.4117,0.3236
-Oog in Al,1050,60,194.7729,0.3209
-Oog in Al,1050,90,170.5456,0.317
-Oog in Al,1050,120,165.39,0.3122
-Oog in Al,1050,150,163.54,0.3094
-Oog in Al,1050,180,165.39,0.3035
-Oog in Al,1050,210,159.84,0.2952
-Oog in Al,1050,240,163.91,0.2906
-Oog in Al,1050,270,160.58,0.2853
-Oog in Al,1050,300,160.58,0.2819
-Oog in Al,1050,330,162.3578,0.2804
-Oog in Al,1050,360,163.91,0.2774
-Oog in Al,1050,390,160.58,0.273
-Oog in Al,1050,420,161.3976,0.2731
-Oog in Al,1050,450,160.58,0.2717
-Oog in Al,1050,480,162.2681,0.2696
-Oog in Al,1050,510,166.13,0.2678
-Oog in Al,1050,540,166.5,0.2681
-Oog in Al,1050,570,166.5413,0.266
-Oog in Al,1050,600,165.02,0.2638
-Oog in Al,1050,630,167.24,0.2639
-Oog in Al,1050,660,169.09,0.264
-Oog in Al,1050,690,172.9197,0.2657
-Oog in Al,1050,720,172.42,0.2657
-Oog in Al,1080,0,228.2233,0.3299
-Oog in Al,1080,30,210.5715,0.3278
-Oog in Al,1080,60,191.8443,0.3271
-Oog in Al,1080,90,170.5254,0.3273
-Oog in Al,1080,120,165.0899,0.3192
-Oog in Al,1080,150,166.5,0.3168
-Oog in Al,1080,180,163.91,0.314
-Oog in Al,1080,210,163.54,0.3069
-Oog in Al,1080,240,165.7265,0.3009
-Oog in Al,1080,270,165.02,0.2947
-Oog in Al,1080,300,167.24,0.2926
-Oog in Al,1080,330,160.95,0.2884
-Oog in Al,1080,360,164.5938,0.2858
-Oog in Al,1080,390,163.54,0.2842
-Oog in Al,1080,420,170.57,0.2852
-Oog in Al,1080,450,163.91,0.2818
-Oog in Al,1080,480,170.9483,0.2795
-Oog in Al,1080,510,166.5,0.2758
-Oog in Al,1080,540,162.7518,0.2732
-Oog in Al,1080,570,166.13,0.2723
-Oog in Al,1080,600,166.5,0.2684
-Oog in Al,1080,630,166.5,0.2684
-Oog in Al,1080,660,168.5134,0.269
-Oog in Al,1080,690,169.46,0.2658
-Oog in Al,1080,720,173.0706,0.2655
-Oog in Al,1110,0,224.5233,0.3338
-Oog in Al,1110,30,209.0962,0.3318
-Oog in Al,1110,60,184.8549,0.3313
-Oog in Al,1110,90,171.31,0.3305
-Oog in Al,1110,120,169.09,0.3283
-Oog in Al,1110,150,169.09,0.327
-Oog in Al,1110,180,169.09,0.3221
-Oog in Al,1110,210,167.5618,0.3162
-Oog in Al,1110,240,165.76,0.3119
-Oog in Al,1110,270,169.83,0.3106
-Oog in Al,1110,300,168.72,0.3042
-Oog in Al,1110,330,169.09,0.2988
-Oog in Al,1110,360,167.61,0.2978
-Oog in Al,1110,390,163.17,0.2927
-Oog in Al,1110,420,162.1229,0.2912
-Oog in Al,1110,450,168.35,0.2899
-Oog in Al,1110,480,166.5781,0.2881
-Oog in Al,1110,510,166.5,0.2858
-Oog in Al,1110,540,169.46,0.2801
-Oog in Al,1110,570,177.97,0.2805
-Oog in Al,1110,600,175.75,0.2775
-Oog in Al,1110,630,169.46,0.2758
-Oog in Al,1110,660,170.8421,0.2735
-Oog in Al,1110,690,168.8663,0.2723
-Oog in Al,1110,720,168.6638,0.2742
-Oog in Al,1140,0,209.7233,0.3364
-Oog in Al,1140,30,200.4739,0.3365
-Oog in Al,1140,60,181.4794,0.3366
-Oog in Al,1140,90,169.46,0.3361
-Oog in Al,1140,120,171.1933,0.337
-Oog in Al,1140,150,173.7833,0.3323
-Oog in Al,1140,180,172.42,0.3308
-Oog in Al,1140,210,170.2,0.3255
-Oog in Al,1140,240,168.128,0.3231
-Oog in Al,1140,270,167.24,0.3178
-Oog in Al,1140,300,171.31,0.3148
-Oog in Al,1140,330,170.7163,0.3065
-Oog in Al,1140,360,169.09,0.3042
-Oog in Al,1140,390,167.98,0.3023
-Oog in Al,1140,420,164.9478,0.2983
-Oog in Al,1140,450,163.54,0.2935
-Oog in Al,1140,480,167.24,0.2903
-Oog in Al,1140,510,163.17,0.29
-Oog in Al,1140,540,161.32,0.287
-Oog in Al,1140,570,166.5,0.2842
-Oog in Al,1140,600,170.94,0.284
-Oog in Al,1140,630,169.83,0.2826
-Oog in Al,1140,660,169.09,0.2809
-Oog in Al,1140,690,172.62,0.2795
-Oog in Al,1140,720,169.09,0.2801
-Oog in Al,1170,0,199.8,0.3416
-Oog in Al,1170,30,182.8987,0.3397
-Oog in Al,1170,60,172.42,0.3401
-Oog in Al,1170,90,173.2742,0.3394
-Oog in Al,1170,120,172.79,0.3412
-Oog in Al,1170,150,176.12,0.3392
-Oog in Al,1170,180,174.64,0.3377
-Oog in Al,1170,210,172.1622,0.3343
-Oog in Al,1170,240,170.94,0.3319
-Oog in Al,1170,270,170.94,0.3294
-Oog in Al,1170,300,170.57,0.3217
-Oog in Al,1170,330,168.4963,0.3182
-Oog in Al,1170,360,169.8288,0.3129
-Oog in Al,1170,390,168.72,0.3094
-Oog in Al,1170,420,168.35,0.3081
-Oog in Al,1170,450,167.0283,0.3036
-Oog in Al,1170,480,167.61,0.3006
-Oog in Al,1170,510,173.16,0.296
-Oog in Al,1170,540,167.4034,0.2929
-Oog in Al,1170,570,164.65,0.2905
-Oog in Al,1170,600,162.43,0.29
-Oog in Al,1170,630,166.8121,0.2868
-Oog in Al,1170,660,166.87,0.2865
-Oog in Al,1170,690,169.9984,0.2845
-Oog in Al,1170,720,171.31,0.2861
-Oog in Al,1200,0,185,0.3377
-Oog in Al,1200,30,175.346,0.3419
-Oog in Al,1200,60,177.23,0.3448
-Oog in Al,1200,90,176.86,0.3462
-Oog in Al,1200,120,176.12,0.347
-Oog in Al,1200,150,176.86,0.3455
-Oog in Al,1200,180,179.82,0.346
-Oog in Al,1200,210,176.86,0.3417
-Oog in Al,1200,240,171.6254,0.3391
-Oog in Al,1200,270,170.57,0.3357
-Oog in Al,1200,300,172.05,0.331
-Oog in Al,1200,330,172.79,0.3271
-Oog in Al,1200,360,173.53,0.3226
-Oog in Al,1200,390,174.1806,0.3168
-Oog in Al,1200,420,172.287,0.3135
-Oog in Al,1200,450,173.16,0.3114
-Oog in Al,1200,480,170.8421,0.3108
-Oog in Al,1200,510,170.57,0.3053
-Oog in Al,1200,540,174.2434,0.3021
-Oog in Al,1200,570,170.2,0.2996
-Oog in Al,1200,600,165.39,0.2964
-Oog in Al,1200,630,163.17,0.2951
-Oog in Al,1200,660,165.02,0.2936
-Oog in Al,1200,690,170.94,0.2912
-Oog in Al,1200,720,170.8506,0.2908
-Oog in Al,1230,0,181.3,0.3442
-Oog in Al,1230,30,180.2949,0.3475
-Oog in Al,1230,60,179.45,0.3516
-Oog in Al,1230,90,179.9322,0.3491
-Oog in Al,1230,120,180.93,0.3517
-Oog in Al,1230,150,182.78,0.3497
-Oog in Al,1230,180,183.89,0.3473
-Oog in Al,1230,210,182.04,0.3458
-Oog in Al,1230,240,177.6962,0.3436
-Oog in Al,1230,270,175.3964,0.3409
-Oog in Al,1230,300,174.27,0.3373
-Oog in Al,1230,330,171.68,0.3339
-Oog in Al,1230,360,171.5442,0.3305
-Oog in Al,1230,390,171.31,0.3244
-Oog in Al,1230,420,174.27,0.3234
-Oog in Al,1230,450,172.42,0.3203
-Oog in Al,1230,480,171.31,0.317
-Oog in Al,1230,510,169.46,0.3134
-Oog in Al,1230,540,169.1395,0.3109
-Oog in Al,1230,570,174.27,0.3071
-Oog in Al,1230,600,169.83,0.3027
-Oog in Al,1230,630,164.65,0.3032
-Oog in Al,1230,660,167.6881,0.2997
-Oog in Al,1230,690,169.83,0.2977
-Oog in Al,1230,720,168.35,0.2955
-Oog in Al,1260,0,185,0.3584
-Oog in Al,1260,30,185.1646,0.3532
-Oog in Al,1260,60,186.6268,0.3549
-Oog in Al,1260,90,188.8122,0.3565
-Oog in Al,1260,120,188.7,0.3565
-Oog in Al,1260,150,185.0518,0.3571
-Oog in Al,1260,180,183.9568,0.354
-Oog in Al,1260,210,186.11,0.3508
-Oog in Al,1260,240,182.1362,0.3494
-Oog in Al,1260,270,176.4614,0.3464
-Oog in Al,1260,300,174.64,0.3396
-Oog in Al,1260,330,176.12,0.3378
-Oog in Al,1260,360,172.7006,0.3351
-Oog in Al,1260,390,169.7695,0.3321
-Oog in Al,1260,420,173.53,0.3262
-Oog in Al,1260,450,173.9,0.3266
-Oog in Al,1260,480,169.46,0.3235
-Oog in Al,1260,510,170.2,0.3219
-Oog in Al,1260,540,168.35,0.3196
-Oog in Al,1260,570,170.57,0.3136
-Oog in Al,1260,600,170.5434,0.3114
-Oog in Al,1260,630,175.38,0.3083
-Oog in Al,1260,660,173.9,0.3073
-Oog in Al,1260,690,173.53,0.3052
-Oog in Al,1260,720,170.57,0.3029
-Oog in Al,1290,0,188.7,0.3636
-Oog in Al,1290,30,189.44,0.3629
-Oog in Al,1290,60,189.8177,0.3622
-Oog in Al,1290,90,191.29,0.3613
-Oog in Al,1290,120,193.4195,0.3631
-Oog in Al,1290,150,192.03,0.3622
-Oog in Al,1290,180,186.48,0.3612
-Oog in Al,1290,210,185,0.3586
-Oog in Al,1290,240,186.2062,0.3531
-Oog in Al,1290,270,182.78,0.3503
-Oog in Al,1290,300,177.97,0.3465
-Oog in Al,1290,330,178.7227,0.3442
-Oog in Al,1290,360,175.01,0.3404
-Oog in Al,1290,390,174.64,0.3368
-Oog in Al,1290,420,170.2,0.333
-Oog in Al,1290,450,173.0706,0.3299
-Oog in Al,1290,480,172.79,0.3304
-Oog in Al,1290,510,169.519,0.3274
-Oog in Al,1290,540,170.94,0.3243
-Oog in Al,1290,570,170.57,0.3234
-Oog in Al,1290,600,171.1311,0.3188
-Oog in Al,1290,630,174.27,0.3153
-Oog in Al,1290,660,175.75,0.3151
-Oog in Al,1290,690,176.86,0.3156
-Oog in Al,1290,720,175.0881,0.3134
-Oog in Al,1320,0,192.4,0.3701
-Oog in Al,1320,30,196.84,0.3712
-Oog in Al,1320,60,196.1,0.3708
-Oog in Al,1320,90,194.62,0.3716
-Oog in Al,1320,120,194.25,0.3701
-Oog in Al,1320,150,190.55,0.3691
-Oog in Al,1320,180,191.9133,0.3694
-Oog in Al,1320,210,188.7,0.3662
-Oog in Al,1320,240,186.11,0.3603
-Oog in Al,1320,270,181.67,0.3565
-Oog in Al,1320,300,179.45,0.3517
-Oog in Al,1320,330,177.97,0.3492
-Oog in Al,1320,360,178.34,0.3453
-Oog in Al,1320,390,175.38,0.3423
-Oog in Al,1320,420,170.2,0.3412
-Oog in Al,1320,450,170.57,0.3378
-Oog in Al,1320,480,172.42,0.3357
-Oog in Al,1320,510,173.53,0.33
-Oog in Al,1320,540,170.2,0.3281
-Oog in Al,1320,570,171.31,0.3261
-Oog in Al,1320,600,168.72,0.3221
-Oog in Al,1320,630,169.46,0.3212
-Oog in Al,1320,660,174.64,0.3205
-Oog in Al,1320,690,174.27,0.319
-Oog in Al,1320,720,176.86,0.3169
-Oog in Al,1350,0,199.8,0.3753
-Oog in Al,1350,30,202.02,0.3774
-Oog in Al,1350,60,200.9273,0.3783
-Oog in Al,1350,90,197.3062,0.3774
-Oog in Al,1350,120,195.73,0.3755
-Oog in Al,1350,150,192.4,0.3749
-Oog in Al,1350,180,191.66,0.3718
-Oog in Al,1350,210,190.18,0.3717
-Oog in Al,1350,240,189.3918,0.3661
-Oog in Al,1350,270,185.37,0.3622
-Oog in Al,1350,300,183.52,0.3604
-Oog in Al,1350,330,181.2518,0.3543
-Oog in Al,1350,360,179.08,0.3534
-Oog in Al,1350,390,177.6,0.3492
-Oog in Al,1350,420,171.5346,0.3442
-Oog in Al,1350,450,168.72,0.3406
-Oog in Al,1350,480,171.31,0.3394
-Oog in Al,1350,510,173.2453,0.3386
-Oog in Al,1350,540,174.1655,0.3313
-Oog in Al,1350,570,177.0736,0.3281
-Oog in Al,1350,600,173.6763,0.3281
-Oog in Al,1350,630,169.46,0.3251
-Oog in Al,1350,660,166.5,0.3235
-Oog in Al,1350,690,172.42,0.3225
-Oog in Al,1350,720,171.5821,0.3213
-Oog in Al,1380,0,207.2,0.3818
-Oog in Al,1380,30,204.24,0.3838
-Oog in Al,1380,60,202.8722,0.3836
-Oog in Al,1380,90,200.0683,0.3795
-Oog in Al,1380,120,200.54,0.3812
-Oog in Al,1380,150,194.99,0.3791
-Oog in Al,1380,180,191.2709,0.376
-Oog in Al,1380,210,191.3862,0.3726
-Oog in Al,1380,240,191.29,0.3704
-Oog in Al,1380,270,187.59,0.3656
-Oog in Al,1380,300,183.89,0.363
-Oog in Al,1380,330,179.82,0.359
-Oog in Al,1380,360,179.45,0.3562
-Oog in Al,1380,390,179.45,0.3539
-Oog in Al,1380,420,174.64,0.3509
-Oog in Al,1380,450,171.68,0.3451
-Oog in Al,1380,480,170.57,0.3427
-Oog in Al,1380,510,172.2436,0.3423
-Oog in Al,1380,540,175.2906,0.3391
-Oog in Al,1380,570,176.0306,0.3345
-Oog in Al,1380,600,175.01,0.3327
-Oog in Al,1380,630,175.38,0.3309
-Oog in Al,1380,660,173.9,0.329
-Oog in Al,1380,690,171.68,0.3265
-Oog in Al,1380,720,178.6206,0.3247
-Oog in Al,1410,0,207.2,0.3922
-Oog in Al,1410,30,205.72,0.3905
-Oog in Al,1410,60,206.3101,0.3903
-Oog in Al,1410,90,201.65,0.3877
-Oog in Al,1410,120,201.1259,0.3844
-Oog in Al,1410,150,199.1742,0.3832
-Oog in Al,1410,180,193.51,0.3808
-Oog in Al,1410,210,193.14,0.3786
-Oog in Al,1410,240,190.55,0.3726
-Oog in Al,1410,270,190.0001,0.3692
-Oog in Al,1410,300,187.0636,0.366
-Oog in Al,1410,330,180.3022,0.3625
-Oog in Al,1410,360,178.4702,0.3596
-Oog in Al,1410,390,176.49,0.3579
-Oog in Al,1410,420,177.97,0.354
-Oog in Al,1410,450,175.01,0.3517
-Oog in Al,1410,480,173.3308,0.3474
-Oog in Al,1410,510,171.68,0.3445
-Oog in Al,1410,540,174.64,0.3431
-Oog in Al,1410,570,177.97,0.3414
-Oog in Al,1410,600,174.507,0.3383
-Oog in Al,1410,630,170.2,0.3358
-Oog in Al,1410,660,175.5311,0.3335
-Oog in Al,1410,690,176.12,0.3331
-Oog in Al,1410,720,177.8806,0.3309
+Oog in Al,540,30,308.3871,0
+Oog in Al,540,60,273.9438,0.0005
+Oog in Al,540,90,245.3952,0.003
+Oog in Al,540,120,205.6816,0.0078
+Oog in Al,540,150,178.8641,0.0143
+Oog in Al,540,180,162.5493,0.0209
+Oog in Al,540,210,145.1637,0.0287
+Oog in Al,540,240,136.8942,0.0339
+Oog in Al,540,270,128.0353,0.046
+Oog in Al,540,300,126.17,0.051
+Oog in Al,540,330,131.8691,0.0623
+Oog in Al,540,360,130.98,0.0695
+Oog in Al,540,390,134.4851,0.076
+Oog in Al,540,420,138.75,0.0821
+Oog in Al,540,450,133.4978,0.0875
+Oog in Al,540,480,136.9744,0.0943
+Oog in Al,540,510,142.3441,0.1031
+Oog in Al,540,540,153.1534,0.1058
+Oog in Al,540,570,149.8452,0.1114
+Oog in Al,540,600,155.3067,0.1173
+Oog in Al,540,630,158.6188,0.1268
+Oog in Al,540,660,155.4,0.1294
+Oog in Al,540,690,159.84,0.1316
+Oog in Al,540,720,165.39,0.1372
+Oog in Al,570,0,321.3567,0
+Oog in Al,570,30,307.3469,0.0001
+Oog in Al,570,60,275.8357,0.0023
+Oog in Al,570,90,241.5736,0.004
+Oog in Al,570,120,208.0463,0.0127
+Oog in Al,570,150,178.8255,0.0191
+Oog in Al,570,180,165.1537,0.0281
+Oog in Al,570,210,148.7539,0.0344
+Oog in Al,570,240,134.68,0.045
+Oog in Al,570,270,124.9047,0.0525
+Oog in Al,570,300,125.9634,0.0625
+Oog in Al,570,330,123.21,0.0711
+Oog in Al,570,360,123.95,0.0741
+Oog in Al,570,390,136.3177,0.0816
+Oog in Al,570,420,131.1809,0.0883
+Oog in Al,570,450,138.8518,0.0983
+Oog in Al,570,480,143.2462,0.103
+Oog in Al,570,510,145.9963,0.1093
+Oog in Al,570,540,147.63,0.114
+Oog in Al,570,570,149.48,0.1202
+Oog in Al,570,600,149.4997,0.1276
+Oog in Al,570,630,155.578,0.1306
+Oog in Al,570,660,154.2362,0.1323
+Oog in Al,570,690,156.0809,0.1368
+Oog in Al,570,720,160.6401,0.1424
+Oog in Al,600,0,321.3567,0
+Oog in Al,600,30,311.6276,0.0009
+Oog in Al,600,60,277.3074,0.0038
+Oog in Al,600,90,242.0467,0.0075
+Oog in Al,600,120,208.31,0.0169
+Oog in Al,600,150,182.277,0.0265
+Oog in Al,600,180,163.17,0.0339
+Oog in Al,600,210,149.6705,0.0424
+Oog in Al,600,240,136.1262,0.0532
+Oog in Al,600,270,127.9937,0.0608
+Oog in Al,600,300,124.4785,0.0672
+Oog in Al,600,330,127.4846,0.0734
+Oog in Al,600,360,129.2113,0.0807
+Oog in Al,600,390,133.2,0.0892
+Oog in Al,600,420,138.1281,0.0956
+Oog in Al,600,450,139.9381,0.1029
+Oog in Al,600,480,143.9397,0.1099
+Oog in Al,600,510,143.56,0.1158
+Oog in Al,600,540,147.63,0.1261
+Oog in Al,600,570,147.63,0.1285
+Oog in Al,600,600,152.07,0.1301
+Oog in Al,600,630,152.5001,0.1361
+Oog in Al,600,660,149.9697,0.1425
+Oog in Al,600,690,153.6061,0.1436
+Oog in Al,600,720,160.95,0.1477
+Oog in Al,630,0,321.3567,0.0013
+Oog in Al,630,30,311.0219,0.0035
+Oog in Al,630,60,272.5201,0.0071
+Oog in Al,630,90,236.9695,0.0143
+Oog in Al,630,120,210.1681,0.0241
+Oog in Al,630,150,180.2462,0.0351
+Oog in Al,630,180,164.28,0.0451
+Oog in Al,630,210,143.6894,0.0511
+Oog in Al,630,240,134.31,0.0594
+Oog in Al,630,270,126.54,0.0694
+Oog in Al,630,300,127.3349,0.0747
+Oog in Al,630,330,126.17,0.0848
+Oog in Al,630,360,128.832,0.0922
+Oog in Al,630,390,133.57,0.1
+Oog in Al,630,420,133.7222,0.1066
+Oog in Al,630,450,136.16,0.1149
+Oog in Al,630,480,140.4301,0.1243
+Oog in Al,630,510,139.7878,0.1285
+Oog in Al,630,540,142.45,0.1301
+Oog in Al,630,570,150.96,0.1337
+Oog in Al,630,600,151.3339,0.1385
+Oog in Al,630,630,151.33,0.1444
+Oog in Al,630,660,155.03,0.1466
+Oog in Al,630,690,157.7009,0.1501
+Oog in Al,630,720,160.1741,0.152
+Oog in Al,660,0,321.3567,0.0052
+Oog in Al,660,30,307.6543,0.0051
+Oog in Al,660,60,283.1738,0.0119
+Oog in Al,660,90,234.21,0.02
+Oog in Al,660,120,209.2369,0.0311
+Oog in Al,660,150,186.4725,0.0402
+Oog in Al,660,180,161.7505,0.0508
+Oog in Al,660,210,149.6966,0.0577
+Oog in Al,660,240,136.649,0.0691
+Oog in Al,660,270,123.95,0.0761
+Oog in Al,660,300,122.8232,0.0852
+Oog in Al,660,330,123.21,0.0929
+Oog in Al,660,360,126.1783,0.1014
+Oog in Al,660,390,127.28,0.1053
+Oog in Al,660,420,138.01,0.1161
+Oog in Al,660,450,136.7566,0.1233
+Oog in Al,660,480,135.476,0.1297
+Oog in Al,660,510,137.8678,0.1339
+Oog in Al,660,540,148.2677,0.137
+Oog in Al,660,570,158.73,0.1419
+Oog in Al,660,600,151.33,0.1471
+Oog in Al,660,630,155.77,0.1488
+Oog in Al,660,660,154.511,0.1511
+Oog in Al,660,690,160.1424,0.1584
+Oog in Al,660,720,165.762,0.1611
+Oog in Al,690,0,317.6567,0.0078
+Oog in Al,690,30,309.4548,0.0102
+Oog in Al,690,60,286.8218,0.0189
+Oog in Al,690,90,232.5516,0.0329
+Oog in Al,690,120,214.6818,0.0416
+Oog in Al,690,150,179.8331,0.0547
+Oog in Al,690,180,163.1855,0.0619
+Oog in Al,690,210,139.9612,0.0706
+Oog in Al,690,240,126.6761,0.0818
+Oog in Al,690,270,127.2501,0.0869
+Oog in Al,690,300,126.6113,0.0991
+Oog in Al,690,330,121.424,0.1089
+Oog in Al,690,360,125.06,0.1112
+Oog in Al,690,390,128.76,0.1157
+Oog in Al,690,420,129.5601,0.1253
+Oog in Al,690,450,134.8297,0.1288
+Oog in Al,690,480,135.05,0.1353
+Oog in Al,690,510,145.04,0.1403
+Oog in Al,690,540,150.59,0.1467
+Oog in Al,690,570,151.33,0.149
+Oog in Al,690,600,151.7,0.1501
+Oog in Al,690,630,157.25,0.1559
+Oog in Al,690,660,159.7724,0.1624
+Oog in Al,690,690,156.14,0.1647
+Oog in Al,690,720,159.7759,0.1691
+Oog in Al,720,0,317.6567,0.0195
+Oog in Al,720,30,313.3029,0.0228
+Oog in Al,720,60,270.8292,0.0331
+Oog in Al,720,90,235.9404,0.044
+Oog in Al,720,120,203.6083,0.0523
+Oog in Al,720,150,181.67,0.0665
+Oog in Al,720,180,162.9272,0.0754
+Oog in Al,720,210,144.2554,0.0807
+Oog in Al,720,240,134.7818,0.089
+Oog in Al,720,270,125.8,0.1001
+Oog in Al,720,300,121.36,0.1073
+Oog in Al,720,330,125.7544,0.1163
+Oog in Al,720,360,124.69,0.1206
+Oog in Al,720,390,133.94,0.1305
+Oog in Al,720,420,134.4138,0.1301
+Oog in Al,720,450,135.42,0.1357
+Oog in Al,720,480,145.3424,0.1416
+Oog in Al,720,510,143.2715,0.1464
+Oog in Al,720,540,146.52,0.1532
+Oog in Al,720,570,148.4538,0.1549
+Oog in Al,720,600,151.7,0.1584
+Oog in Al,720,630,147.1671,0.1638
+Oog in Al,720,660,146.52,0.1703
+Oog in Al,720,690,153.8208,0.1698
+Oog in Al,720,720,154.8683,0.1707
+Oog in Al,750,0,313.9567,0.035
+Oog in Al,750,30,302.322,0.0433
+Oog in Al,750,60,266.6767,0.0518
+Oog in Al,750,90,233.0966,0.056
+Oog in Al,750,120,203.64,0.0709
+Oog in Al,750,150,176.8187,0.0794
+Oog in Al,750,180,155.0145,0.0866
+Oog in Al,750,210,139.3604,0.0944
+Oog in Al,750,240,128.39,0.1019
+Oog in Al,750,270,123.3973,0.1087
+Oog in Al,750,300,128.39,0.1163
+Oog in Al,750,330,128.6959,0.1257
+Oog in Al,750,360,130.5256,0.1301
+Oog in Al,750,390,130.4932,0.1371
+Oog in Al,750,420,133.94,0.141
+Oog in Al,750,450,139.49,0.1468
+Oog in Al,750,480,144.1571,0.1523
+Oog in Al,750,510,141.0364,0.1564
+Oog in Al,750,540,145.3059,0.1597
+Oog in Al,750,570,148.3357,0.1655
+Oog in Al,750,600,153.55,0.1699
+Oog in Al,750,630,154.66,0.1707
+Oog in Al,750,660,154.4278,0.1726
+Oog in Al,750,690,155.8301,0.1752
+Oog in Al,750,720,159.1,0.1786
+Oog in Al,780,0,310.2567,0.0623
+Oog in Al,780,30,299.6517,0.068
+Oog in Al,780,60,273.6107,0.0719
+Oog in Al,780,90,224.7496,0.0808
+Oog in Al,780,120,197.1219,0.0844
+Oog in Al,780,150,172.7319,0.0935
+Oog in Al,780,180,156.5152,0.1022
+Oog in Al,780,210,144.5825,0.1035
+Oog in Al,780,240,128.7722,0.1166
+Oog in Al,780,270,132.7128,0.1209
+Oog in Al,780,300,130.24,0.1289
+Oog in Al,780,330,133.1324,0.1355
+Oog in Al,780,360,132.46,0.1398
+Oog in Al,780,390,132.09,0.1418
+Oog in Al,780,420,136.53,0.1481
+Oog in Al,780,450,136.0458,0.1564
+Oog in Al,780,480,136.8462,0.1602
+Oog in Al,780,510,143.19,0.1656
+Oog in Al,780,540,144.6162,0.1654
+Oog in Al,780,570,144.7632,0.17
+Oog in Al,780,600,150.22,0.1746
+Oog in Al,780,630,154.4129,0.1765
+Oog in Al,780,660,155.2925,0.1805
+Oog in Al,780,690,156.4814,0.1812
+Oog in Al,780,720,163.17,0.1835
+Oog in Al,810,0,310.2567,0.0908
+Oog in Al,810,30,299.8259,0.0934
+Oog in Al,810,60,262.2639,0.0944
+Oog in Al,810,90,232.9611,0.0949
+Oog in Al,810,120,198.5107,0.0997
+Oog in Al,810,150,164.285,0.1086
+Oog in Al,810,180,151.6942,0.1104
+Oog in Al,810,210,135.42,0.1178
+Oog in Al,810,240,132.2385,0.1275
+Oog in Al,810,270,125.43,0.1333
+Oog in Al,810,300,129.8024,0.138
+Oog in Al,810,330,127.28,0.1472
+Oog in Al,810,360,133.57,0.1507
+Oog in Al,810,390,136.8811,0.1536
+Oog in Al,810,420,140.6,0.1578
+Oog in Al,810,450,140.97,0.1626
+Oog in Al,810,480,141.3388,0.1649
+Oog in Al,810,510,142.45,0.1676
+Oog in Al,810,540,146.8344,0.1719
+Oog in Al,810,570,148.74,0.1754
+Oog in Al,810,600,152.44,0.1774
+Oog in Al,810,630,152.81,0.1795
+Oog in Al,810,660,151.75,0.185
+Oog in Al,810,690,150.59,0.193
+Oog in Al,810,720,155.2473,0.1951
+Oog in Al,840,0,313.9567,0.1141
+Oog in Al,840,30,299.5899,0.1167
+Oog in Al,840,60,264.2207,0.1166
+Oog in Al,840,90,222.1674,0.1167
+Oog in Al,840,120,194.8293,0.1205
+Oog in Al,840,150,168.468,0.1241
+Oog in Al,840,180,148.37,0.1288
+Oog in Al,840,210,140.6236,0.1281
+Oog in Al,840,240,129.9413,0.1346
+Oog in Al,840,270,128.76,0.1412
+Oog in Al,840,300,124.9699,0.1472
+Oog in Al,840,330,128.76,0.1532
+Oog in Al,840,360,133.57,0.155
+Oog in Al,840,390,137.64,0.1599
+Oog in Al,840,420,135.7368,0.1625
+Oog in Al,840,450,141.71,0.165
+Oog in Al,840,480,144.2714,0.1711
+Oog in Al,840,510,148.8726,0.1741
+Oog in Al,840,540,147.6296,0.1795
+Oog in Al,840,570,155.0901,0.1843
+Oog in Al,840,600,151.7,0.1851
+Oog in Al,840,630,155.267,0.1947
+Oog in Al,840,660,157.7446,0.1979
+Oog in Al,840,690,154.29,0.2003
+Oog in Al,840,720,154.9337,0.2045
+Oog in Al,870,0,313.9567,0.1388
+Oog in Al,870,30,299.6877,0.1398
+Oog in Al,870,60,264.9026,0.1402
+Oog in Al,870,90,233.8024,0.135
+Oog in Al,870,120,200.5166,0.1397
+Oog in Al,870,150,171.4218,0.1428
+Oog in Al,870,180,157.2277,0.142
+Oog in Al,870,210,141.8825,0.1455
+Oog in Al,870,240,139.2526,0.1498
+Oog in Al,870,270,133.94,0.1534
+Oog in Al,870,300,135.79,0.1593
+Oog in Al,870,330,132.1246,0.1624
+Oog in Al,870,360,134.752,0.1664
+Oog in Al,870,390,136.9,0.1693
+Oog in Al,870,420,133.2,0.1716
+Oog in Al,870,450,134.31,0.1739
+Oog in Al,870,480,141.4778,0.1787
+Oog in Al,870,510,146.89,0.1865
+Oog in Al,870,540,150.6928,0.1898
+Oog in Al,870,570,145.04,0.1956
+Oog in Al,870,600,154.6518,0.1966
+Oog in Al,870,630,156.007,0.2012
+Oog in Al,870,660,156.14,0.2016
+Oog in Al,870,690,159.84,0.207
+Oog in Al,870,720,158.36,0.208
+Oog in Al,900,0,310.2567,0.1621
+Oog in Al,900,30,299.8635,0.1645
+Oog in Al,900,60,261.7716,0.161
+Oog in Al,900,90,222.7669,0.1578
+Oog in Al,900,120,191.1423,0.1602
+Oog in Al,900,150,165.1322,0.158
+Oog in Al,900,180,153.7123,0.158
+Oog in Al,900,210,144.3,0.1599
+Oog in Al,900,240,136.3122,0.1658
+Oog in Al,900,270,133.94,0.1652
+Oog in Al,900,300,134.547,0.1711
+Oog in Al,900,330,134.5369,0.1795
+Oog in Al,900,360,134.68,0.1809
+Oog in Al,900,390,128.76,0.1827
+Oog in Al,900,420,132.46,0.1875
+Oog in Al,900,450,136.16,0.1926
+Oog in Al,900,480,144.3,0.1951
+Oog in Al,900,510,145.04,0.1992
+Oog in Al,900,540,152.07,0.2029
+Oog in Al,900,570,153.8607,0.2031
+Oog in Al,900,600,158.4264,0.2044
+Oog in Al,900,630,152.07,0.207
+Oog in Al,900,660,153.55,0.211
+Oog in Al,900,690,157.84,0.2158
+Oog in Al,900,720,158.2959,0.2169
+Oog in Al,930,0,313.9567,0.1894
+Oog in Al,930,30,298.4115,0.1857
+Oog in Al,930,60,265.3717,0.182
+Oog in Al,930,90,225.4915,0.1707
+Oog in Al,930,120,187.3191,0.1742
+Oog in Al,930,150,164.65,0.1708
+Oog in Al,930,180,153.8715,0.1732
+Oog in Al,930,210,145.1158,0.1773
+Oog in Al,930,240,140.23,0.182
+Oog in Al,930,270,136.16,0.1838
+Oog in Al,930,300,137.7001,0.189
+Oog in Al,930,330,141.71,0.1892
+Oog in Al,930,360,133.94,0.1931
+Oog in Al,930,390,141.34,0.1979
+Oog in Al,930,420,137.27,0.2016
+Oog in Al,930,450,140.97,0.1996
+Oog in Al,930,480,140.5714,0.2039
+Oog in Al,930,510,143.56,0.2057
+Oog in Al,930,540,142.08,0.2105
+Oog in Al,930,570,151.7,0.2135
+Oog in Al,930,600,154.1944,0.2149
+Oog in Al,930,630,156.88,0.2166
+Oog in Al,930,660,153.047,0.2197
+Oog in Al,930,690,155.4,0.221
+Oog in Al,930,720,155.03,0.221
+Oog in Al,960,0,310.2567,0.2075
+Oog in Al,960,30,295.3273,0.1999
+Oog in Al,960,60,259.9154,0.1951
+Oog in Al,960,90,233.0214,0.1927
+Oog in Al,960,120,200.8367,0.184
+Oog in Al,960,150,172.5134,0.19
+Oog in Al,960,180,153.6861,0.1855
+Oog in Al,960,210,145.9392,0.1863
+Oog in Al,960,240,150.0247,0.1913
+Oog in Al,960,270,146.52,0.1964
+Oog in Al,960,300,145.1117,0.1978
+Oog in Al,960,330,136.8982,0.2025
+Oog in Al,960,360,134.6124,0.2048
+Oog in Al,960,390,137.8932,0.2093
+Oog in Al,960,420,145.41,0.2123
+Oog in Al,960,450,144.3,0.216
+Oog in Al,960,480,142.08,0.2167
+Oog in Al,960,510,147.4999,0.2169
+Oog in Al,960,540,145.04,0.2162
+Oog in Al,960,570,145.04,0.2213
+Oog in Al,960,600,148.37,0.2257
+Oog in Al,960,630,150.59,0.227
+Oog in Al,960,660,151.3034,0.2304
+Oog in Al,960,690,152.9426,0.2279
+Oog in Al,960,720,152.07,0.2318
+Oog in Al,990,0,306.5567,0.2088
+Oog in Al,990,30,287.1643,0.2092
+Oog in Al,990,60,261.3719,0.2064
+Oog in Al,990,90,219.5976,0.2005
+Oog in Al,990,120,192.1433,0.1971
+Oog in Al,990,150,171.555,0.1983
+Oog in Al,990,180,161.6349,0.2003
+Oog in Al,990,210,152.2276,0.1992
+Oog in Al,990,240,146.7807,0.1975
+Oog in Al,990,270,149.4124,0.2025
+Oog in Al,990,300,144.3,0.2088
+Oog in Al,990,330,141.71,0.2152
+Oog in Al,990,360,142.193,0.2153
+Oog in Al,990,390,140.1624,0.2166
+Oog in Al,990,420,138.38,0.2184
+Oog in Al,990,450,140.97,0.2226
+Oog in Al,990,480,138.01,0.2272
+Oog in Al,990,510,147.63,0.2267
+Oog in Al,990,540,153.88,0.227
+Oog in Al,990,570,146.52,0.2293
+Oog in Al,990,600,149.48,0.231
+Oog in Al,990,630,151.33,0.2336
+Oog in Al,990,660,148.7134,0.234
+Oog in Al,990,690,148.8569,0.2351
+Oog in Al,990,720,156.14,0.237
+Oog in Al,1020,0,299.1567,0.2192
+Oog in Al,1020,30,293.201,0.2179
+Oog in Al,1020,60,248.7616,0.2162
+Oog in Al,1020,90,218.1177,0.215
+Oog in Al,1020,120,189.2164,0.2149
+Oog in Al,1020,150,169.2476,0.2089
+Oog in Al,1020,180,158.73,0.215
+Oog in Al,1020,210,155.7024,0.2123
+Oog in Al,1020,240,149.85,0.215
+Oog in Al,1020,270,146.15,0.216
+Oog in Al,1020,300,144.9724,0.2198
+Oog in Al,1020,330,143.8624,0.2224
+Oog in Al,1020,360,145.0745,0.223
+Oog in Al,1020,390,148.2006,0.2231
+Oog in Al,1020,420,144.3,0.2241
+Oog in Al,1020,450,149.3409,0.2281
+Oog in Al,1020,480,147.5094,0.2314
+Oog in Al,1020,510,146.1392,0.2301
+Oog in Al,1020,540,148.37,0.2357
+Oog in Al,1020,570,150.96,0.2371
+Oog in Al,1020,600,146.52,0.2372
+Oog in Al,1020,630,150.96,0.2393
+Oog in Al,1020,660,153.92,0.2398
+Oog in Al,1020,690,159.6847,0.2402
+Oog in Al,1020,720,159.47,0.2423
+Oog in Al,1050,0,302.8567,0.2283
+Oog in Al,1050,30,284.3137,0.2249
+Oog in Al,1050,60,256.1955,0.2237
+Oog in Al,1050,90,218.6142,0.2248
+Oog in Al,1050,120,179.9984,0.2263
+Oog in Al,1050,150,163.2339,0.2262
+Oog in Al,1050,180,162.0942,0.224
+Oog in Al,1050,210,156.0724,0.2278
+Oog in Al,1050,240,157.897,0.2319
+Oog in Al,1050,270,156.88,0.2342
+Oog in Al,1050,300,143.93,0.2328
+Oog in Al,1050,330,149.7147,0.2381
+Oog in Al,1050,360,145.41,0.2383
+Oog in Al,1050,390,144.9724,0.2374
+Oog in Al,1050,420,143.6264,0.2328
+Oog in Al,1050,450,148.74,0.2353
+Oog in Al,1050,480,150.59,0.238
+Oog in Al,1050,510,148.8922,0.2362
+Oog in Al,1050,540,148.74,0.2376
+Oog in Al,1050,570,151.6156,0.2412
+Oog in Al,1050,600,150.271,0.2396
+Oog in Al,1050,630,149.48,0.2402
+Oog in Al,1050,660,147.5086,0.2455
+Oog in Al,1050,690,154.66,0.246
+Oog in Al,1050,720,155.994,0.2445
+Oog in Al,1080,0,303.4,0.2387
+Oog in Al,1080,30,287.1603,0.2363
+Oog in Al,1080,60,251.7321,0.2358
+Oog in Al,1080,90,217.5104,0.2357
+Oog in Al,1080,120,189.2573,0.2403
+Oog in Al,1080,150,169.0425,0.2396
+Oog in Al,1080,180,160.21,0.2437
+Oog in Al,1080,210,157.897,0.244
+Oog in Al,1080,240,160.21,0.2416
+Oog in Al,1080,270,162.3624,0.2437
+Oog in Al,1080,300,159.4024,0.2411
+Oog in Al,1080,330,155.4,0.2418
+Oog in Al,1080,360,153.55,0.245
+Oog in Al,1080,390,153.55,0.245
+Oog in Al,1080,420,146.9037,0.2479
+Oog in Al,1080,450,150.1524,0.2473
+Oog in Al,1080,480,150.96,0.2425
+Oog in Al,1080,510,149.7859,0.246
+Oog in Al,1080,540,148,0.2477
+Oog in Al,1080,570,145.78,0.2464
+Oog in Al,1080,600,147.2492,0.2472
+Oog in Al,1080,630,151.4016,0.2485
+Oog in Al,1080,660,148.37,0.2495
+Oog in Al,1080,690,149.85,0.2472
+Oog in Al,1080,720,153.313,0.2468
+Oog in Al,1110,0,310.8,0.2451
+Oog in Al,1110,30,292.744,0.2423
+Oog in Al,1110,60,251.9947,0.2462
+Oog in Al,1110,90,208.4675,0.2486
+Oog in Al,1110,120,181.6119,0.2555
+Oog in Al,1110,150,166.0158,0.2527
+Oog in Al,1110,180,162.06,0.2582
+Oog in Al,1110,210,155.4,0.256
+Oog in Al,1110,240,151.7,0.2564
+Oog in Al,1110,270,159.0717,0.2507
+Oog in Al,1110,300,157.8807,0.252
+Oog in Al,1110,330,153.18,0.2553
+Oog in Al,1110,360,150.8924,0.2555
+Oog in Al,1110,390,153.92,0.2558
+Oog in Al,1110,420,157.25,0.2594
+Oog in Al,1110,450,159.8863,0.2558
+Oog in Al,1110,480,155.8927,0.259
+Oog in Al,1110,510,155.6886,0.2616
+Oog in Al,1110,540,149.11,0.2569
+Oog in Al,1110,570,150.59,0.255
+Oog in Al,1110,600,153.18,0.2536
+Oog in Al,1110,630,150.96,0.2563
+Oog in Al,1110,660,151.3288,0.2556
+Oog in Al,1110,690,150.59,0.2568
+Oog in Al,1110,720,151.2738,0.2555
+Oog in Al,1140,0,281.2,0.2451
+Oog in Al,1140,30,272.69,0.2505
+Oog in Al,1140,60,231.6248,0.2563
+Oog in Al,1140,90,197.2733,0.2617
+Oog in Al,1140,120,179.45,0.2667
+Oog in Al,1140,150,168.72,0.2685
+Oog in Al,1140,180,160.95,0.2681
+Oog in Al,1140,210,165.02,0.2645
+Oog in Al,1140,240,163.2331,0.2684
+Oog in Al,1140,270,153.92,0.265
+Oog in Al,1140,300,163.17,0.2643
+Oog in Al,1140,330,160.58,0.2678
+Oog in Al,1140,360,155.4,0.2634
+Oog in Al,1140,390,153.55,0.2681
+Oog in Al,1140,420,148,0.2652
+Oog in Al,1140,450,147.3926,0.2686
+Oog in Al,1140,480,157.4376,0.2671
+Oog in Al,1140,510,158.36,0.2642
+Oog in Al,1140,540,155.7387,0.2687
+Oog in Al,1140,570,151.0413,0.2639
+Oog in Al,1140,600,151.33,0.2645
+Oog in Al,1140,630,150.7516,0.2641
+Oog in Al,1140,660,152.81,0.263
+Oog in Al,1140,690,154.29,0.2604
+Oog in Al,1140,720,156.88,0.2615
+Oog in Al,1170,0,251.6,0.2555
+Oog in Al,1170,30,236.3719,0.2585
+Oog in Al,1170,60,204.24,0.2655
+Oog in Al,1170,90,187.4733,0.2716
+Oog in Al,1170,120,174.64,0.2743
+Oog in Al,1170,150,167.0953,0.2792
+Oog in Al,1170,180,165.6577,0.2818
+Oog in Al,1170,210,161.9924,0.2837
+Oog in Al,1170,240,161.2524,0.2809
+Oog in Al,1170,270,156.0222,0.2744
+Oog in Al,1170,300,156.8124,0.272
+Oog in Al,1170,330,154.66,0.2735
+Oog in Al,1170,360,154.3746,0.2747
+Oog in Al,1170,390,155.7688,0.2715
+Oog in Al,1170,420,152.81,0.2717
+Oog in Al,1170,450,147.63,0.2716
+Oog in Al,1170,480,147.26,0.2734
+Oog in Al,1170,510,148,0.2732
+Oog in Al,1170,540,149.48,0.2707
+Oog in Al,1170,570,153.18,0.2703
+Oog in Al,1170,600,150.59,0.2703
+Oog in Al,1170,630,153.0266,0.2682
+Oog in Al,1170,660,148.8977,0.268
+Oog in Al,1170,690,149.85,0.2669
+Oog in Al,1170,720,150.59,0.2682
+Oog in Al,1200,0,198.0158,0.2724
+Oog in Al,1200,30,196.8356,0.272
+Oog in Al,1200,60,186.0296,0.2789
+Oog in Al,1200,90,172.1197,0.2843
+Oog in Al,1200,120,166.8815,0.2873
+Oog in Al,1200,150,162.06,0.2913
+Oog in Al,1200,180,161.5547,0.2943
+Oog in Al,1200,210,159.0324,0.2918
+Oog in Al,1200,240,161.7562,0.2886
+Oog in Al,1200,270,163.54,0.2855
+Oog in Al,1200,300,162.8,0.2855
+Oog in Al,1200,330,157.9107,0.2848
+Oog in Al,1200,360,157.7929,0.2804
+Oog in Al,1200,390,154.4085,0.2763
+Oog in Al,1200,420,153.18,0.2773
+Oog in Al,1200,450,151.7987,0.2757
+Oog in Al,1200,480,150.0413,0.2777
+Oog in Al,1200,510,150.59,0.2795
+Oog in Al,1200,540,151.0398,0.2769
+Oog in Al,1200,570,151.7,0.2752
+Oog in Al,1200,600,153.55,0.2765
+Oog in Al,1200,630,150.6501,0.279
+Oog in Al,1200,660,155.03,0.2769
+Oog in Al,1200,690,152.3759,0.2733
+Oog in Al,1200,720,155.4,0.2754
+Oog in Al,1230,0,188.7,0.2866
+Oog in Al,1230,30,181.8681,0.2888
+Oog in Al,1230,60,177.6,0.2939
+Oog in Al,1230,90,168.1856,0.2965
+Oog in Al,1230,120,163.0607,0.3013
+Oog in Al,1230,150,165.76,0.3032
+Oog in Al,1230,180,164.9524,0.3036
+Oog in Al,1230,210,162.7008,0.3048
+Oog in Al,1230,240,161.2524,0.3025
+Oog in Al,1230,270,164.8064,0.3
+Oog in Al,1230,300,162.43,0.297
+Oog in Al,1230,330,159.4024,0.2929
+Oog in Al,1230,360,159.84,0.2913
+Oog in Al,1230,390,153.92,0.2907
+Oog in Al,1230,420,155.7024,0.2881
+Oog in Al,1230,450,153.8566,0.2844
+Oog in Al,1230,480,153.3713,0.2809
+Oog in Al,1230,510,149.48,0.2822
+Oog in Al,1230,540,149.85,0.286
+Oog in Al,1230,570,152.3724,0.2837
+Oog in Al,1230,600,156.5088,0.2844
+Oog in Al,1230,630,151.4287,0.2811
+Oog in Al,1230,660,150.96,0.2827
+Oog in Al,1230,690,152.7007,0.2792
+Oog in Al,1230,720,153.92,0.2807
+Oog in Al,1260,0,188.7,0.3126
+Oog in Al,1260,30,180.0699,0.3112
+Oog in Al,1260,60,175.2415,0.3148
+Oog in Al,1260,90,169.4554,0.3173
+Oog in Al,1260,120,164.65,0.3136
+Oog in Al,1260,150,163.4754,0.3135
+Oog in Al,1260,180,162.4927,0.3156
+Oog in Al,1260,210,158.36,0.3131
+Oog in Al,1260,240,160.58,0.3127
+Oog in Al,1260,270,161.6689,0.3047
+Oog in Al,1260,300,157.25,0.3025
+Oog in Al,1260,330,150.22,0.3017
+Oog in Al,1260,360,155.77,0.299
+Oog in Al,1260,390,154.88,0.297
+Oog in Al,1260,420,156.4451,0.2981
+Oog in Al,1260,450,159.84,0.2949
+Oog in Al,1260,480,159.953,0.2914
+Oog in Al,1260,510,157.5524,0.2894
+Oog in Al,1260,540,159.1,0.2869
+Oog in Al,1260,570,152.5198,0.2909
+Oog in Al,1260,600,160.5124,0.2911
+Oog in Al,1260,630,157.9224,0.2914
+Oog in Al,1260,660,154.29,0.2878
+Oog in Al,1260,690,150.96,0.2874
+Oog in Al,1260,720,152.5379,0.2848
+Oog in Al,1290,0,155.4,0.3398
+Oog in Al,1290,30,165.39,0.3361
+Oog in Al,1290,60,167.0874,0.3341
+Oog in Al,1290,90,166.3281,0.3327
+Oog in Al,1290,120,170.94,0.334
+Oog in Al,1290,150,165.9876,0.3301
+Oog in Al,1290,180,166.87,0.3257
+Oog in Al,1290,210,164.65,0.3218
+Oog in Al,1290,240,162.6538,0.3184
+Oog in Al,1290,270,159.47,0.3226
+Oog in Al,1290,300,156.14,0.315
+Oog in Al,1290,330,156.5701,0.3087
+Oog in Al,1290,360,155.77,0.3078
+Oog in Al,1290,390,156.88,0.3044
+Oog in Al,1290,420,157.4077,0.3077
+Oog in Al,1290,450,159.1,0.304
+Oog in Al,1290,480,157.99,0.3075
+Oog in Al,1290,510,153.18,0.2984
+Oog in Al,1290,540,154.29,0.2956
+Oog in Al,1290,570,159.1,0.2953
+Oog in Al,1290,600,155.03,0.2958
+Oog in Al,1290,630,163.17,0.2965
+Oog in Al,1290,660,157.62,0.2981
+Oog in Al,1290,690,157.25,0.2973
+Oog in Al,1290,720,156.88,0.2952
+Oog in Al,1320,0,166.5,0.3489
+Oog in Al,1320,30,169.6183,0.3519
+Oog in Al,1320,60,165.9909,0.3514
+Oog in Al,1320,90,167.98,0.3497
+Oog in Al,1320,120,169.7804,0.3507
+Oog in Al,1320,150,169.6934,0.3445
+Oog in Al,1320,180,169.83,0.3409
+Oog in Al,1320,210,167.61,0.3397
+Oog in Al,1320,240,165.76,0.3337
+Oog in Al,1320,270,164.65,0.3275
+Oog in Al,1320,300,164.0884,0.325
+Oog in Al,1320,330,161.32,0.3202
+Oog in Al,1320,360,159.47,0.3178
+Oog in Al,1320,390,158.36,0.3127
+Oog in Al,1320,420,157.62,0.3088
+Oog in Al,1320,450,152.44,0.3074
+Oog in Al,1320,480,150.9492,0.3067
+Oog in Al,1320,510,154.29,0.3064
+Oog in Al,1320,540,156.6457,0.3017
+Oog in Al,1320,570,154.9624,0.3021
+Oog in Al,1320,600,156.51,0.3038
+Oog in Al,1320,630,159.47,0.3042
+Oog in Al,1320,660,167.98,0.3054
+Oog in Al,1320,690,165.39,0.3051
+Oog in Al,1320,720,162.43,0.3032
+Oog in Al,1350,0,170.2,0.3696
+Oog in Al,1350,30,174.9618,0.3694
+Oog in Al,1350,60,171.8446,0.3678
+Oog in Al,1350,90,171.8485,0.3624
+Oog in Al,1350,120,168.72,0.3599
+Oog in Al,1350,150,169.09,0.3538
+Oog in Al,1350,180,167.24,0.3525
+Oog in Al,1350,210,169.1501,0.3499
+Oog in Al,1350,240,163.54,0.345
+Oog in Al,1350,270,164.65,0.3371
+Oog in Al,1350,300,166.13,0.3336
+Oog in Al,1350,330,162.8077,0.3265
+Oog in Al,1350,360,162.06,0.3244
+Oog in Al,1350,390,160.1932,0.3191
+Oog in Al,1350,420,157.99,0.3175
+Oog in Al,1350,450,155.03,0.3109
+Oog in Al,1350,480,156.7206,0.3086
+Oog in Al,1350,510,158.0787,0.3113
+Oog in Al,1350,540,160.5124,0.3109
+Oog in Al,1350,570,160.95,0.3083
+Oog in Al,1350,600,160.7814,0.3056
+Oog in Al,1350,630,158.36,0.3066
+Oog in Al,1350,660,155.03,0.3062
+Oog in Al,1350,690,158.73,0.303
+Oog in Al,1350,720,162.06,0.3021
+Oog in Al,1380,0,177.6,0.3839
+Oog in Al,1380,30,178.34,0.3826
+Oog in Al,1380,60,176.12,0.3812
+Oog in Al,1380,90,177.1627,0.3737
+Oog in Al,1380,120,172.7732,0.3686
+Oog in Al,1380,150,171.68,0.3646
+Oog in Al,1380,180,169.46,0.3585
+Oog in Al,1380,210,169.83,0.3545
+Oog in Al,1380,240,163.91,0.3523
+Oog in Al,1380,270,164.28,0.3479
+Oog in Al,1380,300,165.9384,0.3428
+Oog in Al,1380,330,164.3366,0.3345
+Oog in Al,1380,360,161.32,0.3305
+Oog in Al,1380,390,162.43,0.3293
+Oog in Al,1380,420,166.5,0.3257
+Oog in Al,1380,450,158.6207,0.3211
+Oog in Al,1380,480,160.2142,0.3196
+Oog in Al,1380,510,161.69,0.3145
+Oog in Al,1380,540,162.8,0.3145
+Oog in Al,1380,570,157.99,0.311
+Oog in Al,1380,600,159.1,0.3118
+Oog in Al,1380,630,156.8684,0.3154
+Oog in Al,1380,660,159.1,0.3117
+Oog in Al,1380,690,155.77,0.3112
+Oog in Al,1380,720,156.14,0.3075

@@ -39,8 +39,10 @@ DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 # CONSTANTES DE TIEMPO (ESCALA MINUTAL)
 N_DAYS = 7
 STEPS_PER_HOUR = 60
-TOTAL_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR  # 10080 minutos
-WARMUP_MINUTES = 48 * STEPS_PER_HOUR          # 2880 minutos
+WEEK_MINUTES = N_DAYS * 24 * STEPS_PER_HOUR   # 10080 minutos
+N_WEEKS = 2                                   # la misma semana dos veces: la primera es de arranque
+TOTAL_MINUTES = N_WEEKS * WEEK_MINUTES
+WARMUP_MINUTES = WEEK_MINUTES                 # se evalua la segunda semana completa, de lunes a domingo
 WINDOW_DAYS = (TOTAL_MINUTES - WARMUP_MINUTES) // (24 * STEPS_PER_HOUR)
 CRS_WGS84 = "EPSG:4326"
 
@@ -66,7 +68,7 @@ PENALTY_KW = 1e6
 
 N_EVAL_SEEDS = 20
 RUN_SWEEP = True
-SWEEP_MU = list(range(0, 24 * 60, 30))
+SWEEP_MU = list(range(0, 23 * 60 + 1, 30))
 SWEEP_SIGMA = list(range(0, 12 * 60 + 1, 30))
 # --- NUEVO: parametros anadidos ---
 HOUSEHOLD_COL = "family"   # identificador del hogar en los horarios de vehículos
@@ -195,7 +197,13 @@ def load_agents(study_case):
     
     h_in = df[df["todo"] == "Home_in"].drop_duplicates(subset=keys, keep="first").copy()
     h_in["agent"] = h_in["scenario"] + "_" + h_in["agent"].astype(str)
-    h_in["cell_id"] = h_in["b_norm"].map(b_to_c).fillna("unassigned")
+    # Si aparca fuera de la malla del barrio, cuenta la celda de su casa
+    homes = {}
+    for sc in loaded:
+        c = pd.read_parquet(project_root / "data" / sc / study_case / "population" / "pop_citizen.parquet", columns=["family", "Home"])
+        homes.update(zip(zip([sc] * len(c), c["family"]), c["Home"].apply(normalize_id)))
+    home = pd.Series([homes[k] for k in zip(h_in["scenario"], h_in["family"])], index=h_in.index)
+    h_in["cell_id"] = h_in["b_norm"].map(b_to_c).fillna(home.map(b_to_c)).fillna("unassigned")
     daily = h_in[["agent", "scenario", "day_idx", "minute_in", "TEA [kWh]", "cell_id"]].rename(
         columns={"minute_in": "start_minute", "TEA [kWh]": "e_daily_kwh"}
     )
@@ -233,73 +241,75 @@ def prep_tables(daily, dep):
         })
     return tables
 
+def next_departure(tb, d):
+    """Minuto de la siguiente salida de casa despues del dia d (d cuenta desde el inicio de la simulacion; la semana se repite)."""
+    for d2 in range(d + 1, d + N_DAYS + 1):
+        if tb["dep"][d2 % N_DAYS] >= 0:
+            return d2 * 1440 + tb["dep"][d2 % N_DAYS]
+    return None
+
+
 def sim_agent(tb, cfg, mu, sigma, rng, cnt, eng, cell_power=None):
-    horizon = TOTAL_MINUTES
-    power = np.zeros(horizon)
+    """
+    La semana se simula N_WEEKS veces seguidas, asi que despues del domingo viene el lunes.
+    cnt cuenta solo las sesiones de la ultima semana; eng, toda la simulacion.
+    """
+    size = TOTAL_MINUTES + WEEK_MINUTES + 1440        # lo que se carga despues del final no se pierde
+    power = np.zeros(size)
     batt, soc = tb["batt"], tb["soc0"]
     eng[2] += soc * batt
     del_mode = mu > 0 or sigma > 0
 
-    for d in range(N_DAYS):
-        if tb["arr"][d] < 0: continue
-        t_arr = d * 1440 + tb["arr"][d]
-        if t_arr >= horizon: break
+    for d in range(N_WEEKS * N_DAYS):
+        k = d % N_DAYS
+        if tb["arr"][k] < 0: continue
+        t_arr = d * 1440 + tb["arr"][k]
+        one = float(t_arr >= WARMUP_MINUTES)          # 1 en la semana que se evalua
+        t_dep = next_departure(tb, d) if cfg["real_departure"] else (d + 1) * 1440 + tb["arr"][k]
 
-        t_dep, nxt = horizon, False
-        if cfg["real_departure"]:
-            for d2 in range(d + 1, N_DAYS):
-                if tb["dep"][d2] >= 0:
-                    t_dep, nxt = d2 * 1440 + tb["dep"][d2], True
-                    break
-        else:
-            t_dep, nxt = (d + 1) * 1440 + tb["arr"][d], True
-
-        eng[0] += min(tb["e"][d], soc * batt)   # consumida: con el SoC ANTES del viaje (antes estaba despues)
-        soc = max(soc - tb["e"][d] / batt, 0.0)
+        eng[0] += min(tb["e"][k], soc * batt)
+        soc = max(soc - tb["e"][k] / batt, 0.0)
         e_need = max(0.0, (SOC_TARGET - soc) * batt)
 
         if e_need > 0:
-            cnt[0] += 1
+            cnt[0] += one
             delay = 0
             if del_mode:
-                if soc < SOC_PRIORITY: cnt[2] += 1
+                if soc < SOC_PRIORITY: cnt[2] += one
                 else:
                     delay = int(max(0, rng.normal(mu, sigma)))
-                    if delay > 0: cnt[1] += 1
-            
+                    if delay > 0: cnt[1] += one
+
             t_start = t_arr + delay
             add = 0.0
             if t_start >= t_dep:
-                cnt[3] += 1
+                cnt[3] += one                         # el coche se va antes de empezar
             else:
                 dur = int(np.ceil(e_need / E_CHARGE_PER_MIN))
-                t_end = min(t_start + dur, min(t_dep, horizon))
+                t_end = min(t_start + dur, t_dep)
                 if t_end > t_start:
                     steps = t_end - t_start
                     before = power[t_start:t_end].copy()
                     add = min(e_need, steps * E_CHARGE_PER_MIN)
                     power[t_start:t_end] += P_CHARGE_KW
                     over = steps * E_CHARGE_PER_MIN - add
-                    if over > 0 and (t_end < horizon or cfg["fix_last_hour"]):
-                        power[t_end - 1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)
-                    if cell_power is not None:   # cada carga, en la celda donde aparca ESE día
-                        cell = cell_power.setdefault(tb["cells"][d], np.zeros(horizon))
+                    if over > 0: power[t_end - 1] = P_CHARGE_KW * (1.0 - over / E_CHARGE_PER_MIN)
+                    if cell_power is not None:   # cada carga, en la celda donde aparca ESE dia
+                        cell = cell_power.setdefault(tb["cells"][k], np.zeros(size))
                         cell[t_start:t_end] += power[t_start:t_end] - before
             if add < e_need - 1e-9:
-                cnt[4] += 1
-                if t_dep >= horizon: eng[4] += e_need - add   # no servida por fin del horizonte
-                else: eng[5] += e_need - add                  # no servida por salida del vehiculo
+                cnt[4] += one
+                eng[5] += (e_need - add) * one        # no servida por salida del vehiculo
             eng[1] += add
             if cfg["credit_partial_soc"]: soc = min(soc + add / batt, SOC_TARGET)
             elif e_need - add <= 0: soc = SOC_TARGET
 
-        if nxt:
-            cnt[5] += 1
-            if soc < SOC_MIN_DEPARTURE - 1e-9: cnt[6] += 1
-            if soc < SOC_TARGET - 1e-6: cnt[7] += 1
-    
+        cnt[5] += one
+        if soc < SOC_MIN_DEPARTURE - 1e-9: cnt[6] += one
+        if soc < SOC_TARGET - 1e-6: cnt[7] += one
+
     eng[3] += soc * batt
-    return power
+    return power[:TOTAL_MINUTES]
 
 def run_fleet(tables, cfg, mu, sigma, seed, collect=False):
     rng = np.random.default_rng(seed)
@@ -369,7 +379,7 @@ def summarize(r, scale, n_ev, households):
     peak = float(w.max())
     out = {
         "peak_kw": peak,
-        "peak_day": DAY_NAMES[t // 1440],
+        "peak_day": DAY_NAMES[t // 1440 % N_DAYS],
         "peak_time": f"{(t % 1440) // 60:02d}:{t % 60:02d}",
         "peak_kw_15min": float(w.reshape(-1, 15).mean(axis=1).max()),
         "peak_kw_60min": float(w.reshape(-1, 60).mean(axis=1).max()),
@@ -387,12 +397,12 @@ def summarize(r, scale, n_ev, households):
         "energy_total_horizon_delivered_kwh": float(eng[1] * scale),
         "energy_total_horizon_consumed_kwh": float(eng[0] * scale),
         "energy_balance_residual_kwh": float((eng[1] - eng[0] - (eng[3] - eng[2])) * scale),
-        "energy_unmet_truncated_by_horizon_kwh": float(eng[4] * scale),
+        "energy_stored_end_kwh": float(eng[3] * scale),            # en las baterias, tras la ultima sesion
         "energy_unmet_due_to_departure_kwh": float(eng[5] * scale),
         "daily_peak_window_kw": w.reshape(-1, 1440).max(axis=1).tolist(),
     }
     if r.get("cell_power"):
-        cp = np.array([c[WARMUP_MINUTES:] * scale for c in r["cell_power"].values()])
+        cp = np.array([c[WARMUP_MINUTES:TOTAL_MINUTES] * scale for c in r["cell_power"].values()])
         pk = cp.max(axis=1)
         out["cells"] = {"n_cells_with_ev": int(len(pk)), "cell_peak_max_kw": float(pk.max()),
                         "cell_peak_p90_kw": float(np.percentile(pk, 90))}
@@ -414,7 +424,6 @@ def generate_academic_figures(results_dict, output_folder):
         M = districts[n]["modes"]["corrected"]
         b = np.array(M["profiles"]["baseline_kw_15min"]); o = np.array(M["profiles"]["optimized_kw_15min"])
         h = (np.arange(len(b)) + 0.5) * 0.25   # horas (medias de 15 min)
-        ax.axvspan(0, WARMUP_MINUTES / 60, color="#888888", alpha=0.12, lw=0)
         ax.plot(h, b, color=C_UNC, lw=1.6, label="Uncontrolled (immediate charging)")
         ax.plot(h, o, color=C_DEL, lw=1.6, ls="--", label="Distributed delay (optimised for each district)")
         ax.set_xlim(0, 168); ax.set_ylim(bottom=0)
@@ -494,7 +503,7 @@ def save_cell_table(case, tables, runs, scale):
     parked = pd.DataFrame([(c, tb["agent"]) for tb in tables for c in tb["cells"] if c], columns=["cell_id", "agent"])
     out["n_ev"] = out["cell_id"].map(parked.groupby("cell_id")["agent"].nunique()).fillna(0).astype(int)
     for name, r in runs.items():
-        kw = {c: p[WARMUP_MINUTES:] * scale for c, p in r["cell_power"].items()}
+        kw = {c: p[WARMUP_MINUTES:TOTAL_MINUTES] * scale for c, p in r["cell_power"].items()}
         out[f"{name}_kwh_per_day"] = out["cell_id"].map({c: p.sum() / STEPS_PER_HOUR / WINDOW_DAYS for c, p in kw.items()})
         out[f"{name}_mean_kw"] = out["cell_id"].map({c: p.mean() for c, p in kw.items()})
         out[f"{name}_peak_kw"] = out["cell_id"].map({c: p.max() for c, p in kw.items()})
@@ -506,7 +515,7 @@ def main():
         "config": {
             "P_CHARGE_KW": P_CHARGE_KW, "SOC_TARGET": SOC_TARGET, "SOC_PRIORITY": SOC_PRIORITY,
             "SOC_MIN_DEPARTURE": SOC_MIN_DEPARTURE, "BATT": [BATT_MEAN, BATT_STD, BATT_MIN, BATT_MAX],
-            "SOC0": [SOC0_LOW, SOC0_HIGH], "N_DAYS": N_DAYS, "WARMUP_MINUTES": WARMUP_MINUTES,
+            "SOC0": [SOC0_LOW, SOC0_HIGH], "N_DAYS": N_DAYS, "N_WEEKS": N_WEEKS, "WARMUP_MINUTES": WARMUP_MINUTES,
             "DE": {"bounds": DE_BOUNDS, "maxiter": DE_MAXITER, "popsize": DE_POPSIZE, "seed": DE_SEED},
             "SIM_SEED": SIM_SEED, "N_OPT_SEEDS": N_OPT_SEEDS, "N_EVAL_SEEDS": N_EVAL_SEEDS, "MAX_UNMET_SHARE": MAX_UNMET_SHARE,
             "SWEEP_MU_STEP_MIN": SWEEP_MU[1] - SWEEP_MU[0] if len(SWEEP_MU) > 1 else None,
@@ -564,7 +573,7 @@ def main():
                     "nfev": int(res.nfev), "success": bool(res.success),
                     "summary": summarize(ro, scale, n_ev, households),
                     "stochastic_check": evaluate_seeds(tables, cfg, mu, sigma, scale),
-                    "profile_15min_kw": block_mean(ro["fleet"] * scale, 15).tolist(),
+                    "profile_15min_kw": block_mean(ro["fleet"][WARMUP_MINUTES:] * scale, 15).tolist(),
                 }
                 o_ = optima[name]["summary"]; s_ = optima[name]["stochastic_check"]
                 print(f"    mu={mu/60:.1f} h, sigma={sigma/60:.1f} h | pico {o_['peak_kw']:.1f} kW "
@@ -582,7 +591,7 @@ def main():
                 "optima": {k: {kk: vv for kk, vv in v.items() if kk != "profile_15min_kw"} for k, v in optima.items()},
                 "sweep": sweep,
                 "profiles": {
-                    "baseline_kw_15min": block_mean(rb["fleet"] * scale, 15).tolist(),
+                    "baseline_kw_15min": block_mean(rb["fleet"][WARMUP_MINUTES:] * scale, 15).tolist(),
                     "optimized_kw_15min": unc["profile_15min_kw"],
                 },
             }

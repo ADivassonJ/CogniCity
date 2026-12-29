@@ -1,17 +1,17 @@
 indicator,kanaleneiland_80,kanaleneiland_100,kanaleneiland_120,oog_in_al_80,oog_in_al_100,oog_in_al_120
 Mean absolute error (min),11.1,16.6,23.6,11.8,18.8,24.6
 Mean absolute relative error (%),16.0,25.3,36.7,16.5,27.9,37.6
-Days of use per car and week,5.93,4.08,2.61,6.18,4.21,2.61
-Simulated EVs,288,280,245,189,185,163
-"Charging energy, Wed-Sun (MWh)",13.33,9.57,6.14,9.19,6.60,4.17
-Uncontrolled peak (kW),670.4,475.9,290.8,467.3,330.9,197.9
-Coincidence factor,0.63,0.46,0.32,0.67,0.48,0.33
-<= 1%: peak reduction (%),57.6,55.4,50.5,53.4,50.7,43.6
-<= 1%: skipped sessions (%),0.8,0.7,0.6,1.2,1.0,0.8
-<= 1%: departures <80% SoC (%),3.7,2.8,2.0,5.2,4.0,2.8
-<= 3%: peak reduction (%),59.2,56.9,51.6,55.1,53.0,46.7
-<= 3%: skipped sessions (%),2.2,1.9,1.5,2.5,2.1,1.7
-<= 3%: departures <80% SoC (%),6.0,4.6,3.2,8.6,6.5,4.5
-Unconstrained: peak reduction (%),55.8,61.7,60.1,57.1,58.4,52.5
-Unconstrained: skipped sessions (%),25.5,21.5,16.8,12.7,10.2,7.8
-Unconstrained: departures <80% SoC (%),31.3,25.0,18.3,22.2,16.9,11.6
+Days of use per car and week,5.92,4.07,2.61,6.17,4.22,2.61
+Simulated EVs,289,280,245,190,186,163
+Charging energy per week (MWh),18.78,12.76,7.31,13.04,8.84,4.94
+Uncontrolled peak (kW),670.2,473.9,286.3,467.8,329.4,194.6
+Coincidence factor,0.63,0.46,0.32,0.66,0.48,0.32
+<= 1%: peak reduction (%),58.8,59.5,58.2,53.7,53.4,51.1
+<= 1%: skipped sessions (%),1.5,1.0,0.7,0.9,0.6,0.4
+<= 1%: departures <80% SoC (%),5.6,4.0,2.5,5.0,3.5,2.2
+<= 3%: peak reduction (%),59.3,60.9,60.7,55.3,56.3,55.6
+<= 3%: skipped sessions (%),3.3,2.3,1.4,3.7,2.6,1.6
+<= 3%: departures <80% SoC (%),9.1,6.5,4.1,10.2,7.3,4.5
+Unconstrained: peak reduction (%),59.3,62.7,63.1,54.5,60.0,60.9
+Unconstrained: skipped sessions (%),7.6,5.5,3.5,12.6,9.2,5.8
+Unconstrained: departures <80% SoC (%),16.4,12.1,7.7,24.3,17.8,11.3

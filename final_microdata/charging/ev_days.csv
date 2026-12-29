@@ -424,6 +424,7 @@ Kanaleneiland,s03,priv_vehicle_470,5,Sa,494,928,13.840957,cell_14_12
 Kanaleneiland,s03,priv_vehicle_470,6,Su,520,656,10.95057,cell_14_12
 Kanaleneiland,s03,priv_vehicle_477,0,Mo,523,602,8.5500307,cell_6_8
 Kanaleneiland,s03,priv_vehicle_477,2,We,523,602,8.5500307,cell_6_8
+Kanaleneiland,s03,priv_vehicle_496,2,We,493,608,6.931785,cell_18_12
 Kanaleneiland,s03,priv_vehicle_52,0,Mo,465,611,10.574318,cell_8_6
 Kanaleneiland,s03,priv_vehicle_52,3,Th,465,553,7.9307382,cell_8_6
 Kanaleneiland,s03,priv_vehicle_52,4,Fr,435,575,10.574318,cell_8_6
@@ -1559,7 +1560,7 @@ Oog in Al,s05,priv_vehicle_103,1,Tu,494,1014,9.4973388,cell_4_1
 Oog in Al,s05,priv_vehicle_103,2,We,464,980,9.4973388,cell_4_1
 Oog in Al,s05,priv_vehicle_103,3,Th,494,1052,11.858815,cell_4_1
 Oog in Al,s05,priv_vehicle_103,5,Sa,554,709,9.4459048,cell_4_1
-Oog in Al,s05,priv_vehicle_154,2,We,526,,0,
+Oog in Al,s05,priv_vehicle_154,2,We,526,1260,13.41987,cell_9_1
 Oog in Al,s05,priv_vehicle_154,5,Sa,520,715,8.2258196,cell_9_1
 Oog in Al,s05,priv_vehicle_154,6,Su,518,655,9.1750529,cell_9_1
 Oog in Al,s05,priv_vehicle_178,0,Mo,551,699,7.1116224,cell_8_3

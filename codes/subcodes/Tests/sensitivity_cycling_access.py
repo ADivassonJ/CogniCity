@@ -27,7 +27,7 @@ PARTS = [f"s0{i}" for i in range(1, 11)]
 CASES = ["Kanaleneiland", "Oog in Al"]
 ACTIVE = ["Home_out", "WoS", "Dutties", "Home_in", "Home"]
 P_KW, TARGET, PRIORITY = 3.7, 0.8, 0.5
-H, WARM = 7 * 1440, 2880
+WARM, H = 7 * 1440, 14 * 1440        # the week is simulated twice; the second one is evaluated
 N_DRAWS = 20
 
 # ---- charging script of the paper: same loaders, battery draws and arrival tables ----
@@ -65,7 +65,7 @@ v3["extract_tif_grid_cells"] = census_grid; v3["read_schedules"] = ev_schedules
 def simulate(tables, mu, sg, seed, per_charger=None, hold=False):
     """per_charger=None: one charger per vehicle. hold=True: the charger is occupied until departure.
     Each session takes place in the cell where the vehicle parks that day."""
-    rng = np.random.default_rng(seed); load = np.zeros(H + 1); n = skip = dep = below = 0
+    rng = np.random.default_rng(seed); load = np.zeros(H + 9 * 1440); n = skip = dep = below = 0
     free = None
     if per_charger is not None:
         users = {}
@@ -77,23 +77,22 @@ def simulate(tables, mu, sg, seed, per_charger=None, hold=False):
     def request(i, d0):
         nonlocal n, dep, below
         t = tables[i]
-        for d in range(d0, 7):
-            if t["arr"][d] < 0: continue
-            soc[i] = max(soc[i] - t["e"][d] / t["batt"], 0.0)
-            nx = next((x for x in range(d + 1, 7) if t["dep"][x] >= 0), None)
-            td = H if nx is None else nx * 1440 + t["dep"][nx]
+        for d in range(d0, 14):
+            if t["arr"][d % 7] < 0: continue
+            soc[i] = max(soc[i] - t["e"][d % 7] / t["batt"], 0.0)
+            td = v3["next_departure"](t, d); one = d >= 7
             if soc[i] >= TARGET:
-                dep += nx is not None; continue
-            n += 1; ta = d * 1440 + t["arr"][d]
+                dep += one; continue
+            n += one; ta = d * 1440 + t["arr"][d % 7]
             delay = 0 if (soc[i] < PRIORITY or (mu == 0 and sg == 0)) else int(max(0, rng.normal(mu, sg)))
-            heapq.heappush(q, (ta + delay, i, d, td, nx is not None)); return
+            heapq.heappush(q, (ta + delay, i, d, td, one)); return
 
     for i in range(len(tables)): request(i, 0)
     while q:
-        t0, i, d, td, nxt = heapq.heappop(q); need = (TARGET - soc[i]) * tables[i]["batt"]
-        f = None if free is None else free[tables[i]["cells"][d]]
+        t0, i, d, td, one = heapq.heappop(q); need = (TARGET - soc[i]) * tables[i]["batt"]
+        f = None if free is None else free[tables[i]["cells"][d % 7]]
         s = t0 if f is None else max(t0, f[0])
-        if s >= td: skip += 1
+        if s >= td: skip += one
         else:
             e = min(s + math.ceil(need / (P_KW / 60)), td)
             load[s:e] += P_KW
@@ -101,7 +100,7 @@ def simulate(tables, mu, sg, seed, per_charger=None, hold=False):
             if over > 0: load[e - 1] -= over * 60
             soc[i] = min(soc[i] + min(need, (e - s) * P_KW / 60) / tables[i]["batt"], TARGET)
             if f is not None: heapq.heapreplace(f, td if hold else e)
-        if nxt: dep += 1; below += soc[i] < TARGET - 1e-6
+        if one: dep += 1; below += soc[i] < TARGET - 1e-6
         request(i, d + 1)
     w = load[WARM:H]
     return w.max(), 100 * skip / max(n, 1), 100 * below / max(dep, 1), w.sum() / 60
@@ -121,8 +120,8 @@ def evaluate(fleets, par, **kw):
 
 out = {}
 # ================= 1. validation =================
-ODIN = {"c_arch_0": (86.12, 82.49, 89.75), "c_arch_1": (87.84, 83.42, 92.26), "c_arch_2": (61.335, 55.105, 67.565),
-        "c_arch_3": (66.54, 60.915, 72.16), "c_arch_4": (84.435, 79.29, 89.59)}
+ODIN = {"c_arch_0": (86.12, 82.49, 89.75), "c_arch_1": (87.84, 83.42, 92.26), "c_arch_2": (61.335, 56.924, 65.746),
+        "c_arch_3": (66.54, 62.553, 70.527), "c_arch_4": (84.435, 80.747, 88.123)}
 rows = []
 for case in CASES:
     VEH[case] = read(case, "vehicle"); c = read(case, "citizen")

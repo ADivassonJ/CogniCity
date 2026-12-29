@@ -240,7 +240,7 @@ class TestModelo(unittest.TestCase):
         for name, target in self.arch['citizen'].set_index('name')['independent_type_mu'].items():
             self.assertAlmostEqual(share[name], target, delta=0.01)
 
-    def test_carga_en_la_celda_donde_aparca_cada_dia(self):
+    def charging_module(self):
         import importlib.util
         for lib in ('geopandas', 'rasterio', 'matplotlib', 'scipy'):
             if importlib.util.find_spec(lib) is None:
@@ -251,14 +251,30 @@ class TestModelo(unittest.TestCase):
         v3 = importlib.util.module_from_spec(spec)
         with mock.patch.object(Path, 'mkdir'):      # no crear carpetas en results/
             spec.loader.exec_module(v3)
+        return v3
+
+    def test_carga_en_la_celda_donde_aparca_cada_dia(self):
+        v3 = self.charging_module()
         car = {'agent': 'a', 'cells': ['A', 'B'] + [None] * 5, 'batt': 60.0, 'soc0': 0.8,
                'arr': np.array([1080, 1080] + [-1] * 5), 'e': np.array([3.7, 7.4] + [0.0] * 5),
                'dep': np.array([480, 480] + [-1] * 5)}
         r = v3.run_fleet([car], v3.MODES['corrected'], 0, 0, 1, collect=True)
-        kwh = {c: p.sum() / 60 for c, p in r['cell_power'].items()}
+        kwh = {c: p.sum() / 60 / v3.N_WEEKS for c, p in r['cell_power'].items()}      # la semana se simula varias veces
         self.assertAlmostEqual(kwh['A'], 3.7, places=6)
         self.assertAlmostEqual(kwh['B'], 7.4, places=6)
-        np.testing.assert_allclose(sum(r['cell_power'].values()), r['fleet'], atol=1e-9)
+        np.testing.assert_allclose(sum(r['cell_power'].values())[:v3.TOTAL_MINUTES], r['fleet'], atol=1e-9)
+
+    def test_despues_del_domingo_viene_el_lunes(self):
+        """Una carga del domingo que se retrasa pasada la medianoche no se pierde: se hace el lunes."""
+        v3 = self.charging_module()
+        car = {'agent': 'a', 'cells': [None] * 6 + ['A'], 'batt': 60.0, 'soc0': 0.8,
+               'arr': np.array([-1] * 6 + [1380]), 'e': np.array([0.0] * 6 + [7.4]), 'dep': np.array([-1] * 6 + [600])}
+        self.assertEqual(v3.next_departure(car, 6), 13 * 1440 + 600)        # la salida del domingo siguiente
+        r = v3.run_fleet([car], v3.MODES['corrected'], 180, 1e-9, 1)
+        week = r['fleet'][v3.WARMUP_MINUTES:]
+        self.assertEqual(r['cnt'][3], 0)
+        self.assertAlmostEqual(week.sum() / 60, 7.4, places=6)
+        self.assertGreater(week[:1440].sum(), 0)                            # lunes
 
 
 if __name__ == '__main__':

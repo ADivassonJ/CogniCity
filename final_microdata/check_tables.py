@@ -58,30 +58,32 @@ def travel_times():
 
 
 # ---------------------------------------------------------------- charging
-KW, MIN, START = 3.7, 7 * 1440, 2 * 1440        # charging power, minutes simulated, evaluation from Wednesday 00:00
+KW, WEEK = 3.7, 7 * 1440        # charging power (kW) and minutes of a week
 
 
 def simulate(cars, mu, sigma, seed):
-    """One week, minute by minute. Cars charge at home up to 80 %. With a delay, sessions that arrive with 50 % or more start later."""
-    rng = np.random.default_rng(seed); fleet = np.zeros(MIN); cells = {}; sessions = skipped = departures = below80 = below50 = 0; delivered = 0.0
+    """The same week twice, minute by minute; the second one is evaluated, so what is charged after Sunday falls on Monday.
+    Cars charge at home up to 80 %. With a delay, sessions that arrive with 50 % or more start later."""
+    rng = np.random.default_rng(seed); fleet = np.zeros(4 * WEEK); cells = {}; sessions = skipped = below80 = below50 = 0; stored = 0.0
     for battery, soc, arr, dep, used, cell in cars:
-        for d in range(7):
-            if arr[d] < 0: continue
-            start = d * 1440 + arr[d]; nxt = next((x for x in range(d + 1, 7) if dep[x] >= 0), None); leave = MIN if nxt is None else nxt * 1440 + dep[nxt]
-            soc = max(soc - used[d] / battery, 0.0); need = max(0.0, (0.8 - soc) * battery)
-            if need > 0:
-                sessions += 1
-                if (mu > 0 or sigma > 0) and soc >= 0.5: start += int(max(0, rng.normal(mu, sigma)))
-                if start >= leave: skipped += 1
-                else:
+        leaving = [w * WEEK + d * 1440 + dep[d] for w in range(3) for d in range(7) if dep[d] >= 0]
+        for w in (0, 1):
+            for d in range(7):
+                if arr[d] < 0: continue
+                home = w * WEEK + d * 1440 + arr[d]; leave = next(x for x in leaving if x >= w * WEEK + (d + 1) * 1440); start = home
+                soc = max(soc - used[d] / battery, 0.0); need = max(0.0, (0.8 - soc) * battery); sessions += w * (need > 0)
+                if need > 0:
+                    if (mu > 0 or sigma > 0) and soc >= 0.5: start += int(max(0, rng.normal(mu, sigma)))
                     end = min(start + int(np.ceil(need / (KW / 60))), leave)
-                    if end > start:
+                    if start >= leave: skipped += w
+                    elif end > start:
                         got = min(need, (end - start) * KW / 60); p = np.full(end - start, KW); p[-1] = KW * (1 - ((end - start) * KW / 60 - got) / (KW / 60))
-                        fleet[start:end] += p; cells.setdefault(cell[d], np.zeros(MIN))[start:end] += p; soc = min(soc + got / battery, 0.8); delivered += got
-            if nxt is not None: departures += 1; below80 += soc < 0.8 - 1e-6; below50 += soc < 0.5 - 1e-9
-    w = fleet[START:]; k = START + int(w.argmax())
-    return dict(peak=w.max(), peak15=w.reshape(-1, 15).mean(1).max(), mean=w.mean(), lf=100 * w.mean() / w.max(), skipped=100 * skipped / sessions, below80=100 * below80 / departures,
-                below50=100 * below50 / departures, kwh=delivered, cell=max(c[START:].max() for c in cells.values()), w=w,
+                        fleet[start:end] += p; cells.setdefault(cell[d], np.zeros(4 * WEEK))[start:end] += p; soc = min(soc + got / battery, 0.8)
+                below80 += w * (soc < 0.8 - 1e-6); below50 += w * (soc < 0.5 - 1e-9)
+        stored += soc * battery
+    days = sum(a >= 0 for c in cars for a in c[2]); w = fleet[WEEK:2 * WEEK]; k = int(w.argmax())
+    return dict(peak=w.max(), peak15=w.reshape(-1, 15).mean(1).max(), mean=w.mean(), lf=100 * w.mean() / w.max(), skipped=100 * skipped / sessions, below80=100 * below80 / days,
+                below50=100 * below50 / days, kwh=w.sum() / 60, stored=stored / len(cars), cell=max(c[WEEK:2 * WEEK].max() for c in cells.values()), w=w,
                 when=f"{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][k // 1440]} {k % 1440 // 60:02d}:{k % 60:02d}")
 
 
@@ -104,8 +106,8 @@ def charging():
         f = lambda key, s=1: [u[key] * s, o[key] * s]
         t7.append([[n, None], f("peak"), f("peak15"), f("peak", 1 / n), f("peak", 1 / n / KW), f("mean"), f("lf"), f("when", 1), f("cell"), f("skipped"), f("below80"), f("below50"), f("kwh"),
                    [100 * (1 - np.mean([simulate(cars, mu, sg, 1234 + k)["peak"] for k in range(10)]) / u["peak"]), None], [[pk.mean(), pk.std(ddof=1)], None], [100 * (1 - pk.mean() / u["peak"]), None], [[lf.mean(), lf.std(ddof=1)], None], [[mu / 60, sg / 60], None]])
-        g = L[L.district == case].uncontrolled_kw.to_numpy()[START // 15:]
-        week = u["w"].reshape(-1, 1440).max(1)[:3]
+        g = L[L.district == case].uncontrolled_kw.to_numpy()
+        week = u["w"].reshape(-1, 1440).max(1)[:5]
         assert abs(u["w"].reshape(-1, 15).mean(1) - g).max() < 0.01, "load profile"
         print(f"  {case}: uncontrolled peak {u['peak']:.0f} kW; highest weekday peak {max(week):.0f} kW; reduction against it {100 * (1 - r8[1][0][0] / max(week)):.0f} % (limit 1 %)")
     compare("table_7", [a + b for a, b in zip(*t7)]); compare("table_8", [a + b for a, b in zip(*t8)])
@@ -124,7 +126,7 @@ def repeated_runs():
         e = [100 * (B.loc[(b, c), "time_child"] / OBS[2] - 1) for c in CASES]; rows.append([*e, np.mean(np.abs(e)), B.loc[b, "pct_days_over_3h_walk_child"].max()])
     compare("table_I2", rows)
     X = pd.read_csv(HERE / "sensitivity/thresholds_100_repetitions.csv"); E = 100 * abs(X[T].to_numpy() / OBS - 1)
-    X["mae"], X["mare"], X["use"], X["mwh"], X["cf"] = abs(X[T].to_numpy() - OBS).mean(1), E.mean(1), X.car_days / X.electric_cars, X.energy_wed_sun_kwh / 1000, X.uncontrolled_peak_kw / X.electric_cars / KW
+    X["mae"], X["mare"], X["use"], X["mwh"], X["cf"] = abs(X[T].to_numpy() - OBS).mean(1), E.mean(1), X.car_days / X.electric_cars, X.energy_week_kwh / 1000, X.uncontrolled_peak_kw / X.electric_cars / KW
     m = X.groupby(["district", "thresholds_pct"]).mean(numeric_only=True); key = [(c, p) for c in CASES for p in (80, 100, 120)]
     cols = ["mae", "mare", "use", "electric_cars", "mwh", "uncontrolled_peak_kw", "cf"] + [f"{a}_{b}" for b in ("limit_1pct", "limit_3pct", "unconstrained") for a in ("peak_reduction_pct", "skipped_pct", "departures_below_80_pct")]
     compare("table_G1", [[m.loc[k, c] for k in key] for c in cols]); compare("table_G2", [[OBS[i]] + [m.loc[k, c] for k in key] for i, c in enumerate(T)])

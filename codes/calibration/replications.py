@@ -50,11 +50,9 @@ def charging():
 
 
 def strategies(m):
-    """Delay (mean, sd) of the three optima, and F: the grid point with fewest skipped sessions within 1 point of the unconstrained optimum."""
+    """Delay (mean, sd) of the three optima."""
     o = {l: (m["optima"][k]["mu_mins"], m["optima"][k]["sigma_mins"]) for k, l in (("skipped_le_1pct", "1"), ("skipped_le_3pct", "3"), ("unconstrained", "U"))}
-    p0 = m["baseline"]["peak_kw"]; best = m["optima"]["unconstrained"]["obj"]
-    near = [r for r in m["sweep"] if r["peak_kw"] <= best + 0.01 * p0]; f = min(near, key=lambda r: r["share_sessions_skipped"])
-    return dict(o, F=(f["mu_mins"], f["sigma_mins"]))
+    return o
 
 
 def one(job):
@@ -67,12 +65,12 @@ def one(job):
         G["VEH"][case] = X[(X.case == case) & X.g.isin(ch[M.is_ev[ch]])].reset_index(drop=True)
         d, dp, _, _ = G["v3"]["load_agents"](case); tb = G["v3"]["prep_tables"](d, dp)
         tt = [M.tt[ch][ok & (M.g == 5 * i + a)].mean() for a in range(5)]
-        run, cfg = G["v3"]["run_fleet"], G["v3"]["MODES"]["corrected"]
-        base = run(tb, cfg, 0, 0, 0)["fleet"][2880:]; day = base.reshape(-1, 1440).max(1)      # Wednesday to Sunday
+        run, cfg, W = G["v3"]["run_fleet"], G["v3"]["MODES"]["corrected"], G["v3"]["WARMUP_MINUTES"]
+        base = run(tb, cfg, 0, 0, 0)["fleet"][W:]; day = base.reshape(-1, 1440).max(1)      # Monday to Sunday
         r = dict(set=nm, run=s, case=case, n_ev=len(tb), car_days=sum((t["arr"] >= 0).sum() for t in tb), mare=100 * np.mean(abs(np.array(tt) / OBS - 1)), mae=np.mean(abs(np.array(tt) - OBS)), **{f"tt{a}": x for a, x in enumerate(tt)})
-        r.update(peak=base.max(), peak_weekday=day[:3].max(), peak_saturday=day[3], peak_sunday=day[4], kwh=base.sum() / 60)
+        r.update(peak=base.max(), peak_weekday=day[:5].max(), peak_saturday=day[5], peak_sunday=day[6], kwh=base.sum() / 60)
         for l, (mu, sg) in strategies(J["districts"][case]["modes"]["corrected"]).items():
-            Z = [run(tb, cfg, mu, sg, 2000 + j) for j in range(8)]; pk = np.mean([z["fleet"][2880:].max() for z in Z])
+            Z = [run(tb, cfg, mu, sg, 2000 + j) for j in range(8)]; pk = np.mean([z["fleet"][W:].max() for z in Z])
             r.update({"red" + l: 100 * (1 - pk / r["peak"]), "wk" + l: 100 * (1 - pk / r["peak_weekday"]),
                       "skip" + l: 100 * np.mean([z["cnt"][3] / z["cnt"][0] for z in Z]), "below" + l: 100 * np.mean([z["cnt"][7] / z["cnt"][5] for z in Z])})
         out.append(r)

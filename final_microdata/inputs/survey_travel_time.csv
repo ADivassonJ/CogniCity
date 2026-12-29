@@ -1,6 +1,6 @@
 archetype_code,archetype,mean_travel_time_min,ci95_low,ci95_high
 c_arch_0,adult_male,86.12,82.49,89.75
 c_arch_1,adult_female,87.84,83.42,92.26
-c_arch_2,child,61.335,55.105,67.565
-c_arch_3,elderly,66.54,60.915,72.16
-c_arch_4,youth,84.435,79.29,89.59
+c_arch_2,child,61.335,56.924,65.746
+c_arch_3,elderly,66.54,62.553,70.527
+c_arch_4,youth,84.435,80.747,88.123

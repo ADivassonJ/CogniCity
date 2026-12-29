@@ -60,17 +60,17 @@ ODIN_CI_TABLE = {
     "c_arch_2": {
         "amount":   {"mu": 2.82,   "low": 2.635,  "high": 3.00},
         "distance": {"mu": 18.805, "low": 15.505, "high": 22.11},
-        "time":     {"mu": 61.335, "low": 55.105, "high": 67.565},
+        "time":     {"mu": 61.335, "low": 56.924, "high": 65.746},
     },
     "c_arch_3": {
         "amount":   {"mu": 2.35,   "low": 2.205,  "high": 2.505},
         "distance": {"mu": 26.19,  "low": 22.645, "high": 29.74},
-        "time":     {"mu": 66.54,  "low": 60.915, "high": 72.16},
+        "time":     {"mu": 66.54,  "low": 62.553, "high": 70.527},
     },
     "c_arch_4": {
         "amount":   {"mu": 2.69,   "low": 2.56,   "high": 2.815},
         "distance": {"mu": 40.78,  "low": 37.215, "high": 44.345},
-        "time":     {"mu": 84.435, "low": 79.29,  "high": 89.59},
+        "time":     {"mu": 84.435, "low": 80.747,  "high": 88.123},
     },
 }
 

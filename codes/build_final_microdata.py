@@ -46,7 +46,7 @@ def district(case, name):
     z["in_survey_comparison"] = ~adult | ((z.WoS_subgroup != "Home") & (z.WoS_time * 5 > 1800))
     save(pd.DataFrame(dict(population_part=z.population_part, citizen_id=z.name, household_id=z.family, archetype_code=z.archetype, archetype=z.archetype.map(ARCH),
          household_type=z.family_archetype.map(FAM), social_class=z.s_class, home_building=z.Home, work_or_study_place=z.WoS, place_type=z.WoS_subgroup,
-         activity_min_per_day=z.WoS_time, activity_hours_per_week=z.weekly_hours, in_survey_comparison=z.in_survey_comparison, prob_staying_home=z.homestay,
+         is_student=z.WoS_fixed == 1, activity_min_per_day=z.WoS_time, activity_hours_per_week=z.weekly_hours, in_survey_comparison=z.in_survey_comparison, prob_staying_home=z.homestay,
          can_drive=z.independent_type == 1, walk_speed_km_min=z.walk_speed, dist_work_or_study_m=z.dist_wos, dist_errands_m=z.dist_poi)), base + "citizens.csv")
     save(pd.DataFrame(dict(population_part=h.population_part, household_id=h.name, household_type_code=h.archetype, household_type=h.archetype.map(FAM),
          n_members=h.members.map(len), social_class=h.s_class, home_building=h.Home, building_type=h.Home_type)), base + "households.csv")
@@ -79,6 +79,16 @@ def district(case, name):
          cumulative_energy_kwh=x["TEA [kWh]"], trip_co2_g=x.emissions)), base + "car_schedule.csv", True)
 
 
+def cell_of_homes(V, case):
+    """100 m cell of the home of every household (one row per household)."""
+    import geopandas as gpd
+    b = pd.read_parquet(ROOT / f"data/s01/{case}/population/pop_building.parquet").dropna(subset=["lat", "lon"]).drop_duplicates("osm_id")
+    grid, crs = V["extract_tif_grid_cells"](V["tif_path"], V["get_boundary"](case))
+    p = gpd.GeoDataFrame(b[["osm_id"]], geometry=gpd.points_from_xy(b.lon, b.lat), crs=4326).to_crs(crs)
+    cell = gpd.sjoin(p, grid, how="left").groupby("osm_id")["cell_id"].first()
+    return pop(case, "family").Home.map(cell)
+
+
 def charging():
     """Electric cars as the charging model reads them, optimised delays, profiles, grid of delays and cells."""
     argv, sys.argv = sys.argv, ["x", "--results", A.results, "--out", tempfile.mkdtemp(), "--only"]
@@ -95,7 +105,8 @@ def charging():
         O += [(case, k, o["limit"], o["mu_mins"], o["sigma_mins"]) for k, o in M["optima"].items()]
         for k, (b, o) in enumerate(zip(M["profiles"]["baseline_kw_15min"], M["profiles"]["optimized_kw_15min"])): L.append((case, DAYS[k // 96], k % 96 * 15, b, o))
         G += [(case, r["mu_mins"], r["sigma_mins"], r["peak_kw"], r["share_sessions_skipped"]) for r in M["sweep"]]
-        x = pd.read_csv(RES / f"paper_v3_outputs/cells_charging_{case.replace(' ', '_')}.csv"); save(x, f"charging/cells_{name}.csv")
+        x = pd.read_csv(RES / f"paper_v3_outputs/cells_charging_{case.replace(' ', '_')}.csv")
+        x.insert(3, "households", x.cell_id.map(cell_of_homes(V, case).value_counts()).fillna(0).astype(int)); save(x, f"charging/cells_{name}.csv")
     save(pd.DataFrame(F, columns=["district", "population_part", "car_id", "battery_kwh", "initial_soc"]), "charging/ev_fleet.csv")
     e = pd.DataFrame(E, columns=["district", "population_part", "car_id", "day_index", "day", "departure_min", "arrival_min", "energy_used_kwh", "parking_cell"])
     e[["departure_min", "arrival_min"]] = e[["departure_min", "arrival_min"]].astype("Int64"); save(e, "charging/ev_days.csv")
@@ -129,11 +140,11 @@ if __name__ == "__main__":
     charging(); calibration()
     r = pd.read_csv(RES / "calibration/charging_replications.csv"); r["set"] = r["set"].astype(str).replace({"base": "100"})
     lab = {f"tt{i}": f"time_{n}" for i, n in enumerate(ARCH.values())}
-    for a, b in (("1", "limit_1pct"), ("3", "limit_3pct"), ("U", "unconstrained"), ("F", "fewer_skips")): lab |= {"red" + a: f"peak_reduction_pct_{b}", "wk" + a: f"weekday_peak_reduction_pct_{b}", "skip" + a: f"skipped_pct_{b}", "below" + a: f"departures_below_80_pct_{b}"}
-    save(r.rename(columns=lab | {"set": "thresholds_pct", "run": "repetition", "case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "peak_weekday": "uncontrolled_weekday_peak_kw", "peak_saturday": "uncontrolled_saturday_peak_kw", "peak_sunday": "uncontrolled_sunday_peak_kw", "kwh": "energy_wed_sun_kwh"}), "sensitivity/thresholds_100_repetitions.csv")
-    a = pd.read_csv(RES / "paper_v3_outputs/sensitivity/access.csv").rename(columns={"case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "energy": "energy_wed_sun_kwh",
+    for a, b in (("1", "limit_1pct"), ("3", "limit_3pct"), ("U", "unconstrained")): lab |= {"red" + a: f"peak_reduction_pct_{b}", "wk" + a: f"weekday_peak_reduction_pct_{b}", "skip" + a: f"skipped_pct_{b}", "below" + a: f"departures_below_80_pct_{b}"}
+    save(r.rename(columns=lab | {"set": "thresholds_pct", "run": "repetition", "case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "peak_weekday": "uncontrolled_weekday_peak_kw", "peak_saturday": "uncontrolled_saturday_peak_kw", "peak_sunday": "uncontrolled_sunday_peak_kw", "kwh": "energy_week_kwh"}), "sensitivity/thresholds_100_repetitions.csv")
+    a = pd.read_csv(RES / "paper_v3_outputs/sensitivity/access.csv").rename(columns={"case": "district", "n_ev": "electric_cars", "peak": "uncontrolled_peak_kw", "energy": "energy_week_kwh",
         "skipped_unc": "skipped_pct_uncontrolled", "peak_delay": "delayed_peak_kw", "red": "peak_reduction_pct", "red_sd": "peak_reduction_sd", "skipped": "skipped_pct", "below80": "departures_below_80_pct"})
     save(a, "sensitivity/charging_access.csv")
     (OUT / "inputs").mkdir(exist_ok=True); shutil.copy(ROOT / "system/saturday_work.csv", OUT / "inputs/saturday_work.csv")
     T = pd.read_csv(ROOT / "system/mode_choice_thresholds.csv"); T["archetype"] = T.archetype.map(ARCH); save(T.rename(columns={"D1": "alpha_km", "D2": "beta_km", "D3": "gamma_km"}), "inputs/mode_choice_thresholds.csv")
-    save(pd.DataFrame(dict(archetype_code=list(ARCH), archetype=list(ARCH.values()), mean_travel_time_min=[86.12, 87.84, 61.335, 66.54, 84.435], ci95_low=[82.49, 83.42, 55.105, 60.915, 79.29], ci95_high=[89.75, 92.26, 67.565, 72.16, 89.59])), "inputs/survey_travel_time.csv")
+    save(pd.DataFrame(dict(archetype_code=list(ARCH), archetype=list(ARCH.values()), mean_travel_time_min=[86.12, 87.84, 61.335, 66.54, 84.435], ci95_low=[82.49, 83.42, 56.924, 62.553, 80.747], ci95_high=[89.75, 92.26, 65.746, 70.527, 88.123])), "inputs/survey_travel_time.csv")
