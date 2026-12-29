@@ -66,6 +66,7 @@ def district(case, name):
         vehicle=("vehicle_id", "first"), trips=("leg", "max"), dist=("dist_real", "sum"), tt=("gap", "sum"), walk=("walk_time", "sum"), veh=("travel_time", "sum"),
         cost=("cost", "sum"), co2=("emissions", "sum")).reset_index()
     g = g.merge(z[["population_part", "name", "in_survey_comparison"]].rename(columns={"name": "agent"}), on=["population_part", "agent"], how="left", validate="many_to_one")
+    g = g.sort_values(["population_part", "agent", "day"], key=lambda q: q.map(PARTS.index) if q.name == "population_part" else q, kind="stable")
     assert g.in_survey_comparison.notna().all() and len(g) == 7 * len(z), (len(g), len(z))
     save(pd.DataFrame(dict(population_part=g.population_part, citizen_id=g.agent, day=g.day, archetype_code=g.archetype, archetype=g.archetype.map(ARCH), household_id=g.household,
          household_type=g.ha.map(FAM), social_class=g.cls, in_survey_comparison=g.in_survey_comparison, mode=g["mode"], car_id=g.vehicle.where(g["mode"].str.endswith("car")),
@@ -74,6 +75,7 @@ def district(case, name):
          mode=c["mode"], trip_distance_km=c.dist_real, trip_walking_min=c.walk_time, trip_in_vehicle_min=c.travel_time, trip_cost_eur=c.cost, trip_co2_g=c.emissions)), base + "citizen_schedule.csv", True)
     x = v[v.archetype.isin(["PC_petrol", "PC_electric"])].sort_values(["population_part", "agent", "day", "in", "out"], kind="stable")
     x["step"] = x.groupby(["population_part", "agent", "day"], observed=True).cumcount()
+    x["TEA [kWh]"] = x.groupby(["population_part", "agent", "day"], observed=True)["TEA [kWh]"].transform(np.sort)      # it only accumulates
     save(pd.DataFrame(dict(population_part=x.population_part, car_id=x.agent, day=x.day, step=x.step, type=x.archetype.map({"PC_petrol": "petrol", "PC_electric": "electric"}), household_id=x.family,
          driver_id=x.user, activity=x.todo.replace(ACT), place=x.osm_id.astype(str).str.replace("Dutties", "Duties"), arrival_min=x["in"], departure_min=x["out"], trip_distance_km=x.dist_real, trip_in_vehicle_min=x.travel_time,
          cumulative_energy_kwh=x["TEA [kWh]"], trip_co2_g=x.emissions)), base + "car_schedule.csv", True)

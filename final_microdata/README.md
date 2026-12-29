@@ -45,15 +45,16 @@ The violin plots (Figures 10 to 12 and F.1 to F.3) use the values accumulated at
 - A car is parked at the home building, at the nearest car park or, if it is electric, at the nearest public charging station, so the place at the start of a day can differ from the place at the end of the previous one without any trip in between. The charging results use the 100 m cell of `ev_days.csv`, which is the cell of the home if the car is parked outside the grid of the district.
 - `virtual_...` in a place means a destination without coordinates, generally outside the mapped area (the city of Utrecht). The errands that follow a virtual place on the same day are also virtual. Members of a shared household who study can have the same virtual place at different distances, because each keeps the distance drawn for it.
 - `trip_distance_km` includes the walk to and from the car or the stop. Energy, cost and CO2 refer to the part made in the vehicle, `trip_in_vehicle_min` × `speed_km_min`.
+- The public transport stops are incomplete at the southern edge of the city, so some trips include a long walk to the nearest one (more than 30 minutes on 3-4 % of the days). A few public transport trips have no ride, because the same stop is the nearest to both ends.
 - Places are assigned by their OpenStreetMap category, without a limit of people per place.
 
 ## Columns
 
 **`microdata/<district>/citizens.csv`**, one row per citizen: archetype, household, social class, home, place of work or study (`place_type` is `Home` for those who do not work or study outside, whose activity time and distance are then not used; `unknown` and `outside` mean a virtual place), `is_student`, `activity_hours_per_week`, `in_survey_comparison` (included in Table 4), `prob_staying_home` (1 if the citizen has no place of work or study outside the home), `can_drive`, `walk_speed_km_min`, `dist_work_or_study_m` and `dist_errands_m` (the distances drawn for each person, which the real distance to a mapped place only approximates).
 
-**`households.csv`**: type, number of members, social class and home building. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`), energy use per kilometre and price of the energy per MJ.
+**`households.csv`**: type, number of members, social class, home building and its `building_type`. Households are distributed evenly among the residential buildings, so the number per building does not reflect its real size. **`cars.csv`**: every private car, used or not, with its type (`petrol`, `electric`), average speed, energy use per kilometre, CO2 per kilometre and price of the energy per MJ.
 
-**`citizen_days.csv`**, one row per citizen and day: `mode` (single mode of the day: `walk`, `public_transport`, `petrol_car`, `electric_car` or `no_trips`), `car_id`, `trips`, `distance_km`, `travel_time_min` (time between the end of an activity and the start of the next, the indicator of Tables 4 and 5), `walking_min`, `in_vehicle_min`, `cost_eur`, `co2_g`.
+**`citizen_days.csv`**, one row per citizen and day: `mode` (single mode of the day: `walk`, `public_transport`, `petrol_car` or `electric_car`; every citizen leaves home every day), `car_id`, `trips`, `distance_km`, `travel_time_min` (time between the end of an activity and the start of the next, the indicator of Tables 4 and 5), `walking_min`, `in_vehicle_min`, `cost_eur`, `co2_g`.
 
 **`citizen_schedule.csv.zip`**, one row per activity: `activity` (`home_start`, `work_or_study`, `errand`, `home_end`), `place`, `arrival_min`, `departure_min`, and the trip made to reach it (`trip_...`).
 
