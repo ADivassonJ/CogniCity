@@ -1,4 +1,4 @@
-population_part,vehicle_id,household_id,type,home_building,speed_km_min,price_per_km,energy_mj_km,co2_g_km
+population_part,vehicle_id,household_id,type,home_building,speed_km_min,price_eur_mj,energy_mj_km,co2_g_km
 s01,priv_vehicle_1,family_1,petrol,W267149902,0.65485658,0.041004946,2.3396794,150.35884
 s01,priv_vehicle_3,family_2,petrol,W268730046,0.64078538,0.041022886,2.0631618,209.24611
 s01,priv_vehicle_5,family_3,petrol,W115930039,0.79532299,0.041001196,2.085751,132.68138

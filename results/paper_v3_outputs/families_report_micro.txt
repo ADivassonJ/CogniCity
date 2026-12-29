@@ -19,196 +19,196 @@ Correspondencia código -> etiqueta: f_arch_0 -> Single person, f_arch_1 -> Nucl
 ### Por distrito y arquetipo
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 60193 | 5.83 | 24.84 | 0.00 | 0.00 | 0.00 | 0.00 | 30.10 | 473.70 | 86.57 | 0.42 |
-| Kanaleneiland | Nuclear | 13720 | 55.59 | 88.33 | 0.00 | 0.00 | 13.44 | 51.42 | 261.99 | 391.31 | 41.88 | 1.92 |
-| Kanaleneiland | Single father | 5670 | 69.19 | 95.29 | 0.00 | 0.00 | 18.16 | 129.41 | 273.03 | 389.05 | 33.44 | 3.46 |
-| Kanaleneiland | Single mother | 5670 | 77.35 | 96.21 | 0.00 | 9.05 | 23.93 | 139.77 | 275.64 | 380.71 | 21.50 | 3.26 |
-| Kanaleneiland | Shared/student | 2289 | 1.18 | 12.54 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 281.62 | 97.12 | 1.29 |
-| Kanaleneiland | Elderly | 5292 | 21.65 | 52.05 | 0.00 | 0.00 | 0.00 | 19.18 | 122.75 | 372.76 | 57.07 | 3.17 |
-| Kanaleneiland | Large family | 7350 | 66.38 | 93.46 | 0.00 | 0.00 | 17.80 | 127.04 | 269.85 | 380.00 | 34.01 | 3.80 |
-| Kanaleneiland | DINK | 23366 | 6.90 | 25.39 | 0.00 | 0.00 | 0.00 | 0.00 | 36.98 | 474.21 | 83.94 | 0.95 |
-| Oog in Al | Single person | 6209 | 3.59 | 24.71 | 0.00 | 0.00 | 0.00 | 0.00 | 8.40 | 456.33 | 94.69 | 1.56 |
-| Oog in Al | Nuclear | 4760 | 54.20 | 90.14 | 0.00 | 0.00 | 6.05 | 45.66 | 260.92 | 375.43 | 49.18 | 2.35 |
-| Oog in Al | Single father | 2100 | 71.23 | 96.95 | 0.00 | 0.00 | 18.18 | 136.66 | 274.94 | 357.58 | 33.52 | 4.46 |
-| Oog in Al | Single mother | 1890 | 76.88 | 99.24 | 0.00 | 0.00 | 20.04 | 149.07 | 275.44 | 404.06 | 29.84 | 7.85 |
-| Oog in Al | Shared/student | 861 | 2.09 | 15.04 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 232.71 | 96.05 | 2.52 |
-| Oog in Al | Elderly | 2982 | 19.79 | 53.90 | 0.00 | 0.00 | 0.00 | 2.14 | 154.68 | 411.90 | 74.82 | 6.21 |
-| Oog in Al | Large family | 2450 | 66.39 | 97.11 | 0.00 | 0.00 | 13.68 | 124.09 | 277.06 | 360.46 | 38.65 | 4.88 |
-| Oog in Al | DINK | 7308 | 1.98 | 15.69 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 382.61 | 95.84 | 0.64 |
+| Kanaleneiland | Single person | 60193 | 6.31 | 26.85 | 0.00 | 0.00 | 0.00 | 0.00 | 30.99 | 422.26 | 86.57 | 0.41 |
+| Kanaleneiland | Nuclear | 13720 | 57.13 | 89.13 | 0.00 | 0.00 | 13.85 | 68.39 | 261.84 | 374.80 | 41.88 | 2.22 |
+| Kanaleneiland | Single father | 5670 | 69.84 | 95.41 | 0.00 | 0.00 | 18.58 | 131.49 | 273.00 | 373.66 | 33.44 | 2.32 |
+| Kanaleneiland | Single mother | 5670 | 75.41 | 93.76 | 0.00 | 9.06 | 23.78 | 138.11 | 268.87 | 368.60 | 21.50 | 3.33 |
+| Kanaleneiland | Shared/student | 2289 | 1.05 | 11.12 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 276.44 | 97.12 | 1.16 |
+| Kanaleneiland | Elderly | 5292 | 21.41 | 52.37 | 0.00 | 0.00 | 0.00 | 18.94 | 121.81 | 395.70 | 57.07 | 4.27 |
+| Kanaleneiland | Large family | 7350 | 65.14 | 92.79 | 0.00 | 0.00 | 17.66 | 124.23 | 268.81 | 388.17 | 34.01 | 3.17 |
+| Kanaleneiland | DINK | 23366 | 7.22 | 27.41 | 0.00 | 0.00 | 0.00 | 0.00 | 37.23 | 502.42 | 83.93 | 1.08 |
+| Oog in Al | Single person | 6209 | 3.74 | 24.81 | 0.00 | 0.00 | 0.00 | 0.00 | 8.45 | 380.31 | 94.69 | 1.29 |
+| Oog in Al | Nuclear | 4760 | 53.12 | 89.08 | 0.00 | 0.00 | 6.31 | 44.42 | 262.88 | 370.40 | 49.18 | 4.24 |
+| Oog in Al | Single father | 2100 | 72.65 | 97.48 | 0.00 | 0.00 | 19.51 | 141.04 | 273.23 | 345.22 | 33.52 | 7.44 |
+| Oog in Al | Single mother | 1890 | 69.99 | 93.92 | 0.00 | 0.00 | 19.32 | 130.16 | 267.15 | 371.33 | 29.89 | 6.51 |
+| Oog in Al | Shared/student | 861 | 2.14 | 14.57 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 153.73 | 96.05 | 2.83 |
+| Oog in Al | Elderly | 2982 | 20.14 | 54.94 | 0.00 | 0.00 | 0.00 | 2.14 | 157.02 | 405.45 | 74.82 | 6.51 |
+| Oog in Al | Large family | 2450 | 62.65 | 92.93 | 0.00 | 0.00 | 13.73 | 92.76 | 265.12 | 385.05 | 38.65 | 4.63 |
+| Oog in Al | DINK | 7308 | 1.99 | 15.91 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 385.90 | 95.84 | 0.79 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 21.94 | 58.59 | 0.00 | 0.00 | 0.00 | 12.47 | 171.16 | 474.21 | 71.49 |
-| Oog in Al | 28560 | 28.47 | 69.83 | 0.00 | 0.00 | 0.00 | 11.11 | 222.44 | 456.33 | 71.77 |
+| Kanaleneiland | 123550 | 22.26 | 59.00 | 0.00 | 0.00 | 0.00 | 12.65 | 176.02 | 502.42 | 71.49 |
+| Oog in Al | 28560 | 27.69 | 68.29 | 0.00 | 0.00 | 0.00 | 11.34 | 215.50 | 405.45 | 71.77 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
-| Single person | 0.00 | 0.00 | nan | -38.41 | -0.09 |
-| Nuclear | 13.44 | 6.05 | -55.02 | -2.50 | -0.02 |
-| Single father | 18.16 | 18.18 | 0.14 | 2.95 | 0.02 |
-| Single mother | 23.93 | 20.04 | -16.27 | -0.60 | -0.00478 |
-| Shared/student | 0.00 | 0.00 | nan | 77.01 | 0.07 |
-| Elderly | 0.00 | 0.00 | nan | -8.58 | -0.04 |
-| Large family | 17.80 | 13.68 | -23.16 | 0.00346 | 2.41e-05 |
-| DINK | 0.00 | 0.00 | nan | -71.28 | -0.23 |
+| Single person | 0.00 | 0.00 | nan | -40.61 | -0.10 |
+| Nuclear | 13.85 | 6.31 | -54.43 | -7.02 | -0.04 |
+| Single father | 18.58 | 19.51 | 4.99 | 4.01 | 0.03 |
+| Single mother | 23.78 | 19.32 | -18.74 | -7.19 | -0.06 |
+| Shared/student | 0.00 | 0.00 | nan | 102.89 | 0.08 |
+| Elderly | 0.00 | 0.00 | nan | -5.92 | -0.02 |
+| Large family | 17.66 | 13.73 | -22.25 | -3.83 | -0.03 |
+| DINK | 0.00 | 0.00 | nan | -72.51 | -0.23 |
 
 ### Geometría de los violines (descripción textual del gráfico)
 | district | archetype | ext_min | ext_max | med_pos% | core90%axis | top1%axis | skew | ex_kurt | tukey_out% | tail_ratio | n_modes | modes | w@p5 | w@p25 | w@p50 | w@p75 | w@p95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 0.00 | 473.70 | 0 | 6 | 71 | 7.91 | 82.32 | 13.4 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 |
-| Kanaleneiland | Nuclear | 0.00 | 391.31 | 3 | 67 | 20 | 1.61 | 1.25 | 20.0 | 18.49 | 1 | 3.95(1.00) | 0.96 | 0.96 | 0.87 | 0.12 | 0.06 |
-| Kanaleneiland | Single father | 0.00 | 389.05 | 5 | 70 | 19 | 1.24 | 0.08 | 0.7 | 14.04 | 2 | 7.86(1.00); 231.86(0.12) | 0.93 | 0.93 | 0.88 | 0.11 | 0.10 |
-| Kanaleneiland | Single mother | 0.00 | 380.71 | 6 | 72 | 16 | 1.13 | -0.14 | 0.5 | 10.52 | 2 | 11.54(1.00); 223.04(0.15) | 0.85 | 0.99 | 0.88 | 0.14 | 0.10 |
-| Kanaleneiland | Shared/student | 0.00 | 281.62 | 0 | 0 | 92 | 16.49 | 310.36 | 2.9 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| Kanaleneiland | Elderly | 0.00 | 372.76 | 0 | 33 | 26 | 3.77 | 14.68 | 9.4 | nan | 1 | 3.77(1.00) | 1.00 | 1.00 | 1.00 | 0.50 | 0.02 |
-| Kanaleneiland | Large family | 0.00 | 380.00 | 5 | 71 | 16 | 1.32 | 0.38 | 1.0 | 14.16 | 2 | 7.68(1.00); 134.34(0.12) | 0.93 | 0.93 | 0.87 | 0.11 | 0.08 |
-| Kanaleneiland | DINK | 0.00 | 474.21 | 0 | 8 | 70 | 6.76 | 60.81 | 16.1 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.01 |
-| Oog in Al | Single person | 0.00 | 456.33 | 0 | 2 | 68 | 10.33 | 128.92 | 5.3 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.20 |
-| Oog in Al | Nuclear | 0.00 | 375.43 | 2 | 69 | 17 | 1.59 | 1.09 | 21.4 | 42.15 | 1 | 3.79(1.00) | 0.98 | 0.98 | 0.99 | 0.17 | 0.07 |
-| Oog in Al | Single father | 0.00 | 357.58 | 5 | 77 | 13 | 1.19 | -0.06 | 0.2 | 14.12 | 2 | 7.22(1.00); 195.04(0.14) | 0.95 | 0.95 | 0.92 | 0.11 | 0.12 |
-| Oog in Al | Single mother | 0.00 | 404.06 | 5 | 68 | 21 | 1.08 | -0.28 | 0.1 | 12.75 | 2 | 8.16(1.00); 240.81(0.16) | 0.94 | 0.94 | 0.91 | 0.14 | 0.13 |
-| Oog in Al | Shared/student | 0.00 | 232.71 | 0 | 0 | 76 | 9.74 | 109.74 | 3.9 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
-| Oog in Al | Elderly | 0.00 | 411.90 | 0 | 38 | 35 | 3.48 | 13.04 | 24.4 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 0.98 | 0.04 |
-| Oog in Al | Large family | 0.00 | 360.46 | 4 | 77 | 11 | 1.31 | 0.23 | 1.5 | 19.26 | 1 | 7.28(1.00) | 0.96 | 0.96 | 0.95 | 0.08 | 0.10 |
-| Oog in Al | DINK | 0.00 | 382.61 | 0 | 0 | 86 | 13.21 | 220.90 | 4.2 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Kanaleneiland | Single person | 0.00 | 422.26 | 0 | 7 | 64 | 7.13 | 60.80 | 13.4 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 |
+| Kanaleneiland | Nuclear | 0.00 | 374.80 | 4 | 70 | 17 | 1.56 | 1.07 | 15.4 | 17.91 | 1 | 3.79(1.00) | 0.96 | 0.96 | 0.86 | 0.04 | 0.06 |
+| Kanaleneiland | Single father | 0.00 | 373.66 | 5 | 73 | 16 | 1.23 | 0.08 | 0.6 | 13.69 | 2 | 7.55(1.00); 135.87(0.12) | 0.93 | 0.93 | 0.88 | 0.12 | 0.09 |
+| Kanaleneiland | Single mother | 0.00 | 368.60 | 6 | 73 | 16 | 1.13 | -0.14 | 0.4 | 10.31 | 2 | 11.17(1.00); 227.12(0.15) | 0.84 | 0.99 | 0.88 | 0.14 | 0.10 |
+| Kanaleneiland | Shared/student | 0.00 | 276.44 | 0 | 0 | 92 | 17.43 | 355.50 | 2.9 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Kanaleneiland | Elderly | 0.00 | 395.70 | 0 | 31 | 30 | 3.88 | 15.64 | 9.1 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 0.51 | 0.02 |
+| Kanaleneiland | Large family | 0.00 | 388.17 | 5 | 69 | 18 | 1.36 | 0.49 | 1.3 | 14.22 | 2 | 7.84(1.00); 133.31(0.12) | 0.93 | 0.93 | 0.88 | 0.11 | 0.08 |
+| Kanaleneiland | DINK | 0.00 | 502.42 | 0 | 7 | 70 | 6.97 | 63.76 | 16.1 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 |
+| Oog in Al | Single person | 0.00 | 380.31 | 0 | 2 | 61 | 9.20 | 97.71 | 5.3 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 0.18 |
+| Oog in Al | Nuclear | 0.00 | 370.40 | 2 | 71 | 17 | 1.63 | 1.27 | 20.9 | 40.66 | 1 | 3.74(1.00) | 0.98 | 0.98 | 0.99 | 0.19 | 0.07 |
+| Oog in Al | Single father | 0.00 | 345.22 | 6 | 79 | 10 | 1.15 | -0.19 | 0.0 | 13.01 | 2 | 6.97(1.00); 247.58(0.15) | 0.94 | 0.94 | 0.90 | 0.12 | 0.12 |
+| Oog in Al | Single mother | 0.00 | 371.33 | 5 | 72 | 15 | 1.22 | 0.07 | 0.4 | 12.83 | 1 | 7.50(1.00) | 0.93 | 0.93 | 0.92 | 0.12 | 0.11 |
+| Oog in Al | Shared/student | 0.00 | 153.73 | 0 | 0 | 62 | 8.34 | 73.92 | 3.9 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Oog in Al | Elderly | 0.00 | 405.45 | 0 | 39 | 30 | 3.45 | 12.44 | 24.4 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 0.98 | 0.04 |
+| Oog in Al | Large family | 0.00 | 385.05 | 4 | 69 | 19 | 1.39 | 0.50 | 10.2 | 18.31 | 1 | 7.78(1.00) | 0.96 | 0.96 | 0.95 | 0.08 | 0.10 |
+| Oog in Al | DINK | 0.00 | 385.90 | 0 | 0 | 86 | 13.24 | 219.39 | 4.2 | nan | 1 | 0.00(1.00) | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 
 #### Lectura verbal de cada violín
-- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 6% de la altura); pico principal pegado a la base; 87% de los valores son 0; mediana=0.00, rango dibujado [0.00, 473.70].
-- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 42% de los valores son 0; mediana=13.44, rango dibujado [0.00, 391.31].
-- Kanaleneiland / Single father: n=5670; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 33% de los valores son 0; mediana=18.16, rango dibujado [0.00, 389.05].
-- Kanaleneiland / Single mother: n=5670; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 21% de los valores son 0; mediana=23.93, rango dibujado [0.00, 380.71].
-- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 97% de los valores son 0; mediana=0.00, rango dibujado [0.00, 281.62].
-- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 33% de la altura); pico principal pegado a la base; 57% de los valores son 0; mediana=0.00, rango dibujado [0.00, 372.76].
-- Kanaleneiland / Large family: n=7350; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 34% de los valores son 0; mediana=17.80, rango dibujado [0.00, 380.00].
-- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 8% de la altura); pico principal pegado a la base; 84% de los valores son 0; mediana=0.00, rango dibujado [0.00, 474.21].
-- Oog in Al / Single person: n=6209; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 2% de la altura); pico principal pegado a la base; 95% de los valores son 0; mediana=0.00, rango dibujado [0.00, 456.33].
-- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 49% de los valores son 0; mediana=6.05, rango dibujado [0.00, 375.43].
-- Oog in Al / Single father: n=2100; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 34% de los valores son 0; mediana=18.18, rango dibujado [0.00, 357.58].
-- Oog in Al / Single mother: n=1890; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 30% de los valores son 0; mediana=20.04, rango dibujado [0.00, 404.06].
-- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 96% de los valores son 0; mediana=0.00, rango dibujado [0.00, 232.71].
-- Oog in Al / Elderly: n=2982; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 38% de la altura); pico principal pegado a la base; 75% de los valores son 0; mediana=0.00, rango dibujado [0.00, 411.90].
-- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 39% de los valores son 0; mediana=13.68, rango dibujado [0.00, 360.46].
-- Oog in Al / DINK: n=7308; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 96% de los valores son 0; mediana=0.00, rango dibujado [0.00, 382.61].
+- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 7% de la altura); pico principal pegado a la base; 87% de los valores son 0; mediana=0.00, rango dibujado [0.00, 422.26].
+- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 42% de los valores son 0; mediana=13.85, rango dibujado [0.00, 374.80].
+- Kanaleneiland / Single father: n=5670; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 33% de los valores son 0; mediana=18.58, rango dibujado [0.00, 373.66].
+- Kanaleneiland / Single mother: n=5670; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 21% de los valores son 0; mediana=23.78, rango dibujado [0.00, 368.60].
+- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 97% de los valores son 0; mediana=0.00, rango dibujado [0.00, 276.44].
+- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 31% de la altura); pico principal pegado a la base; 57% de los valores son 0; mediana=0.00, rango dibujado [0.00, 395.70].
+- Kanaleneiland / Large family: n=7350; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 34% de los valores son 0; mediana=17.66, rango dibujado [0.00, 388.17].
+- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 7% de la altura); pico principal pegado a la base; 84% de los valores son 0; mediana=0.00, rango dibujado [0.00, 502.42].
+- Oog in Al / Single person: n=6209; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 2% de la altura); pico principal pegado a la base; 95% de los valores son 0; mediana=0.00, rango dibujado [0.00, 380.31].
+- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 49% de los valores son 0; mediana=6.31, rango dibujado [0.00, 370.40].
+- Oog in Al / Single father: n=2100; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 34% de los valores son 0; mediana=19.51, rango dibujado [0.00, 345.22].
+- Oog in Al / Single mother: n=1890; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 30% de los valores son 0; mediana=19.32, rango dibujado [0.00, 371.33].
+- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 96% de los valores son 0; mediana=0.00, rango dibujado [0.00, 153.73].
+- Oog in Al / Elderly: n=2982; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 39% de la altura); pico principal pegado a la base; 75% de los valores son 0; mediana=0.00, rango dibujado [0.00, 405.45].
+- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 39% de los valores son 0; mediana=13.73, rango dibujado [0.00, 385.05].
+- Oog in Al / DINK: n=7308; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 0% de la altura); pico principal pegado a la base; 96% de los valores son 0; mediana=0.00, rango dibujado [0.00, 385.90].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Single person (0.00) < Shared/student (0.00) < Elderly (0.00) < DINK (0.00) < Nuclear (13.44) < Large family (17.80) < Single father (18.16) < Single mother (23.93)
-- Oog in Al: Single person (0.00) < Shared/student (0.00) < Elderly (0.00) < DINK (0.00) < Nuclear (6.05) < Large family (13.68) < Single father (18.18) < Single mother (20.04)
+- Kanaleneiland: Single person (0.00) < Shared/student (0.00) < Elderly (0.00) < DINK (0.00) < Nuclear (13.85) < Large family (17.66) < Single father (18.58) < Single mother (23.78)
+- Oog in Al: Single person (0.00) < Shared/student (0.00) < Elderly (0.00) < DINK (0.00) < Nuclear (6.31) < Large family (13.73) < Single mother (19.32) < Single father (19.51)
 
 #### Eje Y resultante
-- Datos dibujados de 0.00 a 474.21. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Kanaleneiland / DINK.
-- El 90% central de todos los violines cabe entre 0.00 y 277.06, es decir, ocupa el 58% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- Datos dibujados de 0.00 a 502.42. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Kanaleneiland / DINK.
+- El 90% central de todos los violines cabe entre 0.00 y 273.23, es decir, ocupa el 54% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
 | archetype | kde_overlap | KS | P(Oog in Al>Kanaleneiland) | median_Oog in Al_in_IQR_Kanaleneiland | median_Kanaleneiland_in_IQR_Oog in Al |
 |---|---|---|---|---|---|
-| Single person | 0.79 | 0.08 | 0.46 | yes | yes |
-| Nuclear | 0.97 | 0.08 | 0.47 | yes | yes |
-| Single father | 0.94 | 0.02 | 0.50 | yes | yes |
-| Single mother | 0.95 | 0.10 | 0.47 | yes | yes |
-| Shared/student | 0.81 | 0.02 | 0.51 | yes | yes |
-| Elderly | 0.87 | 0.19 | 0.42 | yes | yes |
-| Large family | 0.94 | 0.07 | 0.48 | yes | yes |
-| DINK | 0.75 | 0.12 | 0.44 | yes | yes |
+| Single person | 0.81 | 0.08 | 0.46 | yes | yes |
+| Nuclear | 0.98 | 0.08 | 0.47 | yes | yes |
+| Single father | 0.93 | 0.02 | 0.51 | yes | yes |
+| Single mother | 0.96 | 0.10 | 0.46 | yes | yes |
+| Shared/student | 0.77 | 0.02 | 0.51 | yes | yes |
+| Elderly | 0.88 | 0.19 | 0.42 | yes | yes |
+| Large family | 0.95 | 0.06 | 0.48 | yes | yes |
+| DINK | 0.72 | 0.12 | 0.44 | yes | yes |
 
 ## Travel time [min] [travel_time]
 
 ### Por distrito y arquetipo
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 60193 | 70.24 | 20.32 | 0.00 | 56.80 | 69.31 | 82.78 | 104.61 | 194.65 | 0.23 | 0.40 |
-| Kanaleneiland | Nuclear | 13720 | 45.18 | 32.10 | 0.00 | 21.54 | 42.30 | 70.44 | 97.79 | 160.16 | 17.77 | 0.92 |
-| Kanaleneiland | Single father | 5670 | 39.33 | 33.67 | 0.00 | 11.42 | 31.63 | 67.07 | 97.42 | 196.53 | 23.90 | 1.63 |
-| Kanaleneiland | Single mother | 5670 | 33.32 | 27.61 | 0.00 | 0.00 | 30.12 | 52.02 | 81.94 | 153.57 | 25.17 | 1.44 |
-| Kanaleneiland | Shared/student | 2289 | 71.73 | 17.67 | 0.00 | 60.03 | 70.56 | 83.24 | 99.81 | 131.38 | 0.13 | 3.25 |
-| Kanaleneiland | Elderly | 5292 | 47.22 | 17.24 | 0.00 | 36.91 | 46.76 | 57.31 | 74.77 | 149.23 | 2.74 | 2.20 |
-| Kanaleneiland | Large family | 7350 | 38.98 | 30.90 | 0.00 | 15.99 | 32.91 | 63.44 | 91.32 | 169.99 | 21.61 | 1.33 |
-| Kanaleneiland | DINK | 23366 | 71.24 | 19.85 | 0.00 | 58.20 | 69.74 | 83.17 | 105.80 | 181.31 | 0.27 | 0.87 |
-| Oog in Al | Single person | 6209 | 71.63 | 20.71 | 0.00 | 57.76 | 70.95 | 84.43 | 107.85 | 197.53 | 0.21 | 1.37 |
-| Oog in Al | Nuclear | 4760 | 46.85 | 33.75 | 0.00 | 20.85 | 44.18 | 74.37 | 99.25 | 170.55 | 18.76 | 1.21 |
-| Oog in Al | Single father | 2100 | 38.17 | 32.97 | 0.00 | 8.98 | 29.77 | 67.52 | 96.26 | 139.78 | 24.62 | 2.31 |
-| Oog in Al | Single mother | 1890 | 34.58 | 29.61 | 0.00 | 0.00 | 29.83 | 56.48 | 86.60 | 149.08 | 26.35 | 1.69 |
-| Oog in Al | Shared/student | 861 | 75.89 | 21.09 | 0.00 | 60.89 | 74.38 | 84.64 | 115.33 | 157.78 | 0.12 | 8.07 |
-| Oog in Al | Elderly | 2982 | 49.90 | 16.09 | 0.00 | 41.09 | 49.52 | 58.45 | 76.15 | 111.35 | 1.91 | 1.91 |
-| Oog in Al | Large family | 2450 | 40.72 | 32.96 | 0.00 | 15.97 | 33.32 | 68.79 | 95.98 | 176.98 | 22.57 | 2.73 |
-| Oog in Al | DINK | 7308 | 75.95 | 20.10 | 0.00 | 62.75 | 74.33 | 87.63 | 111.05 | 232.52 | 0.12 | 1.18 |
+| Kanaleneiland | Single person | 60193 | 70.15 | 20.47 | 0.00 | 56.79 | 69.29 | 82.75 | 104.57 | 194.65 | 0.46 | 0.42 |
+| Kanaleneiland | Nuclear | 13720 | 45.02 | 32.36 | 0.00 | 21.11 | 42.40 | 70.54 | 97.69 | 160.16 | 18.79 | 0.96 |
+| Kanaleneiland | Single father | 5670 | 39.24 | 33.75 | 0.00 | 8.95 | 31.54 | 67.00 | 97.17 | 196.53 | 24.22 | 1.23 |
+| Kanaleneiland | Single mother | 5670 | 33.57 | 27.39 | 0.00 | 5.20 | 30.41 | 52.38 | 81.67 | 153.57 | 24.66 | 1.30 |
+| Kanaleneiland | Shared/student | 2289 | 71.99 | 17.92 | 0.00 | 60.08 | 70.60 | 83.64 | 100.28 | 131.38 | 0.09 | 3.26 |
+| Kanaleneiland | Elderly | 5292 | 47.17 | 17.17 | 0.00 | 36.87 | 46.74 | 57.15 | 74.77 | 149.23 | 2.78 | 1.99 |
+| Kanaleneiland | Large family | 7350 | 39.17 | 30.76 | 0.00 | 16.82 | 33.17 | 63.77 | 90.97 | 169.99 | 21.06 | 1.49 |
+| Kanaleneiland | DINK | 23366 | 71.29 | 20.00 | 0.00 | 58.32 | 69.88 | 83.27 | 105.86 | 181.31 | 0.39 | 0.96 |
+| Oog in Al | Single person | 6209 | 71.82 | 20.94 | 0.00 | 57.55 | 70.95 | 84.86 | 108.13 | 159.09 | 0.34 | 1.36 |
+| Oog in Al | Nuclear | 4760 | 46.95 | 33.48 | 0.00 | 21.34 | 44.07 | 74.16 | 99.20 | 170.55 | 18.19 | 1.04 |
+| Oog in Al | Single father | 2100 | 38.11 | 33.32 | 0.00 | 0.00 | 29.46 | 68.41 | 96.36 | 174.78 | 25.19 | 2.03 |
+| Oog in Al | Single mother | 1890 | 35.61 | 29.26 | 0.00 | 13.93 | 30.81 | 56.50 | 86.50 | 149.08 | 23.60 | 2.30 |
+| Oog in Al | Shared/student | 861 | 75.73 | 20.89 | 29.43 | 60.82 | 74.43 | 84.38 | 117.23 | 157.78 | 0.00 | 7.96 |
+| Oog in Al | Elderly | 2982 | 49.86 | 16.11 | 0.00 | 41.09 | 49.70 | 58.48 | 75.90 | 112.89 | 2.11 | 1.91 |
+| Oog in Al | Large family | 2450 | 41.22 | 32.56 | 0.00 | 17.66 | 33.83 | 68.79 | 96.25 | 176.98 | 20.98 | 2.68 |
+| Oog in Al | DINK | 7308 | 75.89 | 19.96 | 0.00 | 62.75 | 74.51 | 87.44 | 110.83 | 232.52 | 0.14 | 1.13 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 61.72 | 27.15 | 0.00 | 46.62 | 64.16 | 79.58 | 102.18 | 196.53 | 5.79 |
-| Oog in Al | 28560 | 58.90 | 30.13 | 0.00 | 38.88 | 62.73 | 79.47 | 103.39 | 232.52 | 8.90 |
+| Kanaleneiland | 123550 | 61.68 | 27.23 | 0.00 | 46.65 | 64.24 | 79.65 | 102.16 | 196.53 | 6.00 |
+| Oog in Al | 28560 | 59.04 | 29.98 | 0.00 | 39.04 | 62.71 | 79.58 | 103.56 | 232.52 | 8.57 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
-| Single person | 69.31 | 70.95 | 2.37 | 1.98 | 0.07 |
-| Nuclear | 42.30 | 44.18 | 4.44 | 3.70 | 0.05 |
-| Single father | 31.63 | 29.77 | -5.88 | -2.95 | -0.03 |
-| Single mother | 30.12 | 29.83 | -0.96 | 3.78 | 0.04 |
-| Shared/student | 70.56 | 74.38 | 5.41 | 5.80 | 0.21 |
-| Elderly | 46.76 | 49.52 | 5.92 | 5.67 | 0.16 |
-| Large family | 32.91 | 33.32 | 1.24 | 4.48 | 0.05 |
-| DINK | 69.74 | 74.33 | 6.59 | 6.62 | 0.24 |
+| Single person | 69.29 | 70.95 | 2.40 | 2.39 | 0.08 |
+| Nuclear | 42.40 | 44.07 | 3.93 | 4.29 | 0.06 |
+| Single father | 31.54 | 29.46 | -6.59 | -2.89 | -0.03 |
+| Single mother | 30.41 | 30.81 | 1.32 | 6.06 | 0.07 |
+| Shared/student | 70.60 | 74.43 | 5.41 | 5.19 | 0.19 |
+| Elderly | 46.74 | 49.70 | 6.34 | 5.71 | 0.16 |
+| Large family | 33.17 | 33.83 | 2.00 | 5.23 | 0.06 |
+| DINK | 69.88 | 74.51 | 6.62 | 6.45 | 0.23 |
 
 ### Geometría de los violines (descripción textual del gráfico)
 | district | archetype | ext_min | ext_max | med_pos% | core90%axis | top1%axis | skew | ex_kurt | tukey_out% | tail_ratio | n_modes | modes | w@p5 | w@p25 | w@p50 | w@p75 | w@p95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 0.00 | 194.65 | 36 | 34 | 36 | 0.32 | 0.83 | 1.5 | 1.14 | 1 | 68.81(1.00) | 0.23 | 0.84 | 1.00 | 0.75 | 0.20 |
-| Kanaleneiland | Nuclear | 0.00 | 160.16 | 26 | 61 | 26 | 0.23 | -0.81 | 0.1 | 1.31 | 3 | 0.00(1.00); 29.12(0.88); 64.71(0.68) | 1.00 | 0.70 | 0.53 | 0.66 | 0.25 |
-| Kanaleneiland | Single father | 0.00 | 196.53 | 16 | 50 | 40 | 0.58 | -0.58 | 0.1 | 2.08 | 3 | 0.00(1.00); 27.79(0.92); 69.48(0.42) | 1.00 | 0.43 | 0.88 | 0.42 | 0.27 |
-| Kanaleneiland | Single mother | 0.00 | 153.57 | 20 | 53 | 32 | 0.61 | -0.04 | 0.2 | 1.72 | 2 | 0.00(1.00); 27.92(0.82) | 1.00 | 1.00 | 0.80 | 0.40 | 0.18 |
-| Kanaleneiland | Shared/student | 0.00 | 131.38 | 54 | 42 | 8 | 0.12 | 0.43 | 1.6 | 1.11 | 1 | 67.68(1.00) | 0.25 | 0.81 | 0.97 | 0.71 | 0.29 |
-| Kanaleneiland | Elderly | 0.00 | 149.23 | 31 | 34 | 36 | 0.12 | 1.46 | 4.3 | 1.21 | 2 | 0.00(0.14); 43.71(1.00) | 0.31 | 0.82 | 0.99 | 0.75 | 0.23 |
-| Kanaleneiland | Large family | 0.00 | 169.99 | 19 | 54 | 33 | 0.47 | -0.54 | 0.2 | 1.78 | 3 | 0.00(1.00); 27.47(0.91); 63.53(0.53) | 1.00 | 0.47 | 0.82 | 0.52 | 0.26 |
-| Kanaleneiland | DINK | 0.00 | 181.31 | 38 | 35 | 32 | 0.36 | 0.90 | 1.6 | 1.29 | 1 | 64.10(1.00) | 0.26 | 0.85 | 0.91 | 0.69 | 0.19 |
-| Oog in Al | Single person | 0.00 | 197.53 | 36 | 34 | 36 | 0.27 | 0.79 | 1.7 | 1.18 | 1 | 69.83(1.00) | 0.26 | 0.77 | 1.00 | 0.71 | 0.17 |
-| Oog in Al | Nuclear | 0.00 | 170.55 | 26 | 58 | 30 | 0.18 | -0.94 | 0.0 | 1.25 | 3 | 0.00(1.00); 27.56(1.00); 70.63(0.89) | 1.00 | 0.81 | 0.48 | 0.87 | 0.35 |
-| Oog in Al | Single father | 0.00 | 139.78 | 21 | 69 | 19 | 0.57 | -0.75 | 0.0 | 2.23 | 3 | 0.00(0.93); 28.24(1.00); 76.24(0.51) | 0.93 | 0.63 | 0.98 | 0.43 | 0.25 |
-| Oog in Al | Single mother | 0.00 | 149.08 | 20 | 58 | 31 | 0.61 | -0.28 | 0.3 | 1.90 | 2 | 0.00(1.00); 28.61(0.93) | 1.00 | 1.00 | 0.92 | 0.41 | 0.25 |
-| Oog in Al | Shared/student | 0.00 | 157.78 | 47 | 44 | 5 | 0.92 | 1.97 | 4.1 | 1.47 | 1 | 76.50(1.00) | 0.30 | 0.79 | 0.98 | 0.73 | 0.12 |
-| Oog in Al | Elderly | 0.00 | 111.35 | 44 | 47 | 17 | -0.09 | 1.50 | 4.6 | 1.04 | 1 | 48.36(1.00) | 0.14 | 0.83 | 1.00 | 0.68 | 0.18 |
-| Oog in Al | Large family | 0.00 | 176.98 | 19 | 54 | 33 | 0.48 | -0.60 | 0.2 | 1.88 | 3 | 0.00(0.97); 28.60(1.00); 71.51(0.60) | 0.97 | 0.62 | 0.90 | 0.60 | 0.31 |
-| Oog in Al | DINK | 0.00 | 232.52 | 32 | 27 | 45 | 0.67 | 2.03 | 1.9 | 1.36 | 1 | 68.11(1.00) | 0.34 | 0.88 | 0.98 | 0.67 | 0.18 |
+| Kanaleneiland | Single person | 0.00 | 194.65 | 36 | 34 | 37 | 0.25 | 1.00 | 1.7 | 1.14 | 1 | 68.81(1.00) | 0.23 | 0.83 | 1.00 | 0.75 | 0.20 |
+| Kanaleneiland | Nuclear | 0.00 | 160.16 | 26 | 61 | 26 | 0.22 | -0.81 | 0.1 | 1.30 | 3 | 0.00(1.00); 29.12(0.82); 66.33(0.65) | 1.00 | 0.62 | 0.50 | 0.64 | 0.23 |
+| Kanaleneiland | Single father | 0.00 | 196.53 | 16 | 49 | 40 | 0.60 | -0.45 | 0.1 | 2.08 | 3 | 0.00(1.00); 27.79(0.92); 69.48(0.41) | 1.00 | 0.50 | 0.88 | 0.41 | 0.27 |
+| Kanaleneiland | Single mother | 0.00 | 153.57 | 20 | 53 | 35 | 0.58 | -0.04 | 0.3 | 1.69 | 2 | 0.00(1.00); 27.92(0.85) | 1.00 | 0.61 | 0.83 | 0.42 | 0.19 |
+| Kanaleneiland | Shared/student | 0.00 | 131.38 | 54 | 43 | 9 | 0.15 | 0.33 | 1.3 | 1.11 | 1 | 66.35(1.00) | 0.24 | 0.85 | 0.94 | 0.75 | 0.28 |
+| Kanaleneiland | Elderly | 0.00 | 149.23 | 31 | 34 | 37 | 0.09 | 1.32 | 4.4 | 1.20 | 2 | 0.00(0.14); 43.71(1.00) | 0.31 | 0.81 | 0.99 | 0.74 | 0.23 |
+| Kanaleneiland | Large family | 0.00 | 169.99 | 20 | 54 | 34 | 0.47 | -0.53 | 0.3 | 1.74 | 3 | 0.00(1.00); 27.47(0.94); 65.25(0.53) | 1.00 | 0.54 | 0.84 | 0.53 | 0.26 |
+| Kanaleneiland | DINK | 0.00 | 181.31 | 39 | 35 | 31 | 0.32 | 1.04 | 1.8 | 1.27 | 1 | 64.10(1.00) | 0.26 | 0.86 | 0.92 | 0.72 | 0.19 |
+| Oog in Al | Single person | 0.00 | 159.09 | 45 | 42 | 21 | 0.21 | 0.59 | 1.5 | 1.22 | 1 | 70.71(1.00) | 0.29 | 0.78 | 1.00 | 0.71 | 0.20 |
+| Oog in Al | Nuclear | 0.00 | 170.55 | 26 | 58 | 31 | 0.17 | -0.95 | 0.0 | 1.25 | 3 | 0.00(0.96); 27.56(1.00); 70.63(0.88) | 0.96 | 0.82 | 0.48 | 0.87 | 0.34 |
+| Oog in Al | Single father | 0.00 | 174.78 | 17 | 55 | 36 | 0.59 | -0.67 | 0.0 | 2.27 | 3 | 0.00(0.97); 26.48(1.00); 77.68(0.53) | 0.97 | 0.97 | 0.98 | 0.45 | 0.26 |
+| Oog in Al | Single mother | 0.00 | 149.08 | 21 | 58 | 31 | 0.62 | -0.11 | 0.5 | 1.81 | 2 | 0.00(0.91); 28.61(1.00) | 0.91 | 0.49 | 0.98 | 0.42 | 0.26 |
+| Oog in Al | Shared/student | 29.43 | 157.78 | 35 | 55 | 6 | 1.00 | 1.89 | 4.5 | 1.55 | 1 | 77.40(1.00) | 0.31 | 0.82 | 0.98 | 0.77 | 0.12 |
+| Oog in Al | Elderly | 0.00 | 112.89 | 44 | 46 | 18 | -0.17 | 1.56 | 4.4 | 1.01 | 1 | 49.03(1.00) | 0.14 | 0.82 | 1.00 | 0.69 | 0.19 |
+| Oog in Al | Large family | 0.00 | 176.98 | 19 | 54 | 33 | 0.46 | -0.64 | 0.1 | 1.84 | 3 | 0.00(0.88); 28.60(1.00); 71.51(0.59) | 0.88 | 0.68 | 0.90 | 0.58 | 0.29 |
+| Oog in Al | DINK | 0.00 | 232.52 | 32 | 27 | 45 | 0.62 | 2.00 | 1.9 | 1.32 | 1 | 72.81(1.00) | 0.33 | 0.87 | 1.00 | 0.72 | 0.18 |
 
 #### Lectura verbal de cada violín
-- Kanaleneiland / Single person: n=60193; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 34% de la altura); mediana=69.31, rango dibujado [0.00, 194.65].
-- Kanaleneiland / Nuclear: n=13720; multimodal (3 picos); aprox. simétrica; pico principal pegado a la base; 18% de los valores son 0; mediana=42.30, rango dibujado [0.00, 160.16].
-- Kanaleneiland / Single father: n=5670; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 50% de la altura); pico principal pegado a la base; 24% de los valores son 0; mediana=31.63, rango dibujado [0.00, 196.53].
-- Kanaleneiland / Single mother: n=5670; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 25% de los valores son 0; mediana=30.12, rango dibujado [0.00, 153.57].
-- Kanaleneiland / Shared/student: n=2289; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 42% de la altura); mediana=70.56, rango dibujado [0.00, 131.38].
-- Kanaleneiland / Elderly: n=5292; bimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 34% de la altura); mediana=46.76, rango dibujado [0.00, 149.23].
-- Kanaleneiland / Large family: n=7350; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 22% de los valores son 0; mediana=32.91, rango dibujado [0.00, 169.99].
-- Kanaleneiland / DINK: n=23366; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 35% de la altura); mediana=69.74, rango dibujado [0.00, 181.31].
-- Oog in Al / Single person: n=6209; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 34% de la altura); mediana=70.95, rango dibujado [0.00, 197.53].
-- Oog in Al / Nuclear: n=4760; multimodal (3 picos); aprox. simétrica; pico principal pegado a la base; 19% de los valores son 0; mediana=44.18, rango dibujado [0.00, 170.55].
-- Oog in Al / Single father: n=2100; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); 25% de los valores son 0; mediana=29.77, rango dibujado [0.00, 139.78].
-- Oog in Al / Single mother: n=1890; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 26% de los valores son 0; mediana=29.83, rango dibujado [0.00, 149.08].
-- Oog in Al / Shared/student: n=861; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 44% de la altura); mediana=74.38, rango dibujado [0.00, 157.78].
-- Oog in Al / Elderly: n=2982; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 47% de la altura); mediana=49.52, rango dibujado [0.00, 111.35].
-- Oog in Al / Large family: n=2450; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); 23% de los valores son 0; mediana=33.32, rango dibujado [0.00, 176.98].
-- Oog in Al / DINK: n=7308; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 27% de la altura); mediana=74.33, rango dibujado [0.00, 232.52].
+- Kanaleneiland / Single person: n=60193; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 34% de la altura); mediana=69.29, rango dibujado [0.00, 194.65].
+- Kanaleneiland / Nuclear: n=13720; multimodal (3 picos); aprox. simétrica; pico principal pegado a la base; 19% de los valores son 0; mediana=42.40, rango dibujado [0.00, 160.16].
+- Kanaleneiland / Single father: n=5670; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 49% de la altura); pico principal pegado a la base; 24% de los valores son 0; mediana=31.54, rango dibujado [0.00, 196.53].
+- Kanaleneiland / Single mother: n=5670; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 25% de los valores son 0; mediana=30.41, rango dibujado [0.00, 153.57].
+- Kanaleneiland / Shared/student: n=2289; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 43% de la altura); mediana=70.60, rango dibujado [0.00, 131.38].
+- Kanaleneiland / Elderly: n=5292; bimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 34% de la altura); mediana=46.74, rango dibujado [0.00, 149.23].
+- Kanaleneiland / Large family: n=7350; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 21% de los valores son 0; mediana=33.17, rango dibujado [0.00, 169.99].
+- Kanaleneiland / DINK: n=23366; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 35% de la altura); mediana=69.88, rango dibujado [0.00, 181.31].
+- Oog in Al / Single person: n=6209; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 42% de la altura); mediana=70.95, rango dibujado [0.00, 159.09].
+- Oog in Al / Nuclear: n=4760; multimodal (3 picos); aprox. simétrica; 18% de los valores son 0; mediana=44.07, rango dibujado [0.00, 170.55].
+- Oog in Al / Single father: n=2100; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); 25% de los valores son 0; mediana=29.46, rango dibujado [0.00, 174.78].
+- Oog in Al / Single mother: n=1890; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); 24% de los valores son 0; mediana=30.81, rango dibujado [0.00, 149.08].
+- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.43, rango dibujado [29.43, 157.78].
+- Oog in Al / Elderly: n=2982; unimodal; aprox. simétrica; colas estiradas (el 90% central ocupa el 46% de la altura); mediana=49.70, rango dibujado [0.00, 112.89].
+- Oog in Al / Large family: n=2450; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); 21% de los valores son 0; mediana=33.83, rango dibujado [0.00, 176.98].
+- Oog in Al / DINK: n=7308; unimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 27% de la altura); mediana=74.51, rango dibujado [0.00, 232.52].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Single mother (30.12) < Single father (31.63) < Large family (32.91) < Nuclear (42.30) < Elderly (46.76) < Single person (69.31) < DINK (69.74) < Shared/student (70.56)
-- Oog in Al: Single father (29.77) < Single mother (29.83) < Large family (33.32) < Nuclear (44.18) < Elderly (49.52) < Single person (70.95) < DINK (74.33) < Shared/student (74.38)
+- Kanaleneiland: Single mother (30.41) < Single father (31.54) < Large family (33.17) < Nuclear (42.40) < Elderly (46.74) < Single person (69.29) < DINK (69.88) < Shared/student (70.60)
+- Oog in Al: Single father (29.46) < Single mother (30.81) < Large family (33.83) < Nuclear (44.07) < Elderly (49.70) < Single person (70.95) < Shared/student (74.43) < DINK (74.51)
 
 #### Eje Y resultante
 - Datos dibujados de 0.00 a 232.52. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Oog in Al / DINK.
-- El 90% central de todos los violines cabe entre 0.00 y 115.33, es decir, ocupa el 50% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- El 90% central de todos los violines cabe entre 0.00 y 117.23, es decir, ocupa el 50% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
 | archetype | kde_overlap | KS | P(Oog in Al>Kanaleneiland) | median_Oog in Al_in_IQR_Kanaleneiland | median_Kanaleneiland_in_IQR_Oog in Al |
 |---|---|---|---|---|---|
 | Single person | 0.96 | 0.04 | 0.52 | yes | yes |
-| Nuclear | 0.93 | 0.06 | 0.51 | yes | yes |
-| Single father | 0.96 | 0.04 | 0.49 | yes | yes |
+| Nuclear | 0.93 | 0.06 | 0.52 | yes | yes |
+| Single father | 0.95 | 0.04 | 0.49 | yes | yes |
 | Single mother | 0.92 | 0.05 | 0.51 | yes | yes |
-| Shared/student | 0.91 | 0.10 | 0.55 | yes | yes |
-| Elderly | 0.89 | 0.11 | 0.55 | yes | yes |
+| Shared/student | 0.92 | 0.09 | 0.54 | yes | yes |
+| Elderly | 0.89 | 0.11 | 0.56 | yes | yes |
 | Large family | 0.94 | 0.05 | 0.51 | yes | yes |
 | DINK | 0.90 | 0.10 | 0.57 | yes | yes |
 
@@ -217,294 +217,294 @@ kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre
 ### Por distrito y arquetipo
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 60193 | 3.64 | 0.77 | 0.00 | 2.86 | 3.81 | 3.81 | 4.79 | 6.98 | 0.23 | 0.02 |
-| Kanaleneiland | Nuclear | 13720 | 2.93 | 1.54 | 0.00 | 2.86 | 3.57 | 3.81 | 4.76 | 8.25 | 17.77 | 0.03 |
-| Kanaleneiland | Single father | 5670 | 2.60 | 1.61 | 0.00 | 1.90 | 2.86 | 3.81 | 4.40 | 7.75 | 23.90 | 0.08 |
-| Kanaleneiland | Single mother | 5670 | 2.62 | 1.65 | 0.00 | 0.00 | 2.86 | 3.81 | 4.76 | 5.90 | 25.17 | 0.06 |
-| Kanaleneiland | Shared/student | 2289 | 3.55 | 0.75 | 0.00 | 2.86 | 3.81 | 3.81 | 4.98 | 6.79 | 0.13 | 0.07 |
-| Kanaleneiland | Elderly | 5292 | 3.04 | 0.70 | 0.00 | 2.86 | 2.86 | 3.46 | 3.81 | 6.23 | 2.74 | 0.03 |
-| Kanaleneiland | Large family | 7350 | 2.76 | 1.62 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 7.57 | 21.61 | 0.08 |
-| Kanaleneiland | DINK | 23366 | 3.80 | 0.82 | 0.00 | 2.86 | 3.81 | 4.11 | 5.18 | 7.85 | 0.27 | 0.02 |
-| Oog in Al | Single person | 6209 | 3.77 | 0.86 | 0.00 | 2.86 | 3.81 | 4.16 | 5.25 | 6.88 | 0.21 | 0.05 |
-| Oog in Al | Nuclear | 4760 | 2.98 | 1.63 | 0.00 | 2.86 | 3.81 | 3.81 | 4.86 | 8.01 | 18.76 | 0.05 |
-| Oog in Al | Single father | 2100 | 2.70 | 1.72 | 0.00 | 1.90 | 2.86 | 3.81 | 5.08 | 7.81 | 24.62 | 0.09 |
-| Oog in Al | Single mother | 1890 | 2.65 | 1.74 | 0.00 | 0.00 | 2.86 | 3.81 | 4.76 | 7.07 | 26.35 | 0.10 |
-| Oog in Al | Shared/student | 861 | 3.53 | 0.77 | 0.00 | 2.86 | 3.81 | 3.81 | 4.94 | 6.32 | 0.12 | 0.14 |
-| Oog in Al | Elderly | 2982 | 3.13 | 0.69 | 0.00 | 2.86 | 2.86 | 3.81 | 3.91 | 6.01 | 1.91 | 0.04 |
-| Oog in Al | Large family | 2450 | 2.78 | 1.68 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 7.31 | 22.57 | 0.11 |
-| Oog in Al | DINK | 7308 | 3.96 | 0.86 | 0.00 | 3.81 | 3.81 | 4.76 | 5.49 | 8.54 | 0.12 | 0.05 |
+| Kanaleneiland | Single person | 60193 | 3.63 | 0.80 | 0.00 | 2.86 | 3.81 | 3.81 | 4.90 | 8.83 | 0.46 | 0.02 |
+| Kanaleneiland | Nuclear | 13720 | 2.91 | 1.57 | 0.00 | 2.86 | 3.59 | 3.81 | 4.76 | 8.25 | 18.79 | 0.05 |
+| Kanaleneiland | Single father | 5670 | 2.60 | 1.62 | 0.00 | 1.90 | 2.86 | 3.81 | 4.44 | 7.73 | 24.22 | 0.04 |
+| Kanaleneiland | Single mother | 5670 | 2.65 | 1.65 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 5.90 | 24.66 | 0.07 |
+| Kanaleneiland | Shared/student | 2289 | 3.57 | 0.77 | 0.00 | 2.86 | 3.81 | 3.81 | 5.07 | 6.79 | 0.09 | 0.07 |
+| Kanaleneiland | Elderly | 5292 | 3.03 | 0.70 | 0.00 | 2.86 | 2.86 | 3.41 | 3.81 | 6.26 | 2.78 | 0.03 |
+| Kanaleneiland | Large family | 7350 | 2.78 | 1.61 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 7.74 | 21.06 | 0.05 |
+| Kanaleneiland | DINK | 23366 | 3.79 | 0.83 | 0.00 | 2.86 | 3.81 | 4.11 | 5.15 | 8.56 | 0.39 | 0.02 |
+| Oog in Al | Single person | 6209 | 3.77 | 0.91 | 0.00 | 2.86 | 3.81 | 4.09 | 5.42 | 8.07 | 0.34 | 0.04 |
+| Oog in Al | Nuclear | 4760 | 3.01 | 1.62 | 0.00 | 2.86 | 3.81 | 3.81 | 4.91 | 8.00 | 18.19 | 0.08 |
+| Oog in Al | Single father | 2100 | 2.67 | 1.72 | 0.00 | 0.00 | 2.86 | 3.81 | 4.97 | 6.99 | 25.19 | 0.13 |
+| Oog in Al | Single mother | 1890 | 2.75 | 1.70 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 7.07 | 23.60 | 0.13 |
+| Oog in Al | Shared/student | 861 | 3.52 | 0.74 | 1.66 | 2.86 | 3.81 | 3.81 | 4.94 | 5.84 | 0.00 | 0.12 |
+| Oog in Al | Elderly | 2982 | 3.13 | 0.71 | 0.00 | 2.86 | 2.86 | 3.81 | 3.99 | 5.63 | 2.11 | 0.02 |
+| Oog in Al | Large family | 2450 | 2.83 | 1.64 | 0.00 | 1.90 | 2.86 | 3.81 | 4.76 | 7.32 | 20.98 | 0.06 |
+| Oog in Al | DINK | 7308 | 3.96 | 0.85 | 0.00 | 3.81 | 3.81 | 4.76 | 5.47 | 8.54 | 0.14 | 0.04 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 3.41 | 1.13 | 0.00 | 2.86 | 3.81 | 3.81 | 4.76 | 8.25 | 5.79 |
-| Oog in Al | 28560 | 3.38 | 1.33 | 0.00 | 2.86 | 3.81 | 3.81 | 5.11 | 8.54 | 8.90 |
+| Kanaleneiland | 123550 | 3.41 | 1.15 | 0.00 | 2.86 | 3.81 | 3.81 | 4.83 | 8.83 | 6.00 |
+| Oog in Al | 28560 | 3.39 | 1.32 | 0.00 | 2.86 | 3.81 | 3.81 | 5.13 | 8.54 | 8.57 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
-| Single person | 3.81 | 3.81 | 0.000316 | 3.77 | 0.17 |
-| Nuclear | 3.57 | 3.81 | 6.61 | 1.71 | 0.03 |
-| Single father | 2.86 | 2.86 | 0.000489 | 3.52 | 0.06 |
-| Single mother | 2.86 | 2.86 | 4.66e-05 | 1.12 | 0.02 |
-| Shared/student | 3.81 | 3.81 | -0.000297 | -0.70 | -0.03 |
-| Elderly | 2.86 | 2.86 | 0.000336 | 3.06 | 0.13 |
-| Large family | 2.86 | 2.86 | 0.00113 | 0.75 | 0.01 |
-| DINK | 3.81 | 3.81 | 0.000629 | 4.39 | 0.20 |
+| Single person | 3.81 | 3.81 | 0.000346 | 3.93 | 0.17 |
+| Nuclear | 3.59 | 3.81 | 6.04 | 3.48 | 0.06 |
+| Single father | 2.86 | 2.86 | 0.000552 | 2.66 | 0.04 |
+| Single mother | 2.86 | 2.86 | 0.00143 | 3.93 | 0.06 |
+| Shared/student | 3.81 | 3.81 | -0.000297 | -1.30 | -0.06 |
+| Elderly | 2.86 | 2.86 | 0.000446 | 2.99 | 0.13 |
+| Large family | 2.86 | 2.86 | 0.00126 | 1.65 | 0.03 |
+| DINK | 3.81 | 3.81 | 0.000642 | 4.47 | 0.20 |
 
 ### Geometría de los violines (descripción textual del gráfico)
 | district | archetype | ext_min | ext_max | med_pos% | core90%axis | top1%axis | skew | ex_kurt | tukey_out% | tail_ratio | n_modes | modes | w@p5 | w@p25 | w@p50 | w@p75 | w@p95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 0.00 | 6.98 | 55 | 28 | 17 | 0.32 | 1.44 | 3.1 | 1.03 | 3 | 2.89(0.66); 3.80(1.00); 4.79(0.20) | 0.65 | 0.65 | 0.98 | 0.98 | 0.20 |
-| Kanaleneiland | Nuclear | 0.00 | 8.25 | 43 | 58 | 31 | -0.84 | -0.10 | 20.0 | 0.33 | 4 | 0.00(0.47); 2.83(0.73); 3.84(1.00); 4.75(0.22) | 0.47 | 0.73 | 0.61 | 0.99 | 0.21 |
-| Kanaleneiland | Single father | 0.00 | 7.75 | 37 | 57 | 24 | -0.58 | -0.67 | 0.2 | 0.54 | 3 | 0.00(0.67); 2.90(0.83); 3.84(1.00) | 0.67 | 0.13 | 0.82 | 1.00 | 0.19 |
-| Kanaleneiland | Single mother | 0.00 | 5.90 | 48 | 81 | 17 | -0.64 | -1.01 | 0.0 | 0.67 | 3 | 0.00(0.72); 2.86(0.72); 3.81(1.00) | 0.72 | 0.72 | 0.72 | 1.00 | 0.26 |
-| Kanaleneiland | Shared/student | 0.00 | 6.79 | 56 | 31 | 15 | 0.43 | 2.11 | 3.7 | 1.23 | 2 | 2.88(0.59); 3.84(1.00) | 0.59 | 0.59 | 1.00 | 1.00 | 0.05 |
-| Kanaleneiland | Elderly | 0.00 | 6.23 | 46 | 15 | 24 | -1.63 | 8.25 | 5.0 | 8907.11 | 2 | 2.83(1.00); 3.78(0.30) | 0.99 | 0.99 | 0.99 | 0.04 | 0.30 |
-| Kanaleneiland | Large family | 0.00 | 7.57 | 38 | 63 | 24 | -0.68 | -0.61 | 0.1 | 0.67 | 3 | 0.00(0.61); 2.83(0.75); 3.82(1.00) | 0.61 | 0.14 | 0.75 | 1.00 | 0.20 |
-| Kanaleneiland | DINK | 0.00 | 7.85 | 49 | 30 | 23 | 0.31 | 1.39 | 1.4 | 1.43 | 3 | 2.86(0.59); 3.81(1.00); 4.76(0.33) | 0.59 | 0.59 | 1.00 | 0.08 | 0.04 |
-| Oog in Al | Single person | 0.00 | 6.88 | 55 | 35 | 12 | 0.27 | 0.86 | 1.1 | 1.51 | 3 | 2.85(0.61); 3.82(1.00); 4.73(0.32) | 0.61 | 0.61 | 0.99 | 0.15 | 0.07 |
-| Oog in Al | Nuclear | 0.00 | 8.01 | 48 | 61 | 25 | -0.76 | -0.32 | 22.0 | 0.28 | 3 | 0.00(0.49); 2.91(0.58); 3.80(1.00) | 0.49 | 0.58 | 1.00 | 1.00 | 0.29 |
-| Oog in Al | Single father | 0.00 | 7.81 | 37 | 65 | 21 | -0.47 | -0.76 | 0.2 | 0.78 | 2 | 0.00(0.64); 3.79(1.00) | 0.64 | 0.14 | 0.66 | 1.00 | 0.13 |
-| Oog in Al | Single mother | 0.00 | 7.07 | 40 | 67 | 25 | -0.52 | -1.08 | 0.0 | 0.67 | 2 | 0.00(0.79); 3.78(1.00) | 0.79 | 0.79 | 0.74 | 1.00 | 0.40 |
-| Oog in Al | Shared/student | 0.00 | 6.32 | 60 | 33 | 10 | 0.41 | 1.50 | 3.8 | 1.18 | 2 | 2.87(0.71); 3.83(1.00) | 0.70 | 0.70 | 0.99 | 0.99 | 0.06 |
-| Oog in Al | Elderly | 0.00 | 6.01 | 48 | 20 | 21 | -1.11 | 6.71 | 2.1 | 7.78 | 2 | 2.85(1.00); 3.83(0.42) | 0.63 | 1.00 | 1.00 | 0.42 | 0.33 |
-| Oog in Al | Large family | 0.00 | 7.31 | 39 | 65 | 23 | -0.61 | -0.73 | 0.3 | 0.67 | 2 | 0.00(0.63); 3.77(1.00) | 0.63 | 0.16 | 0.68 | 1.00 | 0.30 |
-| Oog in Al | DINK | 0.00 | 8.54 | 45 | 31 | 27 | 0.28 | 0.85 | 3.0 | 1.76 | 3 | 2.85(0.39); 3.79(1.00); 4.74(0.45) | 0.38 | 0.98 | 0.98 | 0.44 | 0.06 |
+| Kanaleneiland | Single person | 0.00 | 8.83 | 43 | 23 | 33 | 0.23 | 2.30 | 3.7 | 1.14 | 3 | 2.85(0.75); 3.84(1.00); 4.73(0.19) | 0.74 | 0.74 | 0.95 | 0.95 | 0.08 |
+| Kanaleneiland | Nuclear | 0.00 | 8.25 | 44 | 58 | 31 | -0.81 | -0.24 | 21.2 | 0.33 | 4 | 0.00(0.50); 2.83(0.71); 3.84(1.00); 4.75(0.21) | 0.50 | 0.71 | 0.66 | 0.99 | 0.21 |
+| Kanaleneiland | Single father | 0.00 | 7.73 | 37 | 57 | 24 | -0.57 | -0.72 | 0.2 | 0.56 | 3 | 0.00(0.67); 2.89(0.80); 3.83(1.00) | 0.67 | 0.13 | 0.80 | 1.00 | 0.15 |
+| Kanaleneiland | Single mother | 0.00 | 5.90 | 48 | 81 | 13 | -0.67 | -0.96 | 0.0 | 0.67 | 3 | 0.00(0.68); 2.86(0.67); 3.81(1.00) | 0.68 | 0.13 | 0.66 | 1.00 | 0.24 |
+| Kanaleneiland | Shared/student | 0.00 | 6.79 | 56 | 33 | 13 | 0.55 | 1.92 | 4.2 | 1.33 | 2 | 2.88(0.60); 3.84(1.00) | 0.59 | 0.59 | 1.00 | 1.00 | 0.05 |
+| Kanaleneiland | Elderly | 0.00 | 6.26 | 46 | 16 | 24 | -1.64 | 8.17 | 5.2 | 16.21 | 2 | 2.85(1.00); 3.79(0.30) | 0.88 | 0.99 | 0.99 | 0.04 | 0.29 |
+| Kanaleneiland | Large family | 0.00 | 7.74 | 37 | 62 | 25 | -0.67 | -0.52 | 0.2 | 0.67 | 3 | 0.00(0.58); 2.89(0.73); 3.83(1.00) | 0.58 | 0.13 | 0.72 | 0.99 | 0.19 |
+| Kanaleneiland | DINK | 0.00 | 8.56 | 44 | 27 | 29 | 0.23 | 1.81 | 1.5 | 1.41 | 3 | 2.85(0.59); 3.81(1.00); 4.76(0.33) | 0.59 | 0.59 | 0.99 | 0.09 | 0.04 |
+| Oog in Al | Single person | 0.00 | 8.07 | 47 | 32 | 23 | 0.36 | 1.43 | 2.4 | 1.69 | 3 | 2.85(0.65); 3.83(1.00); 4.73(0.28) | 0.64 | 0.64 | 0.98 | 0.28 | 0.06 |
+| Oog in Al | Nuclear | 0.00 | 8.00 | 48 | 61 | 27 | -0.79 | -0.26 | 21.4 | 0.29 | 3 | 0.00(0.47); 2.91(0.58); 3.80(1.00) | 0.47 | 0.58 | 1.00 | 1.00 | 0.28 |
+| Oog in Al | Single father | 0.00 | 6.99 | 41 | 71 | 14 | -0.49 | -0.85 | 0.0 | 0.74 | 2 | 0.00(0.66); 3.81(1.00) | 0.66 | 0.66 | 0.65 | 1.00 | 0.15 |
+| Oog in Al | Single mother | 0.00 | 7.07 | 40 | 67 | 23 | -0.62 | -0.86 | 0.1 | 0.67 | 2 | 0.00(0.66); 3.78(1.00) | 0.66 | 0.16 | 0.68 | 1.00 | 0.37 |
+| Oog in Al | Shared/student | 1.66 | 5.84 | 51 | 50 | 5 | 0.41 | 0.74 | 3.1 | 1.18 | 2 | 2.85(0.71); 3.82(1.00) | 0.71 | 0.71 | 1.00 | 1.00 | 0.06 |
+| Oog in Al | Elderly | 0.00 | 5.63 | 51 | 23 | 15 | -1.19 | 6.54 | 2.3 | 6.42 | 2 | 2.84(1.00); 3.81(0.42) | 0.48 | 0.99 | 0.99 | 0.42 | 0.21 |
+| Oog in Al | Large family | 0.00 | 7.32 | 39 | 65 | 22 | -0.68 | -0.56 | 0.3 | 0.67 | 3 | 0.00(0.57); 2.88(0.70); 3.77(1.00) | 0.57 | 0.15 | 0.70 | 1.00 | 0.29 |
+| Oog in Al | DINK | 0.00 | 8.54 | 45 | 31 | 27 | 0.30 | 1.00 | 2.9 | 1.75 | 3 | 2.85(0.38); 3.79(1.00); 4.74(0.43) | 0.37 | 0.98 | 0.98 | 0.42 | 0.06 |
 
 #### Lectura verbal de cada violín
-- Kanaleneiland / Single person: n=60193; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 28% de la altura); mediana=3.81, rango dibujado [0.00, 6.98].
-- Kanaleneiland / Nuclear: n=13720; multimodal (4 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 18% de los valores son 0; mediana=3.57, rango dibujado [0.00, 8.25].
-- Kanaleneiland / Single father: n=5670; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 24% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.75].
+- Kanaleneiland / Single person: n=60193; multimodal (3 picos); aprox. simétrica; muy comprimida por extremos (el 90% central ocupa solo el 23% de la altura); mediana=3.81, rango dibujado [0.00, 8.83].
+- Kanaleneiland / Nuclear: n=13720; multimodal (4 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 19% de los valores son 0; mediana=3.59, rango dibujado [0.00, 8.25].
+- Kanaleneiland / Single father: n=5670; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 24% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.73].
 - Kanaleneiland / Single mother: n=5670; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 25% de los valores son 0; mediana=2.86, rango dibujado [0.00, 5.90].
-- Kanaleneiland / Shared/student: n=2289; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 31% de la altura); mediana=3.81, rango dibujado [0.00, 6.79].
-- Kanaleneiland / Elderly: n=5292; bimodal; fuertemente sesgada a la izquierda (cola larga hacia valores bajos); muy comprimida por extremos (el 90% central ocupa solo el 15% de la altura); mediana=2.86, rango dibujado [0.00, 6.23].
-- Kanaleneiland / Large family: n=7350; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 22% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.57].
-- Kanaleneiland / DINK: n=23366; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 30% de la altura); mediana=3.81, rango dibujado [0.00, 7.85].
-- Oog in Al / Single person: n=6209; multimodal (3 picos); aprox. simétrica; colas estiradas (el 90% central ocupa el 35% de la altura); mediana=3.81, rango dibujado [0.00, 6.88].
-- Oog in Al / Nuclear: n=4760; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 19% de los valores son 0; mediana=3.81, rango dibujado [0.00, 8.01].
-- Oog in Al / Single father: n=2100; bimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 25% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.81].
-- Oog in Al / Single mother: n=1890; bimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 26% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.07].
-- Oog in Al / Shared/student: n=861; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 33% de la altura); mediana=3.81, rango dibujado [0.00, 6.32].
-- Oog in Al / Elderly: n=2982; bimodal; fuertemente sesgada a la izquierda (cola larga hacia valores bajos); muy comprimida por extremos (el 90% central ocupa solo el 20% de la altura); mediana=2.86, rango dibujado [0.00, 6.01].
-- Oog in Al / Large family: n=2450; bimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 23% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.31].
+- Kanaleneiland / Shared/student: n=2289; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 33% de la altura); mediana=3.81, rango dibujado [0.00, 6.79].
+- Kanaleneiland / Elderly: n=5292; bimodal; fuertemente sesgada a la izquierda (cola larga hacia valores bajos); muy comprimida por extremos (el 90% central ocupa solo el 16% de la altura); mediana=2.86, rango dibujado [0.00, 6.26].
+- Kanaleneiland / Large family: n=7350; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 21% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.74].
+- Kanaleneiland / DINK: n=23366; multimodal (3 picos); aprox. simétrica; colas estiradas (el 90% central ocupa el 27% de la altura); mediana=3.81, rango dibujado [0.00, 8.56].
+- Oog in Al / Single person: n=6209; multimodal (3 picos); moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 32% de la altura); mediana=3.81, rango dibujado [0.00, 8.07].
+- Oog in Al / Nuclear: n=4760; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 18% de los valores son 0; mediana=3.81, rango dibujado [0.00, 8.00].
+- Oog in Al / Single father: n=2100; bimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 25% de los valores son 0; mediana=2.86, rango dibujado [0.00, 6.99].
+- Oog in Al / Single mother: n=1890; bimodal; moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 24% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.07].
+- Oog in Al / Shared/student: n=861; bimodal; moderadamente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 50% de la altura); mediana=3.81, rango dibujado [1.66, 5.84].
+- Oog in Al / Elderly: n=2982; bimodal; fuertemente sesgada a la izquierda (cola larga hacia valores bajos); muy comprimida por extremos (el 90% central ocupa solo el 23% de la altura); mediana=2.86, rango dibujado [0.00, 5.63].
+- Oog in Al / Large family: n=2450; multimodal (3 picos); moderadamente sesgada a la izquierda (cola larga hacia valores bajos); 21% de los valores son 0; mediana=2.86, rango dibujado [0.00, 7.32].
 - Oog in Al / DINK: n=7308; multimodal (3 picos); aprox. simétrica; colas estiradas (el 90% central ocupa el 31% de la altura); mediana=3.81, rango dibujado [0.00, 8.54].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Elderly (2.86) < Single father (2.86) < Single mother (2.86) < Large family (2.86) < Nuclear (3.57) < Shared/student (3.81) < Single person (3.81) < DINK (3.81)
-- Oog in Al: Elderly (2.86) < Single mother (2.86) < Single father (2.86) < Large family (2.86) < Nuclear (3.81) < Shared/student (3.81) < Single person (3.81) < DINK (3.81)
+- Kanaleneiland: Elderly (2.86) < Single father (2.86) < Single mother (2.86) < Large family (2.86) < Nuclear (3.59) < Shared/student (3.81) < Single person (3.81) < DINK (3.81)
+- Oog in Al: Elderly (2.86) < Single father (2.86) < Single mother (2.86) < Large family (2.86) < Nuclear (3.81) < Shared/student (3.81) < Single person (3.81) < DINK (3.81)
 
 #### Eje Y resultante
-- Datos dibujados de 0.00 a 8.54. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Oog in Al / DINK.
-- El 90% central de todos los violines cabe entre 0.00 y 5.49, es decir, ocupa el 64% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- Datos dibujados de 0.00 a 8.83. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Kanaleneiland / Single person.
+- El 90% central de todos los violines cabe entre 0.00 y 5.47, es decir, ocupa el 62% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
 | archetype | kde_overlap | KS | P(Oog in Al>Kanaleneiland) | median_Oog in Al_in_IQR_Kanaleneiland | median_Kanaleneiland_in_IQR_Oog in Al |
 |---|---|---|---|---|---|
-| Single person | 0.72 | 0.10 | 0.54 | yes | yes |
-| Nuclear | 0.87 | 0.07 | 0.52 | yes | yes |
-| Single father | 0.88 | 0.07 | 0.52 | yes | yes |
-| Single mother | 0.89 | 0.06 | 0.51 | yes | yes |
-| Shared/student | 0.88 | 0.08 | 0.49 | yes | yes |
+| Single person | 0.72 | 0.09 | 0.54 | yes | yes |
+| Nuclear | 0.88 | 0.08 | 0.53 | yes | yes |
+| Single father | 0.88 | 0.06 | 0.52 | yes | yes |
+| Single mother | 0.89 | 0.06 | 0.52 | yes | yes |
+| Shared/student | 0.91 | 0.08 | 0.48 | yes | yes |
 | Elderly | 0.89 | 0.10 | 0.54 | yes | yes |
-| Large family | 0.89 | 0.04 | 0.51 | yes | yes |
-| DINK | 0.85 | 0.11 | 0.56 | yes | yes |
+| Large family | 0.90 | 0.04 | 0.51 | yes | yes |
+| DINK | 0.85 | 0.11 | 0.57 | yes | yes |
 
 ## CO2 emission [g/day] [emissions]
 
 ### Por distrito y arquetipo
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 60193 | 1778.96 | 2376.21 | 0.00 | 617.42 | 901.72 | 1294.78 | 7863.63 | 13053.38 | 1.11 | 67.19 |
-| Kanaleneiland | Nuclear | 13720 | 1180.70 | 2183.21 | 0.00 | 201.79 | 490.62 | 947.03 | 7318.15 | 14806.29 | 18.41 | 83.27 |
-| Kanaleneiland | Single father | 5670 | 949.83 | 1998.78 | 0.00 | 67.00 | 380.68 | 827.60 | 7033.96 | 16162.51 | 24.50 | 174.27 |
-| Kanaleneiland | Single mother | 5670 | 710.80 | 1516.88 | 0.00 | 0.00 | 331.17 | 624.25 | 4661.62 | 10485.52 | 25.50 | 129.49 |
-| Kanaleneiland | Shared/student | 2289 | 1720.79 | 2345.40 | 0.00 | 580.67 | 858.31 | 1295.46 | 7899.18 | 10357.68 | 3.01 | 273.17 |
-| Kanaleneiland | Elderly | 5292 | 1149.13 | 1753.67 | 0.00 | 372.04 | 566.06 | 836.54 | 5867.17 | 11436.91 | 3.95 | 165.94 |
-| Kanaleneiland | Large family | 7350 | 1113.89 | 2193.83 | 0.00 | 104.88 | 372.69 | 795.95 | 7432.02 | 12771.57 | 22.67 | 122.89 |
-| Kanaleneiland | DINK | 23366 | 2123.71 | 2768.61 | 0.00 | 622.66 | 928.14 | 1428.58 | 8613.47 | 16186.76 | 2.77 | 77.42 |
-| Oog in Al | Single person | 6209 | 2482.97 | 2931.04 | 0.00 | 651.47 | 1006.57 | 4355.88 | 8684.10 | 12374.01 | 2.87 | 173.76 |
-| Oog in Al | Nuclear | 4760 | 1382.78 | 2475.26 | 0.00 | 172.75 | 490.13 | 1066.99 | 7966.64 | 16852.76 | 21.11 | 143.85 |
-| Oog in Al | Single father | 2100 | 1274.73 | 2554.35 | 0.00 | 29.06 | 367.22 | 883.27 | 8477.29 | 14758.83 | 25.00 | 146.67 |
-| Oog in Al | Single mother | 1890 | 1088.49 | 2243.81 | 0.00 | 0.00 | 327.00 | 677.99 | 7397.04 | 11956.38 | 27.25 | 246.22 |
-| Oog in Al | Shared/student | 861 | 1985.77 | 2605.40 | 0.00 | 695.46 | 935.37 | 1340.74 | 8325.02 | 11300.01 | 3.72 | 634.34 |
-| Oog in Al | Elderly | 2982 | 1545.15 | 2080.15 | 0.00 | 435.10 | 666.28 | 999.10 | 6254.58 | 10727.41 | 4.19 | 184.33 |
-| Oog in Al | Large family | 2450 | 1129.73 | 2241.74 | 0.00 | 0.00 | 365.66 | 817.74 | 7607.27 | 13383.91 | 25.76 | 249.28 |
-| Oog in Al | DINK | 7308 | 2371.24 | 3031.50 | 0.00 | 664.89 | 987.76 | 1594.66 | 9129.52 | 14888.11 | 5.47 | 145.50 |
+| Kanaleneiland | Single person | 60193 | 1814.54 | 2467.59 | 0.00 | 610.42 | 893.46 | 1288.25 | 8066.94 | 15623.71 | 1.36 | 72.06 |
+| Kanaleneiland | Nuclear | 13720 | 1188.35 | 2199.97 | 0.00 | 197.79 | 492.48 | 944.82 | 7340.02 | 14806.29 | 19.37 | 87.42 |
+| Kanaleneiland | Single father | 5670 | 946.25 | 2002.34 | 0.00 | 56.77 | 381.05 | 821.63 | 6923.34 | 16162.51 | 24.83 | 145.93 |
+| Kanaleneiland | Single mother | 5670 | 715.68 | 1534.26 | 0.00 | 3.18 | 334.34 | 628.36 | 4702.88 | 10925.31 | 25.01 | 120.34 |
+| Kanaleneiland | Shared/student | 2289 | 1761.74 | 2403.98 | 0.00 | 587.80 | 859.81 | 1295.46 | 8138.82 | 10396.82 | 2.80 | 275.58 |
+| Kanaleneiland | Elderly | 5292 | 1183.81 | 1793.05 | 0.00 | 374.35 | 569.80 | 849.95 | 5953.95 | 10405.40 | 4.02 | 144.70 |
+| Kanaleneiland | Large family | 7350 | 1112.41 | 2208.79 | 0.00 | 116.94 | 376.66 | 795.95 | 7420.71 | 13081.76 | 22.11 | 115.65 |
+| Kanaleneiland | DINK | 23366 | 2119.82 | 2766.92 | 0.00 | 618.63 | 927.24 | 1428.14 | 8598.25 | 16186.76 | 2.82 | 64.20 |
+| Oog in Al | Single person | 6209 | 2516.82 | 3042.91 | 0.00 | 638.30 | 973.02 | 4292.48 | 8887.80 | 13424.95 | 3.03 | 155.24 |
+| Oog in Al | Nuclear | 4760 | 1399.40 | 2490.09 | 0.00 | 189.49 | 486.81 | 1074.16 | 8115.09 | 13839.84 | 20.46 | 156.74 |
+| Oog in Al | Single father | 2100 | 1272.52 | 2529.82 | 0.00 | 0.00 | 367.34 | 867.73 | 8418.02 | 12341.59 | 25.81 | 160.63 |
+| Oog in Al | Single mother | 1890 | 1035.71 | 2184.22 | 0.00 | 54.35 | 333.37 | 664.76 | 7378.77 | 11956.38 | 24.76 | 268.76 |
+| Oog in Al | Shared/student | 861 | 1918.13 | 2526.67 | 0.00 | 692.48 | 931.27 | 1303.96 | 8199.04 | 10725.92 | 3.72 | 546.38 |
+| Oog in Al | Elderly | 2982 | 1588.46 | 2136.61 | 0.00 | 435.44 | 667.01 | 1003.81 | 6341.46 | 10712.56 | 4.33 | 157.90 |
+| Oog in Al | Large family | 2450 | 1069.16 | 2123.83 | 0.00 | 99.99 | 376.10 | 828.42 | 7234.58 | 11332.29 | 24.08 | 198.05 |
+| Oog in Al | DINK | 7308 | 2387.46 | 3039.56 | 0.00 | 665.58 | 995.44 | 1619.88 | 9143.05 | 17709.49 | 5.47 | 197.52 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 1623.03 | 2388.24 | 0.00 | 457.42 | 790.00 | 1209.28 | 7823.56 | 16186.76 | 6.98 |
-| Oog in Al | 28560 | 1860.90 | 2729.41 | 0.00 | 369.90 | 760.92 | 1313.31 | 8409.80 | 16852.76 | 11.94 |
+| Kanaleneiland | 123550 | 1642.70 | 2438.59 | 0.00 | 455.72 | 784.93 | 1204.51 | 7940.55 | 16186.76 | 7.17 |
+| Oog in Al | 28560 | 1868.81 | 2753.79 | 0.00 | 371.48 | 757.05 | 1307.43 | 8521.72 | 17709.49 | 11.64 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
-| Single person | 901.72 | 1006.57 | 11.63 | 39.57 | 0.26 |
-| Nuclear | 490.62 | 490.13 | -0.10 | 17.11 | 0.09 |
-| Single father | 380.68 | 367.22 | -3.54 | 34.21 | 0.14 |
-| Single mother | 331.17 | 327.00 | -1.26 | 53.14 | 0.20 |
-| Shared/student | 858.31 | 935.37 | 8.98 | 15.40 | 0.11 |
-| Elderly | 566.06 | 666.28 | 17.71 | 34.46 | 0.21 |
-| Large family | 372.69 | 365.66 | -1.89 | 1.42 | 0.00714 |
-| DINK | 928.14 | 987.76 | 6.42 | 11.66 | 0.09 |
+| Single person | 893.46 | 973.02 | 8.90 | 38.70 | 0.25 |
+| Nuclear | 492.48 | 486.81 | -1.15 | 17.76 | 0.09 |
+| Single father | 381.05 | 367.34 | -3.60 | 34.48 | 0.14 |
+| Single mother | 334.34 | 333.37 | -0.29 | 44.72 | 0.17 |
+| Shared/student | 859.81 | 931.27 | 8.31 | 8.88 | 0.06 |
+| Elderly | 569.80 | 667.01 | 17.06 | 34.18 | 0.21 |
+| Large family | 376.66 | 376.10 | -0.15 | -3.89 | -0.02 |
+| DINK | 927.24 | 995.44 | 7.35 | 12.63 | 0.09 |
 
 ### Geometría de los violines (descripción textual del gráfico)
 | district | archetype | ext_min | ext_max | med_pos% | core90%axis | top1%axis | skew | ex_kurt | tukey_out% | tail_ratio | n_modes | modes | w@p5 | w@p25 | w@p50 | w@p75 | w@p95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 0.00 | 13053.38 | 7 | 58 | 23 | 2.24 | 3.86 | 15.0 | 11.39 | 1 | 791.11(1.00) | 0.52 | 0.92 | 0.97 | 0.57 | 0.04 |
-| Kanaleneiland | Nuclear | 0.00 | 14806.29 | 3 | 49 | 33 | 2.92 | 7.71 | 9.6 | 13.92 | 1 | 299.12(1.00) | 0.76 | 0.95 | 0.97 | 0.61 | 0.03 |
-| Kanaleneiland | Single father | 0.00 | 16162.51 | 2 | 44 | 40 | 3.54 | 12.09 | 6.7 | 17.48 | 1 | 326.52(1.00) | 0.84 | 0.89 | 0.97 | 0.61 | 0.02 |
-| Kanaleneiland | Single mother | 0.00 | 10485.52 | 3 | 44 | 23 | 3.94 | 15.22 | 5.8 | 13.08 | 1 | 211.83(1.00) | 0.82 | 0.82 | 0.98 | 0.69 | 0.00 |
-| Kanaleneiland | Shared/student | 0.00 | 10357.68 | 8 | 74 | 9 | 2.20 | 3.35 | 13.8 | 11.03 | 1 | 836.98(1.00) | 0.66 | 0.94 | 1.00 | 0.74 | 0.07 |
-| Kanaleneiland | Elderly | 0.00 | 11436.91 | 5 | 51 | 33 | 2.62 | 5.88 | 11.7 | 11.12 | 1 | 577.62(1.00) | 0.59 | 0.94 | 1.00 | 0.77 | 0.04 |
-| Kanaleneiland | Large family | 0.00 | 12771.57 | 3 | 58 | 25 | 2.79 | 6.73 | 10.1 | 18.94 | 1 | 258.01(1.00) | 0.84 | 0.93 | 0.98 | 0.62 | 0.04 |
-| Kanaleneiland | DINK | 0.00 | 16186.76 | 6 | 52 | 35 | 1.77 | 1.75 | 19.6 | 11.18 | 1 | 817.51(1.00) | 0.56 | 0.94 | 0.96 | 0.51 | 0.05 |
-| Oog in Al | Single person | 0.00 | 12374.01 | 8 | 68 | 16 | 1.34 | 0.33 | 1.8 | 9.95 | 2 | 749.94(1.00); 6249.50(0.12) | 0.68 | 0.97 | 0.96 | 0.05 | 0.09 |
-| Oog in Al | Nuclear | 0.00 | 16852.76 | 3 | 47 | 39 | 2.51 | 5.33 | 12.0 | 15.25 | 1 | 340.46(1.00) | 0.82 | 0.95 | 0.98 | 0.61 | 0.04 |
-| Oog in Al | Single father | 0.00 | 14758.83 | 2 | 57 | 26 | 2.64 | 5.78 | 11.0 | 22.08 | 1 | 298.16(1.00) | 0.89 | 0.91 | 0.99 | 0.70 | 0.05 |
-| Oog in Al | Single mother | 0.00 | 11956.38 | 3 | 62 | 20 | 2.75 | 6.41 | 10.7 | 21.62 | 1 | 241.54(1.00) | 0.89 | 0.89 | 0.99 | 0.80 | 0.04 |
-| Oog in Al | Shared/student | 0.00 | 11300.01 | 8 | 70 | 9 | 2.04 | 2.80 | 16.5 | 13.88 | 1 | 913.13(1.00) | 0.82 | 0.97 | 1.00 | 0.83 | 0.06 |
-| Oog in Al | Elderly | 0.00 | 10727.41 | 6 | 57 | 25 | 1.80 | 1.89 | 18.8 | 9.74 | 2 | 541.79(1.00); 5309.52(0.11) | 0.64 | 0.96 | 0.98 | 0.71 | 0.08 |
-| Oog in Al | Large family | 0.00 | 13383.91 | 3 | 57 | 28 | 2.77 | 6.53 | 10.3 | 19.80 | 1 | 270.38(1.00) | 0.87 | 0.87 | 0.99 | 0.70 | 0.04 |
-| Oog in Al | DINK | 0.00 | 14888.11 | 7 | 61 | 27 | 1.57 | 0.99 | 21.8 | 8.24 | 2 | 902.31(1.00); 7820.02(0.10) | 0.45 | 0.96 | 0.98 | 0.53 | 0.07 |
+| Kanaleneiland | Single person | 0.00 | 15623.71 | 6 | 50 | 35 | 2.21 | 3.68 | 15.0 | 11.76 | 1 | 789.08(1.00) | 0.53 | 0.92 | 0.96 | 0.58 | 0.04 |
+| Kanaleneiland | Nuclear | 0.00 | 14806.29 | 3 | 50 | 33 | 2.89 | 7.47 | 9.7 | 13.90 | 1 | 299.12(1.00) | 0.77 | 0.95 | 0.97 | 0.62 | 0.03 |
+| Kanaleneiland | Single father | 0.00 | 16162.51 | 2 | 43 | 40 | 3.59 | 12.62 | 6.7 | 17.17 | 1 | 326.52(1.00) | 0.84 | 0.89 | 0.97 | 0.62 | 0.02 |
+| Kanaleneiland | Single mother | 0.00 | 10925.31 | 3 | 43 | 25 | 3.98 | 15.74 | 5.8 | 13.07 | 1 | 220.71(1.00) | 0.82 | 0.82 | 0.98 | 0.69 | 0.01 |
+| Kanaleneiland | Shared/student | 0.00 | 10396.82 | 8 | 76 | 10 | 2.14 | 3.08 | 14.2 | 11.74 | 1 | 840.15(1.00) | 0.68 | 0.95 | 1.00 | 0.75 | 0.07 |
+| Kanaleneiland | Elderly | 0.00 | 10405.40 | 5 | 56 | 26 | 2.51 | 5.25 | 12.3 | 11.19 | 1 | 525.53(1.00) | 0.59 | 0.93 | 0.99 | 0.75 | 0.04 |
+| Kanaleneiland | Large family | 0.00 | 13081.76 | 3 | 57 | 26 | 2.86 | 7.12 | 9.9 | 18.70 | 1 | 264.28(1.00) | 0.83 | 0.94 | 0.98 | 0.64 | 0.03 |
+| Kanaleneiland | DINK | 0.00 | 16186.76 | 6 | 52 | 36 | 1.77 | 1.73 | 19.4 | 11.16 | 1 | 817.51(1.00) | 0.57 | 0.94 | 0.96 | 0.51 | 0.05 |
+| Oog in Al | Single person | 0.00 | 13424.95 | 7 | 64 | 22 | 1.34 | 0.25 | 2.4 | 10.66 | 2 | 813.63(1.00); 7729.52(0.12) | 0.69 | 0.97 | 0.96 | 0.03 | 0.09 |
+| Oog in Al | Nuclear | 0.00 | 13839.84 | 4 | 59 | 26 | 2.47 | 4.97 | 12.2 | 15.67 | 1 | 419.39(1.00) | 0.82 | 0.95 | 0.98 | 0.61 | 0.04 |
+| Oog in Al | Single father | 0.00 | 12341.59 | 3 | 68 | 14 | 2.59 | 5.41 | 11.3 | 21.92 | 1 | 249.33(1.00) | 0.90 | 0.90 | 1.00 | 0.71 | 0.05 |
+| Oog in Al | Single mother | 0.00 | 11956.38 | 3 | 62 | 17 | 2.98 | 7.77 | 9.9 | 21.13 | 1 | 241.54(1.00) | 0.87 | 0.91 | 1.00 | 0.82 | 0.03 |
+| Oog in Al | Shared/student | 0.00 | 10725.92 | 9 | 73 | 6 | 2.09 | 2.99 | 15.6 | 12.78 | 1 | 866.74(1.00) | 0.79 | 0.97 | 0.99 | 0.84 | 0.05 |
+| Oog in Al | Elderly | 0.00 | 10712.56 | 6 | 58 | 25 | 1.74 | 1.61 | 19.3 | 9.80 | 2 | 541.04(1.00); 5302.18(0.11) | 0.64 | 0.97 | 0.98 | 0.71 | 0.08 |
+| Oog in Al | Large family | 0.00 | 11332.29 | 3 | 64 | 18 | 2.93 | 7.42 | 9.3 | 18.24 | 1 | 343.40(1.00) | 0.86 | 0.93 | 0.99 | 0.69 | 0.03 |
+| Oog in Al | DINK | 0.00 | 17709.49 | 6 | 52 | 37 | 1.57 | 1.05 | 22.2 | 8.18 | 1 | 894.42(1.00) | 0.45 | 0.96 | 0.97 | 0.52 | 0.08 |
 
 #### Lectura verbal de cada violín
-- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=901.72, rango dibujado [0.00, 13053.38].
-- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 49% de la altura); pico principal pegado a la base; 18% de los valores son 0; mediana=490.62, rango dibujado [0.00, 14806.29].
-- Kanaleneiland / Single father: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 44% de la altura); pico principal pegado a la base; 24% de los valores son 0; mediana=380.68, rango dibujado [0.00, 16162.51].
-- Kanaleneiland / Single mother: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 44% de la altura); pico principal pegado a la base; 26% de los valores son 0; mediana=331.17, rango dibujado [0.00, 10485.52].
-- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=858.31, rango dibujado [0.00, 10357.68].
-- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=566.06, rango dibujado [0.00, 11436.91].
-- Kanaleneiland / Large family: n=7350; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 23% de los valores son 0; mediana=372.69, rango dibujado [0.00, 12771.57].
-- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=928.14, rango dibujado [0.00, 16186.76].
-- Oog in Al / Single person: n=6209; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=1006.57, rango dibujado [0.00, 12374.01].
-- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 47% de la altura); pico principal pegado a la base; 21% de los valores son 0; mediana=490.13, rango dibujado [0.00, 16852.76].
-- Oog in Al / Single father: n=2100; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 25% de los valores son 0; mediana=367.22, rango dibujado [0.00, 14758.83].
-- Oog in Al / Single mother: n=1890; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 27% de los valores son 0; mediana=327.00, rango dibujado [0.00, 11956.38].
-- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=935.37, rango dibujado [0.00, 11300.01].
-- Oog in Al / Elderly: n=2982; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=666.28, rango dibujado [0.00, 10727.41].
-- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 26% de los valores son 0; mediana=365.66, rango dibujado [0.00, 13383.91].
-- Oog in Al / DINK: n=7308; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); 5% de los valores son 0; mediana=987.76, rango dibujado [0.00, 14888.11].
+- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 50% de la altura); mediana=893.46, rango dibujado [0.00, 15623.71].
+- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 50% de la altura); pico principal pegado a la base; 19% de los valores son 0; mediana=492.48, rango dibujado [0.00, 14806.29].
+- Kanaleneiland / Single father: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 43% de la altura); pico principal pegado a la base; 25% de los valores son 0; mediana=381.05, rango dibujado [0.00, 16162.51].
+- Kanaleneiland / Single mother: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 43% de la altura); pico principal pegado a la base; 25% de los valores son 0; mediana=334.34, rango dibujado [0.00, 10925.31].
+- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=859.81, rango dibujado [0.00, 10396.82].
+- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=569.80, rango dibujado [0.00, 10405.40].
+- Kanaleneiland / Large family: n=7350; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 22% de los valores son 0; mediana=376.66, rango dibujado [0.00, 13081.76].
+- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=927.24, rango dibujado [0.00, 16186.76].
+- Oog in Al / Single person: n=6209; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=973.02, rango dibujado [0.00, 13424.95].
+- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 20% de los valores son 0; mediana=486.81, rango dibujado [0.00, 13839.84].
+- Oog in Al / Single father: n=2100; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 26% de los valores son 0; mediana=367.34, rango dibujado [0.00, 12341.59].
+- Oog in Al / Single mother: n=1890; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 25% de los valores son 0; mediana=333.37, rango dibujado [0.00, 11956.38].
+- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=931.27, rango dibujado [0.00, 10725.92].
+- Oog in Al / Elderly: n=2982; bimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=667.01, rango dibujado [0.00, 10712.56].
+- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); pico principal pegado a la base; 24% de los valores son 0; mediana=376.10, rango dibujado [0.00, 11332.29].
+- Oog in Al / DINK: n=7308; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); 5% de los valores son 0; mediana=995.44, rango dibujado [0.00, 17709.49].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Single mother (331.17) < Large family (372.69) < Single father (380.68) < Nuclear (490.62) < Elderly (566.06) < Shared/student (858.31) < Single person (901.72) < DINK (928.14)
-- Oog in Al: Single mother (327.00) < Large family (365.66) < Single father (367.22) < Nuclear (490.13) < Elderly (666.28) < Shared/student (935.37) < DINK (987.76) < Single person (1006.57)
+- Kanaleneiland: Single mother (334.34) < Large family (376.66) < Single father (381.05) < Nuclear (492.48) < Elderly (569.80) < Shared/student (859.81) < Single person (893.46) < DINK (927.24)
+- Oog in Al: Single mother (333.37) < Single father (367.34) < Large family (376.10) < Nuclear (486.81) < Elderly (667.01) < Shared/student (931.27) < Single person (973.02) < DINK (995.44)
 
 #### Eje Y resultante
-- Datos dibujados de 0.00 a 16852.76. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Oog in Al / Nuclear.
-- El 90% central de todos los violines cabe entre 0.00 y 9129.52, es decir, ocupa el 54% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- Datos dibujados de 0.00 a 17709.49. El mínimo lo marca Kanaleneiland / Single person; el máximo lo marca Oog in Al / DINK.
+- El 90% central de todos los violines cabe entre 0.00 y 9143.05, es decir, ocupa el 52% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
 | archetype | kde_overlap | KS | P(Oog in Al>Kanaleneiland) | median_Oog in Al_in_IQR_Kanaleneiland | median_Kanaleneiland_in_IQR_Oog in Al |
 |---|---|---|---|---|---|
-| Single person | 0.81 | 0.12 | 0.55 | yes | yes |
-| Nuclear | 0.92 | 0.05 | 0.51 | yes | yes |
+| Single person | 0.81 | 0.11 | 0.55 | yes | yes |
+| Nuclear | 0.91 | 0.05 | 0.51 | yes | yes |
 | Single father | 0.89 | 0.06 | 0.50 | yes | yes |
-| Single mother | 0.85 | 0.06 | 0.51 | yes | yes |
-| Shared/student | 0.90 | 0.12 | 0.55 | yes | yes |
-| Elderly | 0.87 | 0.12 | 0.57 | yes | yes |
-| Large family | 0.94 | 0.03 | 0.49 | yes | yes |
-| DINK | 0.91 | 0.05 | 0.53 | yes | yes |
+| Single mother | 0.86 | 0.05 | 0.51 | yes | yes |
+| Shared/student | 0.91 | 0.11 | 0.55 | yes | yes |
+| Elderly | 0.87 | 0.11 | 0.57 | yes | yes |
+| Large family | 0.95 | 0.02 | 0.50 | yes | yes |
+| DINK | 0.90 | 0.06 | 0.53 | yes | yes |
 
 ## Total travel time [min] [total_time]
 
 ### Por distrito y arquetipo
 | district | archetype | n | mean | std | min | p25 | median | p75 | p95 | max | %zero | std_between_s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 60193 | 76.07 | 27.25 | 17.45 | 60.18 | 72.34 | 86.20 | 113.54 | 473.70 | 0.00 | 0.52 |
-| Kanaleneiland | Nuclear | 13720 | 100.77 | 69.33 | 17.03 | 56.42 | 74.86 | 112.43 | 262.59 | 391.31 | 0.00 | 1.94 |
-| Kanaleneiland | Single father | 5670 | 108.52 | 74.82 | 17.81 | 56.59 | 78.98 | 143.20 | 273.03 | 389.05 | 0.00 | 2.74 |
-| Kanaleneiland | Single mother | 5670 | 110.67 | 78.78 | 17.19 | 53.35 | 74.61 | 156.19 | 275.78 | 380.71 | 0.00 | 2.67 |
-| Kanaleneiland | Shared/student | 2289 | 72.91 | 19.61 | 25.62 | 60.19 | 70.92 | 83.59 | 101.51 | 281.62 | 0.00 | 3.79 |
-| Kanaleneiland | Elderly | 5292 | 68.87 | 45.03 | 27.13 | 47.73 | 56.36 | 69.62 | 161.69 | 372.76 | 0.00 | 3.26 |
-| Kanaleneiland | Large family | 7350 | 105.36 | 74.30 | 17.24 | 55.25 | 74.05 | 140.08 | 269.85 | 380.00 | 0.00 | 3.49 |
-| Kanaleneiland | DINK | 23366 | 78.14 | 26.97 | 26.72 | 62.13 | 74.13 | 87.92 | 116.66 | 474.21 | 0.00 | 1.34 |
-| Oog in Al | Single person | 6209 | 75.22 | 27.20 | 21.28 | 59.50 | 71.62 | 86.04 | 113.45 | 456.33 | 0.00 | 1.71 |
-| Oog in Al | Nuclear | 4760 | 101.05 | 69.31 | 15.03 | 57.21 | 75.29 | 111.87 | 260.92 | 375.43 | 0.00 | 2.98 |
-| Oog in Al | Single father | 2100 | 109.40 | 76.38 | 15.84 | 56.22 | 78.47 | 149.94 | 274.94 | 357.58 | 0.00 | 4.02 |
-| Oog in Al | Single mother | 1890 | 111.46 | 79.97 | 18.68 | 53.29 | 74.27 | 162.41 | 275.44 | 404.06 | 0.00 | 7.49 |
-| Oog in Al | Shared/student | 861 | 77.98 | 23.91 | 29.43 | 61.59 | 75.65 | 87.01 | 120.58 | 232.71 | 0.00 | 7.43 |
-| Oog in Al | Elderly | 2982 | 69.70 | 46.75 | 28.64 | 46.54 | 54.79 | 69.83 | 178.73 | 411.90 | 0.00 | 4.87 |
-| Oog in Al | Large family | 2450 | 107.11 | 76.55 | 16.76 | 54.03 | 76.15 | 140.84 | 277.06 | 360.46 | 0.00 | 4.06 |
-| Oog in Al | DINK | 7308 | 77.93 | 22.52 | 31.57 | 63.87 | 75.10 | 88.69 | 114.17 | 382.61 | 0.00 | 1.33 |
+| Kanaleneiland | Single person | 60193 | 76.45 | 27.93 | 17.45 | 60.34 | 72.43 | 86.28 | 114.24 | 422.26 | 0.00 | 0.45 |
+| Kanaleneiland | Nuclear | 13720 | 102.14 | 69.53 | 16.97 | 57.23 | 75.76 | 116.41 | 262.73 | 374.80 | 0.00 | 1.87 |
+| Kanaleneiland | Single father | 5670 | 109.08 | 74.78 | 13.89 | 56.89 | 79.51 | 145.07 | 273.00 | 373.66 | 0.00 | 2.75 |
+| Kanaleneiland | Single mother | 5670 | 108.98 | 76.50 | 18.13 | 53.32 | 74.33 | 154.83 | 269.08 | 368.60 | 0.00 | 3.22 |
+| Kanaleneiland | Shared/student | 2289 | 73.04 | 19.38 | 25.62 | 60.28 | 71.01 | 84.50 | 101.86 | 276.44 | 0.00 | 3.67 |
+| Kanaleneiland | Elderly | 5292 | 68.58 | 45.43 | 27.13 | 47.42 | 56.26 | 69.40 | 160.79 | 395.70 | 0.00 | 4.65 |
+| Kanaleneiland | Large family | 7350 | 104.31 | 73.90 | 14.57 | 54.89 | 73.62 | 136.99 | 268.81 | 388.17 | 0.00 | 3.03 |
+| Kanaleneiland | DINK | 23366 | 78.51 | 28.20 | 30.12 | 62.20 | 74.29 | 87.94 | 117.16 | 502.42 | 0.00 | 1.47 |
+| Oog in Al | Single person | 6209 | 75.57 | 26.95 | 26.63 | 59.52 | 71.89 | 86.59 | 113.50 | 380.31 | 0.00 | 1.78 |
+| Oog in Al | Nuclear | 4760 | 100.07 | 68.53 | 15.03 | 56.95 | 74.98 | 110.59 | 262.88 | 370.40 | 0.00 | 4.37 |
+| Oog in Al | Single father | 2100 | 110.75 | 76.59 | 15.89 | 56.87 | 79.00 | 152.86 | 273.23 | 345.22 | 0.00 | 6.76 |
+| Oog in Al | Single mother | 1890 | 105.59 | 75.62 | 19.03 | 52.36 | 71.48 | 147.69 | 267.15 | 371.33 | 0.00 | 4.90 |
+| Oog in Al | Shared/student | 861 | 77.87 | 24.02 | 29.43 | 61.39 | 75.53 | 87.01 | 120.58 | 213.45 | 0.00 | 7.43 |
+| Oog in Al | Elderly | 2982 | 70.01 | 47.41 | 28.72 | 46.68 | 55.05 | 69.81 | 179.13 | 405.45 | 0.00 | 5.19 |
+| Oog in Al | Large family | 2450 | 103.87 | 72.94 | 16.76 | 53.88 | 75.58 | 125.26 | 265.12 | 385.05 | 0.00 | 4.08 |
+| Oog in Al | DINK | 7308 | 77.87 | 22.47 | 31.57 | 63.87 | 75.22 | 88.42 | 113.91 | 385.90 | 0.00 | 1.41 |
 
 ### Total por distrito (todos los arquetipos)
 | district | n | mean | std | min | p25 | median | p75 | p95 | max | %zero |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | 123550 | 83.66 | 46.53 | 17.03 | 58.80 | 72.49 | 89.60 | 191.43 | 474.21 | 0.00 |
-| Oog in Al | 28560 | 87.37 | 54.03 | 15.03 | 57.22 | 72.48 | 92.04 | 223.28 | 456.33 | 0.00 |
+| Kanaleneiland | 123550 | 83.94 | 46.66 | 13.89 | 59.00 | 72.65 | 89.69 | 194.13 | 502.42 | 0.00 |
+| Oog in Al | 28560 | 86.73 | 52.79 | 15.03 | 57.07 | 72.52 | 91.65 | 217.27 | 405.45 | 0.00 |
 
 ### Comparación Oog in Al frente a Kanaleneiland
 | archetype | median_Kanaleneiland | median_Oog in Al | median_diff_% | mean_diff_% | cohens_d |
 |---|---|---|---|---|---|
-| Single person | 72.34 | 71.62 | -0.99 | -1.12 | -0.03 |
-| Nuclear | 74.86 | 75.29 | 0.57 | 0.28 | 0.00404 |
-| Single father | 78.98 | 78.47 | -0.64 | 0.81 | 0.01 |
-| Single mother | 74.61 | 74.27 | -0.46 | 0.71 | 0.00996 |
-| Shared/student | 70.92 | 75.65 | 6.66 | 6.95 | 0.23 |
-| Elderly | 56.36 | 54.79 | -2.79 | 1.19 | 0.02 |
-| Large family | 74.05 | 76.15 | 2.84 | 1.66 | 0.02 |
-| DINK | 74.13 | 75.10 | 1.31 | -0.26 | -0.00814 |
+| Single person | 72.43 | 71.89 | -0.74 | -1.16 | -0.03 |
+| Nuclear | 75.76 | 74.98 | -1.03 | -2.03 | -0.03 |
+| Single father | 79.51 | 79.00 | -0.64 | 1.53 | 0.02 |
+| Single mother | 74.33 | 71.48 | -3.84 | -3.11 | -0.04 |
+| Shared/student | 71.01 | 75.53 | 6.37 | 6.60 | 0.22 |
+| Elderly | 56.26 | 55.05 | -2.15 | 2.08 | 0.03 |
+| Large family | 73.62 | 75.58 | 2.66 | -0.43 | -0.00605 |
+| DINK | 74.29 | 75.22 | 1.26 | -0.82 | -0.03 |
 
 ### Geometría de los violines (descripción textual del gráfico)
 | district | archetype | ext_min | ext_max | med_pos% | core90%axis | top1%axis | skew | ex_kurt | tukey_out% | tail_ratio | n_modes | modes | w@p5 | w@p25 | w@p50 | w@p75 | w@p95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Kanaleneiland | Single person | 17.45 | 473.70 | 12 | 15 | 62 | 3.61 | 26.97 | 3.0 | 1.55 | 1 | 68.14(1.00) | 0.41 | 0.88 | 0.98 | 0.68 | 0.12 |
-| Kanaleneiland | Nuclear | 17.03 | 391.31 | 15 | 60 | 21 | 1.56 | 1.57 | 13.1 | 4.88 | 1 | 62.40(1.00) | 0.50 | 0.95 | 0.91 | 0.23 | 0.08 |
-| Kanaleneiland | Single father | 17.81 | 389.05 | 16 | 64 | 20 | 1.25 | 0.51 | 5.0 | 4.33 | 1 | 62.81(1.00) | 0.55 | 0.97 | 0.87 | 0.18 | 0.12 |
-| Kanaleneiland | Single mother | 17.19 | 380.71 | 16 | 66 | 17 | 1.14 | 0.14 | 1.5 | 5.02 | 1 | 57.58(1.00) | 0.60 | 0.99 | 0.78 | 0.18 | 0.11 |
-| Kanaleneiland | Shared/student | 25.62 | 281.62 | 18 | 22 | 62 | 2.04 | 15.95 | 1.6 | 1.21 | 1 | 67.00(1.00) | 0.31 | 0.84 | 0.97 | 0.72 | 0.26 |
-| Kanaleneiland | Elderly | 27.13 | 372.76 | 8 | 35 | 27 | 3.45 | 12.88 | 8.9 | 6.14 | 1 | 51.56(1.00) | 0.60 | 0.95 | 0.95 | 0.57 | 0.02 |
-| Kanaleneiland | Large family | 17.24 | 380.00 | 16 | 65 | 17 | 1.34 | 0.80 | 5.3 | 4.93 | 1 | 61.21(1.00) | 0.52 | 0.97 | 0.87 | 0.17 | 0.10 |
-| Kanaleneiland | DINK | 26.72 | 474.21 | 11 | 15 | 63 | 3.28 | 21.68 | 3.2 | 1.62 | 1 | 67.40(1.00) | 0.38 | 0.95 | 0.96 | 0.67 | 0.12 |
-| Oog in Al | Single person | 21.28 | 456.33 | 12 | 16 | 66 | 4.13 | 37.51 | 2.6 | 1.51 | 1 | 69.62(1.00) | 0.37 | 0.83 | 0.98 | 0.69 | 0.14 |
-| Oog in Al | Nuclear | 15.03 | 375.43 | 17 | 62 | 18 | 1.56 | 1.52 | 13.7 | 4.72 | 1 | 65.99(1.00) | 0.48 | 0.93 | 0.94 | 0.26 | 0.09 |
-| Oog in Al | Single father | 15.84 | 357.58 | 18 | 70 | 13 | 1.21 | 0.36 | 3.2 | 4.47 | 1 | 64.17(1.00) | 0.59 | 0.96 | 0.89 | 0.18 | 0.13 |
-| Oog in Al | Single mother | 18.68 | 404.06 | 14 | 63 | 22 | 1.11 | 0.09 | 0.8 | 5.05 | 1 | 57.60(1.00) | 0.66 | 0.99 | 0.84 | 0.19 | 0.14 |
-| Oog in Al | Shared/student | 29.43 | 232.71 | 23 | 36 | 37 | 1.68 | 5.77 | 3.7 | 1.61 | 1 | 76.66(1.00) | 0.34 | 0.76 | 1.00 | 0.65 | 0.11 |
-| Oog in Al | Elderly | 28.64 | 411.90 | 7 | 37 | 37 | 3.17 | 11.68 | 10.0 | 7.57 | 1 | 51.87(1.00) | 0.65 | 0.95 | 0.96 | 0.53 | 0.04 |
-| Oog in Al | Large family | 16.76 | 360.46 | 17 | 71 | 12 | 1.31 | 0.60 | 6.0 | 4.81 | 1 | 61.89(1.00) | 0.61 | 0.97 | 0.89 | 0.15 | 0.13 |
-| Oog in Al | DINK | 31.57 | 382.61 | 12 | 19 | 67 | 2.44 | 18.26 | 2.4 | 1.50 | 1 | 70.57(1.00) | 0.38 | 0.90 | 0.98 | 0.66 | 0.15 |
+| Kanaleneiland | Single person | 17.45 | 422.26 | 14 | 17 | 55 | 3.36 | 20.60 | 3.2 | 1.58 | 1 | 70.60(1.00) | 0.42 | 0.89 | 0.98 | 0.69 | 0.12 |
+| Kanaleneiland | Nuclear | 16.97 | 374.80 | 16 | 63 | 17 | 1.53 | 1.47 | 12.5 | 4.86 | 1 | 63.96(1.00) | 0.50 | 0.96 | 0.90 | 0.20 | 0.08 |
+| Kanaleneiland | Single father | 13.89 | 373.66 | 18 | 66 | 16 | 1.25 | 0.56 | 4.3 | 4.35 | 1 | 64.77(1.00) | 0.56 | 0.97 | 0.86 | 0.18 | 0.11 |
+| Kanaleneiland | Single mother | 18.13 | 368.60 | 16 | 67 | 17 | 1.13 | 0.12 | 1.2 | 4.95 | 1 | 57.07(1.00) | 0.60 | 0.99 | 0.78 | 0.19 | 0.11 |
+| Kanaleneiland | Shared/student | 25.62 | 276.44 | 18 | 23 | 61 | 1.65 | 12.14 | 1.3 | 1.20 | 1 | 66.16(1.00) | 0.30 | 0.87 | 0.94 | 0.74 | 0.26 |
+| Kanaleneiland | Elderly | 27.13 | 395.70 | 8 | 33 | 30 | 3.56 | 13.80 | 8.5 | 6.05 | 1 | 53.19(1.00) | 0.61 | 0.94 | 0.96 | 0.58 | 0.02 |
+| Kanaleneiland | Large family | 14.57 | 388.17 | 16 | 63 | 18 | 1.37 | 0.90 | 6.0 | 4.96 | 1 | 59.85(1.00) | 0.53 | 0.97 | 0.88 | 0.16 | 0.09 |
+| Kanaleneiland | DINK | 30.12 | 502.42 | 9 | 15 | 64 | 3.62 | 25.40 | 3.4 | 1.64 | 1 | 68.28(1.00) | 0.39 | 0.94 | 0.97 | 0.68 | 0.12 |
+| Oog in Al | Single person | 26.63 | 380.31 | 13 | 20 | 59 | 3.45 | 25.88 | 2.3 | 1.49 | 1 | 69.50(1.00) | 0.40 | 0.84 | 0.98 | 0.69 | 0.15 |
+| Oog in Al | Nuclear | 15.03 | 370.40 | 17 | 64 | 17 | 1.61 | 1.73 | 13.4 | 4.84 | 1 | 65.28(1.00) | 0.48 | 0.93 | 0.94 | 0.27 | 0.09 |
+| Oog in Al | Single father | 15.89 | 345.22 | 19 | 72 | 10 | 1.17 | 0.21 | 2.4 | 4.39 | 1 | 65.79(1.00) | 0.59 | 0.96 | 0.90 | 0.18 | 0.14 |
+| Oog in Al | Single mother | 19.03 | 371.33 | 15 | 66 | 16 | 1.24 | 0.42 | 2.8 | 5.36 | 1 | 58.18(1.00) | 0.66 | 0.98 | 0.86 | 0.17 | 0.12 |
+| Oog in Al | Shared/student | 29.43 | 213.45 | 25 | 39 | 30 | 1.66 | 5.20 | 3.7 | 1.68 | 1 | 75.90(1.00) | 0.38 | 0.79 | 1.00 | 0.67 | 0.12 |
+| Oog in Al | Elderly | 28.72 | 405.45 | 7 | 37 | 32 | 3.15 | 11.13 | 10.1 | 7.54 | 1 | 51.55(1.00) | 0.65 | 0.94 | 0.96 | 0.54 | 0.04 |
+| Oog in Al | Large family | 16.76 | 385.05 | 16 | 62 | 20 | 1.38 | 0.92 | 10.2 | 4.70 | 1 | 61.40(1.00) | 0.62 | 0.97 | 0.89 | 0.20 | 0.12 |
+| Oog in Al | DINK | 31.57 | 385.90 | 12 | 18 | 67 | 2.52 | 19.30 | 2.4 | 1.48 | 1 | 70.94(1.00) | 0.38 | 0.89 | 0.99 | 0.70 | 0.15 |
 
 #### Lectura verbal de cada violín
-- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 15% de la altura); mediana=72.34, rango dibujado [17.45, 473.70].
-- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.86, rango dibujado [17.03, 391.31].
-- Kanaleneiland / Single father: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=78.98, rango dibujado [17.81, 389.05].
-- Kanaleneiland / Single mother: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.61, rango dibujado [17.19, 380.71].
-- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 22% de la altura); mediana=70.92, rango dibujado [25.62, 281.62].
-- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 35% de la altura); mediana=56.36, rango dibujado [27.13, 372.76].
-- Kanaleneiland / Large family: n=7350; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.05, rango dibujado [17.24, 380.00].
-- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 15% de la altura); mediana=74.13, rango dibujado [26.72, 474.21].
-- Oog in Al / Single person: n=6209; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 16% de la altura); mediana=71.62, rango dibujado [21.28, 456.33].
-- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=75.29, rango dibujado [15.03, 375.43].
-- Oog in Al / Single father: n=2100; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=78.47, rango dibujado [15.84, 357.58].
-- Oog in Al / Single mother: n=1890; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.27, rango dibujado [18.68, 404.06].
-- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 36% de la altura); mediana=75.65, rango dibujado [29.43, 232.71].
-- Oog in Al / Elderly: n=2982; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 37% de la altura); mediana=54.79, rango dibujado [28.64, 411.90].
-- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=76.15, rango dibujado [16.76, 360.46].
-- Oog in Al / DINK: n=7308; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 19% de la altura); mediana=75.10, rango dibujado [31.57, 382.61].
+- Kanaleneiland / Single person: n=60193; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 17% de la altura); mediana=72.43, rango dibujado [17.45, 422.26].
+- Kanaleneiland / Nuclear: n=13720; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=75.76, rango dibujado [16.97, 374.80].
+- Kanaleneiland / Single father: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=79.51, rango dibujado [13.89, 373.66].
+- Kanaleneiland / Single mother: n=5670; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.33, rango dibujado [18.13, 368.60].
+- Kanaleneiland / Shared/student: n=2289; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 23% de la altura); mediana=71.01, rango dibujado [25.62, 276.44].
+- Kanaleneiland / Elderly: n=5292; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 33% de la altura); mediana=56.26, rango dibujado [27.13, 395.70].
+- Kanaleneiland / Large family: n=7350; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=73.62, rango dibujado [14.57, 388.17].
+- Kanaleneiland / DINK: n=23366; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 15% de la altura); mediana=74.29, rango dibujado [30.12, 502.42].
+- Oog in Al / Single person: n=6209; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 20% de la altura); mediana=71.89, rango dibujado [26.63, 380.31].
+- Oog in Al / Nuclear: n=4760; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=74.98, rango dibujado [15.03, 370.40].
+- Oog in Al / Single father: n=2100; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=79.00, rango dibujado [15.89, 345.22].
+- Oog in Al / Single mother: n=1890; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=71.48, rango dibujado [19.03, 371.33].
+- Oog in Al / Shared/student: n=861; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 39% de la altura); mediana=75.53, rango dibujado [29.43, 213.45].
+- Oog in Al / Elderly: n=2982; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); colas estiradas (el 90% central ocupa el 37% de la altura); mediana=55.05, rango dibujado [28.72, 405.45].
+- Oog in Al / Large family: n=2450; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); mediana=75.58, rango dibujado [16.76, 385.05].
+- Oog in Al / DINK: n=7308; unimodal; fuertemente sesgada a la derecha (cola larga hacia valores altos); muy comprimida por extremos (el 90% central ocupa solo el 18% de la altura); mediana=75.22, rango dibujado [31.57, 385.90].
 
 #### Orden de las medianas entre arquetipos (de menor a mayor)
-- Kanaleneiland: Elderly (56.36) < Shared/student (70.92) < Single person (72.34) < Large family (74.05) < DINK (74.13) < Single mother (74.61) < Nuclear (74.86) < Single father (78.98)
-- Oog in Al: Elderly (54.79) < Single person (71.62) < Single mother (74.27) < DINK (75.10) < Nuclear (75.29) < Shared/student (75.65) < Large family (76.15) < Single father (78.47)
+- Kanaleneiland: Elderly (56.26) < Shared/student (71.01) < Single person (72.43) < Large family (73.62) < DINK (74.29) < Single mother (74.33) < Nuclear (75.76) < Single father (79.51)
+- Oog in Al: Elderly (55.05) < Single mother (71.48) < Single person (71.89) < Nuclear (74.98) < DINK (75.22) < Shared/student (75.53) < Large family (75.58) < Single father (79.00)
 
 #### Eje Y resultante
-- Datos dibujados de 15.03 a 474.21. El mínimo lo marca Oog in Al / Nuclear; el máximo lo marca Kanaleneiland / DINK.
-- El 90% central de todos los violines cabe entre 34.21 y 277.06, es decir, ocupa el 53% de la altura del eje; el resto del eje lo consumen las colas extremas.
+- Datos dibujados de 13.89 a 502.42. El mínimo lo marca Kanaleneiland / Single father; el máximo lo marca Kanaleneiland / DINK.
+- El 90% central de todos los violines cabe entre 34.25 y 273.23, es decir, ocupa el 49% de la altura del eje; el resto del eje lo consumen las colas extremas.
 
 #### Solape entre distritos (Kanaleneiland vs Oog in Al), por arquetipo
 kde_overlap: 1 = violines idénticos, 0 = disjuntos. KS: distancia máxima entre distribuciones acumuladas (0 = iguales, 1 = separadas del todo). P(Oog in Al>Kanaleneiland): probabilidad de que un agente-día de Oog in Al tenga un valor mayor que uno de Kanaleneiland (0.50 = sin diferencia).
 | archetype | kde_overlap | KS | P(Oog in Al>Kanaleneiland) | median_Oog in Al_in_IQR_Kanaleneiland | median_Kanaleneiland_in_IQR_Oog in Al |
 |---|---|---|---|---|---|
-| Single person | 0.97 | 0.02 | 0.49 | yes | yes |
-| Nuclear | 0.97 | 0.02 | 0.50 | yes | yes |
-| Single father | 0.98 | 0.03 | 0.50 | yes | yes |
-| Single mother | 0.96 | 0.02 | 0.50 | yes | yes |
-| Shared/student | 0.90 | 0.12 | 0.55 | yes | yes |
-| Elderly | 0.94 | 0.05 | 0.48 | yes | yes |
-| Large family | 0.94 | 0.03 | 0.51 | yes | yes |
+| Single person | 0.96 | 0.02 | 0.49 | yes | yes |
+| Nuclear | 0.97 | 0.02 | 0.49 | yes | yes |
+| Single father | 0.97 | 0.02 | 0.50 | yes | yes |
+| Single mother | 0.97 | 0.03 | 0.49 | yes | yes |
+| Shared/student | 0.91 | 0.11 | 0.55 | yes | yes |
+| Elderly | 0.95 | 0.04 | 0.49 | yes | yes |
+| Large family | 0.96 | 0.03 | 0.50 | yes | yes |
 | DINK | 0.96 | 0.04 | 0.51 | yes | yes |

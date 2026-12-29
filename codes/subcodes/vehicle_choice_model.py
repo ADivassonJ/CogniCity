@@ -295,7 +295,8 @@ def process_family(ctx, item):
     """item: (nombre de la familia, sus filas de la lista de tareas)."""
     family_name, tasks = item
     if ctx.seed is not None:
-        seed_everything(ctx.seed, ctx.day, family_name)
+        # 'mode': números propios, distintos de los que sortean los recados en todo_list.py
+        seed_everything(ctx.seed, ctx.day, family_name, 'mode')
 
     vehicles = list(ctx.vehicles.get(family_name, []))
     by_member = defaultdict(list)

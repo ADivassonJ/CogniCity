@@ -1,224 +1,216 @@
 district,population_part,car_id,day_index,day,departure_min,arrival_min,energy_used_kwh,parking_cell
-Kanaleneiland,s010,priv_vehicle_1031,0,Mo,520,1083,12.871386,cell_6_5
 Kanaleneiland,s010,priv_vehicle_1031,2,We,460,1104,16.171448,cell_6_5
 Kanaleneiland,s010,priv_vehicle_1031,3,Th,430,993,12.871386,cell_6_5
 Kanaleneiland,s010,priv_vehicle_1031,6,Su,578,702,9.9001875,cell_6_5
-Kanaleneiland,s010,priv_vehicle_1059,0,Mo,490,1214,13.03253,cell_15_8
 Kanaleneiland,s010,priv_vehicle_1059,1,Tu,460,1146,13.03253,cell_15_8
+Kanaleneiland,s010,priv_vehicle_1059,2,We,520,1202,13.03253,cell_15_8
+Kanaleneiland,s010,priv_vehicle_1059,3,Th,460,1114,13.03253,cell_15_8
 Kanaleneiland,s010,priv_vehicle_1059,5,Sa,513,607,6.9306425,cell_15_8
+Kanaleneiland,s010,priv_vehicle_1059,6,Su,513,684,10.395964,cell_15_8
+Kanaleneiland,s010,priv_vehicle_1101,0,Mo,463,1111,11.70348,cell_4_3
 Kanaleneiland,s010,priv_vehicle_1101,1,Tu,463,1084,9.3921699,cell_4_3
 Kanaleneiland,s010,priv_vehicle_1101,2,We,523,1154,9.3921699,cell_4_3
+Kanaleneiland,s010,priv_vehicle_1101,3,Th,463,1117,11.70348,cell_4_3
 Kanaleneiland,s010,priv_vehicle_1101,4,Fr,433,1008,9.3921699,cell_4_3
 Kanaleneiland,s010,priv_vehicle_1101,5,Sa,493,1070,9.3921699,cell_4_3
 Kanaleneiland,s010,priv_vehicle_1122,0,Mo,639,913,11.001444,cell_19_10
-Kanaleneiland,s010,priv_vehicle_1122,1,Tu,489,685,11.001444,cell_19_10
-Kanaleneiland,s010,priv_vehicle_1122,2,We,459,564,8.2510829,cell_19_10
 Kanaleneiland,s010,priv_vehicle_1122,4,Fr,459,550,8.2510829,cell_19_10
 Kanaleneiland,s010,priv_vehicle_1122,5,Sa,489,660,8.2510829,cell_19_10
 Kanaleneiland,s010,priv_vehicle_1122,6,Su,519,697,11.001444,cell_19_10
-Kanaleneiland,s010,priv_vehicle_1294,0,Mo,458,1138,12.009755,cell_18_17
+Kanaleneiland,s010,priv_vehicle_1294,1,Tu,458,1146,12.009755,cell_18_17
 Kanaleneiland,s010,priv_vehicle_1294,2,We,488,1186,12.009755,cell_18_17
-Kanaleneiland,s010,priv_vehicle_1294,5,Sa,487,566,6.0318807,cell_18_17
+Kanaleneiland,s010,priv_vehicle_1294,3,Th,488,1236,12.009755,cell_18_17
+Kanaleneiland,s010,priv_vehicle_1294,4,Fr,518,1188,12.009755,cell_18_17
 Kanaleneiland,s010,priv_vehicle_1294,6,Su,457,676,9.0478211,cell_18_17
 Kanaleneiland,s010,priv_vehicle_1317,0,Mo,462,1102,12.694217,cell_11_6
 Kanaleneiland,s010,priv_vehicle_1317,1,Tu,462,1136,12.694217,cell_11_6
-Kanaleneiland,s010,priv_vehicle_1317,2,We,492,1134,12.694217,cell_11_6
-Kanaleneiland,s010,priv_vehicle_1317,4,Fr,462,1176,12.694217,cell_11_6
 Kanaleneiland,s010,priv_vehicle_1317,5,Sa,520,680,9.8177921,cell_11_6
 Kanaleneiland,s010,priv_vehicle_1317,6,Su,610,756,9.8177921,cell_11_6
+Kanaleneiland,s010,priv_vehicle_1363,0,Mo,457,1114,13.895186,cell_12_11
 Kanaleneiland,s010,priv_vehicle_1363,1,Tu,487,1108,13.895186,cell_12_11
-Kanaleneiland,s010,priv_vehicle_1363,5,Sa,604,779,10.746034,cell_12_11
-Kanaleneiland,s010,priv_vehicle_1363,6,Su,604,737,10.746034,cell_12_11
-Kanaleneiland,s010,priv_vehicle_1473,0,Mo,484,1026,12.057084,cell_2_7
-Kanaleneiland,s010,priv_vehicle_1473,1,Tu,454,1002,12.057084,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1363,2,We,487,1137,17.477197,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1363,4,Fr,427,1108,13.895186,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1363,5,Sa,401,592,10.362052,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1363,6,Su,581,666,7.7715388,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1473,0,Mo,489,1167,15.052349,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1473,1,Tu,459,1173,11.881662,cell_2_7
 Kanaleneiland,s010,priv_vehicle_1473,2,We,484,1010,12.057084,cell_2_7
 Kanaleneiland,s010,priv_vehicle_1473,3,Th,489,1139,11.881662,cell_2_7
-Kanaleneiland,s010,priv_vehicle_1473,4,Fr,489,1125,11.881662,cell_2_7
-Kanaleneiland,s010,priv_vehicle_1473,5,Sa,513,681,9.1737102,cell_2_7
-Kanaleneiland,s010,priv_vehicle_1473,6,Su,482,671,12.682749,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1473,4,Fr,454,1062,12.057084,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1473,5,Sa,482,665,9.512062,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1473,6,Su,543,689,9.1737102,cell_2_7
+Kanaleneiland,s010,priv_vehicle_1478,0,Mo,459,583,10.600934,cell_12_11
 Kanaleneiland,s010,priv_vehicle_1478,1,Tu,609,745,10.600934,cell_12_11
-Kanaleneiland,s010,priv_vehicle_1478,3,Th,489,635,10.600934,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1478,2,We,489,603,10.600934,cell_12_11
 Kanaleneiland,s010,priv_vehicle_1478,4,Fr,519,639,10.600934,cell_12_11
-Kanaleneiland,s010,priv_vehicle_1478,6,Su,489,649,10.600934,cell_12_11
+Kanaleneiland,s010,priv_vehicle_1478,5,Sa,489,607,10.600934,cell_12_11
 Kanaleneiland,s010,priv_vehicle_1514,0,Mo,456,1001,13.718147,cell_1_5
+Kanaleneiland,s010,priv_vehicle_1514,1,Tu,486,1009,13.718147,cell_1_5
 Kanaleneiland,s010,priv_vehicle_1514,3,Th,456,977,13.718147,cell_1_5
-Kanaleneiland,s010,priv_vehicle_1514,5,Sa,542,684,10.612392,cell_1_5
-Kanaleneiland,s010,priv_vehicle_1514,6,Su,512,642,10.612392,cell_1_5
-Kanaleneiland,s010,priv_vehicle_1634,0,Mo,493,604,8.1026193,cell_15_8
+Kanaleneiland,s010,priv_vehicle_1634,1,Tu,553,663,10.803492,cell_15_8
 Kanaleneiland,s010,priv_vehicle_1634,3,Th,523,624,8.1026193,cell_15_8
-Kanaleneiland,s010,priv_vehicle_1634,4,Fr,493,669,10.803492,cell_15_8
-Kanaleneiland,s010,priv_vehicle_1680,0,Mo,457,1028,11.963855,cell_3_7
+Kanaleneiland,s010,priv_vehicle_1634,6,Su,463,684,10.803492,cell_15_8
 Kanaleneiland,s010,priv_vehicle_1680,1,Tu,457,1056,11.963855,cell_3_7
-Kanaleneiland,s010,priv_vehicle_1680,2,We,517,1120,11.963855,cell_3_7
-Kanaleneiland,s010,priv_vehicle_1680,4,Fr,427,986,11.963855,cell_3_7
-Kanaleneiland,s010,priv_vehicle_1680,5,Sa,517,637,8.9957555,cell_3_7
+Kanaleneiland,s010,priv_vehicle_1680,3,Th,517,1110,11.963855,cell_3_7
 Kanaleneiland,s010,priv_vehicle_1680,6,Su,517,633,8.9957555,cell_3_7
-Kanaleneiland,s010,priv_vehicle_206,0,Mo,495,1121,13.010926,cell_15_12
+Kanaleneiland,s010,priv_vehicle_206,0,Mo,527,851,10.949625,cell_15_12
 Kanaleneiland,s010,priv_vehicle_206,1,Tu,497,843,10.949625,cell_15_12
-Kanaleneiland,s010,priv_vehicle_206,2,We,527,853,10.949625,cell_15_12
-Kanaleneiland,s010,priv_vehicle_206,3,Th,495,1069,13.010926,cell_15_12
+Kanaleneiland,s010,priv_vehicle_206,3,Th,497,897,13.734656,cell_15_12
 Kanaleneiland,s010,priv_vehicle_206,4,Fr,527,960,13.734656,cell_15_12
 Kanaleneiland,s010,priv_vehicle_206,5,Sa,556,656,11.140125,cell_15_12
-Kanaleneiland,s010,priv_vehicle_206,6,Su,583,688,10.012281,cell_15_12
-Kanaleneiland,s010,priv_vehicle_253,0,Mo,490,1122,13.214626,cell_16_8
-Kanaleneiland,s010,priv_vehicle_253,2,We,490,1092,13.214626,cell_16_8
-Kanaleneiland,s010,priv_vehicle_253,3,Th,490,1154,13.214626,cell_16_8
+Kanaleneiland,s010,priv_vehicle_206,6,Su,526,663,8.3550941,cell_15_12
+Kanaleneiland,s010,priv_vehicle_253,0,Mo,583,767,10.108618,cell_16_8
+Kanaleneiland,s010,priv_vehicle_253,1,Tu,460,1094,13.214626,cell_16_8
+Kanaleneiland,s010,priv_vehicle_253,3,Th,553,633,7.5814634,cell_16_8
 Kanaleneiland,s010,priv_vehicle_253,4,Fr,523,607,7.5814634,cell_16_8
-Kanaleneiland,s010,priv_vehicle_253,5,Sa,463,593,10.108618,cell_16_8
-Kanaleneiland,s010,priv_vehicle_253,6,Su,553,643,7.5814634,cell_16_8
-Kanaleneiland,s010,priv_vehicle_29,0,Mo,457,609,9.1936275,cell_19_11
 Kanaleneiland,s010,priv_vehicle_29,1,Tu,547,645,9.1936275,cell_19_11
-Kanaleneiland,s010,priv_vehicle_29,3,Th,487,587,9.1936275,cell_19_11
+Kanaleneiland,s010,priv_vehicle_29,4,Fr,427,525,9.1936275,cell_19_11
 Kanaleneiland,s010,priv_vehicle_29,5,Sa,487,669,9.1936275,cell_19_11
+Kanaleneiland,s010,priv_vehicle_349,0,Mo,429,581,8.7114687,cell_2_6
 Kanaleneiland,s010,priv_vehicle_349,1,Tu,459,589,11.615292,cell_2_6
-Kanaleneiland,s010,priv_vehicle_349,2,We,518,643,9.1915993,cell_2_6
-Kanaleneiland,s010,priv_vehicle_349,3,Th,459,551,8.7114687,cell_2_6
+Kanaleneiland,s010,priv_vehicle_349,2,We,489,605,8.7114687,cell_2_6
+Kanaleneiland,s010,priv_vehicle_349,4,Fr,428,523,9.1915993,cell_2_6
 Kanaleneiland,s010,priv_vehicle_349,5,Sa,609,736,11.615292,cell_2_6
-Kanaleneiland,s010,priv_vehicle_349,6,Su,549,775,11.615292,cell_2_6
 Kanaleneiland,s010,priv_vehicle_357,0,Mo,462,652,8.3402589,cell_5_4
 Kanaleneiland,s010,priv_vehicle_357,1,Tu,552,762,8.3402589,cell_5_4
-Kanaleneiland,s010,priv_vehicle_357,2,We,522,670,8.3402589,cell_5_4
 Kanaleneiland,s010,priv_vehicle_357,3,Th,582,734,8.3402589,cell_5_4
 Kanaleneiland,s010,priv_vehicle_357,5,Sa,612,790,8.3402589,cell_5_4
 Kanaleneiland,s010,priv_vehicle_357,6,Su,462,602,8.3402589,cell_5_4
 Kanaleneiland,s010,priv_vehicle_385,0,Mo,489,1175,10.674222,cell_3_7
 Kanaleneiland,s010,priv_vehicle_385,1,Tu,453,1114,13.393573,cell_3_7
-Kanaleneiland,s010,priv_vehicle_385,2,We,459,1127,10.674222,cell_3_7
-Kanaleneiland,s010,priv_vehicle_385,3,Th,489,1196,10.674222,cell_3_7
-Kanaleneiland,s010,priv_vehicle_385,4,Fr,453,1078,13.393573,cell_3_7
-Kanaleneiland,s010,priv_vehicle_385,5,Sa,480,617,10.29594,cell_3_7
+Kanaleneiland,s010,priv_vehicle_385,3,Th,483,1158,13.393573,cell_3_7
 Kanaleneiland,s010,priv_vehicle_385,6,Su,510,669,10.29594,cell_3_7
+Kanaleneiland,s010,priv_vehicle_543,0,Mo,463,547,8.7341477,cell_13_7
+Kanaleneiland,s010,priv_vehicle_543,1,Tu,583,705,8.7341477,cell_13_7
 Kanaleneiland,s010,priv_vehicle_543,2,We,462,1107,12.340931,cell_13_7
 Kanaleneiland,s010,priv_vehicle_543,3,Th,583,782,11.64553,cell_13_7
-Kanaleneiland,s010,priv_vehicle_543,4,Fr,493,609,8.7341477,cell_13_7
-Kanaleneiland,s010,priv_vehicle_543,5,Sa,583,695,11.64553,cell_13_7
+Kanaleneiland,s010,priv_vehicle_543,5,Sa,522,651,9.2396936,cell_13_7
+Kanaleneiland,s010,priv_vehicle_543,6,Su,463,543,8.7341477,cell_13_7
+Kanaleneiland,s010,priv_vehicle_57,0,Mo,577,707,10.203348,cell_12_10
 Kanaleneiland,s010,priv_vehicle_57,1,Tu,577,681,10.203348,cell_12_10
-Kanaleneiland,s010,priv_vehicle_57,2,We,577,715,10.203348,cell_12_10
 Kanaleneiland,s010,priv_vehicle_57,3,Th,577,675,10.203348,cell_12_10
-Kanaleneiland,s010,priv_vehicle_57,5,Sa,487,617,10.203348,cell_12_10
-Kanaleneiland,s010,priv_vehicle_605,0,Mo,462,1111,11.403715,cell_3_5
-Kanaleneiland,s010,priv_vehicle_605,3,Th,462,991,8.6814646,cell_3_5
-Kanaleneiland,s010,priv_vehicle_680,2,We,489,921,12.062905,cell_4_6
-Kanaleneiland,s010,priv_vehicle_680,3,Th,489,929,12.062905,cell_4_6
-Kanaleneiland,s010,priv_vehicle_680,4,Fr,429,887,15.175045,cell_4_6
-Kanaleneiland,s010,priv_vehicle_680,6,Su,387,614,6.4588491,cell_3_6
+Kanaleneiland,s010,priv_vehicle_57,4,Fr,487,637,10.203348,cell_12_10
+Kanaleneiland,s010,priv_vehicle_57,6,Su,427,616,13.604463,cell_12_10
+Kanaleneiland,s010,priv_vehicle_605,6,Su,644,784,8.1667505,cell_3_5
+Kanaleneiland,s010,priv_vehicle_680,5,Sa,486,586,9.3364188,cell_4_6
 Kanaleneiland,s010,priv_vehicle_760,0,Mo,489,920,12.646206,cell_4_6
-Kanaleneiland,s010,priv_vehicle_760,1,Tu,489,954,12.646206,cell_4_6
+Kanaleneiland,s010,priv_vehicle_760,2,We,519,970,12.646206,cell_4_6
 Kanaleneiland,s010,priv_vehicle_760,3,Th,459,880,12.646206,cell_4_6
-Kanaleneiland,s010,priv_vehicle_760,5,Sa,423,525,6.7095098,cell_4_6
-Kanaleneiland,s010,priv_vehicle_760,6,Su,603,831,10.064265,cell_4_6
+Kanaleneiland,s010,priv_vehicle_760,4,Fr,519,982,12.646206,cell_4_6
 Kanaleneiland,s010,priv_vehicle_9,0,Mo,458,1070,12.811036,cell_15_8
+Kanaleneiland,s010,priv_vehicle_9,1,Tu,491,1121,10.320499,cell_15_8
 Kanaleneiland,s010,priv_vehicle_9,2,We,461,1051,12.915606,cell_15_8
+Kanaleneiland,s010,priv_vehicle_9,3,Th,431,987,10.320499,cell_15_8
 Kanaleneiland,s010,priv_vehicle_9,4,Fr,461,1017,10.320499,cell_15_8
 Kanaleneiland,s010,priv_vehicle_9,5,Sa,580,672,7.7853212,cell_15_8
-Kanaleneiland,s010,priv_vehicle_9,6,Su,520,608,7.7853212,cell_15_8
-Kanaleneiland,s010,priv_vehicle_942,0,Mo,493,846,13.989814,cell_6_5
+Kanaleneiland,s010,priv_vehicle_9,6,Su,545,726,9.9181862,cell_15_8
+Kanaleneiland,s010,priv_vehicle_942,1,Tu,493,836,13.989814,cell_6_5
+Kanaleneiland,s010,priv_vehicle_942,2,We,463,836,13.989814,cell_6_5
+Kanaleneiland,s010,priv_vehicle_942,3,Th,493,894,13.989814,cell_6_5
+Kanaleneiland,s010,priv_vehicle_942,4,Fr,493,848,13.989814,cell_6_5
+Kanaleneiland,s010,priv_vehicle_942,5,Sa,461,579,10.872624,cell_6_5
 Kanaleneiland,s010,priv_vehicle_942,6,Su,551,717,10.872624,cell_6_5
-Kanaleneiland,s010,priv_vehicle_945,0,Mo,490,1116,12.45139,cell_2_4
-Kanaleneiland,s010,priv_vehicle_945,1,Tu,460,1080,12.45139,cell_2_4
+Kanaleneiland,s010,priv_vehicle_945,2,We,490,1104,12.45139,cell_2_4
 Kanaleneiland,s010,priv_vehicle_945,3,Th,460,1088,12.45139,cell_2_4
-Kanaleneiland,s01,priv_vehicle_1062,0,Mo,518,893,13.329548,cell_17_13
-Kanaleneiland,s01,priv_vehicle_1062,1,Tu,451,1223,12.388268,cell_18_14
-Kanaleneiland,s01,priv_vehicle_1062,2,We,488,855,13.329548,cell_17_13
+Kanaleneiland,s010,priv_vehicle_945,6,Su,455,601,9.8599188,cell_2_4
+Kanaleneiland,s01,priv_vehicle_1062,0,Mo,451,1097,10.060028,cell_18_14
+Kanaleneiland,s01,priv_vehicle_1062,1,Tu,398,808,16.776971,cell_17_13
+Kanaleneiland,s01,priv_vehicle_1062,2,We,451,1229,12.388074,cell_18_14
 Kanaleneiland,s01,priv_vehicle_1062,3,Th,451,1230,11.524103,cell_18_14
-Kanaleneiland,s01,priv_vehicle_1062,4,Fr,428,795,13.329548,cell_17_13
-Kanaleneiland,s01,priv_vehicle_1062,5,Sa,546,670,9.4293937,cell_17_13
-Kanaleneiland,s01,priv_vehicle_1062,6,Su,544,650,10.342268,cell_17_13
-Kanaleneiland,s01,priv_vehicle_1118,0,Mo,463,1163,14.219688,cell_7_3
+Kanaleneiland,s01,priv_vehicle_1062,4,Fr,451,1157,10.187781,cell_18_14
+Kanaleneiland,s01,priv_vehicle_1062,5,Sa,458,847,13.329548,cell_17_13
+Kanaleneiland,s01,priv_vehicle_1062,6,Su,546,684,12.572525,cell_17_13
 Kanaleneiland,s01,priv_vehicle_1118,1,Tu,523,1250,14.219688,cell_7_3
 Kanaleneiland,s01,priv_vehicle_1118,2,We,433,1035,11.225661,cell_7_3
-Kanaleneiland,s01,priv_vehicle_1118,3,Th,489,1108,12.143018,cell_7_3
-Kanaleneiland,s01,priv_vehicle_1118,6,Su,487,584,8.9820784,cell_7_3
+Kanaleneiland,s01,priv_vehicle_1118,3,Th,433,1163,14.219688,cell_7_3
+Kanaleneiland,s01,priv_vehicle_1118,5,Sa,517,736,11.976105,cell_7_3
+Kanaleneiland,s01,priv_vehicle_1118,6,Su,546,664,9.3770165,cell_7_3
 Kanaleneiland,s01,priv_vehicle_1127,0,Mo,493,823,8.5831953,cell_6_8
+Kanaleneiland,s01,priv_vehicle_1127,2,We,433,798,10.624839,cell_6_8
 Kanaleneiland,s01,priv_vehicle_1127,3,Th,433,815,8.5831953,cell_6_8
 Kanaleneiland,s01,priv_vehicle_1127,4,Fr,523,875,8.5831953,cell_6_8
-Kanaleneiland,s01,priv_vehicle_1127,6,Su,526,623,6.1249326,cell_6_8
 Kanaleneiland,s01,priv_vehicle_1129,0,Mo,494,1092,11.600304,cell_6_6
 Kanaleneiland,s01,priv_vehicle_1129,1,Tu,431,1022,13.058218,cell_6_6
-Kanaleneiland,s01,priv_vehicle_1129,2,We,461,1108,13.058218,cell_6_6
+Kanaleneiland,s01,priv_vehicle_1129,2,We,494,1100,11.600304,cell_6_6
 Kanaleneiland,s01,priv_vehicle_1129,3,Th,494,1070,11.600304,cell_6_6
-Kanaleneiland,s01,priv_vehicle_1129,4,Fr,464,1116,14.640157,cell_6_6
+Kanaleneiland,s01,priv_vehicle_1129,4,Fr,461,1094,13.058218,cell_6_6
 Kanaleneiland,s01,priv_vehicle_1129,5,Sa,521,639,9.1195561,cell_6_6
 Kanaleneiland,s01,priv_vehicle_1129,6,Su,461,632,12.159408,cell_6_6
-Kanaleneiland,s01,priv_vehicle_1148,1,Tu,486,1021,12.208895,cell_4_8
 Kanaleneiland,s01,priv_vehicle_1148,2,We,486,1071,12.208895,cell_4_8
-Kanaleneiland,s01,priv_vehicle_1148,5,Sa,543,745,9.4527132,cell_4_8
 Kanaleneiland,s01,priv_vehicle_1148,6,Su,513,637,9.4527132,cell_4_8
+Kanaleneiland,s01,priv_vehicle_120,0,Mo,462,1094,12.84337,cell_7_5
 Kanaleneiland,s01,priv_vehicle_120,1,Tu,402,1046,12.84337,cell_7_5
 Kanaleneiland,s01,priv_vehicle_120,2,We,462,1174,12.84337,cell_7_5
-Kanaleneiland,s01,priv_vehicle_120,3,Th,492,1192,12.84337,cell_7_5
 Kanaleneiland,s01,priv_vehicle_120,5,Sa,518,680,10.090817,cell_7_5
+Kanaleneiland,s01,priv_vehicle_120,6,Su,488,722,10.090817,cell_7_5
+Kanaleneiland,s01,priv_vehicle_1345,0,Mo,488,1185,13.193915,cell_19_11
+Kanaleneiland,s01,priv_vehicle_1345,1,Tu,458,1115,13.193915,cell_19_11
+Kanaleneiland,s01,priv_vehicle_1345,2,We,518,1217,13.193915,cell_19_11
+Kanaleneiland,s01,priv_vehicle_1345,3,Th,458,1179,13.193915,cell_19_11
 Kanaleneiland,s01,priv_vehicle_1345,5,Sa,577,771,9.9909699,cell_19_11
 Kanaleneiland,s01,priv_vehicle_1345,6,Su,517,735,9.9909699,cell_19_11
-Kanaleneiland,s01,priv_vehicle_1352,0,Mo,481,1050,8.9535254,cell_13_12
+Kanaleneiland,s01,priv_vehicle_1352,0,Mo,579,714,10.744052,cell_12_10
+Kanaleneiland,s01,priv_vehicle_1352,1,Tu,489,590,10.744052,cell_12_10
+Kanaleneiland,s01,priv_vehicle_1352,2,We,579,670,10.744052,cell_12_10
+Kanaleneiland,s01,priv_vehicle_1352,3,Th,399,514,10.744052,cell_12_10
 Kanaleneiland,s01,priv_vehicle_1352,4,Fr,459,606,10.744052,cell_12_10
-Kanaleneiland,s01,priv_vehicle_1352,5,Sa,459,618,10.744052,cell_12_10
-Kanaleneiland,s01,priv_vehicle_1352,6,Su,489,674,10.744052,cell_12_10
 Kanaleneiland,s01,priv_vehicle_1437,0,Mo,521,883,13.415323,cell_17_9
-Kanaleneiland,s01,priv_vehicle_1437,1,Tu,487,634,6.0851922,cell_18_8
+Kanaleneiland,s01,priv_vehicle_1437,1,Tu,521,959,13.415323,cell_17_9
 Kanaleneiland,s01,priv_vehicle_1437,2,We,491,897,13.415323,cell_17_9
-Kanaleneiland,s01,priv_vehicle_1437,4,Fr,461,823,13.415323,cell_17_9
-Kanaleneiland,s01,priv_vehicle_1437,5,Sa,485,588,10.705805,cell_17_9
+Kanaleneiland,s01,priv_vehicle_1437,3,Th,461,823,13.415323,cell_17_9
+Kanaleneiland,s01,priv_vehicle_1437,6,Su,545,714,10.705805,cell_17_9
 Kanaleneiland,s01,priv_vehicle_1493,0,Mo,610,716,6.2667147,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1493,1,Tu,430,579,9.400072,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1493,2,We,520,669,9.400072,cell_13_8
-Kanaleneiland,s01,priv_vehicle_1493,4,Fr,550,699,9.400072,cell_13_8
+Kanaleneiland,s01,priv_vehicle_1493,3,Th,550,747,9.400072,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1493,6,Su,550,695,9.400072,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1525,0,Mo,521,877,13.66684,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1525,1,Tu,523,664,10.485187,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1525,2,We,523,655,10.485187,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1525,3,Th,583,721,10.485187,cell_4_3
+Kanaleneiland,s01,priv_vehicle_1525,1,Tu,491,875,13.66684,cell_4_3
+Kanaleneiland,s01,priv_vehicle_1525,3,Th,521,907,13.66684,cell_4_3
 Kanaleneiland,s01,priv_vehicle_1525,4,Fr,461,845,13.66684,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1525,6,Su,547,682,14.373709,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1527,3,Th,491,913,8.6342021,cell_7_4
-Kanaleneiland,s01,priv_vehicle_1560,2,We,454,562,9.2627805,cell_6_4
-Kanaleneiland,s01,priv_vehicle_1560,5,Sa,484,590,9.2627805,cell_6_4
+Kanaleneiland,s01,priv_vehicle_1525,5,Sa,523,688,10.485187,cell_4_3
+Kanaleneiland,s01,priv_vehicle_1525,6,Su,553,632,7.8638905,cell_4_3
+Kanaleneiland,s01,priv_vehicle_1527,0,Mo,491,983,10.754218,cell_7_4
+Kanaleneiland,s01,priv_vehicle_1560,0,Mo,574,700,9.2627805,cell_6_4
 Kanaleneiland,s01,priv_vehicle_1560,6,Su,544,758,9.2627805,cell_6_4
-Kanaleneiland,s01,priv_vehicle_1580,1,Tu,432,1024,13.271032,cell_13_12
-Kanaleneiland,s01,priv_vehicle_1580,2,We,462,1045,13.271032,cell_13_12
+Kanaleneiland,s01,priv_vehicle_1580,0,Mo,492,1084,13.271032,cell_13_12
 Kanaleneiland,s01,priv_vehicle_1580,3,Th,492,1029,10.558775,cell_13_12
 Kanaleneiland,s01,priv_vehicle_1580,4,Fr,462,993,10.558775,cell_13_12
-Kanaleneiland,s01,priv_vehicle_1580,5,Sa,490,626,10.849025,cell_13_12
 Kanaleneiland,s01,priv_vehicle_1580,6,Su,550,674,10.849025,cell_13_12
-Kanaleneiland,s01,priv_vehicle_1635,1,Tu,551,661,8.6879923,cell_16_12
-Kanaleneiland,s01,priv_vehicle_1635,2,We,521,623,8.6879923,cell_16_12
-Kanaleneiland,s01,priv_vehicle_1635,3,Th,521,625,8.6879923,cell_16_12
-Kanaleneiland,s01,priv_vehicle_1641,1,Tu,493,1101,13.412521,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1641,2,We,493,1109,13.412521,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1641,4,Fr,463,1075,13.412521,cell_4_3
-Kanaleneiland,s01,priv_vehicle_1641,5,Sa,490,591,10.527038,cell_4_3
+Kanaleneiland,s01,priv_vehicle_1635,0,Mo,461,607,8.6879923,cell_16_12
+Kanaleneiland,s01,priv_vehicle_1635,4,Fr,551,637,8.6879923,cell_16_12
+Kanaleneiland,s01,priv_vehicle_1641,0,Mo,493,1119,13.412521,cell_4_3
 Kanaleneiland,s01,priv_vehicle_1641,6,Su,460,603,10.527038,cell_4_3
 Kanaleneiland,s01,priv_vehicle_1691,0,Mo,613,742,7.9199251,cell_4_6
 Kanaleneiland,s01,priv_vehicle_1691,1,Tu,493,645,10.5599,cell_4_6
-Kanaleneiland,s01,priv_vehicle_1691,5,Sa,493,638,7.9199251,cell_4_6
+Kanaleneiland,s01,priv_vehicle_1691,3,Th,583,735,10.5599,cell_4_6
+Kanaleneiland,s01,priv_vehicle_1691,4,Fr,553,729,10.5599,cell_4_6
 Kanaleneiland,s01,priv_vehicle_1691,6,Su,493,596,7.9199251,cell_4_6
-Kanaleneiland,s01,priv_vehicle_1701,2,We,494,1220,11.069018,cell_2_6
-Kanaleneiland,s01,priv_vehicle_1701,3,Th,464,1138,11.069018,cell_2_6
-Kanaleneiland,s01,priv_vehicle_1701,6,Su,496,595,5.3139431,cell_2_6
+Kanaleneiland,s01,priv_vehicle_1701,4,Fr,524,1172,11.069018,cell_2_6
 Kanaleneiland,s01,priv_vehicle_1716,0,Mo,486,1169,13.521843,cell_15_12
-Kanaleneiland,s01,priv_vehicle_1716,1,Tu,415,1068,8.5729616,cell_16_12
-Kanaleneiland,s01,priv_vehicle_1716,3,Th,415,1076,8.8921843,cell_16_12
-Kanaleneiland,s01,priv_vehicle_1716,4,Fr,415,1085,8.4141383,cell_16_12
+Kanaleneiland,s01,priv_vehicle_1716,1,Tu,516,1189,13.521843,cell_15_12
+Kanaleneiland,s01,priv_vehicle_1716,4,Fr,456,1121,13.521843,cell_15_12
 Kanaleneiland,s01,priv_vehicle_1716,5,Sa,547,765,10.514272,cell_15_12
 Kanaleneiland,s01,priv_vehicle_1716,6,Su,539,680,10.734852,cell_15_12
-Kanaleneiland,s01,priv_vehicle_1723,2,We,517,890,12.592551,cell_17_11
+Kanaleneiland,s01,priv_vehicle_1723,0,Mo,487,894,12.592551,cell_17_11
+Kanaleneiland,s01,priv_vehicle_1723,1,Tu,517,924,12.592551,cell_17_11
 Kanaleneiland,s01,priv_vehicle_1723,3,Th,487,876,12.592551,cell_17_11
 Kanaleneiland,s01,priv_vehicle_1723,4,Fr,487,888,12.592551,cell_17_11
+Kanaleneiland,s01,priv_vehicle_1723,5,Sa,486,638,9.5428515,cell_17_11
+Kanaleneiland,s01,priv_vehicle_1723,6,Su,516,668,9.5428515,cell_17_11
 Kanaleneiland,s01,priv_vehicle_1778,0,Mo,421,993,8.9531196,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1778,1,Tu,451,1093,12.01833,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1778,3,Th,391,1063,12.01833,cell_13_8
-Kanaleneiland,s01,priv_vehicle_1778,4,Fr,481,1197,12.01833,cell_13_8
-Kanaleneiland,s01,priv_vehicle_1778,5,Sa,538,780,9.1956321,cell_13_8
 Kanaleneiland,s01,priv_vehicle_1778,6,Su,448,686,9.1956321,cell_13_8
 Kanaleneiland,s01,priv_vehicle_228,0,Mo,523,1191,14.27012,cell_9_6
 Kanaleneiland,s01,priv_vehicle_228,2,We,493,1181,14.27012,cell_9_6
 Kanaleneiland,s01,priv_vehicle_228,3,Th,463,1087,10.408837,cell_9_6
-Kanaleneiland,s01,priv_vehicle_228,4,Fr,493,1181,14.27012,cell_9_6
-Kanaleneiland,s01,priv_vehicle_228,5,Sa,546,726,11.583851,cell_9_6
-Kanaleneiland,s01,priv_vehicle_299,0,Mo,461,824,12.49944,cell_14_12
+Kanaleneiland,s01,priv_vehicle_228,6,Su,546,808,11.583851,cell_9_6
+Kanaleneiland,s01,priv_vehicle_299,1,Tu,434,1109,12.563182,cell_14_12
 Kanaleneiland,s01,priv_vehicle_299,2,We,491,884,12.49944,cell_14_12
+Kanaleneiland,s01,priv_vehicle_299,3,Th,491,840,12.49944,cell_14_12
 Kanaleneiland,s01,priv_vehicle_299,4,Fr,494,1086,10.010735,cell_14_12
-Kanaleneiland,s01,priv_vehicle_299,5,Sa,639,730,9.547201,cell_14_12
+Kanaleneiland,s01,priv_vehicle_299,5,Sa,523,723,10.209791,cell_14_12
 Kanaleneiland,s01,priv_vehicle_299,6,Su,553,666,10.209791,cell_14_12
 Kanaleneiland,s01,priv_vehicle_338,0,Mo,490,685,9.6371836,cell_17_11
 Kanaleneiland,s01,priv_vehicle_338,1,Tu,550,769,9.6371836,cell_17_11
@@ -227,563 +219,567 @@ Kanaleneiland,s01,priv_vehicle_338,3,Th,430,641,9.6371836,cell_17_11
 Kanaleneiland,s01,priv_vehicle_338,4,Fr,550,757,9.6371836,cell_17_11
 Kanaleneiland,s01,priv_vehicle_338,5,Sa,580,767,9.6371836,cell_17_11
 Kanaleneiland,s01,priv_vehicle_338,6,Su,520,701,9.6371836,cell_17_11
+Kanaleneiland,s01,priv_vehicle_412,1,Tu,520,704,8.4418919,cell_3_2
 Kanaleneiland,s01,priv_vehicle_412,2,We,550,684,8.4418919,cell_3_2
-Kanaleneiland,s01,priv_vehicle_412,5,Sa,610,830,8.4418919,cell_3_2
-Kanaleneiland,s01,priv_vehicle_54,2,We,491,1199,17.267476,cell_2_4
-Kanaleneiland,s01,priv_vehicle_54,4,Fr,491,1059,13.659063,cell_2_4
+Kanaleneiland,s01,priv_vehicle_412,3,Th,520,777,11.255856,cell_3_2
+Kanaleneiland,s01,priv_vehicle_412,4,Fr,580,720,8.4418919,cell_3_2
+Kanaleneiland,s01,priv_vehicle_54,1,Tu,461,1031,13.659063,cell_2_4
+Kanaleneiland,s01,priv_vehicle_54,3,Th,491,1055,13.659063,cell_2_4
+Kanaleneiland,s01,priv_vehicle_54,5,Sa,486,610,10.82524,cell_2_4
 Kanaleneiland,s01,priv_vehicle_54,6,Su,486,652,10.82524,cell_2_4
-Kanaleneiland,s01,priv_vehicle_562,0,Mo,494,1025,8.5847901,cell_7_5
-Kanaleneiland,s01,priv_vehicle_562,1,Tu,488,1072,13.90164,cell_7_5
+Kanaleneiland,s01,priv_vehicle_562,0,Mo,458,1032,13.90164,cell_7_5
 Kanaleneiland,s01,priv_vehicle_562,2,We,518,1130,13.90164,cell_7_5
 Kanaleneiland,s01,priv_vehicle_562,3,Th,524,1025,8.5847901,cell_7_5
-Kanaleneiland,s01,priv_vehicle_562,4,Fr,428,1000,13.90164,cell_7_5
-Kanaleneiland,s01,priv_vehicle_562,5,Sa,464,612,8.5211366,cell_7_5
-Kanaleneiland,s01,priv_vehicle_562,6,Su,513,664,10.897904,cell_7_5
+Kanaleneiland,s01,priv_vehicle_562,4,Fr,464,1009,10.715074,cell_7_5
+Kanaleneiland,s01,priv_vehicle_562,5,Sa,428,1004,13.90164,cell_7_5
+Kanaleneiland,s01,priv_vehicle_654,3,Th,426,1036,12.370505,cell_18_11
+Kanaleneiland,s01,priv_vehicle_654,4,Fr,396,1016,12.370505,cell_18_11
 Kanaleneiland,s01,priv_vehicle_654,6,Su,574,681,9.5138082,cell_18_11
-Kanaleneiland,s01,priv_vehicle_721,0,Mo,435,1013,13.198356,cell_18_13
-Kanaleneiland,s01,priv_vehicle_721,1,Tu,495,1123,13.198356,cell_18_13
-Kanaleneiland,s01,priv_vehicle_721,2,We,495,1147,13.198356,cell_18_13
-Kanaleneiland,s01,priv_vehicle_721,3,Th,465,1043,13.198356,cell_18_13
 Kanaleneiland,s01,priv_vehicle_721,4,Fr,525,1103,13.198356,cell_18_13
-Kanaleneiland,s01,priv_vehicle_721,5,Sa,612,735,10.440319,cell_18_13
+Kanaleneiland,s01,priv_vehicle_721,6,Su,552,675,10.440319,cell_18_13
+Kanaleneiland,s01,priv_vehicle_75,0,Mo,462,1034,17.456887,cell_6_3
 Kanaleneiland,s01,priv_vehicle_75,1,Tu,462,1049,13.791447,cell_6_3
 Kanaleneiland,s01,priv_vehicle_75,2,We,492,1029,13.791447,cell_6_3
-Kanaleneiland,s01,priv_vehicle_75,4,Fr,522,1093,13.791447,cell_6_3
+Kanaleneiland,s01,priv_vehicle_75,3,Th,462,1076,17.456887,cell_6_3
 Kanaleneiland,s01,priv_vehicle_75,5,Sa,462,997,13.791447,cell_6_3
 Kanaleneiland,s01,priv_vehicle_75,6,Su,517,654,10.99632,cell_6_3
-Kanaleneiland,s01,priv_vehicle_752,1,Tu,517,1125,8.452581,cell_8_6
 Kanaleneiland,s01,priv_vehicle_752,3,Th,457,1063,8.452581,cell_8_6
 Kanaleneiland,s01,priv_vehicle_752,4,Fr,487,1115,10.409455,cell_8_6
-Kanaleneiland,s01,priv_vehicle_752,5,Sa,602,759,9.42267,cell_8_6
-Kanaleneiland,s01,priv_vehicle_752,6,Su,452,565,9.42267,cell_8_6
-Kanaleneiland,s01,priv_vehicle_771,1,Tu,594,754,10.859468,cell_11_7
-Kanaleneiland,s01,priv_vehicle_771,3,Th,564,700,10.859468,cell_11_7
-Kanaleneiland,s01,priv_vehicle_771,4,Fr,474,610,10.859468,cell_11_7
+Kanaleneiland,s01,priv_vehicle_771,0,Mo,594,780,10.859468,cell_11_7
 Kanaleneiland,s01,priv_vehicle_771,5,Sa,534,694,10.859468,cell_11_7
 Kanaleneiland,s01,priv_vehicle_771,6,Su,534,702,10.859468,cell_11_7
-Kanaleneiland,s01,priv_vehicle_895,4,Fr,491,1120,12.082072,cell_2_6
+Kanaleneiland,s01,priv_vehicle_895,0,Mo,434,901,12.074314,cell_2_6
+Kanaleneiland,s01,priv_vehicle_895,1,Tu,461,1058,12.082072,cell_2_6
+Kanaleneiland,s01,priv_vehicle_895,2,We,461,1086,12.082072,cell_2_6
+Kanaleneiland,s01,priv_vehicle_895,4,Fr,464,1015,12.074314,cell_2_6
+Kanaleneiland,s01,priv_vehicle_895,5,Sa,489,625,9.3075076,cell_2_6
 Kanaleneiland,s01,priv_vehicle_895,6,Su,583,858,9.7083972,cell_2_6
-Kanaleneiland,s01,priv_vehicle_981,0,Mo,519,633,9.0470313,cell_16_9
-Kanaleneiland,s01,priv_vehicle_981,1,Tu,512,634,4.8730564,cell_17_11
-Kanaleneiland,s01,priv_vehicle_981,2,We,489,617,9.0470313,cell_16_9
-Kanaleneiland,s01,priv_vehicle_981,3,Th,519,633,9.0470313,cell_16_9
-Kanaleneiland,s01,priv_vehicle_981,4,Fr,521,646,5.4897389,cell_17_11
-Kanaleneiland,s01,priv_vehicle_981,5,Sa,549,679,9.0470313,cell_16_9
-Kanaleneiland,s02,priv_vehicle_1087,2,We,486,1098,11.877355,cell_12_11
+Kanaleneiland,s01,priv_vehicle_981,6,Su,489,603,9.0470313,cell_16_9
+Kanaleneiland,s02,priv_vehicle_1087,0,Mo,486,1138,11.877355,cell_12_11
+Kanaleneiland,s02,priv_vehicle_1087,3,Th,486,1186,11.877355,cell_12_11
 Kanaleneiland,s02,priv_vehicle_1087,5,Sa,459,660,8.5253855,cell_12_11
 Kanaleneiland,s02,priv_vehicle_1087,6,Su,429,614,8.5253855,cell_12_11
-Kanaleneiland,s02,priv_vehicle_1100,1,Tu,493,1115,13.3558,cell_12_7
-Kanaleneiland,s02,priv_vehicle_1100,6,Su,490,614,10.40052,cell_12_7
-Kanaleneiland,s02,priv_vehicle_112,1,Tu,429,917,13.078104,cell_8_6
+Kanaleneiland,s02,priv_vehicle_1100,4,Fr,433,1089,13.3558,cell_12_7
+Kanaleneiland,s02,priv_vehicle_112,0,Mo,459,981,13.078104,cell_8_6
+Kanaleneiland,s02,priv_vehicle_112,2,We,519,1051,13.078104,cell_8_6
 Kanaleneiland,s02,priv_vehicle_112,3,Th,489,1035,13.078104,cell_8_6
 Kanaleneiland,s02,priv_vehicle_112,4,Fr,489,981,13.078104,cell_8_6
-Kanaleneiland,s02,priv_vehicle_112,5,Sa,458,587,9.9699714,cell_8_6
-Kanaleneiland,s02,priv_vehicle_1256,0,Mo,463,1081,12.509799,cell_16_9
-Kanaleneiland,s02,priv_vehicle_1256,3,Th,416,1093,7.9072412,cell_18_8
-Kanaleneiland,s02,priv_vehicle_1256,4,Fr,416,1091,8.8847771,cell_18_8
+Kanaleneiland,s02,priv_vehicle_1256,4,Fr,463,1087,12.509799,cell_16_9
 Kanaleneiland,s02,priv_vehicle_1256,5,Sa,523,652,9.3856377,cell_16_9
-Kanaleneiland,s02,priv_vehicle_1317,0,Mo,461,632,10.836594,cell_13_8
 Kanaleneiland,s02,priv_vehicle_1317,1,Tu,551,732,10.836594,cell_13_8
+Kanaleneiland,s02,priv_vehicle_1317,2,We,521,644,10.836594,cell_13_8
 Kanaleneiland,s02,priv_vehicle_1317,3,Th,521,630,7.224396,cell_13_8
-Kanaleneiland,s02,priv_vehicle_1356,0,Mo,495,1048,8.9273944,cell_11_7
-Kanaleneiland,s02,priv_vehicle_1356,1,Tu,465,1105,12.015291,cell_11_7
-Kanaleneiland,s02,priv_vehicle_1356,2,We,525,1094,8.9273944,cell_11_7
+Kanaleneiland,s02,priv_vehicle_1317,4,Fr,521,746,10.836594,cell_13_8
+Kanaleneiland,s02,priv_vehicle_1317,6,Su,521,700,10.836594,cell_13_8
+Kanaleneiland,s02,priv_vehicle_1343,2,We,519,1096,11.631498,cell_16_12
+Kanaleneiland,s02,priv_vehicle_1343,6,Su,609,815,8.7396347,cell_16_12
 Kanaleneiland,s02,priv_vehicle_1356,5,Sa,554,649,9.2636902,cell_11_7
 Kanaleneiland,s02,priv_vehicle_1356,6,Su,494,675,9.2636902,cell_11_7
+Kanaleneiland,s02,priv_vehicle_1403,1,Tu,455,961,12.69159,cell_7_4
 Kanaleneiland,s02,priv_vehicle_1403,2,We,515,1005,12.69159,cell_7_4
-Kanaleneiland,s02,priv_vehicle_1403,3,Th,515,992,9.526909,cell_7_4
-Kanaleneiland,s02,priv_vehicle_1403,5,Sa,546,727,9.4940423,cell_7_4
+Kanaleneiland,s02,priv_vehicle_1403,4,Fr,455,1021,12.69159,cell_7_4
 Kanaleneiland,s02,priv_vehicle_1403,6,Su,576,757,9.4940423,cell_7_4
-Kanaleneiland,s02,priv_vehicle_1664,0,Mo,449,595,6.0092919,cell_13_12
-Kanaleneiland,s02,priv_vehicle_1664,2,We,473,649,5.8080664,cell_13_12
+Kanaleneiland,s02,priv_vehicle_1664,5,Sa,416,619,8.442544,cell_13_12
 Kanaleneiland,s02,priv_vehicle_1668,0,Mo,397,494,8.1505912,cell_10_10
 Kanaleneiland,s02,priv_vehicle_1668,1,Tu,547,762,10.867455,cell_10_10
-Kanaleneiland,s02,priv_vehicle_1668,2,We,547,694,8.1505912,cell_10_10
+Kanaleneiland,s02,priv_vehicle_1668,3,Th,547,702,10.867455,cell_10_10
 Kanaleneiland,s02,priv_vehicle_1668,4,Fr,637,873,10.867455,cell_10_10
 Kanaleneiland,s02,priv_vehicle_1668,5,Sa,487,756,10.867455,cell_10_10
-Kanaleneiland,s02,priv_vehicle_248,1,Tu,462,1114,13.186092,cell_16_9
-Kanaleneiland,s02,priv_vehicle_248,4,Fr,402,990,13.186092,cell_16_9
+Kanaleneiland,s02,priv_vehicle_1668,6,Su,607,736,8.1505912,cell_10_10
+Kanaleneiland,s02,priv_vehicle_248,2,We,522,1110,13.186092,cell_16_9
+Kanaleneiland,s02,priv_vehicle_248,3,Th,462,1205,16.59757,cell_16_9
 Kanaleneiland,s02,priv_vehicle_248,5,Sa,549,690,10.234434,cell_16_9
-Kanaleneiland,s02,priv_vehicle_248,6,Su,609,768,10.234434,cell_16_9
-Kanaleneiland,s02,priv_vehicle_308,0,Mo,434,824,9.5676555,cell_12_10
-Kanaleneiland,s02,priv_vehicle_316,0,Mo,462,1054,13.499698,cell_17_10
+Kanaleneiland,s02,priv_vehicle_308,1,Tu,464,968,11.931555,cell_12_10
+Kanaleneiland,s02,priv_vehicle_308,5,Sa,479,719,8.4786533,cell_11_11
+Kanaleneiland,s02,priv_vehicle_316,1,Tu,389,607,5.9676807,cell_17_11
 Kanaleneiland,s02,priv_vehicle_316,2,We,432,1070,13.499698,cell_17_10
-Kanaleneiland,s02,priv_vehicle_316,5,Sa,522,1184,13.499698,cell_17_10
-Kanaleneiland,s02,priv_vehicle_324,4,Fr,405,842,10.487911,cell_8_7
-Kanaleneiland,s02,priv_vehicle_391,0,Mo,490,992,8.928673,cell_13_12
-Kanaleneiland,s02,priv_vehicle_391,4,Fr,490,1004,12.519461,cell_13_12
+Kanaleneiland,s02,priv_vehicle_316,4,Fr,462,1106,13.499698,cell_17_10
+Kanaleneiland,s02,priv_vehicle_316,6,Su,458,703,14.075848,cell_17_10
+Kanaleneiland,s02,priv_vehicle_361,4,Fr,526,1168,8.2659955,cell_2_5
+Kanaleneiland,s02,priv_vehicle_391,5,Sa,555,693,8.8151079,cell_14_11
+Kanaleneiland,s02,priv_vehicle_391,6,Su,585,691,8.8151079,cell_14_11
+Kanaleneiland,s02,priv_vehicle_435,0,Mo,519,1119,15.510588,cell_11_7
 Kanaleneiland,s02,priv_vehicle_435,1,Tu,519,1145,15.510588,cell_11_7
 Kanaleneiland,s02,priv_vehicle_435,2,We,489,1095,15.510588,cell_11_7
-Kanaleneiland,s02,priv_vehicle_435,5,Sa,481,613,12.499191,cell_11_7
+Kanaleneiland,s02,priv_vehicle_435,3,Th,459,1069,15.510588,cell_11_7
+Kanaleneiland,s02,priv_vehicle_435,4,Fr,459,1083,15.510588,cell_11_7
 Kanaleneiland,s02,priv_vehicle_435,6,Su,451,567,12.499191,cell_11_7
-Kanaleneiland,s02,priv_vehicle_477,0,Mo,465,846,8.9012842,cell_20_10
-Kanaleneiland,s02,priv_vehicle_477,1,Tu,523,949,11.356303,cell_20_10
-Kanaleneiland,s02,priv_vehicle_477,2,We,465,909,11.017346,cell_20_10
-Kanaleneiland,s02,priv_vehicle_477,4,Fr,493,857,11.356303,cell_20_10
-Kanaleneiland,s02,priv_vehicle_477,5,Sa,584,705,8.3957728,cell_20_10
-Kanaleneiland,s02,priv_vehicle_543,2,We,461,573,6.8303098,cell_2_3
-Kanaleneiland,s02,priv_vehicle_543,3,Th,551,721,6.8303098,cell_2_3
+Kanaleneiland,s02,priv_vehicle_477,1,Tu,495,936,11.017346,cell_20_10
+Kanaleneiland,s02,priv_vehicle_543,0,Mo,521,755,6.8303098,cell_2_3
 Kanaleneiland,s02,priv_vehicle_547,0,Mo,466,1077,14.68792,cell_5_6
-Kanaleneiland,s02,priv_vehicle_547,2,We,466,1017,14.68792,cell_5_6
-Kanaleneiland,s02,priv_vehicle_547,3,Th,496,962,11.625007,cell_5_6
-Kanaleneiland,s02,priv_vehicle_547,4,Fr,436,975,14.68792,cell_5_6
-Kanaleneiland,s02,priv_vehicle_547,5,Sa,523,635,12.251651,cell_5_6
+Kanaleneiland,s02,priv_vehicle_547,1,Tu,496,984,14.68792,cell_5_6
+Kanaleneiland,s02,priv_vehicle_547,2,We,494,1038,12.800711,cell_5_6
+Kanaleneiland,s02,priv_vehicle_547,4,Fr,524,1048,12.800711,cell_5_6
+Kanaleneiland,s02,priv_vehicle_547,5,Sa,491,640,9.9102338,cell_5_6
 Kanaleneiland,s02,priv_vehicle_547,6,Su,493,656,12.251651,cell_5_6
-Kanaleneiland,s02,priv_vehicle_560,0,Mo,520,1082,14.464603,cell_5_8
+Kanaleneiland,s02,priv_vehicle_560,0,Mo,515,1082,13.248065,cell_5_8
 Kanaleneiland,s02,priv_vehicle_560,1,Tu,520,1157,14.464603,cell_5_8
-Kanaleneiland,s02,priv_vehicle_560,2,We,490,1009,11.506904,cell_5_8
+Kanaleneiland,s02,priv_vehicle_560,2,We,485,1054,13.248065,cell_5_8
 Kanaleneiland,s02,priv_vehicle_560,3,Th,460,1037,14.464603,cell_5_8
-Kanaleneiland,s02,priv_vehicle_560,4,Fr,455,980,13.248065,cell_5_8
 Kanaleneiland,s02,priv_vehicle_560,5,Sa,458,614,11.830795,cell_5_8
 Kanaleneiland,s02,priv_vehicle_560,6,Su,518,680,11.830795,cell_5_8
 Kanaleneiland,s02,priv_vehicle_626,1,Tu,494,575,8.4113359,cell_16_9
 Kanaleneiland,s02,priv_vehicle_626,3,Th,584,781,11.215115,cell_16_9
-Kanaleneiland,s02,priv_vehicle_626,4,Fr,554,689,8.4113359,cell_16_9
+Kanaleneiland,s02,priv_vehicle_626,5,Sa,494,661,11.215115,cell_16_9
 Kanaleneiland,s02,priv_vehicle_626,6,Su,584,741,8.4113359,cell_16_9
-Kanaleneiland,s02,priv_vehicle_722,1,Tu,517,1145,14.376371,cell_6_8
-Kanaleneiland,s02,priv_vehicle_722,4,Fr,462,1096,9.8560994,cell_6_8
-Kanaleneiland,s02,priv_vehicle_722,6,Su,521,690,9.8953663,cell_6_8
-Kanaleneiland,s02,priv_vehicle_786,0,Mo,458,1096,12.098499,cell_2_4
-Kanaleneiland,s02,priv_vehicle_786,1,Tu,458,1100,15.136436,cell_2_4
-Kanaleneiland,s02,priv_vehicle_786,2,We,488,1099,14.270109,cell_2_4
-Kanaleneiland,s02,priv_vehicle_786,3,Th,518,1169,14.270109,cell_2_4
+Kanaleneiland,s02,priv_vehicle_722,0,Mo,457,1043,14.376371,cell_6_8
+Kanaleneiland,s02,priv_vehicle_722,2,We,492,1092,9.8560994,cell_6_8
+Kanaleneiland,s02,priv_vehicle_722,3,Th,517,1113,14.376371,cell_6_8
+Kanaleneiland,s02,priv_vehicle_722,5,Sa,542,711,11.321144,cell_6_8
+Kanaleneiland,s02,priv_vehicle_722,6,Su,482,615,11.321144,cell_6_8
+Kanaleneiland,s02,priv_vehicle_786,0,Mo,458,1117,14.270109,cell_2_4
+Kanaleneiland,s02,priv_vehicle_786,1,Tu,488,1127,14.270109,cell_2_4
+Kanaleneiland,s02,priv_vehicle_786,2,We,518,1238,15.136436,cell_2_4
+Kanaleneiland,s02,priv_vehicle_786,3,Th,488,1094,12.098499,cell_2_4
 Kanaleneiland,s02,priv_vehicle_786,4,Fr,458,1166,15.136436,cell_2_4
-Kanaleneiland,s02,priv_vehicle_786,5,Sa,548,675,9.1138111,cell_2_4
+Kanaleneiland,s02,priv_vehicle_786,5,Sa,488,1133,14.270109,cell_2_4
 Kanaleneiland,s02,priv_vehicle_786,6,Su,488,676,12.151748,cell_2_4
-Kanaleneiland,s02,priv_vehicle_804,3,Th,460,1051,13.365656,cell_4_6
-Kanaleneiland,s02,priv_vehicle_804,4,Fr,490,1109,12.110762,cell_4_6
+Kanaleneiland,s02,priv_vehicle_804,0,Mo,460,1082,12.110762,cell_4_6
+Kanaleneiland,s02,priv_vehicle_804,2,We,430,1043,12.110762,cell_4_6
 Kanaleneiland,s02,priv_vehicle_804,5,Sa,484,591,10.643491,cell_4_6
-Kanaleneiland,s02,priv_vehicle_804,6,Su,522,628,7.0927016,cell_4_6
-Kanaleneiland,s02,priv_vehicle_874,1,Tu,452,1142,14.698538,cell_15_12
+Kanaleneiland,s02,priv_vehicle_804,6,Su,454,631,10.643491,cell_4_6
+Kanaleneiland,s02,priv_vehicle_874,3,Th,512,1152,14.698538,cell_15_12
 Kanaleneiland,s02,priv_vehicle_874,4,Fr,512,1218,14.698538,cell_15_12
-Kanaleneiland,s02,priv_vehicle_874,6,Su,446,577,11.520408,cell_15_12
-Kanaleneiland,s03,priv_vehicle_1014,1,Tu,491,619,10.160815,cell_18_17
+Kanaleneiland,s03,priv_vehicle_1014,0,Mo,551,705,10.160815,cell_18_17
 Kanaleneiland,s03,priv_vehicle_1014,5,Sa,461,633,10.160815,cell_18_17
 Kanaleneiland,s03,priv_vehicle_1014,6,Su,551,687,10.160815,cell_18_17
 Kanaleneiland,s03,priv_vehicle_1028,2,We,550,674,8.6961682,cell_3_2
 Kanaleneiland,s03,priv_vehicle_1028,3,Th,550,670,8.6961682,cell_3_2
+Kanaleneiland,s03,priv_vehicle_1070,0,Mo,515,1163,12.276427,cell_17_8
 Kanaleneiland,s03,priv_vehicle_1070,1,Tu,485,1111,12.276427,cell_17_8
-Kanaleneiland,s03,priv_vehicle_1070,4,Fr,515,1161,12.276427,cell_17_8
-Kanaleneiland,s03,priv_vehicle_1070,6,Su,452,583,9.5156032,cell_17_8
-Kanaleneiland,s03,priv_vehicle_1075,4,Fr,524,1112,8.1178555,cell_3_3
-Kanaleneiland,s03,priv_vehicle_1075,6,Su,491,640,8.4480337,cell_3_3
-Kanaleneiland,s03,priv_vehicle_1219,1,Tu,489,1141,13.834007,cell_5_6
+Kanaleneiland,s03,priv_vehicle_1070,2,We,455,1095,12.276427,cell_17_8
+Kanaleneiland,s03,priv_vehicle_1075,2,We,494,1092,10.933867,cell_3_3
+Kanaleneiland,s03,priv_vehicle_1219,0,Mo,519,1149,13.834007,cell_5_6
+Kanaleneiland,s03,priv_vehicle_1219,2,We,489,1123,13.834007,cell_5_6
+Kanaleneiland,s03,priv_vehicle_1219,3,Th,489,1107,13.834007,cell_5_6
 Kanaleneiland,s03,priv_vehicle_1219,4,Fr,519,1125,13.834007,cell_5_6
-Kanaleneiland,s03,priv_vehicle_1219,6,Su,574,720,10.895171,cell_5_6
 Kanaleneiland,s03,priv_vehicle_1224,0,Mo,491,1131,13.168849,cell_18_12
 Kanaleneiland,s03,priv_vehicle_1224,1,Tu,491,1179,13.168849,cell_18_12
-Kanaleneiland,s03,priv_vehicle_1224,3,Th,491,1076,9.7329747,cell_18_12
-Kanaleneiland,s03,priv_vehicle_1230,1,Tu,491,1098,14.649272,cell_2_6
+Kanaleneiland,s03,priv_vehicle_1224,4,Fr,431,1125,13.168849,cell_18_12
+Kanaleneiland,s03,priv_vehicle_1224,6,Su,458,703,10.307623,cell_18_12
+Kanaleneiland,s03,priv_vehicle_1230,0,Mo,464,560,7.2519792,cell_2_6
 Kanaleneiland,s03,priv_vehicle_1230,3,Th,491,1116,14.649272,cell_2_6
-Kanaleneiland,s03,priv_vehicle_1230,4,Fr,494,594,7.2519792,cell_2_6
-Kanaleneiland,s03,priv_vehicle_1251,0,Mo,493,818,8.0871621,cell_5_8
+Kanaleneiland,s03,priv_vehicle_1230,5,Sa,584,730,7.2519792,cell_2_6
+Kanaleneiland,s03,priv_vehicle_1230,6,Su,464,570,9.6693056,cell_2_6
 Kanaleneiland,s03,priv_vehicle_1251,2,We,489,1121,13.394517,cell_5_8
-Kanaleneiland,s03,priv_vehicle_1251,3,Th,489,1121,13.394517,cell_5_8
-Kanaleneiland,s03,priv_vehicle_1251,5,Sa,486,785,13.935626,cell_5_8
-Kanaleneiland,s03,priv_vehicle_1251,6,Su,418,578,4.9519579,cell_5_9
-Kanaleneiland,s03,priv_vehicle_130,0,Mo,433,939,14.661727,cell_3_4
-Kanaleneiland,s03,priv_vehicle_130,1,Tu,466,1107,8.7300913,cell_3_4
-Kanaleneiland,s03,priv_vehicle_130,2,We,436,1009,8.7300913,cell_3_4
-Kanaleneiland,s03,priv_vehicle_130,3,Th,463,1009,14.661727,cell_3_4
+Kanaleneiland,s03,priv_vehicle_1251,4,Fr,523,910,8.0871621,cell_5_8
+Kanaleneiland,s03,priv_vehicle_130,1,Tu,463,1019,14.661727,cell_3_4
+Kanaleneiland,s03,priv_vehicle_130,2,We,433,945,14.661727,cell_3_4
+Kanaleneiland,s03,priv_vehicle_130,3,Th,526,1135,10.844256,cell_3_4
 Kanaleneiland,s03,priv_vehicle_130,4,Fr,433,997,14.661727,cell_3_4
 Kanaleneiland,s03,priv_vehicle_130,5,Sa,463,1037,14.661727,cell_3_4
+Kanaleneiland,s03,priv_vehicle_134,0,Mo,586,748,8.2578969,cell_13_8
 Kanaleneiland,s03,priv_vehicle_134,1,Tu,556,718,8.2578969,cell_13_8
-Kanaleneiland,s03,priv_vehicle_134,4,Fr,466,586,8.2578969,cell_13_8
-Kanaleneiland,s03,priv_vehicle_134,5,Sa,496,674,8.2578969,cell_13_8
 Kanaleneiland,s03,priv_vehicle_134,6,Su,496,632,8.2578969,cell_13_8
+Kanaleneiland,s03,priv_vehicle_1355,0,Mo,460,1070,13.301008,cell_18_11
 Kanaleneiland,s03,priv_vehicle_1355,1,Tu,520,1162,13.301008,cell_18_11
 Kanaleneiland,s03,priv_vehicle_1355,2,We,400,1072,13.301008,cell_18_11
 Kanaleneiland,s03,priv_vehicle_1355,3,Th,460,1088,13.301008,cell_18_11
+Kanaleneiland,s03,priv_vehicle_1355,5,Sa,458,599,10.275673,cell_18_11
 Kanaleneiland,s03,priv_vehicle_1355,6,Su,548,699,10.275673,cell_18_11
-Kanaleneiland,s03,priv_vehicle_1374,0,Mo,489,853,9.6772669,cell_15_8
 Kanaleneiland,s03,priv_vehicle_1374,1,Tu,459,934,12.022442,cell_15_8
-Kanaleneiland,s03,priv_vehicle_1374,2,We,429,847,9.6772669,cell_15_8
+Kanaleneiland,s03,priv_vehicle_1374,3,Th,519,937,12.022442,cell_15_8
 Kanaleneiland,s03,priv_vehicle_1374,4,Fr,459,838,12.022442,cell_15_8
-Kanaleneiland,s03,priv_vehicle_1574,1,Tu,478,1154,9.3046161,cell_13_12
+Kanaleneiland,s03,priv_vehicle_1574,0,Mo,515,619,10.83415,cell_13_10
+Kanaleneiland,s03,priv_vehicle_1574,2,We,478,1122,8.7961619,cell_13_12
 Kanaleneiland,s03,priv_vehicle_1574,4,Fr,478,1223,11.406498,cell_13_12
-Kanaleneiland,s03,priv_vehicle_1574,5,Sa,575,719,10.83415,cell_13_10
-Kanaleneiland,s03,priv_vehicle_1574,6,Su,612,734,7.6386423,cell_13_10
+Kanaleneiland,s03,priv_vehicle_1574,5,Sa,432,559,10.184856,cell_13_10
 Kanaleneiland,s03,priv_vehicle_1620,0,Mo,460,1068,15.555442,cell_6_6
 Kanaleneiland,s03,priv_vehicle_1620,1,Tu,490,1080,15.555442,cell_6_6
 Kanaleneiland,s03,priv_vehicle_1620,2,We,520,1126,15.555442,cell_6_6
-Kanaleneiland,s03,priv_vehicle_1620,3,Th,460,1050,15.555442,cell_6_6
 Kanaleneiland,s03,priv_vehicle_1620,4,Fr,430,1036,15.555442,cell_6_6
 Kanaleneiland,s03,priv_vehicle_1620,5,Sa,570,701,8.4914341,cell_6_6
 Kanaleneiland,s03,priv_vehicle_1620,6,Su,450,646,12.737151,cell_6_6
-Kanaleneiland,s03,priv_vehicle_190,2,We,549,779,7.353054,cell_17_10
+Kanaleneiland,s03,priv_vehicle_190,0,Mo,459,685,9.804072,cell_17_10
 Kanaleneiland,s03,priv_vehicle_190,3,Th,579,789,7.353054,cell_17_10
 Kanaleneiland,s03,priv_vehicle_190,6,Su,549,759,7.353054,cell_17_10
 Kanaleneiland,s03,priv_vehicle_198,0,Mo,496,625,11.073856,cell_18_10
-Kanaleneiland,s03,priv_vehicle_198,1,Tu,525,1025,16.80257,cell_18_10
-Kanaleneiland,s03,priv_vehicle_198,2,We,495,959,13.341376,cell_18_10
-Kanaleneiland,s03,priv_vehicle_198,3,Th,465,951,13.341376,cell_18_10
-Kanaleneiland,s03,priv_vehicle_198,4,Fr,465,947,13.341376,cell_18_10
-Kanaleneiland,s03,priv_vehicle_243,0,Mo,486,1154,13.124928,cell_11_7
-Kanaleneiland,s03,priv_vehicle_243,1,Tu,486,1130,13.124928,cell_11_7
+Kanaleneiland,s03,priv_vehicle_198,1,Tu,556,665,8.3053919,cell_18_10
+Kanaleneiland,s03,priv_vehicle_198,2,We,556,724,11.073856,cell_18_10
+Kanaleneiland,s03,priv_vehicle_198,3,Th,526,635,8.3053919,cell_18_10
+Kanaleneiland,s03,priv_vehicle_198,4,Fr,436,523,8.3053919,cell_18_10
+Kanaleneiland,s03,priv_vehicle_198,6,Su,526,739,11.073856,cell_18_10
+Kanaleneiland,s03,priv_vehicle_243,2,We,516,1254,13.124928,cell_11_7
 Kanaleneiland,s03,priv_vehicle_243,3,Th,486,1160,13.124928,cell_11_7
 Kanaleneiland,s03,priv_vehicle_243,4,Fr,456,1158,13.124928,cell_11_7
 Kanaleneiland,s03,priv_vehicle_243,5,Sa,579,725,9.5075736,cell_11_7
+Kanaleneiland,s03,priv_vehicle_25,0,Mo,488,619,8.7027606,cell_8_7
 Kanaleneiland,s03,priv_vehicle_25,1,Tu,458,737,11.603681,cell_8_7
-Kanaleneiland,s03,priv_vehicle_25,2,We,428,656,11.603681,cell_8_7
 Kanaleneiland,s03,priv_vehicle_25,3,Th,548,721,8.7027606,cell_8_7
+Kanaleneiland,s03,priv_vehicle_25,6,Su,458,589,8.7027606,cell_8_7
 Kanaleneiland,s03,priv_vehicle_293,0,Mo,461,1094,13.798365,cell_8_4
+Kanaleneiland,s03,priv_vehicle_293,1,Tu,431,549,12.372328,cell_8_4
 Kanaleneiland,s03,priv_vehicle_293,2,We,491,626,9.2792459,cell_8_4
-Kanaleneiland,s03,priv_vehicle_293,3,Th,491,672,12.372328,cell_8_4
+Kanaleneiland,s03,priv_vehicle_293,3,Th,461,1084,13.798365,cell_8_4
 Kanaleneiland,s03,priv_vehicle_293,4,Fr,581,666,9.2792459,cell_8_4
 Kanaleneiland,s03,priv_vehicle_293,5,Sa,431,549,12.372328,cell_8_4
-Kanaleneiland,s03,priv_vehicle_305,2,We,460,585,6.9654484,cell_2_3
-Kanaleneiland,s03,priv_vehicle_305,3,Th,460,603,6.9654484,cell_2_3
-Kanaleneiland,s03,priv_vehicle_305,5,Sa,550,655,6.9654484,cell_2_3
+Kanaleneiland,s03,priv_vehicle_293,6,Su,519,627,10.679893,cell_8_4
 Kanaleneiland,s03,priv_vehicle_305,6,Su,520,691,6.9654484,cell_2_3
-Kanaleneiland,s03,priv_vehicle_470,2,We,494,944,13.840957,cell_14_12
+Kanaleneiland,s03,priv_vehicle_470,0,Mo,494,976,13.840957,cell_14_12
+Kanaleneiland,s03,priv_vehicle_470,1,Tu,524,962,13.840957,cell_14_12
+Kanaleneiland,s03,priv_vehicle_470,2,We,497,984,9.1311187,cell_14_12
 Kanaleneiland,s03,priv_vehicle_470,3,Th,464,918,13.840957,cell_14_12
-Kanaleneiland,s03,priv_vehicle_470,4,Fr,497,1059,11.424709,cell_14_12
-Kanaleneiland,s03,priv_vehicle_470,6,Su,527,744,9.1743599,cell_14_12
-Kanaleneiland,s03,priv_vehicle_52,2,We,435,569,7.9307382,cell_8_6
+Kanaleneiland,s03,priv_vehicle_470,4,Fr,494,932,13.840957,cell_14_12
+Kanaleneiland,s03,priv_vehicle_470,5,Sa,494,928,13.840957,cell_14_12
+Kanaleneiland,s03,priv_vehicle_470,6,Su,520,656,10.95057,cell_14_12
+Kanaleneiland,s03,priv_vehicle_477,0,Mo,523,602,8.5500307,cell_6_8
+Kanaleneiland,s03,priv_vehicle_477,2,We,523,602,8.5500307,cell_6_8
+Kanaleneiland,s03,priv_vehicle_52,0,Mo,465,611,10.574318,cell_8_6
 Kanaleneiland,s03,priv_vehicle_52,3,Th,465,553,7.9307382,cell_8_6
+Kanaleneiland,s03,priv_vehicle_52,4,Fr,435,575,10.574318,cell_8_6
 Kanaleneiland,s03,priv_vehicle_52,5,Sa,495,635,7.9307382,cell_8_6
-Kanaleneiland,s03,priv_vehicle_535,0,Mo,524,1228,12.289622,cell_6_6
-Kanaleneiland,s03,priv_vehicle_535,1,Tu,494,1147,12.289622,cell_6_6
-Kanaleneiland,s03,priv_vehicle_535,2,We,489,886,11.955953,cell_6_6
+Kanaleneiland,s03,priv_vehicle_52,6,Su,495,767,10.574318,cell_8_6
+Kanaleneiland,s03,priv_vehicle_535,0,Mo,459,923,14.997263,cell_6_6
+Kanaleneiland,s03,priv_vehicle_535,2,We,464,1043,9.781923,cell_6_6
 Kanaleneiland,s03,priv_vehicle_535,3,Th,524,1103,9.781923,cell_6_6
-Kanaleneiland,s03,priv_vehicle_535,4,Fr,429,870,11.955953,cell_6_6
-Kanaleneiland,s03,priv_vehicle_535,5,Sa,488,651,9.1239299,cell_6_6
+Kanaleneiland,s03,priv_vehicle_535,5,Sa,524,1135,12.289622,cell_6_6
 Kanaleneiland,s03,priv_vehicle_535,6,Su,552,661,7.5230962,cell_6_6
+Kanaleneiland,s03,priv_vehicle_576,0,Mo,455,891,11.376892,cell_5_8
 Kanaleneiland,s03,priv_vehicle_576,1,Tu,458,882,12.891424,cell_5_8
-Kanaleneiland,s03,priv_vehicle_576,2,We,428,939,12.891424,cell_5_8
 Kanaleneiland,s03,priv_vehicle_576,3,Th,398,885,10.302132,cell_5_8
+Kanaleneiland,s03,priv_vehicle_576,4,Fr,518,949,10.302132,cell_5_8
+Kanaleneiland,s03,priv_vehicle_576,5,Sa,515,957,11.376892,cell_5_8
 Kanaleneiland,s03,priv_vehicle_576,6,Su,428,549,7.7678758,cell_5_8
-Kanaleneiland,s03,priv_vehicle_580,2,We,484,1086,8.059532,cell_11_8
-Kanaleneiland,s03,priv_vehicle_598,0,Mo,489,987,12.174312,cell_17_11
-Kanaleneiland,s03,priv_vehicle_598,2,We,447,939,10.687977,cell_17_11
+Kanaleneiland,s03,priv_vehicle_580,4,Fr,484,1226,9.3957137,cell_11_8
+Kanaleneiland,s03,priv_vehicle_598,0,Mo,447,1019,10.83472,cell_17_11
+Kanaleneiland,s03,priv_vehicle_598,3,Th,447,1000,9.8375051,cell_17_11
+Kanaleneiland,s03,priv_vehicle_598,4,Fr,429,899,12.174312,cell_17_11
 Kanaleneiland,s03,priv_vehicle_598,5,Sa,396,526,9.3914904,cell_17_11
-Kanaleneiland,s03,priv_vehicle_598,6,Su,516,690,9.3914904,cell_17_11
-Kanaleneiland,s03,priv_vehicle_668,3,Th,489,1151,9.1111325,cell_6_4
-Kanaleneiland,s03,priv_vehicle_668,4,Fr,519,1170,11.37358,cell_6_4
-Kanaleneiland,s03,priv_vehicle_668,5,Sa,549,708,6.7873417,cell_6_4
+Kanaleneiland,s03,priv_vehicle_668,0,Mo,399,1043,9.1111325,cell_6_4
+Kanaleneiland,s03,priv_vehicle_668,1,Tu,449,575,10.299344,cell_6_4
+Kanaleneiland,s03,priv_vehicle_668,2,We,539,719,10.299344,cell_6_4
+Kanaleneiland,s03,priv_vehicle_668,4,Fr,479,649,10.299344,cell_6_4
+Kanaleneiland,s03,priv_vehicle_668,5,Sa,569,721,10.299344,cell_6_4
 Kanaleneiland,s03,priv_vehicle_668,6,Su,599,801,10.299344,cell_6_4
-Kanaleneiland,s03,priv_vehicle_715,0,Mo,491,1207,14.700763,cell_6_4
 Kanaleneiland,s03,priv_vehicle_715,1,Tu,461,1145,14.700763,cell_6_4
-Kanaleneiland,s03,priv_vehicle_715,3,Th,491,1091,10.878057,cell_6_4
+Kanaleneiland,s03,priv_vehicle_715,2,We,461,1155,14.700763,cell_6_4
 Kanaleneiland,s03,priv_vehicle_715,4,Fr,431,1079,14.700763,cell_6_4
 Kanaleneiland,s03,priv_vehicle_715,5,Sa,488,639,11.468118,cell_6_4
-Kanaleneiland,s03,priv_vehicle_715,6,Su,458,659,11.468118,cell_6_4
 Kanaleneiland,s03,priv_vehicle_731,0,Mo,494,1130,12.997787,cell_7_7
-Kanaleneiland,s03,priv_vehicle_731,1,Tu,524,1170,12.997787,cell_7_7
-Kanaleneiland,s03,priv_vehicle_731,2,We,494,1130,12.997787,cell_7_7
+Kanaleneiland,s03,priv_vehicle_731,4,Fr,464,1176,12.997787,cell_7_7
 Kanaleneiland,s03,priv_vehicle_731,5,Sa,523,733,9.9355625,cell_7_7
 Kanaleneiland,s03,priv_vehicle_731,6,Su,583,771,9.9355625,cell_7_7
-Kanaleneiland,s03,priv_vehicle_772,0,Mo,430,1001,12.80789,cell_2_5
-Kanaleneiland,s03,priv_vehicle_772,5,Sa,516,621,10.052101,cell_2_5
-Kanaleneiland,s03,priv_vehicle_807,0,Mo,582,679,9.8814794,cell_6_5
-Kanaleneiland,s03,priv_vehicle_807,3,Th,522,605,9.8814794,cell_6_5
-Kanaleneiland,s03,priv_vehicle_807,5,Sa,492,587,9.8814794,cell_6_5
-Kanaleneiland,s03,priv_vehicle_807,6,Su,462,545,9.8814794,cell_6_5
-Kanaleneiland,s03,priv_vehicle_826,2,We,457,1168,13.038068,cell_11_7
-Kanaleneiland,s03,priv_vehicle_826,3,Th,427,1100,13.038068,cell_11_7
+Kanaleneiland,s03,priv_vehicle_772,1,Tu,490,1143,12.80789,cell_2_5
+Kanaleneiland,s03,priv_vehicle_772,4,Fr,460,1099,12.80789,cell_2_5
+Kanaleneiland,s03,priv_vehicle_807,1,Tu,552,719,9.8814794,cell_6_5
+Kanaleneiland,s03,priv_vehicle_807,2,We,496,1117,8.7073021,cell_6_5
+Kanaleneiland,s03,priv_vehicle_807,3,Th,526,1119,8.7073021,cell_6_5
 Kanaleneiland,s03,priv_vehicle_826,4,Fr,487,1182,13.038068,cell_11_7
 Kanaleneiland,s03,priv_vehicle_826,5,Sa,545,777,10.064257,cell_11_7
+Kanaleneiland,s03,priv_vehicle_826,6,Su,515,643,10.064257,cell_11_7
 Kanaleneiland,s03,priv_vehicle_870,0,Mo,607,759,9.7412196,cell_10_10
-Kanaleneiland,s03,priv_vehicle_870,2,We,607,715,9.7412196,cell_10_10
+Kanaleneiland,s03,priv_vehicle_870,3,Th,517,617,9.7412196,cell_10_10
 Kanaleneiland,s03,priv_vehicle_870,4,Fr,577,751,9.7412196,cell_10_10
 Kanaleneiland,s03,priv_vehicle_873,0,Mo,461,1121,15.018055,cell_18_14
-Kanaleneiland,s03,priv_vehicle_873,2,We,491,1129,15.018055,cell_18_14
-Kanaleneiland,s03,priv_vehicle_873,3,Th,461,1123,15.018055,cell_18_14
-Kanaleneiland,s03,priv_vehicle_873,4,Fr,521,1203,15.018055,cell_18_14
-Kanaleneiland,s03,priv_vehicle_873,6,Su,516,666,11.857387,cell_18_14
-Kanaleneiland,s03,priv_vehicle_891,0,Mo,527,893,9.596165,cell_5_5
+Kanaleneiland,s03,priv_vehicle_873,1,Tu,520,662,8.2942972,cell_18_14
+Kanaleneiland,s03,priv_vehicle_873,5,Sa,521,1121,15.018055,cell_18_14
 Kanaleneiland,s03,priv_vehicle_891,1,Tu,610,754,10.95495,cell_5_5
-Kanaleneiland,s03,priv_vehicle_891,2,We,467,866,12.010883,cell_5_5
+Kanaleneiland,s03,priv_vehicle_891,2,We,490,664,10.95495,cell_5_5
 Kanaleneiland,s03,priv_vehicle_891,3,Th,490,578,10.95495,cell_5_5
 Kanaleneiland,s03,priv_vehicle_891,4,Fr,520,620,10.95495,cell_5_5
-Kanaleneiland,s03,priv_vehicle_891,6,Su,437,505,7.2441526,cell_5_5
+Kanaleneiland,s03,priv_vehicle_891,5,Sa,497,977,12.010883,cell_5_5
+Kanaleneiland,s03,priv_vehicle_891,6,Su,520,680,10.95495,cell_5_5
 Kanaleneiland,s03,priv_vehicle_9,0,Mo,521,730,7.3694018,cell_8_6
+Kanaleneiland,s03,priv_vehicle_9,2,We,461,620,7.3694018,cell_8_6
+Kanaleneiland,s03,priv_vehicle_9,3,Th,521,698,7.3694018,cell_8_6
 Kanaleneiland,s03,priv_vehicle_9,4,Fr,491,666,7.3694018,cell_8_6
 Kanaleneiland,s03,priv_vehicle_9,5,Sa,521,859,9.8258691,cell_8_6
 Kanaleneiland,s03,priv_vehicle_9,6,Su,521,700,7.3694018,cell_8_6
+Kanaleneiland,s03,priv_vehicle_900,0,Mo,490,605,9.5047261,cell_6_5
 Kanaleneiland,s03,priv_vehicle_900,1,Tu,463,577,10.594094,cell_6_5
 Kanaleneiland,s03,priv_vehicle_900,2,We,583,736,10.594094,cell_6_5
-Kanaleneiland,s03,priv_vehicle_900,3,Th,520,685,9.5047261,cell_6_5
+Kanaleneiland,s03,priv_vehicle_900,3,Th,523,685,7.9455708,cell_6_5
 Kanaleneiland,s03,priv_vehicle_900,4,Fr,580,669,9.5047261,cell_6_5
-Kanaleneiland,s03,priv_vehicle_900,5,Sa,583,681,7.9455708,cell_6_5
 Kanaleneiland,s03,priv_vehicle_900,6,Su,460,549,9.5047261,cell_6_5
-Kanaleneiland,s03,priv_vehicle_92,0,Mo,521,1128,12.156272,cell_13_12
-Kanaleneiland,s03,priv_vehicle_92,1,Tu,491,1088,12.156272,cell_13_12
 Kanaleneiland,s03,priv_vehicle_92,2,We,434,893,9.4121436,cell_13_12
-Kanaleneiland,s03,priv_vehicle_92,3,Th,491,1082,12.156272,cell_13_12
+Kanaleneiland,s03,priv_vehicle_92,3,Th,464,945,9.4121436,cell_13_12
 Kanaleneiland,s03,priv_vehicle_92,4,Fr,494,1040,11.760848,cell_13_12
 Kanaleneiland,s03,priv_vehicle_92,5,Sa,519,611,9.3627203,cell_13_12
-Kanaleneiland,s03,priv_vehicle_991,4,Fr,485,1101,12.413656,cell_6_4
-Kanaleneiland,s04,priv_vehicle_1019,0,Mo,492,858,13.034326,cell_16_12
-Kanaleneiland,s04,priv_vehicle_1019,1,Tu,522,936,13.034326,cell_16_12
-Kanaleneiland,s04,priv_vehicle_1019,3,Th,492,854,13.034326,cell_16_12
+Kanaleneiland,s03,priv_vehicle_92,6,Su,429,527,9.3627203,cell_13_12
+Kanaleneiland,s04,priv_vehicle_1019,1,Tu,489,1280,10.615929,cell_16_12
+Kanaleneiland,s04,priv_vehicle_1019,2,We,489,1274,10.414591,cell_16_12
 Kanaleneiland,s04,priv_vehicle_1019,5,Sa,491,577,9.918415,cell_16_12
-Kanaleneiland,s04,priv_vehicle_1057,1,Tu,488,1134,12.682604,cell_3_7
-Kanaleneiland,s04,priv_vehicle_1057,3,Th,458,1108,12.682604,cell_3_7
+Kanaleneiland,s04,priv_vehicle_1057,2,We,518,1187,15.971243,cell_3_7
 Kanaleneiland,s04,priv_vehicle_1057,4,Fr,428,1036,12.682604,cell_3_7
-Kanaleneiland,s04,priv_vehicle_1057,5,Sa,458,1066,12.682604,cell_3_7
-Kanaleneiland,s04,priv_vehicle_1057,6,Su,544,682,9.8659176,cell_3_7
-Kanaleneiland,s04,priv_vehicle_1139,0,Mo,578,692,9.1826889,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1139,2,We,488,602,9.1826889,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1139,1,Tu,518,692,9.1826889,cell_11_7
 Kanaleneiland,s04,priv_vehicle_1139,3,Th,428,534,9.1826889,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1139,5,Sa,458,628,9.1826889,cell_11_7
 Kanaleneiland,s04,priv_vehicle_1171,0,Mo,430,1038,8.5288466,cell_9_5
-Kanaleneiland,s04,priv_vehicle_1171,3,Th,485,978,12.852207,cell_9_5
+Kanaleneiland,s04,priv_vehicle_1171,1,Tu,455,904,12.852207,cell_9_5
+Kanaleneiland,s04,priv_vehicle_1171,2,We,460,1078,10.607767,cell_9_5
 Kanaleneiland,s04,priv_vehicle_1171,5,Sa,541,728,9.9362886,cell_9_5
-Kanaleneiland,s04,priv_vehicle_1306,0,Mo,523,1156,11.77465,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,1,Tu,493,1085,11.549878,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,2,We,523,1168,11.77465,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,3,Th,493,1181,11.549878,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,4,Fr,493,1185,11.549878,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,5,Sa,461,586,8.9457715,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1306,6,Su,491,676,8.9457715,cell_11_7
-Kanaleneiland,s04,priv_vehicle_1350,0,Mo,577,755,8.6464719,cell_4_7
-Kanaleneiland,s04,priv_vehicle_1350,1,Tu,487,599,8.6464719,cell_4_7
-Kanaleneiland,s04,priv_vehicle_1350,3,Th,522,1010,9.3322239,cell_4_7
+Kanaleneiland,s04,priv_vehicle_1171,6,Su,541,700,9.9362886,cell_9_5
+Kanaleneiland,s04,priv_vehicle_1306,0,Mo,463,1183,11.549878,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1306,1,Tu,433,1116,11.77465,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1306,2,We,463,1047,8.567954,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1306,3,Th,523,1083,8.7455473,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1306,6,Su,491,707,9.0873072,cell_11_7
+Kanaleneiland,s04,priv_vehicle_1350,0,Mo,492,1018,9.3322239,cell_4_7
+Kanaleneiland,s04,priv_vehicle_1350,2,We,462,960,11.715212,cell_4_7
+Kanaleneiland,s04,priv_vehicle_1350,4,Fr,487,609,8.6464719,cell_4_7
+Kanaleneiland,s04,priv_vehicle_1350,5,Sa,522,1002,9.3322239,cell_4_7
+Kanaleneiland,s04,priv_vehicle_1350,6,Su,517,701,11.528629,cell_4_7
 Kanaleneiland,s04,priv_vehicle_1455,1,Tu,494,1191,12.323391,cell_11_6
-Kanaleneiland,s04,priv_vehicle_1455,3,Th,494,1141,12.323391,cell_11_6
 Kanaleneiland,s04,priv_vehicle_1455,4,Fr,494,1201,12.323391,cell_11_6
 Kanaleneiland,s04,priv_vehicle_1455,5,Sa,607,746,10.025889,cell_11_6
 Kanaleneiland,s04,priv_vehicle_1455,6,Su,487,714,10.025889,cell_11_6
-Kanaleneiland,s04,priv_vehicle_1488,1,Tu,520,634,10.106903,cell_8_7
 Kanaleneiland,s04,priv_vehicle_1488,2,We,520,616,10.106903,cell_8_7
-Kanaleneiland,s04,priv_vehicle_1488,5,Sa,640,738,10.106903,cell_8_7
+Kanaleneiland,s04,priv_vehicle_1488,3,Th,460,548,10.106903,cell_8_7
+Kanaleneiland,s04,priv_vehicle_1488,6,Su,580,668,10.106903,cell_8_7
+Kanaleneiland,s04,priv_vehicle_177,1,Tu,522,1069,11.142483,cell_3_2
+Kanaleneiland,s04,priv_vehicle_177,3,Th,522,1125,11.142483,cell_3_2
+Kanaleneiland,s04,priv_vehicle_177,4,Fr,462,1023,13.904695,cell_3_2
 Kanaleneiland,s04,priv_vehicle_177,5,Sa,553,697,8.2866362,cell_3_2
 Kanaleneiland,s04,priv_vehicle_177,6,Su,493,573,8.2866362,cell_3_2
 Kanaleneiland,s04,priv_vehicle_1775,2,We,425,1090,15.780832,cell_16_9
 Kanaleneiland,s04,priv_vehicle_1775,3,Th,515,1164,15.780832,cell_16_9
-Kanaleneiland,s04,priv_vehicle_206,2,We,459,936,11.248329,cell_14_11
+Kanaleneiland,s04,priv_vehicle_1775,5,Sa,597,767,12.694502,cell_16_9
 Kanaleneiland,s04,priv_vehicle_206,4,Fr,459,972,11.248329,cell_14_11
 Kanaleneiland,s04,priv_vehicle_206,6,Su,518,660,8.5013914,cell_14_11
 Kanaleneiland,s04,priv_vehicle_216,0,Mo,486,1106,11.015874,cell_4_6
 Kanaleneiland,s04,priv_vehicle_216,1,Tu,486,1132,13.788534,cell_4_6
-Kanaleneiland,s04,priv_vehicle_216,2,We,456,1096,11.015874,cell_4_6
+Kanaleneiland,s04,priv_vehicle_216,3,Th,426,1093,13.788534,cell_4_6
 Kanaleneiland,s04,priv_vehicle_216,4,Fr,421,1008,14.973327,cell_4_6
-Kanaleneiland,s04,priv_vehicle_216,5,Sa,515,750,11.090637,cell_4_6
+Kanaleneiland,s04,priv_vehicle_216,5,Sa,535,674,11.707629,cell_4_6
 Kanaleneiland,s04,priv_vehicle_216,6,Su,455,663,11.090637,cell_4_6
-Kanaleneiland,s04,priv_vehicle_314,0,Mo,519,962,13.709526,cell_6_8
-Kanaleneiland,s04,priv_vehicle_314,2,We,489,878,13.709526,cell_6_8
-Kanaleneiland,s04,priv_vehicle_314,3,Th,495,1093,9.1475474,cell_6_8
+Kanaleneiland,s04,priv_vehicle_314,2,We,495,1098,11.493796,cell_6_8
 Kanaleneiland,s04,priv_vehicle_314,5,Sa,455,660,10.71313,cell_6_8
-Kanaleneiland,s04,priv_vehicle_355,0,Mo,491,1098,11.783098,cell_18_12
-Kanaleneiland,s04,priv_vehicle_355,1,Tu,396,568,7.6306402,cell_17_11
+Kanaleneiland,s04,priv_vehicle_314,6,Su,515,644,10.71313,cell_6_8
+Kanaleneiland,s04,priv_vehicle_348,2,We,465,848,8.4933546,cell_13_7
+Kanaleneiland,s04,priv_vehicle_348,4,Fr,465,838,10.462132,cell_13_7
+Kanaleneiland,s04,priv_vehicle_355,2,We,396,586,7.3465359,cell_17_11
 Kanaleneiland,s04,priv_vehicle_355,3,Th,396,569,7.6306402,cell_17_11
-Kanaleneiland,s04,priv_vehicle_378,1,Tu,490,938,15.3729,cell_3_5
+Kanaleneiland,s04,priv_vehicle_355,4,Fr,431,1002,11.783098,cell_18_12
+Kanaleneiland,s04,priv_vehicle_355,5,Sa,461,1054,11.783098,cell_18_12
+Kanaleneiland,s04,priv_vehicle_378,2,We,460,928,15.3729,cell_3_5
+Kanaleneiland,s04,priv_vehicle_378,3,Th,460,860,15.3729,cell_3_5
 Kanaleneiland,s04,priv_vehicle_378,4,Fr,490,960,15.3729,cell_3_5
 Kanaleneiland,s04,priv_vehicle_378,5,Sa,543,653,12.423712,cell_3_5
-Kanaleneiland,s04,priv_vehicle_378,6,Su,573,707,12.423712,cell_3_5
-Kanaleneiland,s04,priv_vehicle_412,2,We,413,648,5.6900023,cell_10_11
-Kanaleneiland,s04,priv_vehicle_412,4,Fr,450,595,5.6025277,cell_10_11
-Kanaleneiland,s04,priv_vehicle_473,0,Mo,492,1131,13.643614,cell_5_8
-Kanaleneiland,s04,priv_vehicle_473,3,Th,492,1137,17.342878,cell_5_8
+Kanaleneiland,s04,priv_vehicle_412,6,Su,414,600,5.6900023,cell_10_11
+Kanaleneiland,s04,priv_vehicle_473,4,Fr,462,1067,13.643614,cell_5_8
 Kanaleneiland,s04,priv_vehicle_473,6,Su,544,669,11.097792,cell_5_8
 Kanaleneiland,s04,priv_vehicle_511,0,Mo,521,903,10.80515,cell_13_8
 Kanaleneiland,s04,priv_vehicle_511,1,Tu,461,843,10.80515,cell_13_8
-Kanaleneiland,s04,priv_vehicle_511,2,We,491,882,13.614453,cell_13_8
-Kanaleneiland,s04,priv_vehicle_511,3,Th,491,909,13.614453,cell_13_8
 Kanaleneiland,s04,priv_vehicle_511,4,Fr,461,833,10.80515,cell_13_8
 Kanaleneiland,s04,priv_vehicle_511,5,Sa,608,740,11.237212,cell_13_8
 Kanaleneiland,s04,priv_vehicle_511,6,Su,548,683,11.237212,cell_13_8
-Kanaleneiland,s04,priv_vehicle_546,0,Mo,494,1127,12.625255,cell_4_4
 Kanaleneiland,s04,priv_vehicle_546,2,We,523,1114,12.805185,cell_4_4
 Kanaleneiland,s04,priv_vehicle_546,3,Th,494,1106,12.625255,cell_4_4
 Kanaleneiland,s04,priv_vehicle_546,4,Fr,493,1116,12.805185,cell_4_4
-Kanaleneiland,s04,priv_vehicle_546,5,Sa,585,708,7.4445358,cell_4_4
 Kanaleneiland,s04,priv_vehicle_546,6,Su,405,512,7.4445358,cell_4_4
-Kanaleneiland,s04,priv_vehicle_626,0,Mo,466,646,7.2336651,cell_6_5
-Kanaleneiland,s04,priv_vehicle_626,1,Tu,556,736,7.2336651,cell_6_5
-Kanaleneiland,s04,priv_vehicle_626,2,We,524,678,8.1828945,cell_6_5
+Kanaleneiland,s04,priv_vehicle_626,0,Mo,524,698,8.1828945,cell_6_5
+Kanaleneiland,s04,priv_vehicle_626,1,Tu,524,690,8.1828945,cell_6_5
 Kanaleneiland,s04,priv_vehicle_626,3,Th,464,626,8.1828945,cell_6_5
-Kanaleneiland,s04,priv_vehicle_626,4,Fr,494,646,8.1828945,cell_6_5
-Kanaleneiland,s04,priv_vehicle_626,5,Sa,466,721,9.6448868,cell_6_5
-Kanaleneiland,s04,priv_vehicle_626,6,Su,614,740,8.1828945,cell_6_5
-Kanaleneiland,s04,priv_vehicle_645,0,Mo,493,891,8.5514748,cell_4_7
-Kanaleneiland,s04,priv_vehicle_645,3,Th,433,873,8.5514748,cell_4_7
+Kanaleneiland,s04,priv_vehicle_626,4,Fr,526,614,7.2336651,cell_6_5
+Kanaleneiland,s04,priv_vehicle_645,2,We,523,945,10.656036,cell_4_7
 Kanaleneiland,s04,priv_vehicle_645,4,Fr,463,907,8.5514748,cell_4_7
-Kanaleneiland,s04,priv_vehicle_698,0,Mo,523,1208,13.063068,cell_15_8
-Kanaleneiland,s04,priv_vehicle_698,1,Tu,433,1134,13.063068,cell_15_8
-Kanaleneiland,s04,priv_vehicle_698,2,We,463,1078,9.4977117,cell_15_8
+Kanaleneiland,s04,priv_vehicle_698,3,Th,463,1148,13.063068,cell_15_8
+Kanaleneiland,s04,priv_vehicle_698,4,Fr,493,1138,13.063068,cell_15_8
 Kanaleneiland,s04,priv_vehicle_698,5,Sa,484,667,10.69607,cell_15_8
-Kanaleneiland,s04,priv_vehicle_698,6,Su,514,634,7.1307134,cell_15_8
-Kanaleneiland,s04,priv_vehicle_75,1,Tu,454,1081,13.956299,cell_7_4
-Kanaleneiland,s04,priv_vehicle_75,2,We,484,1111,13.956299,cell_7_4
-Kanaleneiland,s04,priv_vehicle_75,3,Th,484,1123,13.956299,cell_7_4
-Kanaleneiland,s04,priv_vehicle_75,6,Su,569,766,14.594235,cell_7_4
-Kanaleneiland,s04,priv_vehicle_781,1,Tu,488,1065,12.273276,cell_12_7
+Kanaleneiland,s04,priv_vehicle_75,0,Mo,489,1110,9.4918939,cell_7_4
+Kanaleneiland,s04,priv_vehicle_75,5,Sa,580,669,7.0637403,cell_7_4
+Kanaleneiland,s04,priv_vehicle_781,0,Mo,518,1079,12.273276,cell_12_7
+Kanaleneiland,s04,priv_vehicle_781,2,We,480,735,7.3330172,cell_11_8
+Kanaleneiland,s04,priv_vehicle_781,4,Fr,458,1049,12.273276,cell_12_7
 Kanaleneiland,s04,priv_vehicle_829,0,Mo,492,639,9.8401765,cell_12_10
-Kanaleneiland,s04,priv_vehicle_829,2,We,481,636,6.1884432,cell_11_11
+Kanaleneiland,s04,priv_vehicle_829,2,We,582,735,9.8401765,cell_12_10
 Kanaleneiland,s04,priv_vehicle_829,3,Th,522,615,9.8401765,cell_12_10
 Kanaleneiland,s04,priv_vehicle_829,4,Fr,552,739,9.8401765,cell_12_10
-Kanaleneiland,s04,priv_vehicle_999,1,Tu,523,1096,9.1679187,cell_7_4
-Kanaleneiland,s04,priv_vehicle_999,3,Th,463,1066,11.433311,cell_7_4
+Kanaleneiland,s04,priv_vehicle_999,2,We,433,1162,11.433311,cell_7_4
 Kanaleneiland,s04,priv_vehicle_999,4,Fr,523,1096,9.1679187,cell_7_4
 Kanaleneiland,s05,priv_vehicle_1001,0,Mo,461,1142,13.076716,cell_18_14
-Kanaleneiland,s05,priv_vehicle_1001,1,Tu,432,911,13.979848,cell_18_14
-Kanaleneiland,s05,priv_vehicle_1001,3,Th,462,900,10.239913,cell_18_14
+Kanaleneiland,s05,priv_vehicle_1001,2,We,521,1105,9.6875374,cell_18_14
+Kanaleneiland,s05,priv_vehicle_1001,3,Th,461,1194,13.076716,cell_18_14
 Kanaleneiland,s05,priv_vehicle_1001,4,Fr,461,1138,13.076716,cell_18_14
 Kanaleneiland,s05,priv_vehicle_1001,5,Sa,577,766,10.167536,cell_18_14
-Kanaleneiland,s05,priv_vehicle_1001,6,Su,455,664,11.219803,cell_18_14
+Kanaleneiland,s05,priv_vehicle_1001,6,Su,547,678,10.167536,cell_18_14
 Kanaleneiland,s05,priv_vehicle_1045,0,Mo,493,1084,13.306995,cell_18_13
 Kanaleneiland,s05,priv_vehicle_1045,1,Tu,463,1048,13.306995,cell_18_13
 Kanaleneiland,s05,priv_vehicle_1045,2,We,403,1052,13.306995,cell_18_13
 Kanaleneiland,s05,priv_vehicle_1045,3,Th,446,1201,10.362765,cell_18_14
+Kanaleneiland,s05,priv_vehicle_1045,4,Fr,493,1108,13.306995,cell_18_13
 Kanaleneiland,s05,priv_vehicle_1045,5,Sa,490,622,10.322866,cell_18_13
-Kanaleneiland,s05,priv_vehicle_1045,6,Su,493,624,5.7219158,cell_18_14
-Kanaleneiland,s05,priv_vehicle_1268,1,Tu,467,896,10.862355,cell_5_8
+Kanaleneiland,s05,priv_vehicle_1045,6,Su,550,652,10.322866,cell_18_13
+Kanaleneiland,s05,priv_vehicle_1268,0,Mo,437,854,10.862355,cell_5_8
+Kanaleneiland,s05,priv_vehicle_1268,2,We,524,1156,13.762784,cell_5_8
 Kanaleneiland,s05,priv_vehicle_1268,3,Th,494,1090,13.762784,cell_5_8
-Kanaleneiland,s05,priv_vehicle_1268,5,Sa,618,713,8.5780065,cell_5_8
-Kanaleneiland,s05,priv_vehicle_1268,6,Su,468,549,6.4335049,cell_5_8
-Kanaleneiland,s05,priv_vehicle_1379,6,Su,492,575,7.8202684,cell_4_8
+Kanaleneiland,s05,priv_vehicle_1268,6,Su,519,668,10.957339,cell_5_8
+Kanaleneiland,s05,priv_vehicle_1379,0,Mo,431,1013,10.513696,cell_4_8
+Kanaleneiland,s05,priv_vehicle_1379,2,We,461,1063,10.513696,cell_4_8
+Kanaleneiland,s05,priv_vehicle_1379,3,Th,521,1141,10.513696,cell_4_8
+Kanaleneiland,s05,priv_vehicle_1436,1,Tu,460,1044,13.107216,cell_6_8
+Kanaleneiland,s05,priv_vehicle_1436,2,We,490,1095,16.489884,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1436,3,Th,460,1042,13.107216,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1436,4,Fr,520,1088,13.107216,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1436,5,Sa,577,747,10.148004,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1508,0,Mo,494,1138,13.834631,cell_17_11
 Kanaleneiland,s05,priv_vehicle_1508,4,Fr,494,1076,13.834631,cell_17_11
-Kanaleneiland,s05,priv_vehicle_1577,0,Mo,458,1126,16.901039,cell_6_4
+Kanaleneiland,s05,priv_vehicle_1577,1,Tu,518,1186,16.901039,cell_6_4
 Kanaleneiland,s05,priv_vehicle_1577,2,We,488,1144,16.901039,cell_6_4
+Kanaleneiland,s05,priv_vehicle_1577,3,Th,518,1231,21.4459,cell_6_4
 Kanaleneiland,s05,priv_vehicle_1577,4,Fr,488,1128,16.901039,cell_6_4
-Kanaleneiland,s05,priv_vehicle_1577,5,Sa,458,1086,16.901039,cell_6_4
 Kanaleneiland,s05,priv_vehicle_1577,6,Su,510,653,13.634582,cell_6_4
 Kanaleneiland,s05,priv_vehicle_1587,0,Mo,464,984,11.489809,cell_6_8
-Kanaleneiland,s05,priv_vehicle_1587,1,Tu,494,1075,14.409135,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1587,2,We,434,1012,11.489809,cell_6_8
-Kanaleneiland,s05,priv_vehicle_1587,3,Th,464,1033,14.409135,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1587,4,Fr,464,978,11.489809,cell_6_8
+Kanaleneiland,s05,priv_vehicle_1587,5,Sa,493,603,11.677302,cell_6_8
+Kanaleneiland,s05,priv_vehicle_1587,6,Su,463,573,11.677302,cell_6_8
 Kanaleneiland,s05,priv_vehicle_1630,0,Mo,491,1145,13.907639,cell_19_11
 Kanaleneiland,s05,priv_vehicle_1630,1,Tu,491,1083,11.136886,cell_19_11
-Kanaleneiland,s05,priv_vehicle_1630,3,Th,491,1109,13.907639,cell_19_11
-Kanaleneiland,s05,priv_vehicle_1630,4,Fr,461,1100,13.907639,cell_19_11
 Kanaleneiland,s05,priv_vehicle_1630,5,Sa,477,695,9.5213372,cell_17_11
-Kanaleneiland,s05,priv_vehicle_1645,1,Tu,435,1024,12.179724,cell_11_7
+Kanaleneiland,s05,priv_vehicle_1645,0,Mo,525,1135,12.179724,cell_11_7
 Kanaleneiland,s05,priv_vehicle_1645,4,Fr,493,1133,15.629705,cell_11_7
-Kanaleneiland,s05,priv_vehicle_1645,5,Sa,495,1057,9.8158616,cell_11_7
+Kanaleneiland,s05,priv_vehicle_1645,5,Sa,553,672,9.366081,cell_11_7
 Kanaleneiland,s05,priv_vehicle_1645,6,Su,463,610,9.366081,cell_11_7
 Kanaleneiland,s05,priv_vehicle_1686,0,Mo,486,635,10.736406,cell_15_12
-Kanaleneiland,s05,priv_vehicle_1686,3,Th,546,663,10.736406,cell_15_12
-Kanaleneiland,s05,priv_vehicle_1686,4,Fr,426,527,10.736406,cell_15_12
 Kanaleneiland,s05,priv_vehicle_1686,5,Sa,516,617,10.736406,cell_15_12
-Kanaleneiland,s05,priv_vehicle_230,1,Tu,490,1019,10.922443,cell_3_2
-Kanaleneiland,s05,priv_vehicle_230,5,Sa,492,615,8.0304216,cell_3_2
-Kanaleneiland,s05,priv_vehicle_245,0,Mo,521,1139,11.436697,cell_7_4
+Kanaleneiland,s05,priv_vehicle_1686,6,Su,516,647,10.736406,cell_15_12
+Kanaleneiland,s05,priv_vehicle_230,2,We,490,1045,10.922443,cell_3_2
 Kanaleneiland,s05,priv_vehicle_245,1,Tu,461,1058,9.1531718,cell_7_4
-Kanaleneiland,s05,priv_vehicle_245,2,We,456,889,10.392201,cell_7_4
+Kanaleneiland,s05,priv_vehicle_245,2,We,431,1082,9.1531718,cell_7_4
+Kanaleneiland,s05,priv_vehicle_245,4,Fr,486,917,10.392201,cell_7_4
+Kanaleneiland,s05,priv_vehicle_245,5,Sa,431,590,9.1341014,cell_7_4
 Kanaleneiland,s05,priv_vehicle_290,0,Mo,608,820,10.965031,cell_5_8
+Kanaleneiland,s05,priv_vehicle_290,1,Tu,548,718,10.965031,cell_5_8
 Kanaleneiland,s05,priv_vehicle_290,2,We,518,624,8.2237735,cell_5_8
+Kanaleneiland,s05,priv_vehicle_290,3,Th,548,760,10.965031,cell_5_8
 Kanaleneiland,s05,priv_vehicle_290,4,Fr,488,636,8.2237735,cell_5_8
 Kanaleneiland,s05,priv_vehicle_290,5,Sa,458,564,8.2237735,cell_5_8
-Kanaleneiland,s05,priv_vehicle_366,1,Tu,428,551,10.450531,cell_13_12
+Kanaleneiland,s05,priv_vehicle_366,0,Mo,521,666,11.667689,cell_13_12
+Kanaleneiland,s05,priv_vehicle_366,1,Tu,431,633,11.667689,cell_13_12
 Kanaleneiland,s05,priv_vehicle_366,2,We,581,702,8.750767,cell_13_12
-Kanaleneiland,s05,priv_vehicle_366,3,Th,521,620,8.750767,cell_13_12
+Kanaleneiland,s05,priv_vehicle_366,3,Th,578,693,10.450531,cell_13_12
 Kanaleneiland,s05,priv_vehicle_366,4,Fr,611,819,11.667689,cell_13_12
 Kanaleneiland,s05,priv_vehicle_366,5,Sa,611,846,11.667689,cell_13_12
-Kanaleneiland,s05,priv_vehicle_366,6,Su,488,653,10.450531,cell_13_12
-Kanaleneiland,s05,priv_vehicle_391,2,We,489,591,7.5229793,cell_11_7
-Kanaleneiland,s05,priv_vehicle_456,0,Mo,492,1128,13.165313,cell_4_3
-Kanaleneiland,s05,priv_vehicle_456,3,Th,643,771,8.4145944,cell_4_3
+Kanaleneiland,s05,priv_vehicle_366,6,Su,491,624,11.667689,cell_13_12
+Kanaleneiland,s05,priv_vehicle_391,5,Sa,549,645,7.5229793,cell_11_7
+Kanaleneiland,s05,priv_vehicle_456,0,Mo,583,663,8.4145944,cell_4_3
+Kanaleneiland,s05,priv_vehicle_456,2,We,553,737,8.4145944,cell_4_3
+Kanaleneiland,s05,priv_vehicle_456,3,Th,492,1122,13.165313,cell_4_3
+Kanaleneiland,s05,priv_vehicle_456,4,Fr,433,673,11.219459,cell_4_3
 Kanaleneiland,s05,priv_vehicle_456,5,Sa,553,657,8.4145944,cell_4_3
 Kanaleneiland,s05,priv_vehicle_456,6,Su,523,685,11.219459,cell_4_3
 Kanaleneiland,s05,priv_vehicle_475,0,Mo,490,1174,13.301362,cell_11_7
 Kanaleneiland,s05,priv_vehicle_475,1,Tu,460,1096,13.301362,cell_11_7
-Kanaleneiland,s05,priv_vehicle_475,2,We,430,1104,13.301362,cell_11_7
-Kanaleneiland,s05,priv_vehicle_475,3,Th,520,1140,13.301362,cell_11_7
 Kanaleneiland,s05,priv_vehicle_475,5,Sa,490,1086,13.301362,cell_11_7
 Kanaleneiland,s05,priv_vehicle_475,6,Su,490,594,10.021632,cell_11_7
 Kanaleneiland,s05,priv_vehicle_495,1,Tu,520,704,8.3985392,cell_13_8
-Kanaleneiland,s05,priv_vehicle_495,3,Th,610,746,8.3985392,cell_13_8
-Kanaleneiland,s05,priv_vehicle_495,4,Fr,550,738,8.3985392,cell_13_8
+Kanaleneiland,s05,priv_vehicle_495,2,We,520,720,8.3985392,cell_13_8
 Kanaleneiland,s05,priv_vehicle_495,5,Sa,550,674,8.3985392,cell_13_8
 Kanaleneiland,s05,priv_vehicle_56,0,Mo,432,795,11.856065,cell_4_7
 Kanaleneiland,s05,priv_vehicle_56,3,Th,492,897,11.856065,cell_4_7
-Kanaleneiland,s05,priv_vehicle_565,0,Mo,462,1167,17.215691,cell_4_7
-Kanaleneiland,s05,priv_vehicle_565,3,Th,492,1109,13.653193,cell_4_7
-Kanaleneiland,s05,priv_vehicle_565,4,Fr,525,1097,9.5047424,cell_4_7
-Kanaleneiland,s05,priv_vehicle_565,5,Sa,578,702,10.687494,cell_4_7
+Kanaleneiland,s05,priv_vehicle_565,1,Tu,495,1069,11.848502,cell_4_7
+Kanaleneiland,s05,priv_vehicle_565,2,We,465,1013,9.5047424,cell_4_7
+Kanaleneiland,s05,priv_vehicle_565,3,Th,525,1162,11.848502,cell_4_7
+Kanaleneiland,s05,priv_vehicle_565,5,Sa,405,999,9.5047424,cell_4_7
 Kanaleneiland,s05,priv_vehicle_565,6,Su,556,731,9.3750368,cell_4_7
-Kanaleneiland,s05,priv_vehicle_58,1,Tu,428,1081,12.463895,cell_11_6
-Kanaleneiland,s05,priv_vehicle_58,2,We,428,1097,12.463895,cell_11_6
-Kanaleneiland,s05,priv_vehicle_58,3,Th,488,1103,12.463895,cell_11_6
+Kanaleneiland,s05,priv_vehicle_58,0,Mo,428,1045,12.463895,cell_11_6
+Kanaleneiland,s05,priv_vehicle_58,4,Fr,428,1117,12.463895,cell_11_6
+Kanaleneiland,s05,priv_vehicle_58,5,Sa,545,727,9.6381741,cell_11_6
 Kanaleneiland,s05,priv_vehicle_58,6,Su,545,669,9.6381741,cell_11_6
 Kanaleneiland,s05,priv_vehicle_6,0,Mo,432,1127,13.566963,cell_18_12
 Kanaleneiland,s05,priv_vehicle_6,1,Tu,434,1113,13.161784,cell_18_12
-Kanaleneiland,s05,priv_vehicle_6,2,We,495,1023,9.1334103,cell_18_12
+Kanaleneiland,s05,priv_vehicle_6,2,We,462,1149,13.566963,cell_18_12
 Kanaleneiland,s05,priv_vehicle_6,3,Th,524,1217,13.161784,cell_18_12
 Kanaleneiland,s05,priv_vehicle_6,4,Fr,462,1147,13.566963,cell_18_12
-Kanaleneiland,s05,priv_vehicle_6,5,Sa,461,598,10.375684,cell_18_12
-Kanaleneiland,s05,priv_vehicle_6,6,Su,463,623,9.5139738,cell_18_12
-Kanaleneiland,s05,priv_vehicle_761,0,Mo,461,872,12.319163,cell_13_8
+Kanaleneiland,s05,priv_vehicle_6,5,Sa,463,609,9.5139738,cell_18_12
+Kanaleneiland,s05,priv_vehicle_6,6,Su,551,648,6.8967637,cell_18_12
+Kanaleneiland,s05,priv_vehicle_761,0,Mo,551,746,11.33375,cell_13_8
 Kanaleneiland,s05,priv_vehicle_761,1,Tu,461,864,12.319163,cell_13_8
 Kanaleneiland,s05,priv_vehicle_761,2,We,581,707,8.5003125,cell_13_8
 Kanaleneiland,s05,priv_vehicle_761,3,Th,551,637,8.5003125,cell_13_8
 Kanaleneiland,s05,priv_vehicle_761,4,Fr,431,535,8.5003125,cell_13_8
 Kanaleneiland,s05,priv_vehicle_761,5,Sa,551,740,11.33375,cell_13_8
+Kanaleneiland,s05,priv_vehicle_761,6,Su,609,727,9.5380281,cell_13_8
 Kanaleneiland,s05,priv_vehicle_981,0,Mo,462,1154,12.632763,cell_10_11
 Kanaleneiland,s05,priv_vehicle_981,2,We,522,1125,9.4078589,cell_10_11
-Kanaleneiland,s05,priv_vehicle_981,4,Fr,522,1098,9.4078589,cell_10_11
 Kanaleneiland,s05,priv_vehicle_981,5,Sa,490,689,9.6747127,cell_10_11
-Kanaleneiland,s06,priv_vehicle_1012,0,Mo,460,579,8.8191305,cell_10_10
-Kanaleneiland,s06,priv_vehicle_1012,4,Fr,520,609,8.8191305,cell_10_10
-Kanaleneiland,s06,priv_vehicle_1012,5,Sa,490,603,8.8191305,cell_10_10
+Kanaleneiland,s05,priv_vehicle_981,6,Su,520,723,9.6747127,cell_10_11
+Kanaleneiland,s06,priv_vehicle_1012,3,Th,460,549,8.8191305,cell_10_10
+Kanaleneiland,s06,priv_vehicle_1012,6,Su,520,631,8.8191305,cell_10_10
+Kanaleneiland,s06,priv_vehicle_1228,1,Tu,608,841,10.682049,cell_18_14
+Kanaleneiland,s06,priv_vehicle_1228,3,Th,518,711,10.682049,cell_18_14
+Kanaleneiland,s06,priv_vehicle_1228,4,Fr,548,701,10.682049,cell_18_14
 Kanaleneiland,s06,priv_vehicle_1228,5,Sa,518,697,10.682049,cell_18_14
-Kanaleneiland,s06,priv_vehicle_1228,6,Su,548,797,10.682049,cell_18_14
-Kanaleneiland,s06,priv_vehicle_1258,1,Tu,517,1160,12.683918,cell_3_6
-Kanaleneiland,s06,priv_vehicle_1258,2,We,457,1134,12.683918,cell_3_6
-Kanaleneiland,s06,priv_vehicle_1258,4,Fr,457,1056,12.683918,cell_3_6
-Kanaleneiland,s06,priv_vehicle_1258,5,Sa,547,644,9.4836472,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1258,0,Mo,613,810,9.3193291,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1258,2,We,583,744,9.3193291,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1258,3,Th,457,1062,12.683918,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1258,5,Sa,523,654,6.9894968,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1258,6,Su,427,524,9.4836472,cell_3_6
+Kanaleneiland,s06,priv_vehicle_1263,3,Th,473,699,8.8535015,cell_8_5
+Kanaleneiland,s06,priv_vehicle_1263,5,Sa,451,689,7.3745422,cell_8_5
 Kanaleneiland,s06,priv_vehicle_1299,0,Mo,522,687,10.85145,cell_5_8
-Kanaleneiland,s06,priv_vehicle_1299,4,Fr,582,732,8.1385873,cell_5_8
+Kanaleneiland,s06,priv_vehicle_1299,1,Tu,522,699,10.85145,cell_5_8
+Kanaleneiland,s06,priv_vehicle_1299,2,We,582,696,10.85145,cell_5_8
+Kanaleneiland,s06,priv_vehicle_1299,5,Sa,492,621,10.85145,cell_5_8
+Kanaleneiland,s06,priv_vehicle_1320,0,Mo,520,1189,12.962652,cell_8_7
+Kanaleneiland,s06,priv_vehicle_1320,1,Tu,490,1085,12.962652,cell_8_7
 Kanaleneiland,s06,priv_vehicle_1320,2,We,460,1095,12.962652,cell_8_7
+Kanaleneiland,s06,priv_vehicle_1320,4,Fr,490,1139,12.962652,cell_8_7
 Kanaleneiland,s06,priv_vehicle_1320,5,Sa,548,698,9.9529081,cell_8_7
+Kanaleneiland,s06,priv_vehicle_133,0,Mo,613,750,8.8271624,cell_2_6
+Kanaleneiland,s06,priv_vehicle_133,1,Tu,583,672,8.8271624,cell_2_6
 Kanaleneiland,s06,priv_vehicle_133,2,We,553,764,8.8271624,cell_2_6
+Kanaleneiland,s06,priv_vehicle_133,3,Th,583,786,8.8271624,cell_2_6
+Kanaleneiland,s06,priv_vehicle_133,4,Fr,553,720,8.8271624,cell_2_6
 Kanaleneiland,s06,priv_vehicle_133,5,Sa,523,708,8.8271624,cell_2_6
+Kanaleneiland,s06,priv_vehicle_133,6,Su,493,678,8.8271624,cell_2_6
 Kanaleneiland,s06,priv_vehicle_1350,0,Mo,462,1019,10.270256,cell_6_7
-Kanaleneiland,s06,priv_vehicle_1350,1,Tu,487,1048,13.010469,cell_6_7
+Kanaleneiland,s06,priv_vehicle_1350,1,Tu,492,1045,10.270256,cell_6_7
 Kanaleneiland,s06,priv_vehicle_1350,2,We,457,1020,13.010469,cell_6_7
-Kanaleneiland,s06,priv_vehicle_1350,3,Th,432,1011,10.270256,cell_6_7
-Kanaleneiland,s06,priv_vehicle_1350,4,Fr,487,1030,13.010469,cell_6_7
+Kanaleneiland,s06,priv_vehicle_1350,4,Fr,522,1141,10.270256,cell_6_7
+Kanaleneiland,s06,priv_vehicle_1350,5,Sa,516,641,9.8748317,cell_6_7
 Kanaleneiland,s06,priv_vehicle_1350,6,Su,486,661,9.8748317,cell_6_7
-Kanaleneiland,s06,priv_vehicle_1392,2,We,461,581,10.611831,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1392,0,Mo,466,1050,10.050826,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1392,1,Tu,496,1169,12.550361,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1392,2,We,496,1112,12.550361,cell_2_6
 Kanaleneiland,s06,priv_vehicle_1392,3,Th,581,669,10.611831,cell_2_6
-Kanaleneiland,s06,priv_vehicle_1392,4,Fr,526,1164,10.050826,cell_2_6
-Kanaleneiland,s06,priv_vehicle_1392,5,Sa,491,577,10.611831,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1392,4,Fr,551,709,10.611831,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1392,6,Su,431,525,10.611831,cell_2_6
 Kanaleneiland,s06,priv_vehicle_1431,0,Mo,489,1157,14.373975,cell_16_8
-Kanaleneiland,s06,priv_vehicle_1431,1,Tu,459,1124,14.373975,cell_16_8
-Kanaleneiland,s06,priv_vehicle_1431,2,We,489,1159,11.416863,cell_16_8
 Kanaleneiland,s06,priv_vehicle_1431,3,Th,519,1171,11.416863,cell_16_8
 Kanaleneiland,s06,priv_vehicle_1431,4,Fr,459,1220,14.373975,cell_16_8
 Kanaleneiland,s06,priv_vehicle_1431,5,Sa,486,707,11.828446,cell_16_8
 Kanaleneiland,s06,priv_vehicle_1431,6,Su,486,626,11.828446,cell_16_8
-Kanaleneiland,s06,priv_vehicle_1440,0,Mo,518,926,14.730885,cell_12_6
+Kanaleneiland,s06,priv_vehicle_1440,0,Mo,433,1020,10.698124,cell_12_6
+Kanaleneiland,s06,priv_vehicle_1440,1,Tu,488,874,14.730885,cell_12_6
 Kanaleneiland,s06,priv_vehicle_1440,2,We,488,930,14.730885,cell_12_6
-Kanaleneiland,s06,priv_vehicle_1440,3,Th,518,882,14.730885,cell_12_6
-Kanaleneiland,s06,priv_vehicle_1440,4,Fr,463,1165,13.379051,cell_12_6
-Kanaleneiland,s06,priv_vehicle_1440,5,Sa,545,660,11.387029,cell_12_6
-Kanaleneiland,s06,priv_vehicle_1440,6,Su,575,688,11.387029,cell_12_6
-Kanaleneiland,s06,priv_vehicle_1654,2,We,485,861,12.622589,cell_4_8
-Kanaleneiland,s06,priv_vehicle_1671,5,Sa,617,704,4.9178904,cell_2_6
+Kanaleneiland,s06,priv_vehicle_1440,3,Th,523,1183,13.379051,cell_12_6
+Kanaleneiland,s06,priv_vehicle_1440,4,Fr,458,822,14.730885,cell_12_6
+Kanaleneiland,s06,priv_vehicle_1440,6,Su,433,545,10.723708,cell_12_6
+Kanaleneiland,s06,priv_vehicle_1654,3,Th,485,893,12.622589,cell_4_8
+Kanaleneiland,s06,priv_vehicle_1654,4,Fr,485,851,12.622589,cell_4_8
+Kanaleneiland,s06,priv_vehicle_1654,5,Sa,455,857,12.622589,cell_4_8
+Kanaleneiland,s06,priv_vehicle_1671,2,We,525,1197,10.24497,cell_2_6
+Kanaleneiland,s06,priv_vehicle_168,0,Mo,495,931,12.211703,cell_16_12
 Kanaleneiland,s06,priv_vehicle_168,2,We,525,1007,12.211703,cell_16_12
 Kanaleneiland,s06,priv_vehicle_168,3,Th,435,915,12.211703,cell_16_12
-Kanaleneiland,s06,priv_vehicle_168,5,Sa,552,634,9.5050229,cell_16_12
+Kanaleneiland,s06,priv_vehicle_168,4,Fr,435,887,12.211703,cell_16_12
 Kanaleneiland,s06,priv_vehicle_168,6,Su,582,700,9.5050229,cell_16_12
+Kanaleneiland,s06,priv_vehicle_1708,0,Mo,483,1180,13.435281,cell_12_11
+Kanaleneiland,s06,priv_vehicle_1708,1,Tu,483,1138,13.435281,cell_12_11
 Kanaleneiland,s06,priv_vehicle_1708,3,Th,513,1138,13.435281,cell_12_11
-Kanaleneiland,s06,priv_vehicle_1708,6,Su,541,695,10.254557,cell_12_11
+Kanaleneiland,s06,priv_vehicle_287,0,Mo,399,988,10.283917,cell_17_13
 Kanaleneiland,s06,priv_vehicle_287,1,Tu,478,1334,9.7355852,cell_18_14
-Kanaleneiland,s06,priv_vehicle_287,2,We,478,1096,8.1516954,cell_18_14
-Kanaleneiland,s06,priv_vehicle_287,4,Fr,459,1052,10.283917,cell_17_13
-Kanaleneiland,s06,priv_vehicle_393,2,We,481,624,6.0665854,cell_11_8
+Kanaleneiland,s06,priv_vehicle_287,5,Sa,478,637,8.6078348,cell_18_14
+Kanaleneiland,s06,priv_vehicle_287,6,Su,550,682,7.5604362,cell_17_13
+Kanaleneiland,s06,priv_vehicle_393,0,Mo,463,1067,15.823217,cell_13_7
+Kanaleneiland,s06,priv_vehicle_393,3,Th,523,1097,12.61979,cell_13_7
 Kanaleneiland,s06,priv_vehicle_393,4,Fr,493,1109,12.61979,cell_13_7
-Kanaleneiland,s06,priv_vehicle_393,6,Su,522,693,9.6102833,cell_13_7
-Kanaleneiland,s06,priv_vehicle_479,1,Tu,463,989,14.194431,cell_6_8
-Kanaleneiland,s06,priv_vehicle_479,2,We,523,1077,14.194431,cell_6_8
+Kanaleneiland,s06,priv_vehicle_479,0,Mo,496,998,11.863584,cell_6_8
 Kanaleneiland,s06,priv_vehicle_479,4,Fr,526,1052,11.863584,cell_6_8
-Kanaleneiland,s06,priv_vehicle_533,0,Mo,551,645,10.506517,cell_7_4
+Kanaleneiland,s06,priv_vehicle_479,5,Sa,520,633,11.073569,cell_6_8
+Kanaleneiland,s06,priv_vehicle_479,6,Su,490,581,11.073569,cell_6_8
+Kanaleneiland,s06,priv_vehicle_533,0,Mo,496,664,10.101526,cell_7_4
 Kanaleneiland,s06,priv_vehicle_533,1,Tu,521,631,10.506517,cell_7_4
-Kanaleneiland,s06,priv_vehicle_533,2,We,496,601,10.101526,cell_7_4
 Kanaleneiland,s06,priv_vehicle_533,3,Th,551,653,10.506517,cell_7_4
 Kanaleneiland,s06,priv_vehicle_533,4,Fr,496,676,10.101526,cell_7_4
-Kanaleneiland,s06,priv_vehicle_533,5,Sa,556,643,7.5761448,cell_7_4
-Kanaleneiland,s06,priv_vehicle_533,6,Su,461,645,10.506517,cell_7_4
+Kanaleneiland,s06,priv_vehicle_533,6,Su,466,621,7.5761448,cell_7_4
 Kanaleneiland,s06,priv_vehicle_591,0,Mo,431,1145,14.915009,cell_11_6
 Kanaleneiland,s06,priv_vehicle_591,1,Tu,521,1193,14.915009,cell_11_6
-Kanaleneiland,s06,priv_vehicle_591,5,Sa,553,714,10.890001,cell_11_6
+Kanaleneiland,s06,priv_vehicle_591,2,We,521,1137,14.915009,cell_11_6
+Kanaleneiland,s06,priv_vehicle_591,3,Th,431,1119,14.915009,cell_11_6
+Kanaleneiland,s06,priv_vehicle_591,4,Fr,491,1123,14.915009,cell_11_6
 Kanaleneiland,s06,priv_vehicle_591,6,Su,523,662,10.890001,cell_11_6
 Kanaleneiland,s06,priv_vehicle_60,0,Mo,485,698,11.029566,cell_6_7
 Kanaleneiland,s06,priv_vehicle_60,1,Tu,575,774,11.029566,cell_6_7
@@ -792,1124 +788,1127 @@ Kanaleneiland,s06,priv_vehicle_60,3,Th,515,768,14.706087,cell_6_7
 Kanaleneiland,s06,priv_vehicle_60,4,Fr,575,728,11.029566,cell_6_7
 Kanaleneiland,s06,priv_vehicle_60,5,Sa,545,867,14.706087,cell_6_7
 Kanaleneiland,s06,priv_vehicle_60,6,Su,485,662,11.029566,cell_6_7
-Kanaleneiland,s06,priv_vehicle_721,0,Mo,522,1170,13.793045,cell_5_5
-Kanaleneiland,s06,priv_vehicle_721,3,Th,462,1124,13.793045,cell_5_5
-Kanaleneiland,s06,priv_vehicle_732,0,Mo,455,855,8.2206163,cell_11_8
-Kanaleneiland,s06,priv_vehicle_732,2,We,455,888,9.594576,cell_11_8
-Kanaleneiland,s06,priv_vehicle_732,3,Th,455,879,8.5018273,cell_11_8
-Kanaleneiland,s06,priv_vehicle_732,4,Fr,455,936,9.7316245,cell_11_8
+Kanaleneiland,s06,priv_vehicle_721,2,We,492,1114,13.793045,cell_5_5
+Kanaleneiland,s06,priv_vehicle_721,4,Fr,522,1158,13.793045,cell_5_5
+Kanaleneiland,s06,priv_vehicle_721,5,Sa,432,1070,17.399259,cell_5_5
+Kanaleneiland,s06,priv_vehicle_721,6,Su,519,621,10.818641,cell_5_5
+Kanaleneiland,s06,priv_vehicle_732,0,Mo,490,611,10.029186,cell_11_7
+Kanaleneiland,s06,priv_vehicle_732,4,Fr,460,581,10.029186,cell_11_7
 Kanaleneiland,s06,priv_vehicle_732,5,Sa,460,585,10.029186,cell_11_7
-Kanaleneiland,s06,priv_vehicle_804,0,Mo,461,1042,10.739671,cell_11_7
-Kanaleneiland,s06,priv_vehicle_804,1,Tu,491,1168,10.739671,cell_11_7
-Kanaleneiland,s06,priv_vehicle_804,2,We,401,1030,10.739671,cell_11_7
+Kanaleneiland,s06,priv_vehicle_732,6,Su,584,772,10.453937,cell_11_7
+Kanaleneiland,s06,priv_vehicle_804,0,Mo,464,954,9.1925143,cell_11_7
+Kanaleneiland,s06,priv_vehicle_804,2,We,524,1034,11.471463,cell_11_7
 Kanaleneiland,s06,priv_vehicle_804,3,Th,494,1006,9.1925143,cell_11_7
 Kanaleneiland,s06,priv_vehicle_804,5,Sa,481,624,5.7994159,cell_11_8
-Kanaleneiland,s06,priv_vehicle_899,0,Mo,578,707,9.4559184,cell_14_7
+Kanaleneiland,s06,priv_vehicle_804,6,Su,492,625,7.9981957,cell_11_7
 Kanaleneiland,s06,priv_vehicle_899,2,We,578,687,9.4559184,cell_14_7
 Kanaleneiland,s06,priv_vehicle_908,0,Mo,524,1131,14.219209,cell_4_3
-Kanaleneiland,s06,priv_vehicle_908,1,Tu,463,976,12.782894,cell_4_3
+Kanaleneiland,s06,priv_vehicle_908,1,Tu,494,1137,14.219209,cell_4_3
 Kanaleneiland,s06,priv_vehicle_908,2,We,493,1032,12.782894,cell_4_3
 Kanaleneiland,s06,priv_vehicle_908,3,Th,494,1139,11.333913,cell_4_3
 Kanaleneiland,s06,priv_vehicle_908,4,Fr,463,1002,12.782894,cell_4_3
 Kanaleneiland,s06,priv_vehicle_908,5,Sa,493,688,11.541184,cell_4_3
+Kanaleneiland,s06,priv_vehicle_908,6,Su,553,659,8.6558883,cell_4_3
+Kanaleneiland,s06,priv_vehicle_927,1,Tu,526,1039,10.388385,cell_3_5
+Kanaleneiland,s06,priv_vehicle_927,2,We,406,859,10.388385,cell_3_5
 Kanaleneiland,s06,priv_vehicle_927,3,Th,496,985,10.388385,cell_3_5
+Kanaleneiland,s06,priv_vehicle_927,4,Fr,466,935,10.388385,cell_3_5
 Kanaleneiland,s06,priv_vehicle_927,5,Sa,552,657,5.5584412,cell_3_5
-Kanaleneiland,s06,priv_vehicle_927,6,Su,522,717,8.3376618,cell_3_5
-Kanaleneiland,s06,priv_vehicle_948,0,Mo,487,1092,12.55017,cell_2_6
-Kanaleneiland,s06,priv_vehicle_948,1,Tu,487,1084,12.55017,cell_2_6
+Kanaleneiland,s06,priv_vehicle_948,0,Mo,525,922,10.593494,cell_2_6
+Kanaleneiland,s06,priv_vehicle_948,1,Tu,495,963,13.415302,cell_2_6
 Kanaleneiland,s06,priv_vehicle_948,2,We,525,990,13.415302,cell_2_6
-Kanaleneiland,s06,priv_vehicle_948,3,Th,487,1128,12.55017,cell_2_6
-Kanaleneiland,s06,priv_vehicle_948,4,Fr,517,1114,12.55017,cell_2_6
-Kanaleneiland,s06,priv_vehicle_948,5,Sa,490,625,11.287233,cell_2_6
-Kanaleneiland,s06,priv_vehicle_98,1,Tu,515,1171,14.236285,cell_13_8
-Kanaleneiland,s06,priv_vehicle_98,2,We,485,1157,11.354727,cell_13_8
-Kanaleneiland,s06,priv_vehicle_98,3,Th,485,1171,11.354727,cell_13_8
+Kanaleneiland,s06,priv_vehicle_948,3,Th,495,906,13.415302,cell_2_6
 Kanaleneiland,s06,priv_vehicle_98,4,Fr,455,1131,11.354727,cell_13_8
 Kanaleneiland,s06,priv_vehicle_98,6,Su,513,633,8.6446749,cell_13_8
-Kanaleneiland,s07,priv_vehicle_110,0,Mo,491,1111,13.46204,cell_11_11
-Kanaleneiland,s07,priv_vehicle_110,2,We,522,780,10.768636,cell_11_11
-Kanaleneiland,s07,priv_vehicle_110,4,Fr,462,576,10.768636,cell_11_11
+Kanaleneiland,s07,priv_vehicle_110,1,Tu,461,1063,13.46204,cell_11_11
+Kanaleneiland,s07,priv_vehicle_110,2,We,461,1081,13.46204,cell_11_11
+Kanaleneiland,s07,priv_vehicle_110,3,Th,522,604,8.0764767,cell_11_11
+Kanaleneiland,s07,priv_vehicle_110,4,Fr,491,1093,13.46204,cell_11_11
 Kanaleneiland,s07,priv_vehicle_110,5,Sa,552,690,10.768636,cell_11_11
-Kanaleneiland,s07,priv_vehicle_110,6,Su,487,600,10.614975,cell_11_11
+Kanaleneiland,s07,priv_vehicle_1200,1,Tu,522,1173,14.423714,cell_2_5
+Kanaleneiland,s07,priv_vehicle_1200,2,We,492,1093,14.423714,cell_2_5
 Kanaleneiland,s07,priv_vehicle_1200,3,Th,522,1113,14.423714,cell_2_5
+Kanaleneiland,s07,priv_vehicle_1200,4,Fr,492,1113,14.423714,cell_2_5
 Kanaleneiland,s07,priv_vehicle_1200,6,Su,488,618,15.088879,cell_2_5
-Kanaleneiland,s07,priv_vehicle_1247,5,Sa,522,605,9.3634048,cell_6_8
-Kanaleneiland,s07,priv_vehicle_1247,6,Su,582,665,9.3634048,cell_6_8
+Kanaleneiland,s07,priv_vehicle_1247,2,We,464,811,12.107484,cell_6_8
+Kanaleneiland,s07,priv_vehicle_1247,3,Th,494,873,12.107484,cell_6_8
+Kanaleneiland,s07,priv_vehicle_1247,4,Fr,464,815,12.107484,cell_6_8
 Kanaleneiland,s07,priv_vehicle_1348,0,Mo,487,1193,13.980661,cell_8_6
 Kanaleneiland,s07,priv_vehicle_1348,1,Tu,517,741,9.748135,cell_8_6
-Kanaleneiland,s07,priv_vehicle_1348,2,We,487,626,7.3111012,cell_8_6
-Kanaleneiland,s07,priv_vehicle_1348,3,Th,547,690,7.3111012,cell_8_6
+Kanaleneiland,s07,priv_vehicle_1348,2,We,427,1113,17.811604,cell_8_6
 Kanaleneiland,s07,priv_vehicle_1348,4,Fr,547,720,7.3111012,cell_8_6
 Kanaleneiland,s07,priv_vehicle_1348,5,Sa,457,615,9.748135,cell_8_6
 Kanaleneiland,s07,priv_vehicle_1348,6,Su,535,763,11.49283,cell_8_6
 Kanaleneiland,s07,priv_vehicle_1352,0,Mo,520,779,10.161164,cell_7_7
-Kanaleneiland,s07,priv_vehicle_1352,3,Th,520,651,7.6208729,cell_7_7
+Kanaleneiland,s07,priv_vehicle_1352,2,We,490,629,10.161164,cell_7_7
 Kanaleneiland,s07,priv_vehicle_1352,4,Fr,520,653,7.6208729,cell_7_7
-Kanaleneiland,s07,priv_vehicle_1352,6,Su,580,740,10.161164,cell_7_7
-Kanaleneiland,s07,priv_vehicle_1373,2,We,434,1026,13.26015,cell_2_6
+Kanaleneiland,s07,priv_vehicle_1352,5,Sa,580,704,10.161164,cell_7_7
+Kanaleneiland,s07,priv_vehicle_1373,0,Mo,494,1162,13.26015,cell_2_6
+Kanaleneiland,s07,priv_vehicle_1373,1,Tu,464,1080,13.26015,cell_2_6
 Kanaleneiland,s07,priv_vehicle_1373,3,Th,464,1066,13.26015,cell_2_6
+Kanaleneiland,s07,priv_vehicle_1373,4,Fr,494,1092,13.26015,cell_2_6
 Kanaleneiland,s07,priv_vehicle_1373,5,Sa,519,644,10.498221,cell_2_6
 Kanaleneiland,s07,priv_vehicle_1373,6,Su,489,608,10.498221,cell_2_6
 Kanaleneiland,s07,priv_vehicle_1438,0,Mo,525,978,15.723011,cell_4_4
 Kanaleneiland,s07,priv_vehicle_1438,1,Tu,465,891,15.723011,cell_4_4
-Kanaleneiland,s07,priv_vehicle_1438,2,We,485,691,11.915004,cell_4_4
-Kanaleneiland,s07,priv_vehicle_1438,3,Th,525,966,15.723011,cell_4_4
-Kanaleneiland,s07,priv_vehicle_1438,4,Fr,575,705,11.915004,cell_4_4
-Kanaleneiland,s07,priv_vehicle_1438,6,Su,548,642,10.032678,cell_4_4
-Kanaleneiland,s07,priv_vehicle_1539,0,Mo,492,1154,13.139634,cell_4_8
-Kanaleneiland,s07,priv_vehicle_1539,4,Fr,432,1020,13.139634,cell_4_8
+Kanaleneiland,s07,priv_vehicle_1438,3,Th,485,619,11.915004,cell_4_4
+Kanaleneiland,s07,priv_vehicle_1438,4,Fr,495,909,15.723011,cell_4_4
+Kanaleneiland,s07,priv_vehicle_1438,5,Sa,465,895,12.378785,cell_4_4
+Kanaleneiland,s07,priv_vehicle_1438,6,Su,605,753,11.915004,cell_4_4
 Kanaleneiland,s07,priv_vehicle_1539,5,Sa,489,612,10.153607,cell_4_8
-Kanaleneiland,s07,priv_vehicle_1675,2,We,463,1131,11.126681,cell_6_9
-Kanaleneiland,s07,priv_vehicle_1738,5,Sa,522,655,8.9710782,cell_7_7
+Kanaleneiland,s07,priv_vehicle_1539,6,Su,459,741,13.538143,cell_4_8
+Kanaleneiland,s07,priv_vehicle_1675,0,Mo,493,1145,11.126681,cell_6_9
+Kanaleneiland,s07,priv_vehicle_1675,1,Tu,463,1139,11.126681,cell_6_9
+Kanaleneiland,s07,priv_vehicle_1675,4,Fr,523,1205,11.126681,cell_6_9
+Kanaleneiland,s07,priv_vehicle_1675,6,Su,524,709,8.2492092,cell_6_9
+Kanaleneiland,s07,priv_vehicle_1738,1,Tu,523,1152,11.85096,cell_7_7
 Kanaleneiland,s07,priv_vehicle_1738,6,Su,552,705,8.9710782,cell_7_7
 Kanaleneiland,s07,priv_vehicle_272,0,Mo,547,797,12.267702,cell_5_9
 Kanaleneiland,s07,priv_vehicle_272,1,Tu,547,645,9.2007764,cell_5_9
-Kanaleneiland,s07,priv_vehicle_272,2,We,487,1140,16.779189,cell_5_9
+Kanaleneiland,s07,priv_vehicle_272,2,We,517,679,9.2007764,cell_5_9
 Kanaleneiland,s07,priv_vehicle_272,3,Th,547,746,12.267702,cell_5_9
 Kanaleneiland,s07,priv_vehicle_272,4,Fr,487,585,9.2007764,cell_5_9
 Kanaleneiland,s07,priv_vehicle_272,5,Sa,547,710,12.267702,cell_5_9
 Kanaleneiland,s07,priv_vehicle_272,6,Su,484,617,10.334776,cell_5_9
 Kanaleneiland,s07,priv_vehicle_348,0,Mo,464,912,10.262572,cell_11_7
 Kanaleneiland,s07,priv_vehicle_348,1,Tu,464,922,12.835814,cell_11_7
-Kanaleneiland,s07,priv_vehicle_348,2,We,492,1099,12.230496,cell_11_7
-Kanaleneiland,s07,priv_vehicle_348,4,Fr,494,928,12.835814,cell_11_7
-Kanaleneiland,s07,priv_vehicle_348,5,Sa,494,602,7.7197261,cell_11_7
+Kanaleneiland,s07,priv_vehicle_348,4,Fr,522,1105,12.230496,cell_11_7
+Kanaleneiland,s07,priv_vehicle_348,5,Sa,521,691,9.2622265,cell_11_7
 Kanaleneiland,s07,priv_vehicle_348,6,Su,554,728,7.7197261,cell_11_7
 Kanaleneiland,s07,priv_vehicle_382,0,Mo,519,695,11.713896,cell_13_12
+Kanaleneiland,s07,priv_vehicle_382,1,Tu,459,587,11.713896,cell_13_12
 Kanaleneiland,s07,priv_vehicle_382,2,We,549,710,11.713896,cell_13_12
 Kanaleneiland,s07,priv_vehicle_382,3,Th,519,692,11.713896,cell_13_12
 Kanaleneiland,s07,priv_vehicle_382,4,Fr,549,653,8.785422,cell_13_12
 Kanaleneiland,s07,priv_vehicle_382,5,Sa,489,581,8.785422,cell_13_12
 Kanaleneiland,s07,priv_vehicle_382,6,Su,579,773,11.713896,cell_13_12
-Kanaleneiland,s07,priv_vehicle_408,1,Tu,521,1112,11.205714,cell_14_11
-Kanaleneiland,s07,priv_vehicle_408,4,Fr,461,1056,11.205714,cell_14_11
+Kanaleneiland,s07,priv_vehicle_408,0,Mo,461,1064,11.205714,cell_14_11
+Kanaleneiland,s07,priv_vehicle_408,2,We,491,1098,11.205714,cell_14_11
+Kanaleneiland,s07,priv_vehicle_408,3,Th,431,1044,11.205714,cell_14_11
+Kanaleneiland,s07,priv_vehicle_424,1,Tu,490,631,9.32581,cell_5_3
 Kanaleneiland,s07,priv_vehicle_424,2,We,520,633,9.32581,cell_5_3
-Kanaleneiland,s07,priv_vehicle_424,3,Th,450,576,5.389225,cell_6_5
-Kanaleneiland,s07,priv_vehicle_610,2,We,515,687,7.0612346,cell_18_8
+Kanaleneiland,s07,priv_vehicle_610,0,Mo,454,593,5.9088413,cell_18_8
+Kanaleneiland,s07,priv_vehicle_610,5,Sa,427,551,7.8068387,cell_18_8
 Kanaleneiland,s07,priv_vehicle_617,1,Tu,519,1125,12.934117,cell_9_7
-Kanaleneiland,s07,priv_vehicle_617,2,We,459,1089,12.934117,cell_9_7
-Kanaleneiland,s07,priv_vehicle_617,3,Th,489,1129,12.934117,cell_9_7
-Kanaleneiland,s07,priv_vehicle_617,4,Fr,489,1123,12.934117,cell_9_7
-Kanaleneiland,s07,priv_vehicle_763,0,Mo,465,889,12.703073,cell_11_6
 Kanaleneiland,s07,priv_vehicle_763,1,Tu,521,1045,17.73055,cell_11_6
-Kanaleneiland,s07,priv_vehicle_763,2,We,465,835,12.703073,cell_11_6
-Kanaleneiland,s07,priv_vehicle_763,4,Fr,525,870,10.147702,cell_11_6
-Kanaleneiland,s07,priv_vehicle_763,5,Sa,547,670,10.9967,cell_11_6
-Kanaleneiland,s07,priv_vehicle_763,6,Su,487,662,10.9967,cell_11_6
-Kanaleneiland,s07,priv_vehicle_816,0,Mo,490,932,12.923397,cell_16_8
-Kanaleneiland,s07,priv_vehicle_816,1,Tu,490,948,12.923397,cell_16_8
-Kanaleneiland,s07,priv_vehicle_816,3,Th,485,993,8.8653056,cell_18_8
-Kanaleneiland,s07,priv_vehicle_816,4,Fr,520,960,12.923397,cell_16_8
+Kanaleneiland,s07,priv_vehicle_763,2,We,491,1006,14.064984,cell_11_6
+Kanaleneiland,s07,priv_vehicle_763,3,Th,461,970,14.064984,cell_11_6
+Kanaleneiland,s07,priv_vehicle_763,4,Fr,431,958,14.064984,cell_11_6
+Kanaleneiland,s07,priv_vehicle_763,6,Su,554,630,7.6661114,cell_11_6
+Kanaleneiland,s07,priv_vehicle_816,1,Tu,485,920,8.1100214,cell_18_8
+Kanaleneiland,s07,priv_vehicle_816,3,Th,430,854,12.923397,cell_16_8
 Kanaleneiland,s07,priv_vehicle_816,5,Sa,485,897,9.5589317,cell_18_8
-Kanaleneiland,s07,priv_vehicle_816,6,Su,485,619,10.220585,cell_16_8
-Kanaleneiland,s07,priv_vehicle_9,1,Tu,521,1032,8.2633056,cell_8_8
-Kanaleneiland,s07,priv_vehicle_9,4,Fr,488,917,12.167426,cell_8_8
+Kanaleneiland,s07,priv_vehicle_816,6,Su,522,700,7.1738029,cell_16_8
+Kanaleneiland,s07,priv_vehicle_9,0,Mo,428,859,15.281041,cell_8_8
+Kanaleneiland,s07,priv_vehicle_9,2,We,488,929,12.167426,cell_8_8
+Kanaleneiland,s07,priv_vehicle_9,3,Th,461,952,8.2633056,cell_8_8
 Kanaleneiland,s07,priv_vehicle_9,6,Su,456,605,9.3408464,cell_8_8
+Kanaleneiland,s07,priv_vehicle_946,0,Mo,463,825,13.508844,cell_9_7
 Kanaleneiland,s07,priv_vehicle_946,1,Tu,523,919,13.508844,cell_9_7
 Kanaleneiland,s07,priv_vehicle_946,2,We,463,829,13.508844,cell_9_7
-Kanaleneiland,s07,priv_vehicle_946,5,Sa,462,573,10.332445,cell_9_7
-Kanaleneiland,s07,priv_vehicle_955,2,We,547,707,11.652536,cell_3_2
-Kanaleneiland,s07,priv_vehicle_955,3,Th,487,601,11.652536,cell_3_2
+Kanaleneiland,s07,priv_vehicle_955,0,Mo,487,589,11.652536,cell_3_2
+Kanaleneiland,s07,priv_vehicle_955,2,We,526,965,10.47848,cell_3_2
 Kanaleneiland,s07,priv_vehicle_955,6,Su,487,605,11.652536,cell_3_2
 Kanaleneiland,s07,priv_vehicle_970,0,Mo,497,934,9.3319115,cell_4_6
-Kanaleneiland,s07,priv_vehicle_970,1,Tu,463,613,9.3824189,cell_4_6
+Kanaleneiland,s07,priv_vehicle_970,1,Tu,527,948,9.3319115,cell_4_6
 Kanaleneiland,s07,priv_vehicle_970,2,We,523,609,9.3824189,cell_4_6
-Kanaleneiland,s07,priv_vehicle_970,4,Fr,467,928,9.3319115,cell_4_6
-Kanaleneiland,s07,priv_vehicle_970,6,Su,553,635,9.3824189,cell_4_6
-Kanaleneiland,s08,priv_vehicle_1001,0,Mo,459,1159,13.318844,cell_13_12
+Kanaleneiland,s07,priv_vehicle_970,3,Th,523,669,9.3824189,cell_4_6
+Kanaleneiland,s07,priv_vehicle_970,6,Su,587,701,7.0172171,cell_4_6
+Kanaleneiland,s08,priv_vehicle_1001,0,Mo,603,819,10.184656,cell_13_12
 Kanaleneiland,s08,priv_vehicle_1001,1,Tu,459,1123,13.318844,cell_13_12
-Kanaleneiland,s08,priv_vehicle_1001,2,We,573,683,10.184656,cell_13_12
+Kanaleneiland,s08,priv_vehicle_1001,2,We,519,1168,13.318844,cell_13_12
 Kanaleneiland,s08,priv_vehicle_1001,3,Th,459,1090,13.318844,cell_13_12
-Kanaleneiland,s08,priv_vehicle_1001,4,Fr,459,1135,13.318844,cell_13_12
+Kanaleneiland,s08,priv_vehicle_1001,5,Sa,578,708,10.739081,cell_13_12
 Kanaleneiland,s08,priv_vehicle_1001,6,Su,488,645,10.739081,cell_13_12
 Kanaleneiland,s08,priv_vehicle_1033,0,Mo,492,612,7.9238998,cell_17_9
 Kanaleneiland,s08,priv_vehicle_1033,1,Tu,432,558,10.5652,cell_17_9
-Kanaleneiland,s08,priv_vehicle_1033,2,We,492,657,10.5652,cell_17_9
 Kanaleneiland,s08,priv_vehicle_1033,3,Th,522,654,7.9238998,cell_17_9
 Kanaleneiland,s08,priv_vehicle_1033,4,Fr,492,592,7.9238998,cell_17_9
-Kanaleneiland,s08,priv_vehicle_1033,5,Sa,522,636,10.5652,cell_17_9
 Kanaleneiland,s08,priv_vehicle_1033,6,Su,522,714,10.5652,cell_17_9
 Kanaleneiland,s08,priv_vehicle_1037,0,Mo,464,1159,13.830915,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1037,1,Tu,524,1199,13.830915,cell_5_6
+Kanaleneiland,s08,priv_vehicle_1037,2,We,464,1127,13.830915,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1037,3,Th,524,1171,13.830915,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1037,4,Fr,464,1179,13.830915,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1037,5,Sa,487,705,11.307465,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1037,6,Su,547,697,11.307465,cell_5_6
 Kanaleneiland,s08,priv_vehicle_1041,0,Mo,465,1171,11.600474,cell_9_5
-Kanaleneiland,s08,priv_vehicle_1041,1,Tu,520,671,9.3795872,cell_9_5
-Kanaleneiland,s08,priv_vehicle_1041,5,Sa,525,627,7.0171021,cell_9_5
-Kanaleneiland,s08,priv_vehicle_1041,6,Su,525,599,7.0171021,cell_9_5
-Kanaleneiland,s08,priv_vehicle_1055,2,We,546,674,9.0574785,cell_4_2
-Kanaleneiland,s08,priv_vehicle_1055,3,Th,546,646,9.0574785,cell_4_2
-Kanaleneiland,s08,priv_vehicle_1099,4,Fr,499,1076,7.3729784,cell_16_9
+Kanaleneiland,s08,priv_vehicle_1041,1,Tu,525,1126,11.600474,cell_9_5
+Kanaleneiland,s08,priv_vehicle_1041,2,We,465,1063,11.600474,cell_9_5
+Kanaleneiland,s08,priv_vehicle_1041,3,Th,460,551,9.3795872,cell_9_5
+Kanaleneiland,s08,priv_vehicle_1041,4,Fr,580,719,9.3795872,cell_9_5
+Kanaleneiland,s08,priv_vehicle_1041,6,Su,430,519,9.3795872,cell_9_5
+Kanaleneiland,s08,priv_vehicle_1055,0,Mo,516,616,9.0574785,cell_4_2
+Kanaleneiland,s08,priv_vehicle_1099,0,Mo,469,1171,9.9981352,cell_16_9
+Kanaleneiland,s08,priv_vehicle_1099,1,Tu,499,1151,9.9981352,cell_16_9
+Kanaleneiland,s08,priv_vehicle_1099,2,We,469,1045,9.9981352,cell_16_9
 Kanaleneiland,s08,priv_vehicle_1099,5,Sa,496,660,7.8754704,cell_16_9
 Kanaleneiland,s08,priv_vehicle_1099,6,Su,586,756,7.8754704,cell_16_9
-Kanaleneiland,s08,priv_vehicle_1167,1,Tu,450,569,10.389075,cell_13_8
+Kanaleneiland,s08,priv_vehicle_1167,0,Mo,450,607,10.389075,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1167,2,We,450,569,10.389075,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1167,3,Th,420,613,10.389075,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1167,4,Fr,480,621,10.389075,cell_13_8
+Kanaleneiland,s08,priv_vehicle_1167,5,Sa,540,665,10.389075,cell_13_8
+Kanaleneiland,s08,priv_vehicle_118,0,Mo,490,578,8.2784616,cell_3_4
+Kanaleneiland,s08,priv_vehicle_118,1,Tu,492,1172,9.9037225,cell_3_4
+Kanaleneiland,s08,priv_vehicle_118,2,We,522,1285,12.389938,cell_3_4
 Kanaleneiland,s08,priv_vehicle_118,3,Th,522,1183,12.389938,cell_3_4
-Kanaleneiland,s08,priv_vehicle_118,4,Fr,522,1138,9.9037225,cell_3_4
-Kanaleneiland,s08,priv_vehicle_118,5,Sa,492,646,9.9448609,cell_3_4
+Kanaleneiland,s08,priv_vehicle_118,5,Sa,520,648,8.2784616,cell_3_4
 Kanaleneiland,s08,priv_vehicle_118,6,Su,522,721,9.9448609,cell_3_4
-Kanaleneiland,s08,priv_vehicle_1268,4,Fr,456,1102,14.334432,cell_6_6
-Kanaleneiland,s08,priv_vehicle_1268,5,Sa,541,673,11.228456,cell_6_6
+Kanaleneiland,s08,priv_vehicle_1268,0,Mo,486,1108,14.334432,cell_6_6
+Kanaleneiland,s08,priv_vehicle_1268,1,Tu,516,1136,14.334432,cell_6_6
+Kanaleneiland,s08,priv_vehicle_1268,3,Th,462,1078,11.876944,cell_6_6
+Kanaleneiland,s08,priv_vehicle_1268,4,Fr,522,1219,9.4861275,cell_6_6
 Kanaleneiland,s08,priv_vehicle_1268,6,Su,541,657,11.228456,cell_6_6
 Kanaleneiland,s08,priv_vehicle_1352,0,Mo,437,960,10.169101,cell_6_5
-Kanaleneiland,s08,priv_vehicle_1352,1,Tu,467,1054,10.169101,cell_6_5
 Kanaleneiland,s08,priv_vehicle_1352,3,Th,467,1013,12.767666,cell_6_5
 Kanaleneiland,s08,priv_vehicle_1352,4,Fr,467,972,10.169101,cell_6_5
+Kanaleneiland,s08,priv_vehicle_1352,5,Sa,555,732,10.394257,cell_6_5
+Kanaleneiland,s08,priv_vehicle_1352,6,Su,615,822,10.394257,cell_6_5
 Kanaleneiland,s08,priv_vehicle_1522,0,Mo,460,1057,12.582041,cell_13_8
-Kanaleneiland,s08,priv_vehicle_1522,3,Th,460,1040,15.895275,cell_13_8
+Kanaleneiland,s08,priv_vehicle_1522,1,Tu,552,675,9.5793287,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1522,4,Fr,432,555,9.5793287,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1522,5,Sa,490,1041,12.582041,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1522,6,Su,516,689,9.9396998,cell_13_8
 Kanaleneiland,s08,priv_vehicle_1546,1,Tu,479,1204,9.9562644,cell_18_8
 Kanaleneiland,s08,priv_vehicle_1546,2,We,479,1110,10.043373,cell_18_8
-Kanaleneiland,s08,priv_vehicle_1546,3,Th,479,1201,13.164038,cell_18_8
+Kanaleneiland,s08,priv_vehicle_1546,4,Fr,479,1250,11.759792,cell_18_8
+Kanaleneiland,s08,priv_vehicle_1546,5,Sa,520,768,12.181112,cell_16_9
 Kanaleneiland,s08,priv_vehicle_1546,6,Su,430,552,12.181112,cell_16_9
-Kanaleneiland,s08,priv_vehicle_172,0,Mo,490,601,10.153512,cell_9_6
+Kanaleneiland,s08,priv_vehicle_172,0,Mo,465,1063,10.958183,cell_9_6
 Kanaleneiland,s08,priv_vehicle_172,1,Tu,525,1199,10.958183,cell_9_6
-Kanaleneiland,s08,priv_vehicle_172,2,We,495,1110,13.796668,cell_9_6
+Kanaleneiland,s08,priv_vehicle_172,2,We,460,579,10.153512,cell_9_6
 Kanaleneiland,s08,priv_vehicle_172,3,Th,525,1127,10.958183,cell_9_6
 Kanaleneiland,s08,priv_vehicle_172,4,Fr,525,1131,13.796668,cell_9_6
 Kanaleneiland,s08,priv_vehicle_172,5,Sa,460,555,10.153512,cell_9_6
-Kanaleneiland,s08,priv_vehicle_172,6,Su,580,683,10.153512,cell_9_6
-Kanaleneiland,s08,priv_vehicle_36,0,Mo,456,603,9.0427088,cell_11_6
+Kanaleneiland,s08,priv_vehicle_172,6,Su,523,613,8.5154569,cell_9_6
 Kanaleneiland,s08,priv_vehicle_36,2,We,456,569,9.0427088,cell_11_6
 Kanaleneiland,s08,priv_vehicle_36,4,Fr,486,609,9.0427088,cell_11_6
-Kanaleneiland,s08,priv_vehicle_36,5,Sa,546,665,9.0427088,cell_11_6
+Kanaleneiland,s08,priv_vehicle_36,6,Su,516,651,9.0427088,cell_11_6
 Kanaleneiland,s08,priv_vehicle_383,0,Mo,463,856,12.725942,cell_12_10
-Kanaleneiland,s08,priv_vehicle_383,1,Tu,428,837,13.196383,cell_12_10
+Kanaleneiland,s08,priv_vehicle_383,1,Tu,493,886,12.725942,cell_12_10
 Kanaleneiland,s08,priv_vehicle_383,2,We,493,880,12.725942,cell_12_10
-Kanaleneiland,s08,priv_vehicle_383,3,Th,523,920,12.725942,cell_12_10
+Kanaleneiland,s08,priv_vehicle_383,3,Th,458,964,16.599051,cell_12_10
 Kanaleneiland,s08,priv_vehicle_383,4,Fr,493,972,16.182081,cell_12_10
 Kanaleneiland,s08,priv_vehicle_383,5,Sa,605,812,13.824556,cell_12_10
 Kanaleneiland,s08,priv_vehicle_383,6,Su,515,653,10.368417,cell_12_10
 Kanaleneiland,s08,priv_vehicle_465,0,Mo,435,1037,10.014512,cell_8_8
-Kanaleneiland,s08,priv_vehicle_465,1,Tu,495,1081,10.014512,cell_8_8
-Kanaleneiland,s08,priv_vehicle_465,4,Fr,495,1081,10.014512,cell_8_8
-Kanaleneiland,s08,priv_vehicle_517,0,Mo,465,1139,14.32909,cell_3_5
-Kanaleneiland,s08,priv_vehicle_517,1,Tu,525,1187,11.345078,cell_3_5
-Kanaleneiland,s08,priv_vehicle_517,2,We,435,1064,14.32909,cell_3_5
+Kanaleneiland,s08,priv_vehicle_465,6,Su,614,756,10.080879,cell_8_8
+Kanaleneiland,s08,priv_vehicle_517,3,Th,525,1136,14.32909,cell_3_5
 Kanaleneiland,s08,priv_vehicle_517,4,Fr,435,1136,14.32909,cell_3_5
-Kanaleneiland,s08,priv_vehicle_556,0,Mo,464,1059,11.615376,cell_15_12
-Kanaleneiland,s08,priv_vehicle_556,1,Tu,494,1071,11.615376,cell_15_12
+Kanaleneiland,s08,priv_vehicle_517,6,Su,462,680,11.936049,cell_3_5
+Kanaleneiland,s08,priv_vehicle_556,1,Tu,521,1135,12.78697,cell_15_12
 Kanaleneiland,s08,priv_vehicle_556,2,We,494,1116,11.615376,cell_15_12
-Kanaleneiland,s08,priv_vehicle_556,4,Fr,491,1091,12.78697,cell_15_12
-Kanaleneiland,s08,priv_vehicle_556,6,Su,426,560,10.072552,cell_15_12
-Kanaleneiland,s08,priv_vehicle_59,0,Mo,492,616,8.5092436,cell_17_11
-Kanaleneiland,s08,priv_vehicle_59,1,Tu,490,1082,12.09587,cell_18_12
+Kanaleneiland,s08,priv_vehicle_556,3,Th,491,1136,16.144487,cell_15_12
 Kanaleneiland,s08,priv_vehicle_59,2,We,430,1159,15.161279,cell_18_12
+Kanaleneiland,s08,priv_vehicle_59,3,Th,430,1022,12.09587,cell_18_12
 Kanaleneiland,s08,priv_vehicle_59,4,Fr,394,565,5.3087449,cell_17_11
-Kanaleneiland,s08,priv_vehicle_59,6,Su,492,686,8.4218145,cell_17_11
+Kanaleneiland,s08,priv_vehicle_600,1,Tu,524,1172,12.825927,cell_11_7
+Kanaleneiland,s08,priv_vehicle_600,3,Th,494,1144,12.825927,cell_11_7
 Kanaleneiland,s08,priv_vehicle_600,4,Fr,464,1060,12.825927,cell_11_7
 Kanaleneiland,s08,priv_vehicle_600,5,Sa,494,1096,12.825927,cell_11_7
-Kanaleneiland,s08,priv_vehicle_655,0,Mo,459,597,7.2682513,cell_3_6
-Kanaleneiland,s08,priv_vehicle_655,1,Tu,519,716,9.6910018,cell_3_6
-Kanaleneiland,s08,priv_vehicle_655,2,We,459,573,7.2682513,cell_3_6
+Kanaleneiland,s08,priv_vehicle_655,1,Tu,485,1135,12.708151,cell_3_6
+Kanaleneiland,s08,priv_vehicle_655,2,We,485,1184,16.014442,cell_3_6
+Kanaleneiland,s08,priv_vehicle_655,3,Th,425,1063,12.708151,cell_3_6
+Kanaleneiland,s08,priv_vehicle_655,5,Sa,519,686,9.6910018,cell_3_6
 Kanaleneiland,s08,priv_vehicle_655,6,Su,481,630,9.9188715,cell_3_6
-Kanaleneiland,s08,priv_vehicle_678,2,We,490,1160,11.847062,cell_17_14
-Kanaleneiland,s08,priv_vehicle_678,3,Th,520,1224,11.847062,cell_17_14
-Kanaleneiland,s08,priv_vehicle_678,5,Sa,552,757,8.6860917,cell_17_14
+Kanaleneiland,s08,priv_vehicle_678,0,Mo,430,1046,11.847062,cell_17_14
+Kanaleneiland,s08,priv_vehicle_678,4,Fr,490,1248,11.847062,cell_17_14
+Kanaleneiland,s08,priv_vehicle_678,6,Su,432,621,8.6860917,cell_17_14
 Kanaleneiland,s08,priv_vehicle_73,0,Mo,427,922,15.261709,cell_5_8
+Kanaleneiland,s08,priv_vehicle_73,1,Tu,517,932,15.261709,cell_5_8
 Kanaleneiland,s08,priv_vehicle_73,2,We,487,934,15.261709,cell_5_8
-Kanaleneiland,s08,priv_vehicle_73,3,Th,457,862,15.261709,cell_5_8
-Kanaleneiland,s08,priv_vehicle_73,4,Fr,457,884,15.261709,cell_5_8
 Kanaleneiland,s08,priv_vehicle_73,5,Sa,512,624,11.95135,cell_5_8
 Kanaleneiland,s08,priv_vehicle_73,6,Su,542,678,11.95135,cell_5_8
+Kanaleneiland,s08,priv_vehicle_746,0,Mo,463,1121,16.422583,cell_7_7
 Kanaleneiland,s08,priv_vehicle_746,1,Tu,463,1130,13.046716,cell_7_7
 Kanaleneiland,s08,priv_vehicle_746,2,We,523,1172,13.046716,cell_7_7
+Kanaleneiland,s08,priv_vehicle_746,4,Fr,463,1066,13.046716,cell_7_7
 Kanaleneiland,s08,priv_vehicle_746,5,Sa,490,584,10.127602,cell_7_7
-Kanaleneiland,s08,priv_vehicle_754,2,We,461,804,12.790236,cell_5_8
+Kanaleneiland,s08,priv_vehicle_746,6,Su,430,520,10.127602,cell_7_7
+Kanaleneiland,s08,priv_vehicle_754,1,Tu,461,846,12.790236,cell_5_8
 Kanaleneiland,s08,priv_vehicle_754,3,Th,461,814,12.790236,cell_5_8
-Kanaleneiland,s08,priv_vehicle_754,6,Su,491,608,9.5391064,cell_5_8
+Kanaleneiland,s08,priv_vehicle_754,5,Sa,491,622,9.5391064,cell_5_8
 Kanaleneiland,s08,priv_vehicle_76,0,Mo,491,613,8.4587605,cell_18_11
-Kanaleneiland,s08,priv_vehicle_76,1,Tu,491,647,11.278347,cell_18_11
 Kanaleneiland,s08,priv_vehicle_76,2,We,431,876,13.709646,cell_18_11
 Kanaleneiland,s08,priv_vehicle_76,3,Th,551,663,8.4587605,cell_18_11
 Kanaleneiland,s08,priv_vehicle_76,4,Fr,551,692,11.278347,cell_18_11
 Kanaleneiland,s08,priv_vehicle_76,5,Sa,491,577,8.4587605,cell_18_11
 Kanaleneiland,s08,priv_vehicle_76,6,Su,521,637,8.4587605,cell_18_11
+Kanaleneiland,s08,priv_vehicle_760,2,We,485,671,12.580257,cell_3_6
+Kanaleneiland,s08,priv_vehicle_760,3,Th,515,758,12.580257,cell_3_6
 Kanaleneiland,s08,priv_vehicle_760,4,Fr,515,631,9.4351929,cell_3_6
-Kanaleneiland,s08,priv_vehicle_78,0,Mo,490,1104,14.569134,cell_19_11
-Kanaleneiland,s08,priv_vehicle_78,1,Tu,430,1096,14.569134,cell_19_11
-Kanaleneiland,s08,priv_vehicle_78,2,We,460,1130,14.569134,cell_19_11
-Kanaleneiland,s08,priv_vehicle_78,4,Fr,460,1092,14.569134,cell_19_11
-Kanaleneiland,s08,priv_vehicle_78,6,Su,515,643,11.518713,cell_19_11
+Kanaleneiland,s08,priv_vehicle_760,6,Su,545,697,9.4351929,cell_3_6
 Kanaleneiland,s08,priv_vehicle_914,0,Mo,486,587,10.22751,cell_9_5
 Kanaleneiland,s08,priv_vehicle_914,1,Tu,516,683,10.22751,cell_9_5
-Kanaleneiland,s08,priv_vehicle_914,4,Fr,576,699,10.22751,cell_9_5
 Kanaleneiland,s08,priv_vehicle_914,5,Sa,486,645,10.22751,cell_9_5
+Kanaleneiland,s08,priv_vehicle_914,6,Su,456,557,10.22751,cell_9_5
 Kanaleneiland,s09,priv_vehicle_1034,0,Mo,579,741,15.225441,cell_14_11
 Kanaleneiland,s09,priv_vehicle_1034,1,Tu,489,620,11.419081,cell_14_11
-Kanaleneiland,s09,priv_vehicle_1034,2,We,519,686,11.419081,cell_14_11
-Kanaleneiland,s09,priv_vehicle_1034,3,Th,579,702,11.419081,cell_14_11
+Kanaleneiland,s09,priv_vehicle_1034,2,We,458,609,8.4551384,cell_13_12
 Kanaleneiland,s09,priv_vehicle_1034,4,Fr,579,708,15.225441,cell_14_11
 Kanaleneiland,s09,priv_vehicle_1034,5,Sa,579,746,11.419081,cell_14_11
-Kanaleneiland,s09,priv_vehicle_1034,6,Su,549,736,11.419081,cell_14_11
-Kanaleneiland,s09,priv_vehicle_1158,0,Mo,494,1130,11.10114,cell_4_5
-Kanaleneiland,s09,priv_vehicle_1158,1,Tu,464,1102,13.624677,cell_4_5
+Kanaleneiland,s09,priv_vehicle_1034,6,Su,458,567,5.7539521,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1158,0,Mo,464,1084,13.624677,cell_4_5
+Kanaleneiland,s09,priv_vehicle_1158,1,Tu,518,1221,14.900773,cell_4_5
 Kanaleneiland,s09,priv_vehicle_1158,3,Th,488,1107,11.171186,cell_4_5
-Kanaleneiland,s09,priv_vehicle_1158,4,Fr,524,1227,15.25394,cell_4_5
+Kanaleneiland,s09,priv_vehicle_1158,4,Fr,404,1010,13.624677,cell_4_5
 Kanaleneiland,s09,priv_vehicle_1158,5,Sa,458,1145,14.900773,cell_4_5
 Kanaleneiland,s09,priv_vehicle_1158,6,Su,426,641,12.458401,cell_4_5
 Kanaleneiland,s09,priv_vehicle_1162,2,We,458,922,13.554015,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1162,3,Th,458,932,13.554015,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1162,6,Su,574,690,10.562119,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1257,1,Tu,577,737,9.7432401,cell_6_4
 Kanaleneiland,s09,priv_vehicle_1257,2,We,577,679,9.7432401,cell_6_4
+Kanaleneiland,s09,priv_vehicle_1257,4,Fr,547,645,9.7432401,cell_6_4
 Kanaleneiland,s09,priv_vehicle_1257,5,Sa,517,639,9.7432401,cell_6_4
-Kanaleneiland,s09,priv_vehicle_1257,6,Su,547,687,9.7432401,cell_6_4
-Kanaleneiland,s09,priv_vehicle_1259,1,Tu,492,890,10.997811,cell_11_11
+Kanaleneiland,s09,priv_vehicle_1259,0,Mo,492,950,10.997811,cell_11_11
 Kanaleneiland,s09,priv_vehicle_1259,2,We,492,835,8.2681631,cell_11_11
-Kanaleneiland,s09,priv_vehicle_1259,3,Th,462,900,10.997811,cell_11_11
 Kanaleneiland,s09,priv_vehicle_1259,4,Fr,522,1008,10.997811,cell_11_11
+Kanaleneiland,s09,priv_vehicle_1259,5,Sa,552,702,8.1889428,cell_11_11
 Kanaleneiland,s09,priv_vehicle_1259,6,Su,462,632,8.1889428,cell_11_11
-Kanaleneiland,s09,priv_vehicle_1330,0,Mo,492,607,11.329531,cell_17_13
 Kanaleneiland,s09,priv_vehicle_1330,2,We,492,679,11.329531,cell_17_13
 Kanaleneiland,s09,priv_vehicle_1330,3,Th,492,597,8.497148,cell_17_13
 Kanaleneiland,s09,priv_vehicle_1330,5,Sa,552,649,8.497148,cell_17_13
 Kanaleneiland,s09,priv_vehicle_1330,6,Su,492,643,11.329531,cell_17_13
 Kanaleneiland,s09,priv_vehicle_1343,0,Mo,493,919,12.912972,cell_3_7
 Kanaleneiland,s09,priv_vehicle_1343,2,We,433,811,12.912972,cell_3_7
+Kanaleneiland,s09,priv_vehicle_1343,3,Th,433,854,16.27151,cell_3_7
 Kanaleneiland,s09,priv_vehicle_1343,6,Su,580,690,10.075614,cell_3_7
-Kanaleneiland,s09,priv_vehicle_1377,0,Mo,450,979,7.5393548,cell_11_8
 Kanaleneiland,s09,priv_vehicle_1377,3,Th,522,1111,11.101162,cell_13_8
-Kanaleneiland,s09,priv_vehicle_1377,4,Fr,522,1135,11.101162,cell_13_8
+Kanaleneiland,s09,priv_vehicle_1377,4,Fr,450,1031,7.8829401,cell_11_8
+Kanaleneiland,s09,priv_vehicle_1377,5,Sa,549,647,8.6192894,cell_13_8
 Kanaleneiland,s09,priv_vehicle_1377,6,Su,492,673,9.7069818,cell_13_8
 Kanaleneiland,s09,priv_vehicle_1416,0,Mo,482,1115,8.6735151,cell_13_12
-Kanaleneiland,s09,priv_vehicle_1416,1,Tu,482,1200,8.6735151,cell_13_12
-Kanaleneiland,s09,priv_vehicle_1416,2,We,490,893,13.905953,cell_13_12
-Kanaleneiland,s09,priv_vehicle_1416,4,Fr,520,953,13.905953,cell_13_12
-Kanaleneiland,s09,priv_vehicle_1416,5,Sa,553,648,7.5643598,cell_13_12
-Kanaleneiland,s09,priv_vehicle_1416,6,Su,493,596,7.5643598,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1416,1,Tu,490,849,13.905953,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1416,2,We,482,1180,10.472198,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1416,3,Th,482,1118,9.1748799,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1416,6,Su,486,608,10.866662,cell_13_12
+Kanaleneiland,s09,priv_vehicle_1439,0,Mo,494,1076,12.885908,cell_12_10
+Kanaleneiland,s09,priv_vehicle_1439,1,Tu,494,1012,12.885908,cell_12_10
 Kanaleneiland,s09,priv_vehicle_1439,3,Th,524,1088,12.885908,cell_12_10
 Kanaleneiland,s09,priv_vehicle_1439,4,Fr,404,968,12.885908,cell_12_10
 Kanaleneiland,s09,priv_vehicle_1439,5,Sa,493,641,9.8653801,cell_12_10
 Kanaleneiland,s09,priv_vehicle_1439,6,Su,493,631,9.8653801,cell_12_10
-Kanaleneiland,s09,priv_vehicle_1651,2,We,446,1065,7.1496763,cell_17_11
-Kanaleneiland,s09,priv_vehicle_1725,0,Mo,493,967,10.787299,cell_6_8
+Kanaleneiland,s09,priv_vehicle_1651,4,Fr,446,1122,9.5739485,cell_17_11
 Kanaleneiland,s09,priv_vehicle_1725,1,Tu,493,1085,13.543533,cell_6_8
 Kanaleneiland,s09,priv_vehicle_1725,2,We,463,973,10.787299,cell_6_8
+Kanaleneiland,s09,priv_vehicle_1725,3,Th,463,956,13.543533,cell_6_8
+Kanaleneiland,s09,priv_vehicle_1725,4,Fr,493,1022,13.543533,cell_6_8
 Kanaleneiland,s09,priv_vehicle_1725,5,Sa,522,605,8.2687019,cell_6_8
 Kanaleneiland,s09,priv_vehicle_1725,6,Su,522,685,8.2687019,cell_6_8
-Kanaleneiland,s09,priv_vehicle_187,0,Mo,485,986,11.152528,cell_18_11
-Kanaleneiland,s09,priv_vehicle_187,1,Tu,459,1135,11.100368,cell_18_11
-Kanaleneiland,s09,priv_vehicle_187,2,We,515,1024,11.152528,cell_18_11
-Kanaleneiland,s09,priv_vehicle_187,3,Th,455,960,11.152528,cell_18_11
-Kanaleneiland,s09,priv_vehicle_187,5,Sa,517,644,8.209858,cell_18_11
-Kanaleneiland,s09,priv_vehicle_236,0,Mo,525,696,6.7329731,cell_3_4
-Kanaleneiland,s09,priv_vehicle_236,2,We,525,652,6.7329731,cell_3_4
+Kanaleneiland,s09,priv_vehicle_187,1,Tu,455,982,11.152528,cell_18_11
+Kanaleneiland,s09,priv_vehicle_187,2,We,489,1204,11.100368,cell_18_11
+Kanaleneiland,s09,priv_vehicle_187,4,Fr,455,936,11.152528,cell_18_11
+Kanaleneiland,s09,priv_vehicle_217,5,Sa,492,662,6.7935979,cell_11_10
+Kanaleneiland,s09,priv_vehicle_236,3,Th,465,632,6.7329731,cell_3_4
+Kanaleneiland,s09,priv_vehicle_236,6,Su,495,640,6.7329731,cell_3_4
 Kanaleneiland,s09,priv_vehicle_291,1,Tu,493,1085,14.058427,cell_3_5
-Kanaleneiland,s09,priv_vehicle_291,3,Th,463,1055,14.058427,cell_3_5
-Kanaleneiland,s09,priv_vehicle_291,4,Fr,523,1187,14.058427,cell_3_5
+Kanaleneiland,s09,priv_vehicle_291,2,We,489,955,13.501838,cell_3_5
+Kanaleneiland,s09,priv_vehicle_291,4,Fr,459,913,13.501838,cell_3_5
 Kanaleneiland,s09,priv_vehicle_291,5,Sa,606,769,10.466891,cell_3_5
+Kanaleneiland,s09,priv_vehicle_291,6,Su,516,617,10.466891,cell_3_5
 Kanaleneiland,s09,priv_vehicle_364,0,Mo,490,1033,13.441578,cell_7_5
-Kanaleneiland,s09,priv_vehicle_364,1,Tu,460,945,13.441578,cell_7_5
+Kanaleneiland,s09,priv_vehicle_364,2,We,460,963,13.441578,cell_7_5
+Kanaleneiland,s09,priv_vehicle_364,3,Th,460,993,13.441578,cell_7_5
 Kanaleneiland,s09,priv_vehicle_364,4,Fr,490,1033,13.441578,cell_7_5
-Kanaleneiland,s09,priv_vehicle_364,5,Sa,514,692,10.643194,cell_7_5
-Kanaleneiland,s09,priv_vehicle_451,2,We,548,668,9.1135602,cell_12_9
-Kanaleneiland,s09,priv_vehicle_451,4,Fr,608,710,9.1135602,cell_12_9
-Kanaleneiland,s09,priv_vehicle_464,2,We,493,1112,13.616681,cell_9_6
+Kanaleneiland,s09,priv_vehicle_364,6,Su,514,644,10.643194,cell_7_5
+Kanaleneiland,s09,priv_vehicle_451,3,Th,393,635,7.8691912,cell_11_8
+Kanaleneiland,s09,priv_vehicle_464,0,Mo,493,1301,13.616681,cell_9_6
+Kanaleneiland,s09,priv_vehicle_464,1,Tu,463,1121,13.616681,cell_9_6
+Kanaleneiland,s09,priv_vehicle_464,3,Th,433,1073,13.616681,cell_9_6
 Kanaleneiland,s09,priv_vehicle_464,4,Fr,463,1082,13.616681,cell_9_6
 Kanaleneiland,s09,priv_vehicle_464,5,Sa,520,720,8.4678807,cell_9_6
-Kanaleneiland,s09,priv_vehicle_464,6,Su,430,553,11.290508,cell_9_6
 Kanaleneiland,s09,priv_vehicle_513,0,Mo,456,1141,13.982129,cell_13_12
 Kanaleneiland,s09,priv_vehicle_513,2,We,456,1099,13.982129,cell_13_12
-Kanaleneiland,s09,priv_vehicle_513,4,Fr,456,1153,13.982129,cell_13_12
+Kanaleneiland,s09,priv_vehicle_513,3,Th,456,1101,13.982129,cell_13_12
 Kanaleneiland,s09,priv_vehicle_513,5,Sa,456,1111,13.982129,cell_13_12
 Kanaleneiland,s09,priv_vehicle_513,6,Su,516,692,11.909115,cell_13_12
-Kanaleneiland,s09,priv_vehicle_571,0,Mo,456,956,12.85513,cell_10_10
-Kanaleneiland,s09,priv_vehicle_571,4,Fr,486,1024,12.85513,cell_10_10
-Kanaleneiland,s09,priv_vehicle_575,0,Mo,487,1024,10.088528,cell_11_8
-Kanaleneiland,s09,priv_vehicle_575,1,Tu,487,921,8.4491003,cell_11_8
-Kanaleneiland,s09,priv_vehicle_575,6,Su,417,671,7.600631,cell_11_8
-Kanaleneiland,s09,priv_vehicle_603,2,We,463,692,11.385839,cell_10_10
-Kanaleneiland,s09,priv_vehicle_603,4,Fr,433,587,8.5393789,cell_10_10
+Kanaleneiland,s09,priv_vehicle_571,2,We,456,938,12.85513,cell_10_10
+Kanaleneiland,s09,priv_vehicle_571,5,Sa,516,988,12.85513,cell_10_10
+Kanaleneiland,s09,priv_vehicle_603,0,Mo,523,715,8.5393789,cell_10_10
 Kanaleneiland,s09,priv_vehicle_603,5,Sa,488,685,6.1656981,cell_10_11
-Kanaleneiland,s09,priv_vehicle_68,1,Tu,400,815,12.188406,cell_4_7
-Kanaleneiland,s09,priv_vehicle_68,2,We,522,620,7.7949651,cell_4_7
-Kanaleneiland,s09,priv_vehicle_68,3,Th,462,560,7.7949651,cell_4_7
-Kanaleneiland,s09,priv_vehicle_68,4,Fr,490,1006,15.27251,cell_4_7
-Kanaleneiland,s09,priv_vehicle_68,5,Sa,459,551,9.2523114,cell_4_7
+Kanaleneiland,s09,priv_vehicle_68,2,We,490,903,12.188406,cell_4_7
+Kanaleneiland,s09,priv_vehicle_68,4,Fr,552,712,10.393287,cell_4_7
+Kanaleneiland,s09,priv_vehicle_68,5,Sa,462,592,7.7949651,cell_4_7
+Kanaleneiland,s09,priv_vehicle_68,6,Su,582,787,10.393287,cell_4_7
 Kanaleneiland,s09,priv_vehicle_859,0,Mo,462,1083,13.158845,cell_16_13
-Kanaleneiland,s09,priv_vehicle_859,1,Tu,522,1141,13.158845,cell_16_13
-Kanaleneiland,s09,priv_vehicle_859,6,Su,520,640,10.025811,cell_16_13
-Kanaleneiland,s09,priv_vehicle_903,0,Mo,509,1117,11.980786,cell_18_13
-Kanaleneiland,s09,priv_vehicle_903,1,Tu,509,1087,11.980786,cell_18_13
-Kanaleneiland,s09,priv_vehicle_903,4,Fr,472,773,7.5693239,cell_18_14
+Kanaleneiland,s09,priv_vehicle_859,2,We,462,1091,13.158845,cell_16_13
+Kanaleneiland,s09,priv_vehicle_903,2,We,449,1029,11.980786,cell_18_13
+Kanaleneiland,s09,priv_vehicle_903,4,Fr,479,1031,11.980786,cell_18_13
+Kanaleneiland,s09,priv_vehicle_903,5,Sa,538,755,9.0916922,cell_18_13
 Kanaleneiland,s09,priv_vehicle_903,6,Su,478,621,9.0916922,cell_18_13
-Kanaleneiland,s09,priv_vehicle_911,0,Mo,451,923,9.2964818,cell_16_12
-Kanaleneiland,s09,priv_vehicle_911,1,Tu,451,847,8.9229117,cell_16_12
 Kanaleneiland,s09,priv_vehicle_911,2,We,451,871,9.3250292,cell_16_12
 Kanaleneiland,s09,priv_vehicle_911,4,Fr,451,898,7.835618,cell_16_12
 Kanaleneiland,s09,priv_vehicle_911,6,Su,520,642,10.911837,cell_16_13
-Oog in Al,s010,priv_vehicle_105,0,Mo,493,840,10.615948,cell_5_3
 Oog in Al,s010,priv_vehicle_105,1,Tu,493,893,13.383988,cell_5_3
-Oog in Al,s010,priv_vehicle_105,2,We,463,845,13.383988,cell_5_3
+Oog in Al,s010,priv_vehicle_105,3,Th,493,954,10.615948,cell_5_3
 Oog in Al,s010,priv_vehicle_105,4,Fr,433,827,13.383988,cell_5_3
-Oog in Al,s010,priv_vehicle_105,6,Su,549,675,11.072162,cell_5_3
+Oog in Al,s010,priv_vehicle_105,5,Sa,579,722,8.3041214,cell_5_3
 Oog in Al,s010,priv_vehicle_124,0,Mo,640,958,12.614773,cell_4_3
 Oog in Al,s010,priv_vehicle_124,1,Tu,520,699,9.46108,cell_4_3
 Oog in Al,s010,priv_vehicle_124,2,We,520,705,9.46108,cell_4_3
-Oog in Al,s010,priv_vehicle_124,3,Th,460,605,9.46108,cell_4_3
-Oog in Al,s010,priv_vehicle_124,4,Fr,434,757,9.9595436,cell_4_3
+Oog in Al,s010,priv_vehicle_124,3,Th,554,690,7.4696577,cell_4_3
+Oog in Al,s010,priv_vehicle_124,4,Fr,580,731,9.46108,cell_4_3
 Oog in Al,s010,priv_vehicle_124,5,Sa,550,747,9.46108,cell_4_3
 Oog in Al,s010,priv_vehicle_124,6,Su,460,748,12.614773,cell_4_3
-Oog in Al,s010,priv_vehicle_2,1,Tu,489,1021,12.434959,cell_6_2
-Oog in Al,s010,priv_vehicle_2,3,Th,524,951,10.714244,cell_6_2
-Oog in Al,s010,priv_vehicle_2,4,Fr,494,944,13.488868,cell_6_2
+Oog in Al,s010,priv_vehicle_2,0,Mo,464,869,10.714244,cell_6_2
+Oog in Al,s010,priv_vehicle_2,2,We,489,989,12.434959,cell_6_2
+Oog in Al,s010,priv_vehicle_2,4,Fr,519,1069,12.434959,cell_6_2
 Oog in Al,s010,priv_vehicle_2,5,Sa,522,713,11.098495,cell_6_2
-Oog in Al,s010,priv_vehicle_2,6,Su,582,687,8.3238712,cell_6_2
+Oog in Al,s010,priv_vehicle_20,0,Mo,455,558,10.815203,cell_9_2
 Oog in Al,s010,priv_vehicle_20,1,Tu,523,936,12.754657,cell_9_2
-Oog in Al,s010,priv_vehicle_20,2,We,485,656,10.815203,cell_9_2
+Oog in Al,s010,priv_vehicle_20,2,We,493,1017,12.754657,cell_9_2
 Oog in Al,s010,priv_vehicle_20,4,Fr,455,558,10.815203,cell_9_2
-Oog in Al,s010,priv_vehicle_20,6,Su,455,681,14.420271,cell_9_2
-Oog in Al,s010,priv_vehicle_224,1,Tu,491,1086,13.729985,cell_8_1
+Oog in Al,s010,priv_vehicle_20,5,Sa,492,618,10.342591,cell_9_2
+Oog in Al,s010,priv_vehicle_224,0,Mo,491,1145,17.30177,cell_8_1
 Oog in Al,s010,priv_vehicle_224,3,Th,521,1114,13.729985,cell_8_1
-Oog in Al,s010,priv_vehicle_224,5,Sa,461,1078,13.729985,cell_8_1
 Oog in Al,s010,priv_vehicle_224,6,Su,608,772,14.287139,cell_8_1
-Oog in Al,s010,priv_vehicle_230,2,We,495,1139,11.895133,cell_4_4
-Oog in Al,s010,priv_vehicle_230,5,Sa,584,691,9.6680625,cell_4_4
+Oog in Al,s010,priv_vehicle_230,0,Mo,461,864,11.984086,cell_4_4
+Oog in Al,s010,priv_vehicle_230,1,Tu,525,1199,11.895133,cell_4_4
+Oog in Al,s010,priv_vehicle_230,2,We,491,872,11.984086,cell_4_4
+Oog in Al,s010,priv_vehicle_230,3,Th,495,1196,11.895133,cell_4_4
+Oog in Al,s010,priv_vehicle_230,4,Fr,491,874,11.984086,cell_4_4
+Oog in Al,s010,priv_vehicle_230,5,Sa,550,681,9.0917986,cell_4_4
+Oog in Al,s010,priv_vehicle_236,0,Mo,463,1036,12.608645,cell_2_2
+Oog in Al,s010,priv_vehicle_236,1,Tu,433,1045,12.608645,cell_2_2
+Oog in Al,s010,priv_vehicle_236,2,We,463,1078,12.608645,cell_2_2
 Oog in Al,s010,priv_vehicle_236,3,Th,463,997,10.055531,cell_2_2
-Oog in Al,s010,priv_vehicle_236,4,Fr,463,1144,12.608645,cell_2_2
-Oog in Al,s010,priv_vehicle_236,5,Sa,492,719,10.212457,cell_2_2
 Oog in Al,s010,priv_vehicle_244,2,We,467,962,7.2193008,cell_9_2
-Oog in Al,s010,priv_vehicle_246,0,Mo,429,1180,12.767341,cell_9_3
-Oog in Al,s010,priv_vehicle_246,1,Tu,519,1142,10.196953,cell_9_3
+Oog in Al,s010,priv_vehicle_244,3,Th,467,987,9.5928561,cell_9_2
+Oog in Al,s010,priv_vehicle_246,2,We,519,1112,10.196953,cell_9_3
 Oog in Al,s010,priv_vehicle_246,3,Th,513,1078,13.303199,cell_9_3
-Oog in Al,s010,priv_vehicle_246,4,Fr,519,1148,10.196953,cell_9_3
+Oog in Al,s010,priv_vehicle_246,5,Sa,519,710,10.28155,cell_9_3
 Oog in Al,s010,priv_vehicle_246,6,Su,429,605,10.28155,cell_9_3
-Oog in Al,s010,priv_vehicle_260,0,Mo,550,651,9.4110709,cell_1_2
-Oog in Al,s010,priv_vehicle_260,1,Tu,490,605,9.4110709,cell_1_2
+Oog in Al,s010,priv_vehicle_260,5,Sa,490,601,9.4110709,cell_1_2
+Oog in Al,s010,priv_vehicle_260,6,Su,580,677,9.4110709,cell_1_2
 Oog in Al,s010,priv_vehicle_266,0,Mo,494,1159,11.928047,cell_7_4
 Oog in Al,s010,priv_vehicle_266,1,Tu,464,1179,11.928047,cell_7_4
-Oog in Al,s010,priv_vehicle_266,2,We,464,1185,11.928047,cell_7_4
 Oog in Al,s010,priv_vehicle_266,3,Th,494,1169,11.928047,cell_7_4
-Oog in Al,s010,priv_vehicle_266,4,Fr,494,1163,11.928047,cell_7_4
+Oog in Al,s010,priv_vehicle_266,5,Sa,580,780,9.4214165,cell_7_4
 Oog in Al,s010,priv_vehicle_266,6,Su,550,647,6.2809443,cell_7_4
 Oog in Al,s010,priv_vehicle_276,0,Mo,430,1034,14.622972,cell_9_2
-Oog in Al,s010,priv_vehicle_276,1,Tu,490,1138,14.622972,cell_9_2
-Oog in Al,s010,priv_vehicle_276,5,Sa,515,687,11.643519,cell_9_2
-Oog in Al,s010,priv_vehicle_308,1,Tu,458,1095,12.307531,cell_8_3
+Oog in Al,s010,priv_vehicle_276,4,Fr,460,1132,14.622972,cell_9_2
+Oog in Al,s010,priv_vehicle_276,6,Su,545,675,11.643519,cell_9_2
+Oog in Al,s010,priv_vehicle_308,0,Mo,458,1089,12.307531,cell_8_3
+Oog in Al,s010,priv_vehicle_308,1,Tu,462,837,9.9668247,cell_8_3
 Oog in Al,s010,priv_vehicle_308,2,We,492,903,9.9668247,cell_8_3
-Oog in Al,s010,priv_vehicle_308,3,Th,432,870,12.546913,cell_8_3
-Oog in Al,s010,priv_vehicle_308,4,Fr,522,930,12.546913,cell_8_3
+Oog in Al,s010,priv_vehicle_308,3,Th,428,1129,12.307531,cell_8_3
+Oog in Al,s010,priv_vehicle_308,4,Fr,488,1095,12.307531,cell_8_3
 Oog in Al,s010,priv_vehicle_308,5,Sa,454,634,9.5579339,cell_8_3
 Oog in Al,s010,priv_vehicle_308,6,Su,609,726,7.7402636,cell_8_3
-Oog in Al,s010,priv_vehicle_331,3,Th,522,1007,10.96339,cell_9_2
+Oog in Al,s010,priv_vehicle_331,1,Tu,490,1184,11.200147,cell_9_2
+Oog in Al,s010,priv_vehicle_331,3,Th,460,1056,8.5547359,cell_9_2
 Oog in Al,s010,priv_vehicle_331,4,Fr,492,949,10.96339,cell_9_2
-Oog in Al,s010,priv_vehicle_331,6,Su,523,610,5.2908222,cell_9_2
+Oog in Al,s010,priv_vehicle_331,6,Su,583,807,8.1343723,cell_9_2
 Oog in Al,s010,priv_vehicle_57,2,We,492,1150,15.542125,cell_3_3
 Oog in Al,s010,priv_vehicle_57,3,Th,522,1200,15.542125,cell_3_3
 Oog in Al,s010,priv_vehicle_57,4,Fr,492,1187,19.801339,cell_3_3
 Oog in Al,s010,priv_vehicle_57,5,Sa,573,683,12.777642,cell_3_3
+Oog in Al,s010,priv_vehicle_57,6,Su,543,653,12.777642,cell_3_3
 Oog in Al,s010,priv_vehicle_6,1,Tu,432,1020,10.705535,cell_4_4
 Oog in Al,s010,priv_vehicle_6,2,We,492,1207,13.366826,cell_4_4
-Oog in Al,s010,priv_vehicle_6,3,Th,462,1032,10.705535,cell_4_4
+Oog in Al,s010,priv_vehicle_6,6,Su,523,627,7.9838721,cell_4_4
+Oog in Al,s010,priv_vehicle_77,0,Mo,463,943,16.547134,cell_4_4
 Oog in Al,s010,priv_vehicle_77,1,Tu,463,859,13.128986,cell_4_4
 Oog in Al,s010,priv_vehicle_77,2,We,493,891,13.128986,cell_4_4
 Oog in Al,s010,priv_vehicle_77,3,Th,493,887,13.128986,cell_4_4
 Oog in Al,s010,priv_vehicle_77,4,Fr,463,879,13.128986,cell_4_4
 Oog in Al,s010,priv_vehicle_77,5,Sa,490,578,10.254444,cell_4_4
-Oog in Al,s010,priv_vehicle_77,6,Su,580,668,10.254444,cell_4_4
 Oog in Al,s01,priv_vehicle_111,0,Mo,483,1178,19.739146,cell_5_2
 Oog in Al,s01,priv_vehicle_111,1,Tu,453,1137,15.654467,cell_5_2
-Oog in Al,s01,priv_vehicle_111,2,We,453,1147,15.654467,cell_5_2
-Oog in Al,s01,priv_vehicle_111,3,Th,453,1125,15.654467,cell_5_2
-Oog in Al,s01,priv_vehicle_111,4,Fr,489,1012,10.536313,cell_5_2
-Oog in Al,s01,priv_vehicle_111,5,Sa,519,687,10.447659,cell_5_2
-Oog in Al,s01,priv_vehicle_111,6,Su,538,738,12.254037,cell_5_2
+Oog in Al,s01,priv_vehicle_111,3,Th,399,918,10.536313,cell_5_2
+Oog in Al,s01,priv_vehicle_111,4,Fr,483,1173,15.654467,cell_5_2
+Oog in Al,s01,priv_vehicle_111,5,Sa,568,710,12.254037,cell_5_2
 Oog in Al,s01,priv_vehicle_115,0,Mo,464,1063,10.684386,cell_6_3
-Oog in Al,s01,priv_vehicle_115,1,Tu,494,1101,10.684386,cell_6_3
 Oog in Al,s01,priv_vehicle_115,2,We,494,1089,10.684386,cell_6_3
 Oog in Al,s01,priv_vehicle_115,3,Th,462,1049,11.992417,cell_6_3
-Oog in Al,s01,priv_vehicle_115,5,Sa,552,668,11.088187,cell_6_3
-Oog in Al,s01,priv_vehicle_115,6,Su,552,779,11.088187,cell_6_3
+Oog in Al,s01,priv_vehicle_115,4,Fr,462,1055,11.992417,cell_6_3
+Oog in Al,s01,priv_vehicle_115,6,Su,430,559,9.2833422,cell_6_3
 Oog in Al,s01,priv_vehicle_141,1,Tu,432,548,9.3040708,cell_9_2
 Oog in Al,s01,priv_vehicle_141,2,We,467,1137,13.499164,cell_9_2
 Oog in Al,s01,priv_vehicle_141,3,Th,467,1101,10.693235,cell_9_2
-Oog in Al,s01,priv_vehicle_141,4,Fr,527,1185,13.499164,cell_9_2
-Oog in Al,s01,priv_vehicle_141,5,Sa,552,680,9.3040708,cell_9_2
-Oog in Al,s01,priv_vehicle_141,6,Su,582,676,9.3040708,cell_9_2
+Oog in Al,s01,priv_vehicle_141,4,Fr,462,544,9.3040708,cell_9_2
+Oog in Al,s01,priv_vehicle_141,5,Sa,527,1131,10.693235,cell_9_2
+Oog in Al,s01,priv_vehicle_141,6,Su,464,662,11.223717,cell_9_2
 Oog in Al,s01,priv_vehicle_154,1,Tu,465,876,15.244806,cell_7_4
 Oog in Al,s01,priv_vehicle_154,2,We,405,790,15.244806,cell_7_4
-Oog in Al,s01,priv_vehicle_154,3,Th,495,928,15.244806,cell_7_4
 Oog in Al,s01,priv_vehicle_154,4,Fr,525,992,15.244806,cell_7_4
 Oog in Al,s01,priv_vehicle_154,5,Sa,489,633,12.432471,cell_7_4
 Oog in Al,s01,priv_vehicle_154,6,Su,549,671,12.432471,cell_7_4
-Oog in Al,s01,priv_vehicle_159,2,We,489,1031,13.484765,cell_9_2
+Oog in Al,s01,priv_vehicle_159,0,Mo,489,1023,13.484765,cell_9_2
 Oog in Al,s01,priv_vehicle_159,4,Fr,459,1025,13.484765,cell_9_2
-Oog in Al,s01,priv_vehicle_159,6,Su,484,605,10.677789,cell_9_2
-Oog in Al,s01,priv_vehicle_161,3,Th,495,686,6.7981193,cell_8_2
-Oog in Al,s01,priv_vehicle_17,0,Mo,430,1083,13.014741,cell_5_3
-Oog in Al,s01,priv_vehicle_17,1,Tu,486,1077,12.235369,cell_5_3
-Oog in Al,s01,priv_vehicle_17,2,We,460,1055,10.367011,cell_5_3
-Oog in Al,s01,priv_vehicle_17,4,Fr,460,1140,13.014741,cell_5_3
+Oog in Al,s01,priv_vehicle_159,5,Sa,544,709,10.677789,cell_9_2
+Oog in Al,s01,priv_vehicle_161,1,Tu,495,616,6.7981193,cell_8_2
+Oog in Al,s01,priv_vehicle_161,2,We,585,722,6.7981193,cell_8_2
+Oog in Al,s01,priv_vehicle_161,4,Fr,585,744,6.7981193,cell_8_2
+Oog in Al,s01,priv_vehicle_161,6,Su,555,718,6.7981193,cell_8_2
+Oog in Al,s01,priv_vehicle_17,0,Mo,456,1055,12.235369,cell_5_3
+Oog in Al,s01,priv_vehicle_17,2,We,456,1123,12.235369,cell_5_3
+Oog in Al,s01,priv_vehicle_17,4,Fr,486,1087,12.235369,cell_5_3
 Oog in Al,s01,priv_vehicle_17,5,Sa,488,666,7.943189,cell_5_3
 Oog in Al,s01,priv_vehicle_17,6,Su,488,610,7.943189,cell_5_3
-Oog in Al,s01,priv_vehicle_173,2,We,493,1085,11.015257,cell_9_1
-Oog in Al,s01,priv_vehicle_173,5,Sa,494,619,8.1681239,cell_9_1
+Oog in Al,s01,priv_vehicle_173,6,Su,494,579,8.1681239,cell_9_1
+Oog in Al,s01,priv_vehicle_191,1,Tu,519,1162,12.402178,cell_8_1
 Oog in Al,s01,priv_vehicle_191,2,We,489,1114,12.402178,cell_8_1
 Oog in Al,s01,priv_vehicle_191,3,Th,459,1138,12.402178,cell_8_1
+Oog in Al,s01,priv_vehicle_191,4,Fr,489,1180,12.402178,cell_8_1
+Oog in Al,s01,priv_vehicle_191,5,Sa,573,788,9.8183984,cell_8_1
 Oog in Al,s01,priv_vehicle_191,6,Su,603,721,6.5455989,cell_8_1
-Oog in Al,s01,priv_vehicle_208,4,Fr,498,1053,9.2748689,cell_9_4
+Oog in Al,s01,priv_vehicle_208,0,Mo,438,1052,11.549998,cell_9_4
+Oog in Al,s01,priv_vehicle_208,2,We,528,1217,11.549998,cell_9_4
+Oog in Al,s01,priv_vehicle_208,3,Th,468,1064,11.549998,cell_9_4
 Oog in Al,s01,priv_vehicle_208,5,Sa,498,628,6.8253882,cell_9_4
 Oog in Al,s01,priv_vehicle_210,0,Mo,494,1079,10.31377,cell_9_3
-Oog in Al,s01,priv_vehicle_210,2,We,494,1120,13.048402,cell_9_3
-Oog in Al,s01,priv_vehicle_210,3,Th,430,1092,14.105127,cell_9_3
-Oog in Al,s01,priv_vehicle_210,4,Fr,490,1152,14.105127,cell_9_3
-Oog in Al,s01,priv_vehicle_210,5,Sa,542,655,11.378083,cell_9_3
+Oog in Al,s01,priv_vehicle_210,1,Tu,490,1235,17.897821,cell_9_3
+Oog in Al,s01,priv_vehicle_210,2,We,490,1150,14.105127,cell_9_3
+Oog in Al,s01,priv_vehicle_210,3,Th,464,1049,10.31377,cell_9_3
+Oog in Al,s01,priv_vehicle_210,4,Fr,464,1123,13.048402,cell_9_3
+Oog in Al,s01,priv_vehicle_210,5,Sa,550,639,8.2038955,cell_9_3
 Oog in Al,s01,priv_vehicle_210,6,Su,542,655,11.378083,cell_9_3
 Oog in Al,s01,priv_vehicle_237,1,Tu,557,695,7.1345677,cell_9_4
+Oog in Al,s01,priv_vehicle_237,3,Th,557,721,7.1345677,cell_9_4
+Oog in Al,s01,priv_vehicle_237,4,Fr,497,727,9.5127569,cell_9_4
 Oog in Al,s01,priv_vehicle_237,5,Sa,527,707,7.1345677,cell_9_4
-Oog in Al,s01,priv_vehicle_237,6,Su,497,629,7.1345677,cell_9_4
 Oog in Al,s01,priv_vehicle_248,0,Mo,436,1073,10.636406,cell_4_4
-Oog in Al,s01,priv_vehicle_248,2,We,496,1079,10.636406,cell_4_4
-Oog in Al,s01,priv_vehicle_248,5,Sa,496,608,7.9196712,cell_4_4
-Oog in Al,s01,priv_vehicle_248,6,Su,586,692,7.9196712,cell_4_4
-Oog in Al,s01,priv_vehicle_258,0,Mo,525,1174,9.5919461,cell_5_2
+Oog in Al,s01,priv_vehicle_258,4,Fr,462,952,12.16758,cell_5_2
 Oog in Al,s01,priv_vehicle_258,5,Sa,492,1004,12.16758,cell_5_2
 Oog in Al,s01,priv_vehicle_258,6,Su,496,644,7.1036371,cell_5_2
 Oog in Al,s01,priv_vehicle_266,0,Mo,484,1189,12.833946,cell_1_1
+Oog in Al,s01,priv_vehicle_266,1,Tu,484,1217,12.833946,cell_1_1
 Oog in Al,s01,priv_vehicle_266,2,We,454,1179,12.833946,cell_1_1
+Oog in Al,s01,priv_vehicle_266,3,Th,424,1143,12.833946,cell_1_1
 Oog in Al,s01,priv_vehicle_266,4,Fr,454,1191,12.833946,cell_1_1
 Oog in Al,s01,priv_vehicle_266,5,Sa,481,614,6.5632217,cell_1_1
+Oog in Al,s01,priv_vehicle_266,6,Su,541,746,9.8448325,cell_1_1
 Oog in Al,s01,priv_vehicle_268,0,Mo,484,1192,13.547221,cell_2_1
 Oog in Al,s01,priv_vehicle_268,1,Tu,484,1159,13.547221,cell_2_1
-Oog in Al,s01,priv_vehicle_268,2,We,424,1114,13.547221,cell_2_1
+Oog in Al,s01,priv_vehicle_268,3,Th,424,1123,13.547221,cell_2_1
 Oog in Al,s01,priv_vehicle_268,4,Fr,514,1300,13.547221,cell_2_1
-Oog in Al,s01,priv_vehicle_268,5,Sa,448,681,11.272275,cell_2_1
+Oog in Al,s01,priv_vehicle_268,5,Sa,502,649,10.251003,cell_2_1
 Oog in Al,s01,priv_vehicle_268,6,Su,478,650,8.4542064,cell_2_1
-Oog in Al,s01,priv_vehicle_274,0,Mo,517,1190,13.11484,cell_9_4
 Oog in Al,s01,priv_vehicle_274,2,We,457,1121,13.11484,cell_9_4
 Oog in Al,s01,priv_vehicle_274,3,Th,457,1136,13.11484,cell_9_4
-Oog in Al,s01,priv_vehicle_274,4,Fr,487,1150,10.408937,cell_9_4
-Oog in Al,s01,priv_vehicle_274,5,Sa,573,694,8.1177089,cell_9_4
+Oog in Al,s01,priv_vehicle_277,0,Mo,486,1150,12.344837,cell_8_4
+Oog in Al,s01,priv_vehicle_277,1,Tu,521,1215,11.539162,cell_8_4
 Oog in Al,s01,priv_vehicle_277,2,We,431,1140,11.539162,cell_8_4
-Oog in Al,s01,priv_vehicle_277,4,Fr,486,1132,12.344837,cell_8_4
-Oog in Al,s01,priv_vehicle_277,5,Sa,456,583,9.2511887,cell_8_4
-Oog in Al,s01,priv_vehicle_277,6,Su,576,719,9.2511887,cell_8_4
+Oog in Al,s01,priv_vehicle_277,3,Th,486,1140,12.344837,cell_8_4
+Oog in Al,s01,priv_vehicle_277,6,Su,582,742,9.1218422,cell_8_4
+Oog in Al,s01,priv_vehicle_287,0,Mo,493,1117,14.068235,cell_6_1
 Oog in Al,s01,priv_vehicle_287,1,Tu,493,1240,14.068235,cell_6_1
 Oog in Al,s01,priv_vehicle_287,2,We,433,1057,11.141549,cell_6_1
-Oog in Al,s01,priv_vehicle_287,3,Th,518,974,13.326009,cell_6_1
+Oog in Al,s01,priv_vehicle_287,3,Th,493,1081,11.141549,cell_6_1
 Oog in Al,s01,priv_vehicle_287,4,Fr,428,956,13.326009,cell_6_1
 Oog in Al,s01,priv_vehicle_287,5,Sa,429,625,11.706743,cell_6_1
 Oog in Al,s01,priv_vehicle_287,6,Su,459,583,8.780057,cell_6_1
 Oog in Al,s01,priv_vehicle_301,0,Mo,494,1109,13.029534,cell_3_2
 Oog in Al,s01,priv_vehicle_301,1,Tu,464,1054,10.332637,cell_3_2
-Oog in Al,s01,priv_vehicle_301,2,We,434,1086,10.332637,cell_3_2
-Oog in Al,s01,priv_vehicle_301,3,Th,459,987,13.153288,cell_3_2
-Oog in Al,s01,priv_vehicle_301,4,Fr,524,1163,13.029534,cell_3_2
+Oog in Al,s01,priv_vehicle_301,4,Fr,429,881,13.153288,cell_3_2
 Oog in Al,s01,priv_vehicle_301,5,Sa,581,725,10.787589,cell_3_2
-Oog in Al,s01,priv_vehicle_301,6,Su,426,527,10.258638,cell_3_2
-Oog in Al,s01,priv_vehicle_309,3,Th,484,1128,9.0308271,cell_4_4
+Oog in Al,s01,priv_vehicle_301,6,Su,581,740,10.787589,cell_3_2
+Oog in Al,s01,priv_vehicle_309,0,Mo,454,1212,12.300181,cell_4_4
+Oog in Al,s01,priv_vehicle_309,4,Fr,514,1252,12.300181,cell_4_4
+Oog in Al,s01,priv_vehicle_309,5,Sa,566,816,9.808061,cell_4_4
 Oog in Al,s01,priv_vehicle_309,6,Su,476,680,9.808061,cell_4_4
 Oog in Al,s01,priv_vehicle_319,0,Mo,443,1097,7.1944502,cell_4_0
-Oog in Al,s01,priv_vehicle_319,2,We,518,1157,12.653144,cell_5_0
-Oog in Al,s01,priv_vehicle_319,3,Th,488,1095,12.653144,cell_5_0
-Oog in Al,s01,priv_vehicle_319,4,Fr,443,1154,7.1945222,cell_4_0
-Oog in Al,s01,priv_vehicle_319,5,Sa,484,620,9.8675725,cell_5_0
-Oog in Al,s01,priv_vehicle_319,6,Su,522,649,9.1810462,cell_5_0
-Oog in Al,s01,priv_vehicle_37,0,Mo,487,632,9.0305728,cell_5_4
-Oog in Al,s01,priv_vehicle_37,1,Tu,457,685,12.040764,cell_5_4
-Oog in Al,s01,priv_vehicle_37,2,We,521,723,7.5881454,cell_5_4
-Oog in Al,s01,priv_vehicle_37,3,Th,551,717,7.5881454,cell_5_4
-Oog in Al,s01,priv_vehicle_37,4,Fr,517,754,9.0305728,cell_5_4
+Oog in Al,s01,priv_vehicle_319,3,Th,443,1156,10.053444,cell_4_0
+Oog in Al,s01,priv_vehicle_319,4,Fr,458,1065,12.653144,cell_5_0
+Oog in Al,s01,priv_vehicle_319,5,Sa,443,1105,5.8208017,cell_4_0
+Oog in Al,s01,priv_vehicle_319,6,Su,514,636,9.8675725,cell_5_0
+Oog in Al,s01,priv_vehicle_37,0,Mo,491,667,7.5881454,cell_5_4
+Oog in Al,s01,priv_vehicle_37,2,We,487,664,9.0305728,cell_5_4
+Oog in Al,s01,priv_vehicle_37,3,Th,457,668,9.0305728,cell_5_4
+Oog in Al,s01,priv_vehicle_37,5,Sa,491,665,7.5881454,cell_5_4
+Oog in Al,s01,priv_vehicle_37,6,Su,551,745,7.5881454,cell_5_4
+Oog in Al,s01,priv_vehicle_5,1,Tu,488,636,9.2202223,cell_4_2
 Oog in Al,s01,priv_vehicle_5,2,We,398,552,6.9151668,cell_4_2
+Oog in Al,s01,priv_vehicle_5,3,Th,578,765,9.2202223,cell_4_2
 Oog in Al,s01,priv_vehicle_5,4,Fr,428,579,9.2202223,cell_4_2
 Oog in Al,s01,priv_vehicle_62,0,Mo,466,1145,13.453845,cell_9_2
-Oog in Al,s01,priv_vehicle_62,1,Tu,436,939,10.695982,cell_9_2
 Oog in Al,s01,priv_vehicle_62,2,We,526,1007,10.695982,cell_9_2
+Oog in Al,s01,priv_vehicle_62,4,Fr,526,1035,10.695982,cell_9_2
+Oog in Al,s01,priv_vehicle_62,5,Sa,496,1073,13.453845,cell_9_2
 Oog in Al,s01,priv_vehicle_62,6,Su,464,635,11.031453,cell_9_2
-Oog in Al,s02,priv_vehicle_104,1,Tu,583,761,7.5480762,cell_8_3
-Oog in Al,s02,priv_vehicle_174,0,Mo,430,996,13.226063,cell_6_1
+Oog in Al,s02,priv_vehicle_104,2,We,613,823,7.5480762,cell_8_3
+Oog in Al,s02,priv_vehicle_104,4,Fr,493,703,7.5480762,cell_8_3
+Oog in Al,s02,priv_vehicle_104,6,Su,553,872,10.064102,cell_8_3
+Oog in Al,s02,priv_vehicle_174,4,Fr,460,1050,13.226063,cell_6_1
 Oog in Al,s02,priv_vehicle_174,6,Su,517,686,10.268769,cell_6_1
-Oog in Al,s02,priv_vehicle_180,1,Tu,459,1034,14.244674,cell_5_1
+Oog in Al,s02,priv_vehicle_180,0,Mo,494,1075,9.7729488,cell_5_1
+Oog in Al,s02,priv_vehicle_180,1,Tu,494,1113,12.234392,cell_5_1
 Oog in Al,s02,priv_vehicle_180,2,We,429,1052,14.244674,cell_5_1
-Oog in Al,s02,priv_vehicle_180,3,Th,464,1081,9.7729488,cell_5_1
-Oog in Al,s02,priv_vehicle_182,1,Tu,519,908,10.627142,cell_9_3
+Oog in Al,s02,priv_vehicle_180,5,Sa,614,845,9.8457745,cell_5_1
+Oog in Al,s02,priv_vehicle_182,2,We,459,887,13.298151,cell_9_3
 Oog in Al,s02,priv_vehicle_182,3,Th,519,910,10.627142,cell_9_3
 Oog in Al,s02,priv_vehicle_182,4,Fr,489,898,10.627142,cell_9_3
-Oog in Al,s02,priv_vehicle_182,5,Sa,609,743,8.0130263,cell_9_3
-Oog in Al,s02,priv_vehicle_213,0,Mo,466,1222,12.810304,cell_5_3
 Oog in Al,s02,priv_vehicle_213,1,Tu,494,1083,15.479041,cell_5_3
-Oog in Al,s02,priv_vehicle_213,2,We,494,1169,15.479041,cell_5_3
+Oog in Al,s02,priv_vehicle_213,3,Th,464,1071,15.479041,cell_5_3
 Oog in Al,s02,priv_vehicle_213,4,Fr,466,1081,12.810304,cell_5_3
-Oog in Al,s02,priv_vehicle_213,5,Sa,488,604,12.405513,cell_5_3
+Oog in Al,s02,priv_vehicle_213,5,Sa,496,1165,12.810304,cell_5_3
 Oog in Al,s02,priv_vehicle_213,6,Su,518,612,12.405513,cell_5_3
-Oog in Al,s02,priv_vehicle_217,0,Mo,525,1066,12.839961,cell_3_3
 Oog in Al,s02,priv_vehicle_217,1,Tu,525,1048,12.839961,cell_3_3
-Oog in Al,s02,priv_vehicle_217,3,Th,495,1026,12.839961,cell_3_3
 Oog in Al,s02,priv_vehicle_217,4,Fr,495,1110,12.839961,cell_3_3
-Oog in Al,s02,priv_vehicle_217,5,Sa,399,509,10.360272,cell_3_3
 Oog in Al,s02,priv_vehicle_217,6,Su,579,681,6.9068478,cell_3_3
-Oog in Al,s02,priv_vehicle_236,0,Mo,432,1140,17.652885,cell_4_3
-Oog in Al,s02,priv_vehicle_236,2,We,462,1055,13.968971,cell_4_3
-Oog in Al,s02,priv_vehicle_236,3,Th,492,1127,13.968971,cell_4_3
-Oog in Al,s02,priv_vehicle_236,4,Fr,462,1133,13.968971,cell_4_3
-Oog in Al,s02,priv_vehicle_236,6,Su,488,633,11.051742,cell_4_3
-Oog in Al,s02,priv_vehicle_241,0,Mo,527,1109,9.3858745,cell_8_4
+Oog in Al,s02,priv_vehicle_236,5,Sa,578,673,11.051742,cell_4_3
+Oog in Al,s02,priv_vehicle_241,0,Mo,435,825,15.660951,cell_8_4
 Oog in Al,s02,priv_vehicle_241,1,Tu,465,809,15.660951,cell_8_4
-Oog in Al,s02,priv_vehicle_241,3,Th,495,845,15.660951,cell_8_4
+Oog in Al,s02,priv_vehicle_241,2,We,465,825,15.660951,cell_8_4
 Oog in Al,s02,priv_vehicle_241,4,Fr,435,813,15.660951,cell_8_4
 Oog in Al,s02,priv_vehicle_241,5,Sa,490,627,12.527483,cell_8_4
+Oog in Al,s02,priv_vehicle_241,6,Su,550,677,12.527483,cell_8_4
 Oog in Al,s02,priv_vehicle_254,0,Mo,462,1078,10.648702,cell_3_1
+Oog in Al,s02,priv_vehicle_254,4,Fr,492,1009,8.6331417,cell_3_1
 Oog in Al,s02,priv_vehicle_254,5,Sa,556,692,8.0622395,cell_3_1
-Oog in Al,s02,priv_vehicle_258,0,Mo,521,968,10.457444,cell_7_4
 Oog in Al,s02,priv_vehicle_258,1,Tu,461,890,10.457444,cell_7_4
-Oog in Al,s02,priv_vehicle_258,4,Fr,461,918,13.091675,cell_7_4
+Oog in Al,s02,priv_vehicle_258,2,We,491,930,13.091675,cell_7_4
 Oog in Al,s02,priv_vehicle_258,5,Sa,521,665,7.9026912,cell_7_4
+Oog in Al,s02,priv_vehicle_258,6,Su,431,596,10.536922,cell_7_4
 Oog in Al,s02,priv_vehicle_275,0,Mo,435,996,15.359098,cell_5_4
 Oog in Al,s02,priv_vehicle_275,1,Tu,465,1040,15.359098,cell_5_4
 Oog in Al,s02,priv_vehicle_275,2,We,525,1064,15.359098,cell_5_4
-Oog in Al,s02,priv_vehicle_275,3,Th,495,1171,10.16381,cell_5_4
-Oog in Al,s02,priv_vehicle_275,4,Fr,465,1175,10.16381,cell_5_4
+Oog in Al,s02,priv_vehicle_275,3,Th,465,1050,15.359098,cell_5_4
+Oog in Al,s02,priv_vehicle_275,4,Fr,465,1070,15.359098,cell_5_4
 Oog in Al,s02,priv_vehicle_275,5,Sa,545,810,12.760553,cell_5_4
 Oog in Al,s02,priv_vehicle_275,6,Su,515,698,12.760553,cell_5_4
-Oog in Al,s02,priv_vehicle_277,1,Tu,490,1044,11.514497,cell_9_3
-Oog in Al,s02,priv_vehicle_277,3,Th,430,934,11.514497,cell_9_3
-Oog in Al,s02,priv_vehicle_277,4,Fr,460,964,11.514497,cell_9_3
+Oog in Al,s02,priv_vehicle_277,5,Sa,458,613,8.8331178,cell_9_3
+Oog in Al,s02,priv_vehicle_282,0,Mo,467,1088,11.489036,cell_2_3
 Oog in Al,s02,priv_vehicle_282,1,Tu,527,1133,11.489036,cell_2_3
-Oog in Al,s02,priv_vehicle_282,2,We,527,1089,9.1744755,cell_2_3
-Oog in Al,s02,priv_vehicle_282,4,Fr,464,877,11.916596,cell_2_3
 Oog in Al,s02,priv_vehicle_282,5,Sa,552,681,9.2425617,cell_2_3
-Oog in Al,s02,priv_vehicle_296,0,Mo,527,1086,8.0733697,cell_10_2
-Oog in Al,s02,priv_vehicle_296,2,We,437,1047,10.057429,cell_10_2
-Oog in Al,s02,priv_vehicle_296,5,Sa,467,1112,8.0733697,cell_10_2
+Oog in Al,s02,priv_vehicle_282,6,Su,462,601,9.2425617,cell_2_3
 Oog in Al,s02,priv_vehicle_310,0,Mo,524,622,6.7969718,cell_8_1
+Oog in Al,s02,priv_vehicle_310,1,Tu,524,630,9.0626291,cell_8_1
 Oog in Al,s02,priv_vehicle_310,2,We,490,1138,13.063372,cell_8_1
 Oog in Al,s02,priv_vehicle_310,3,Th,490,1092,13.063372,cell_8_1
-Oog in Al,s02,priv_vehicle_310,5,Sa,487,585,10.195895,cell_8_1
+Oog in Al,s02,priv_vehicle_310,5,Sa,464,606,9.0626291,cell_8_1
+Oog in Al,s02,priv_vehicle_310,6,Su,554,658,6.7969718,cell_8_1
 Oog in Al,s02,priv_vehicle_314,1,Tu,495,1141,11.926524,cell_8_5
 Oog in Al,s02,priv_vehicle_314,2,We,495,1069,11.926524,cell_8_5
-Oog in Al,s02,priv_vehicle_314,3,Th,525,1099,11.926524,cell_8_5
-Oog in Al,s02,priv_vehicle_314,4,Fr,465,1125,14.978331,cell_8_5
+Oog in Al,s02,priv_vehicle_314,3,Th,493,1024,13.477095,cell_8_5
+Oog in Al,s02,priv_vehicle_314,4,Fr,493,1022,13.477095,cell_8_5
 Oog in Al,s02,priv_vehicle_314,5,Sa,583,751,12.207228,cell_8_5
-Oog in Al,s02,priv_vehicle_325,5,Sa,524,658,7.2194959,cell_6_4
-Oog in Al,s02,priv_vehicle_325,6,Su,554,681,9.6259946,cell_6_4
+Oog in Al,s02,priv_vehicle_314,6,Su,521,661,10.447909,cell_8_5
+Oog in Al,s02,priv_vehicle_325,0,Mo,464,960,12.062552,cell_6_4
+Oog in Al,s02,priv_vehicle_325,4,Fr,524,990,12.062552,cell_6_4
 Oog in Al,s02,priv_vehicle_355,0,Mo,490,945,9.1281175,cell_10_1
-Oog in Al,s02,priv_vehicle_355,2,We,490,881,9.1281175,cell_10_1
+Oog in Al,s02,priv_vehicle_355,1,Tu,460,940,11.453049,cell_10_1
 Oog in Al,s02,priv_vehicle_355,3,Th,490,917,9.1281175,cell_10_1
-Oog in Al,s02,priv_vehicle_355,4,Fr,490,919,11.453049,cell_10_1
-Oog in Al,s02,priv_vehicle_355,5,Sa,519,661,6.9747933,cell_10_1
 Oog in Al,s02,priv_vehicle_355,6,Su,489,609,6.9747933,cell_10_1
+Oog in Al,s02,priv_vehicle_385,0,Mo,491,868,11.624357,cell_4_1
 Oog in Al,s02,priv_vehicle_385,2,We,431,854,11.624357,cell_4_1
 Oog in Al,s02,priv_vehicle_385,3,Th,521,874,8.7452478,cell_4_1
-Oog in Al,s02,priv_vehicle_385,4,Fr,491,914,11.624357,cell_4_1
 Oog in Al,s02,priv_vehicle_385,5,Sa,522,603,5.7582179,cell_4_1
-Oog in Al,s02,priv_vehicle_41,0,Mo,465,1123,13.379196,cell_8_2
+Oog in Al,s02,priv_vehicle_385,6,Su,522,702,8.6373269,cell_4_1
 Oog in Al,s02,priv_vehicle_41,1,Tu,525,1102,10.60226,cell_8_2
-Oog in Al,s02,priv_vehicle_41,3,Th,465,1042,10.60226,cell_8_2
-Oog in Al,s02,priv_vehicle_41,6,Su,520,649,9.4162053,cell_8_2
+Oog in Al,s02,priv_vehicle_41,3,Th,462,1095,12.24776,cell_8_2
+Oog in Al,s02,priv_vehicle_41,4,Fr,465,1076,10.60226,cell_8_2
+Oog in Al,s02,priv_vehicle_41,5,Sa,462,545,8.3308086,cell_8_2
+Oog in Al,s02,priv_vehicle_41,6,Su,432,515,8.3308086,cell_8_2
 Oog in Al,s02,priv_vehicle_64,0,Mo,422,537,10.707827,cell_3_0
-Oog in Al,s02,priv_vehicle_64,2,We,572,773,14.277103,cell_3_0
+Oog in Al,s02,priv_vehicle_64,1,Tu,542,665,10.707827,cell_3_0
 Oog in Al,s02,priv_vehicle_64,3,Th,512,625,10.707827,cell_3_0
 Oog in Al,s02,priv_vehicle_64,4,Fr,542,663,10.707827,cell_3_0
 Oog in Al,s02,priv_vehicle_64,5,Sa,572,737,10.707827,cell_3_0
 Oog in Al,s02,priv_vehicle_64,6,Su,452,605,10.707827,cell_3_0
+Oog in Al,s02,priv_vehicle_78,1,Tu,460,586,9.6248789,cell_7_4
 Oog in Al,s02,priv_vehicle_78,2,We,496,1094,12.255015,cell_7_4
 Oog in Al,s02,priv_vehicle_78,3,Th,496,1151,12.255015,cell_7_4
-Oog in Al,s02,priv_vehicle_78,4,Fr,580,724,9.6248789,cell_7_4
-Oog in Al,s02,priv_vehicle_78,6,Su,495,621,7.4623231,cell_7_4
+Oog in Al,s02,priv_vehicle_78,4,Fr,526,1116,9.7675742,cell_7_4
+Oog in Al,s02,priv_vehicle_78,5,Sa,580,718,9.6248789,cell_7_4
+Oog in Al,s02,priv_vehicle_78,6,Su,490,656,9.6248789,cell_7_4
 Oog in Al,s03,priv_vehicle_101,0,Mo,462,1147,14.367433,cell_7_1
 Oog in Al,s03,priv_vehicle_101,1,Tu,492,1084,11.38321,cell_7_1
 Oog in Al,s03,priv_vehicle_101,3,Th,462,1090,14.367433,cell_7_1
-Oog in Al,s03,priv_vehicle_101,4,Fr,462,1084,11.38321,cell_7_1
 Oog in Al,s03,priv_vehicle_101,5,Sa,578,733,11.936894,cell_7_1
-Oog in Al,s03,priv_vehicle_111,3,Th,459,609,7.7496812,cell_5_0
-Oog in Al,s03,priv_vehicle_111,5,Sa,492,631,8.7199511,cell_5_0
-Oog in Al,s03,priv_vehicle_111,6,Su,429,609,7.7496812,cell_5_0
+Oog in Al,s03,priv_vehicle_101,6,Su,458,670,11.936894,cell_7_1
+Oog in Al,s03,priv_vehicle_111,0,Mo,459,689,7.7496812,cell_5_0
+Oog in Al,s03,priv_vehicle_111,2,We,552,916,8.7199511,cell_5_0
+Oog in Al,s03,priv_vehicle_111,4,Fr,489,635,7.7496812,cell_5_0
+Oog in Al,s03,priv_vehicle_111,6,Su,552,753,6.5399633,cell_5_0
+Oog in Al,s03,priv_vehicle_125,0,Mo,484,999,14.681187,cell_6_4
 Oog in Al,s03,priv_vehicle_125,2,We,484,1017,14.681187,cell_6_4
+Oog in Al,s03,priv_vehicle_125,3,Th,454,995,14.681187,cell_6_4
 Oog in Al,s03,priv_vehicle_125,4,Fr,514,1053,14.681187,cell_6_4
 Oog in Al,s03,priv_vehicle_125,5,Sa,538,787,11.6206,cell_6_4
-Oog in Al,s03,priv_vehicle_125,6,Su,568,847,11.6206,cell_6_4
-Oog in Al,s03,priv_vehicle_151,1,Tu,497,1120,9.2704572,cell_3_1
+Oog in Al,s03,priv_vehicle_151,0,Mo,467,1032,9.2704572,cell_3_1
+Oog in Al,s03,priv_vehicle_151,1,Tu,494,866,12.301602,cell_3_1
 Oog in Al,s03,priv_vehicle_151,2,We,464,856,12.301602,cell_3_1
-Oog in Al,s03,priv_vehicle_151,3,Th,524,920,12.301602,cell_3_1
-Oog in Al,s03,priv_vehicle_151,5,Sa,585,705,9.5458485,cell_3_1
-Oog in Al,s03,priv_vehicle_164,1,Tu,497,655,7.7930844,cell_8_1
-Oog in Al,s03,priv_vehicle_164,5,Sa,527,729,7.7930844,cell_8_1
-Oog in Al,s03,priv_vehicle_17,0,Mo,462,931,13.437505,cell_6_2
-Oog in Al,s03,priv_vehicle_17,5,Sa,467,571,8.659357,cell_6_2
-Oog in Al,s03,priv_vehicle_17,6,Su,520,629,10.394805,cell_6_2
-Oog in Al,s03,priv_vehicle_233,0,Mo,494,655,7.3543104,cell_3_3
-Oog in Al,s03,priv_vehicle_233,2,We,524,633,7.3543104,cell_3_3
-Oog in Al,s03,priv_vehicle_233,3,Th,643,842,7.604678,cell_3_3
-Oog in Al,s03,priv_vehicle_233,4,Fr,554,829,9.8057472,cell_3_3
-Oog in Al,s03,priv_vehicle_233,5,Sa,523,777,10.139571,cell_3_3
-Oog in Al,s03,priv_vehicle_256,2,We,483,1134,12.07651,cell_10_2
-Oog in Al,s03,priv_vehicle_256,4,Fr,461,872,11.050313,cell_10_2
-Oog in Al,s03,priv_vehicle_265,0,Mo,524,1129,14.150854,cell_4_3
+Oog in Al,s03,priv_vehicle_151,4,Fr,497,1096,9.2704572,cell_3_1
+Oog in Al,s03,priv_vehicle_151,6,Su,585,658,7.1593864,cell_3_1
+Oog in Al,s03,priv_vehicle_164,2,We,557,721,7.7930844,cell_8_1
+Oog in Al,s03,priv_vehicle_164,6,Su,460,739,7.0532196,cell_7_0
+Oog in Al,s03,priv_vehicle_17,0,Mo,495,1150,11.234404,cell_6_2
+Oog in Al,s03,priv_vehicle_17,3,Th,465,1138,11.234404,cell_6_2
+Oog in Al,s03,priv_vehicle_17,4,Fr,522,1047,13.437505,cell_6_2
+Oog in Al,s03,priv_vehicle_17,5,Sa,550,723,10.394805,cell_6_2
+Oog in Al,s03,priv_vehicle_233,1,Tu,583,742,7.604678,cell_3_3
+Oog in Al,s03,priv_vehicle_256,0,Mo,453,1108,12.07651,cell_10_2
+Oog in Al,s03,priv_vehicle_256,4,Fr,513,1172,12.07651,cell_10_2
+Oog in Al,s03,priv_vehicle_256,5,Sa,573,702,9.0104395,cell_10_2
+Oog in Al,s03,priv_vehicle_265,1,Tu,464,1081,14.150854,cell_4_3
 Oog in Al,s03,priv_vehicle_265,2,We,524,1101,14.150854,cell_4_3
-Oog in Al,s03,priv_vehicle_265,4,Fr,464,1041,14.150854,cell_4_3
+Oog in Al,s03,priv_vehicle_265,3,Th,524,1101,14.150854,cell_4_3
 Oog in Al,s03,priv_vehicle_265,5,Sa,587,761,11.009083,cell_4_3
-Oog in Al,s03,priv_vehicle_265,6,Su,492,614,10.873242,cell_4_3
-Oog in Al,s03,priv_vehicle_274,2,We,461,1083,14.002592,cell_4_3
-Oog in Al,s03,priv_vehicle_281,1,Tu,487,928,12.4935,cell_4_2
+Oog in Al,s03,priv_vehicle_274,0,Mo,491,1093,14.002592,cell_4_3
+Oog in Al,s03,priv_vehicle_274,5,Sa,576,696,11.067347,cell_4_3
+Oog in Al,s03,priv_vehicle_281,2,We,517,944,12.4935,cell_4_2
+Oog in Al,s03,priv_vehicle_281,3,Th,517,968,12.4935,cell_4_2
+Oog in Al,s03,priv_vehicle_281,4,Fr,427,856,12.4935,cell_4_2
+Oog in Al,s03,priv_vehicle_281,5,Sa,515,667,9.6250738,cell_4_2
+Oog in Al,s03,priv_vehicle_289,2,We,494,1094,8.7397191,cell_10_2
 Oog in Al,s03,priv_vehicle_289,4,Fr,494,1132,8.7397191,cell_10_2
-Oog in Al,s03,priv_vehicle_297,1,Tu,453,1034,9.1814461,cell_6_1
+Oog in Al,s03,priv_vehicle_289,6,Su,422,587,7.47693,cell_10_2
+Oog in Al,s03,priv_vehicle_297,0,Mo,453,1230,9.1701164,cell_6_1
 Oog in Al,s03,priv_vehicle_297,2,We,491,1109,14.208537,cell_6_1
-Oog in Al,s03,priv_vehicle_297,3,Th,431,1047,14.208537,cell_6_1
-Oog in Al,s03,priv_vehicle_297,5,Sa,491,1175,14.208537,cell_6_1
-Oog in Al,s03,priv_vehicle_297,6,Su,544,650,11.357099,cell_6_1
-Oog in Al,s03,priv_vehicle_300,0,Mo,461,1160,14.318667,cell_2_2
-Oog in Al,s03,priv_vehicle_300,1,Tu,494,1040,12.587287,cell_2_2
-Oog in Al,s03,priv_vehicle_300,2,We,494,1142,12.587287,cell_2_2
-Oog in Al,s03,priv_vehicle_300,3,Th,464,995,10.060901,cell_2_2
-Oog in Al,s03,priv_vehicle_300,4,Fr,461,1096,14.318667,cell_2_2
+Oog in Al,s03,priv_vehicle_300,1,Tu,491,1090,14.318667,cell_2_2
+Oog in Al,s03,priv_vehicle_300,3,Th,491,1168,18.124292,cell_2_2
+Oog in Al,s03,priv_vehicle_300,4,Fr,464,1023,10.060901,cell_2_2
 Oog in Al,s03,priv_vehicle_300,5,Sa,606,767,11.416876,cell_2_2
 Oog in Al,s03,priv_vehicle_300,6,Su,546,647,11.416876,cell_2_2
+Oog in Al,s03,priv_vehicle_321,0,Mo,494,853,9.4941222,cell_7_3
 Oog in Al,s03,priv_vehicle_321,1,Tu,461,1090,12.6695,cell_7_3
 Oog in Al,s03,priv_vehicle_321,2,We,464,963,11.876665,cell_7_3
-Oog in Al,s03,priv_vehicle_321,3,Th,491,1130,12.6695,cell_7_3
-Oog in Al,s03,priv_vehicle_321,4,Fr,464,827,9.4941222,cell_7_3
-Oog in Al,s03,priv_vehicle_321,6,Su,487,638,9.9366976,cell_7_3
-Oog in Al,s03,priv_vehicle_325,4,Fr,491,1110,11.590162,cell_10_4
-Oog in Al,s03,priv_vehicle_335,3,Th,523,1099,12.806597,cell_2_2
+Oog in Al,s03,priv_vehicle_321,4,Fr,491,1086,12.6695,cell_7_3
+Oog in Al,s03,priv_vehicle_321,5,Sa,577,748,9.9366976,cell_7_3
 Oog in Al,s03,priv_vehicle_335,4,Fr,463,1021,12.806597,cell_2_2
-Oog in Al,s03,priv_vehicle_335,6,Su,612,802,10.372795,cell_2_2
-Oog in Al,s03,priv_vehicle_348,0,Mo,480,1191,12.39524,cell_9_5
-Oog in Al,s03,priv_vehicle_348,4,Fr,516,1109,8.5065954,cell_9_5
-Oog in Al,s03,priv_vehicle_348,5,Sa,509,689,9.3779322,cell_9_5
-Oog in Al,s03,priv_vehicle_348,6,Su,569,691,9.3779322,cell_9_5
+Oog in Al,s03,priv_vehicle_335,5,Sa,492,649,10.372795,cell_2_2
+Oog in Al,s03,priv_vehicle_348,0,Mo,456,1061,8.5065954,cell_9_5
+Oog in Al,s03,priv_vehicle_348,2,We,510,1171,12.39524,cell_9_5
+Oog in Al,s03,priv_vehicle_348,3,Th,450,1123,12.39524,cell_9_5
+Oog in Al,s03,priv_vehicle_348,4,Fr,510,1189,12.39524,cell_9_5
 Oog in Al,s03,priv_vehicle_50,0,Mo,492,1099,7.9549285,cell_5_4
-Oog in Al,s03,priv_vehicle_50,2,We,460,1060,11.181606,cell_5_4
-Oog in Al,s03,priv_vehicle_50,3,Th,522,1103,7.9549285,cell_5_4
-Oog in Al,s03,priv_vehicle_50,4,Fr,430,1044,11.181606,cell_5_4
-Oog in Al,s03,priv_vehicle_52,0,Mo,457,1112,13.55019,cell_9_1
-Oog in Al,s03,priv_vehicle_52,1,Tu,487,1180,13.55019,cell_9_1
+Oog in Al,s03,priv_vehicle_50,1,Tu,462,1067,7.9549285,cell_5_4
+Oog in Al,s03,priv_vehicle_50,2,We,492,1069,7.9549285,cell_5_4
+Oog in Al,s03,priv_vehicle_50,3,Th,490,1100,11.181606,cell_5_4
+Oog in Al,s03,priv_vehicle_50,6,Su,389,566,6.2348792,cell_6_4
+Oog in Al,s03,priv_vehicle_52,3,Th,427,1046,13.55019,cell_9_1
+Oog in Al,s03,priv_vehicle_52,4,Fr,487,1128,13.55019,cell_9_1
 Oog in Al,s03,priv_vehicle_52,6,Su,514,640,10.485648,cell_9_1
 Oog in Al,s03,priv_vehicle_6,0,Mo,466,1037,13.217433,cell_5_1
 Oog in Al,s03,priv_vehicle_6,1,Tu,526,1120,10.491661,cell_5_1
-Oog in Al,s03,priv_vehicle_6,2,We,466,1076,13.217433,cell_5_1
+Oog in Al,s03,priv_vehicle_6,3,Th,466,1037,13.217433,cell_5_1
+Oog in Al,s03,priv_vehicle_6,4,Fr,496,1036,10.491661,cell_5_1
 Oog in Al,s03,priv_vehicle_6,5,Sa,524,730,10.903088,cell_5_1
 Oog in Al,s03,priv_vehicle_6,6,Su,494,601,8.1773159,cell_5_1
-Oog in Al,s03,priv_vehicle_69,0,Mo,460,1052,14.062875,cell_9_3
+Oog in Al,s03,priv_vehicle_69,0,Mo,495,1151,11.905563,cell_9_3
+Oog in Al,s03,priv_vehicle_69,1,Tu,465,1208,11.905563,cell_9_3
+Oog in Al,s03,priv_vehicle_69,2,We,430,1004,14.062875,cell_9_3
 Oog in Al,s03,priv_vehicle_69,3,Th,460,1044,14.062875,cell_9_3
-Oog in Al,s03,priv_vehicle_69,5,Sa,435,1166,11.905563,cell_9_3
 Oog in Al,s03,priv_vehicle_69,6,Su,494,607,7.2053174,cell_9_3
 Oog in Al,s03,priv_vehicle_74,0,Mo,463,1076,11.965624,cell_5_3
-Oog in Al,s03,priv_vehicle_74,2,We,433,1046,11.965624,cell_5_3
-Oog in Al,s03,priv_vehicle_74,3,Th,493,1049,9.5137061,cell_5_3
+Oog in Al,s03,priv_vehicle_74,1,Tu,459,1116,11.899121,cell_5_3
+Oog in Al,s03,priv_vehicle_74,2,We,519,1148,11.899121,cell_5_3
+Oog in Al,s03,priv_vehicle_74,3,Th,489,1118,11.899121,cell_5_3
 Oog in Al,s03,priv_vehicle_74,4,Fr,433,1103,11.965624,cell_5_3
-Oog in Al,s03,priv_vehicle_74,5,Sa,521,635,7.3557547,cell_5_3
+Oog in Al,s03,priv_vehicle_74,5,Sa,606,738,9.2343403,cell_5_3
 Oog in Al,s03,priv_vehicle_74,6,Su,486,608,9.2343403,cell_5_3
-Oog in Al,s03,priv_vehicle_92,0,Mo,523,1099,12.332854,cell_7_3
+Oog in Al,s03,priv_vehicle_92,0,Mo,491,1151,15.443024,cell_7_3
 Oog in Al,s03,priv_vehicle_92,1,Tu,493,1132,12.332854,cell_7_3
-Oog in Al,s03,priv_vehicle_92,3,Th,433,1057,12.332854,cell_7_3
-Oog in Al,s03,priv_vehicle_92,4,Fr,431,1055,15.443024,cell_7_3
-Oog in Al,s03,priv_vehicle_92,5,Sa,573,710,12.533222,cell_7_3
-Oog in Al,s03,priv_vehicle_92,6,Su,584,708,7.2985538,cell_7_3
-Oog in Al,s04,priv_vehicle_193,1,Tu,425,1095,13.200921,cell_2_1
+Oog in Al,s03,priv_vehicle_92,2,We,463,1060,12.332854,cell_7_3
+Oog in Al,s03,priv_vehicle_92,3,Th,521,1147,15.443024,cell_7_3
+Oog in Al,s03,priv_vehicle_92,5,Sa,464,625,9.731405,cell_7_3
+Oog in Al,s03,priv_vehicle_92,6,Su,573,700,12.533222,cell_7_3
 Oog in Al,s04,priv_vehicle_193,2,We,425,1081,13.200921,cell_2_1
-Oog in Al,s04,priv_vehicle_193,6,Su,511,627,10.299522,cell_2_1
-Oog in Al,s04,priv_vehicle_2,1,Tu,488,1134,12.516884,cell_6_3
-Oog in Al,s04,priv_vehicle_2,3,Th,488,1142,12.516884,cell_6_3
-Oog in Al,s04,priv_vehicle_2,4,Fr,493,1151,10.073999,cell_6_3
-Oog in Al,s04,priv_vehicle_2,6,Su,455,558,9.654259,cell_6_3
-Oog in Al,s04,priv_vehicle_211,1,Tu,521,673,7.9669459,cell_1_1
-Oog in Al,s04,priv_vehicle_211,3,Th,551,701,7.9669459,cell_1_1
+Oog in Al,s04,priv_vehicle_2,0,Mo,488,1102,12.516884,cell_6_3
+Oog in Al,s04,priv_vehicle_2,1,Tu,433,1037,10.073999,cell_6_3
+Oog in Al,s04,priv_vehicle_2,2,We,493,1216,12.71796,cell_6_3
+Oog in Al,s04,priv_vehicle_2,6,Su,460,680,10.575845,cell_6_3
+Oog in Al,s04,priv_vehicle_211,0,Mo,461,637,7.9669459,cell_1_1
+Oog in Al,s04,priv_vehicle_211,2,We,431,593,7.9669459,cell_1_1
+Oog in Al,s04,priv_vehicle_211,4,Fr,401,541,7.9669459,cell_1_1
 Oog in Al,s04,priv_vehicle_211,5,Sa,491,687,7.9669459,cell_1_1
 Oog in Al,s04,priv_vehicle_211,6,Su,521,705,7.9669459,cell_1_1
 Oog in Al,s04,priv_vehicle_219,1,Tu,521,1184,12.563458,cell_7_2
 Oog in Al,s04,priv_vehicle_219,4,Fr,461,1096,12.563458,cell_7_2
 Oog in Al,s04,priv_vehicle_219,5,Sa,521,633,6.2252937,cell_7_2
+Oog in Al,s04,priv_vehicle_219,6,Su,551,748,9.3379406,cell_7_2
 Oog in Al,s04,priv_vehicle_225,0,Mo,461,610,9.3613854,cell_2_1
 Oog in Al,s04,priv_vehicle_225,1,Tu,461,654,9.3613854,cell_2_1
+Oog in Al,s04,priv_vehicle_225,2,We,461,763,12.481847,cell_2_1
 Oog in Al,s04,priv_vehicle_225,3,Th,581,778,9.3613854,cell_2_1
-Oog in Al,s04,priv_vehicle_225,4,Fr,491,684,9.3613854,cell_2_1
+Oog in Al,s04,priv_vehicle_225,5,Sa,521,676,9.3613854,cell_2_1
 Oog in Al,s04,priv_vehicle_225,6,Su,491,670,9.3613854,cell_2_1
-Oog in Al,s04,priv_vehicle_316,2,We,495,1140,11.805774,cell_5_3
-Oog in Al,s04,priv_vehicle_316,5,Sa,639,763,9.3184769,cell_5_3
-Oog in Al,s04,priv_vehicle_316,6,Su,464,565,7.1890632,cell_5_3
-Oog in Al,s04,priv_vehicle_330,0,Mo,491,1122,12.954189,cell_7_4
-Oog in Al,s04,priv_vehicle_330,1,Tu,461,1084,12.954189,cell_7_4
-Oog in Al,s04,priv_vehicle_330,3,Th,461,1108,12.954189,cell_7_4
+Oog in Al,s04,priv_vehicle_316,0,Mo,435,1089,11.805774,cell_5_3
+Oog in Al,s04,priv_vehicle_316,1,Tu,525,1194,11.805774,cell_5_3
+Oog in Al,s04,priv_vehicle_316,3,Th,465,1134,11.805774,cell_5_3
+Oog in Al,s04,priv_vehicle_316,4,Fr,490,1115,12.306171,cell_5_3
+Oog in Al,s04,priv_vehicle_316,6,Su,549,649,9.3184769,cell_5_3
 Oog in Al,s04,priv_vehicle_330,4,Fr,521,1106,12.954189,cell_7_4
+Oog in Al,s04,priv_vehicle_330,6,Su,431,609,9.7438425,cell_7_4
+Oog in Al,s04,priv_vehicle_351,0,Mo,466,1124,13.613093,cell_5_1
 Oog in Al,s04,priv_vehicle_351,1,Tu,466,978,10.831761,cell_5_1
 Oog in Al,s04,priv_vehicle_351,3,Th,526,1044,10.831761,cell_5_1
-Oog in Al,s04,priv_vehicle_351,5,Sa,526,1097,13.613093,cell_5_1
+Oog in Al,s04,priv_vehicle_351,4,Fr,526,1079,13.613093,cell_5_1
+Oog in Al,s04,priv_vehicle_351,6,Su,465,620,11.125328,cell_5_1
 Oog in Al,s04,priv_vehicle_355,0,Mo,465,1119,14.080974,cell_7_1
 Oog in Al,s04,priv_vehicle_355,1,Tu,435,1070,11.194165,cell_7_1
-Oog in Al,s04,priv_vehicle_355,5,Sa,403,668,11.547238,cell_7_1
+Oog in Al,s04,priv_vehicle_355,2,We,495,1149,14.080974,cell_7_1
+Oog in Al,s04,priv_vehicle_355,3,Th,465,1089,14.080974,cell_7_1
 Oog in Al,s04,priv_vehicle_355,6,Su,493,626,11.547238,cell_7_1
 Oog in Al,s04,priv_vehicle_362,0,Mo,462,965,10.206738,cell_9_1
 Oog in Al,s04,priv_vehicle_362,1,Tu,492,995,10.206738,cell_9_1
 Oog in Al,s04,priv_vehicle_362,2,We,522,1098,13.779725,cell_9_1
-Oog in Al,s04,priv_vehicle_362,4,Fr,522,1156,13.779725,cell_9_1
-Oog in Al,s04,priv_vehicle_362,5,Sa,429,585,10.718961,cell_9_1
+Oog in Al,s04,priv_vehicle_362,3,Th,462,1092,13.779725,cell_9_1
+Oog in Al,s04,priv_vehicle_362,6,Su,549,667,10.718961,cell_9_1
 Oog in Al,s04,priv_vehicle_98,0,Mo,574,717,11.338484,cell_6_1
+Oog in Al,s04,priv_vehicle_98,1,Tu,454,716,15.117978,cell_6_1
+Oog in Al,s04,priv_vehicle_98,2,We,514,637,11.338484,cell_6_1
+Oog in Al,s04,priv_vehicle_98,3,Th,604,723,11.338484,cell_6_1
 Oog in Al,s04,priv_vehicle_98,4,Fr,484,635,11.338484,cell_6_1
 Oog in Al,s04,priv_vehicle_98,5,Sa,544,707,11.338484,cell_6_1
-Oog in Al,s04,priv_vehicle_98,6,Su,544,717,11.338484,cell_6_1
 Oog in Al,s05,priv_vehicle_103,1,Tu,494,1014,9.4973388,cell_4_1
-Oog in Al,s05,priv_vehicle_103,6,Su,614,808,9.4459048,cell_4_1
-Oog in Al,s05,priv_vehicle_154,0,Mo,526,,0,
-Oog in Al,s05,priv_vehicle_154,1,Tu,520,693,8.2258196,cell_9_1
+Oog in Al,s05,priv_vehicle_103,2,We,464,980,9.4973388,cell_4_1
+Oog in Al,s05,priv_vehicle_103,3,Th,494,1052,11.858815,cell_4_1
+Oog in Al,s05,priv_vehicle_103,5,Sa,554,709,9.4459048,cell_4_1
 Oog in Al,s05,priv_vehicle_154,2,We,526,,0,
-Oog in Al,s05,priv_vehicle_154,3,Th,580,832,10.967759,cell_9_1
-Oog in Al,s05,priv_vehicle_154,4,Fr,526,,0,
 Oog in Al,s05,priv_vehicle_154,5,Sa,520,715,8.2258196,cell_9_1
-Oog in Al,s05,priv_vehicle_178,0,Mo,637,805,8.5932751,cell_8_3
-Oog in Al,s05,priv_vehicle_178,1,Tu,577,773,8.5932751,cell_8_3
+Oog in Al,s05,priv_vehicle_154,6,Su,518,655,9.1750529,cell_9_1
+Oog in Al,s05,priv_vehicle_178,0,Mo,551,699,7.1116224,cell_8_3
+Oog in Al,s05,priv_vehicle_178,1,Tu,521,685,7.1116224,cell_8_3
 Oog in Al,s05,priv_vehicle_178,2,We,457,581,8.5932751,cell_8_3
-Oog in Al,s05,priv_vehicle_178,3,Th,457,752,11.4577,cell_8_3
-Oog in Al,s05,priv_vehicle_178,4,Fr,487,659,8.5932751,cell_8_3
-Oog in Al,s05,priv_vehicle_178,5,Sa,487,667,8.5932751,cell_8_3
-Oog in Al,s05,priv_vehicle_178,6,Su,517,699,8.5932751,cell_8_3
-Oog in Al,s05,priv_vehicle_21,1,Tu,496,1225,6.3591819,cell_1_2
+Oog in Al,s05,priv_vehicle_178,3,Th,401,547,7.1116224,cell_8_3
+Oog in Al,s05,priv_vehicle_178,4,Fr,521,701,7.1116224,cell_8_3
 Oog in Al,s05,priv_vehicle_21,5,Sa,518,705,8.1935055,cell_1_2
-Oog in Al,s05,priv_vehicle_215,1,Tu,524,1085,12.035448,cell_8_1
-Oog in Al,s05,priv_vehicle_215,5,Sa,550,682,9.4202677,cell_8_1
+Oog in Al,s05,priv_vehicle_21,6,Su,518,691,8.1935055,cell_1_2
+Oog in Al,s05,priv_vehicle_215,0,Mo,464,987,12.035448,cell_8_1
+Oog in Al,s05,priv_vehicle_215,2,We,524,1115,12.035448,cell_8_1
+Oog in Al,s05,priv_vehicle_215,4,Fr,494,1073,12.035448,cell_8_1
+Oog in Al,s05,priv_vehicle_231,1,Tu,523,1150,11.557465,cell_7_1
+Oog in Al,s05,priv_vehicle_231,2,We,446,1144,7.3032859,cell_7_0
 Oog in Al,s05,priv_vehicle_231,3,Th,446,1156,5.9103056,cell_7_0
-Oog in Al,s05,priv_vehicle_231,5,Sa,465,602,9.3070684,cell_7_1
+Oog in Al,s05,priv_vehicle_231,5,Sa,493,1096,11.557465,cell_7_1
 Oog in Al,s05,priv_vehicle_231,6,Su,585,770,9.3070684,cell_7_1
-Oog in Al,s05,priv_vehicle_267,1,Tu,522,1093,8.2216238,cell_9_3
+Oog in Al,s05,priv_vehicle_267,0,Mo,462,1148,10.254621,cell_9_3
 Oog in Al,s05,priv_vehicle_267,2,We,517,987,12.273283,cell_9_3
-Oog in Al,s05,priv_vehicle_267,3,Th,427,933,12.273283,cell_9_3
-Oog in Al,s05,priv_vehicle_267,5,Sa,509,685,6.6143145,cell_8_2
+Oog in Al,s05,priv_vehicle_267,3,Th,462,1115,10.254621,cell_9_3
+Oog in Al,s05,priv_vehicle_267,4,Fr,462,1028,10.254621,cell_9_3
+Oog in Al,s05,priv_vehicle_267,6,Su,543,653,9.5258186,cell_9_3
 Oog in Al,s05,priv_vehicle_277,0,Mo,547,697,9.8664735,cell_10_2
 Oog in Al,s05,priv_vehicle_277,1,Tu,517,623,9.8664735,cell_10_2
-Oog in Al,s05,priv_vehicle_277,2,We,402,861,9.8481294,cell_10_2
+Oog in Al,s05,priv_vehicle_277,2,We,517,615,9.8664735,cell_10_2
 Oog in Al,s05,priv_vehicle_277,3,Th,492,1005,9.8481294,cell_10_2
-Oog in Al,s05,priv_vehicle_277,5,Sa,522,640,7.3733832,cell_10_2
+Oog in Al,s05,priv_vehicle_277,4,Fr,462,953,12.305924,cell_10_2
+Oog in Al,s05,priv_vehicle_277,5,Sa,457,587,9.8664735,cell_10_2
+Oog in Al,s05,priv_vehicle_277,6,Su,582,831,9.8311777,cell_10_2
 Oog in Al,s05,priv_vehicle_280,0,Mo,513,638,9.8942454,cell_5_1
 Oog in Al,s05,priv_vehicle_280,2,We,423,604,9.8942454,cell_5_1
 Oog in Al,s05,priv_vehicle_280,4,Fr,543,732,9.8942454,cell_5_1
-Oog in Al,s05,priv_vehicle_280,5,Sa,543,694,9.8942454,cell_5_1
-Oog in Al,s05,priv_vehicle_299,0,Mo,461,1164,13.916779,cell_2_1
-Oog in Al,s05,priv_vehicle_299,1,Tu,461,1113,13.916779,cell_2_1
-Oog in Al,s05,priv_vehicle_299,2,We,491,1206,13.916779,cell_2_1
-Oog in Al,s05,priv_vehicle_299,4,Fr,491,1206,13.916779,cell_2_1
-Oog in Al,s05,priv_vehicle_303,0,Mo,459,1073,12.804494,cell_5_1
-Oog in Al,s05,priv_vehicle_303,3,Th,494,951,11.333097,cell_5_1
-Oog in Al,s05,priv_vehicle_303,5,Sa,456,614,9.8557789,cell_5_1
+Oog in Al,s05,priv_vehicle_280,6,Su,513,642,9.8942454,cell_5_1
+Oog in Al,s05,priv_vehicle_299,1,Tu,487,1123,11.883385,cell_2_1
+Oog in Al,s05,priv_vehicle_299,4,Fr,517,1147,11.883385,cell_2_1
+Oog in Al,s05,priv_vehicle_299,5,Sa,487,599,8.931292,cell_2_1
+Oog in Al,s05,priv_vehicle_299,6,Su,518,651,8.6452234,cell_2_1
+Oog in Al,s05,priv_vehicle_303,1,Tu,464,843,11.333097,cell_5_1
+Oog in Al,s05,priv_vehicle_303,2,We,399,1045,12.804494,cell_5_1
+Oog in Al,s05,priv_vehicle_303,3,Th,489,1127,12.804494,cell_5_1
+Oog in Al,s05,priv_vehicle_303,4,Fr,399,1091,12.804494,cell_5_1
+Oog in Al,s05,priv_vehicle_303,5,Sa,494,701,9.1163467,cell_5_1
+Oog in Al,s05,priv_vehicle_303,6,Su,524,605,6.83726,cell_5_1
 Oog in Al,s05,priv_vehicle_313,1,Tu,527,1187,12.910873,cell_7_2
-Oog in Al,s05,priv_vehicle_313,4,Fr,467,1096,10.254733,cell_7_2
+Oog in Al,s05,priv_vehicle_313,2,We,437,1103,12.910873,cell_7_2
 Oog in Al,s05,priv_vehicle_313,5,Sa,495,629,7.9684191,cell_7_2
-Oog in Al,s05,priv_vehicle_313,6,Su,555,679,7.9684191,cell_7_2
-Oog in Al,s05,priv_vehicle_315,0,Mo,522,1192,14.858792,cell_4_1
-Oog in Al,s05,priv_vehicle_315,1,Tu,462,1096,14.858792,cell_4_1
 Oog in Al,s05,priv_vehicle_315,2,We,522,1178,14.858792,cell_4_1
-Oog in Al,s05,priv_vehicle_315,3,Th,432,1062,14.858792,cell_4_1
 Oog in Al,s05,priv_vehicle_315,4,Fr,492,1112,14.858792,cell_4_1
 Oog in Al,s05,priv_vehicle_315,6,Su,605,716,11.964201,cell_4_1
-Oog in Al,s05,priv_vehicle_71,0,Mo,517,1125,10.706189,cell_5_3
-Oog in Al,s05,priv_vehicle_71,1,Tu,517,1187,13.414776,cell_5_3
-Oog in Al,s05,priv_vehicle_71,2,We,483,969,14.207724,cell_5_3
-Oog in Al,s05,priv_vehicle_71,3,Th,453,911,14.207724,cell_5_3
-Oog in Al,s05,priv_vehicle_71,5,Sa,538,733,11.144589,cell_5_3
-Oog in Al,s05,priv_vehicle_71,6,Su,486,654,8.1257618,cell_5_3
-Oog in Al,s05,priv_vehicle_85,0,Mo,526,1155,11.725029,cell_9_4
-Oog in Al,s05,priv_vehicle_85,1,Tu,466,1103,14.829187,cell_9_4
-Oog in Al,s05,priv_vehicle_85,2,We,522,956,14.721211,cell_9_4
-Oog in Al,s05,priv_vehicle_85,3,Th,462,894,14.721211,cell_9_4
+Oog in Al,s05,priv_vehicle_71,0,Mo,453,881,14.207724,cell_5_3
+Oog in Al,s05,priv_vehicle_71,1,Tu,483,929,14.207724,cell_5_3
+Oog in Al,s05,priv_vehicle_71,3,Th,487,1139,13.414776,cell_5_3
+Oog in Al,s05,priv_vehicle_71,4,Fr,453,903,14.207724,cell_5_3
+Oog in Al,s05,priv_vehicle_71,5,Sa,546,694,8.1257618,cell_5_3
+Oog in Al,s05,priv_vehicle_85,1,Tu,522,962,14.721211,cell_9_4
+Oog in Al,s05,priv_vehicle_85,2,We,526,1133,14.829187,cell_9_4
+Oog in Al,s05,priv_vehicle_85,3,Th,496,1217,14.829187,cell_9_4
 Oog in Al,s05,priv_vehicle_85,5,Sa,462,576,12.416632,cell_9_4
-Oog in Al,s06,priv_vehicle_0,1,Tu,611,763,11.057343,cell_7_4
+Oog in Al,s05,priv_vehicle_85,6,Su,462,546,9.3124738,cell_9_4
 Oog in Al,s06,priv_vehicle_0,2,We,521,632,8.2930075,cell_7_4
-Oog in Al,s06,priv_vehicle_0,3,Th,581,718,8.2930075,cell_7_4
 Oog in Al,s06,priv_vehicle_0,4,Fr,521,624,8.2930075,cell_7_4
 Oog in Al,s06,priv_vehicle_0,5,Sa,431,516,8.2930075,cell_7_4
 Oog in Al,s06,priv_vehicle_0,6,Su,581,714,8.2930075,cell_7_4
-Oog in Al,s06,priv_vehicle_106,0,Mo,427,1127,17.151877,cell_5_3
+Oog in Al,s06,priv_vehicle_106,0,Mo,490,1075,9.6385342,cell_5_3
 Oog in Al,s06,priv_vehicle_106,1,Tu,490,1210,12.026609,cell_5_3
-Oog in Al,s06,priv_vehicle_106,3,Th,520,1147,12.026609,cell_5_3
-Oog in Al,s06,priv_vehicle_106,4,Fr,490,1075,9.6385342,cell_5_3
+Oog in Al,s06,priv_vehicle_106,2,We,427,1084,13.579678,cell_5_3
 Oog in Al,s06,priv_vehicle_106,5,Sa,512,709,10.716598,cell_5_3
-Oog in Al,s06,priv_vehicle_106,6,Su,512,676,14.288798,cell_5_3
-Oog in Al,s06,priv_vehicle_116,0,Mo,516,1084,11.819794,cell_8_5
-Oog in Al,s06,priv_vehicle_116,1,Tu,492,1077,9.9941024,cell_8_5
-Oog in Al,s06,priv_vehicle_116,3,Th,516,1084,11.819794,cell_8_5
-Oog in Al,s06,priv_vehicle_116,5,Sa,520,696,10.26748,cell_8_5
-Oog in Al,s06,priv_vehicle_116,6,Su,460,582,10.26748,cell_8_5
-Oog in Al,s06,priv_vehicle_152,0,Mo,521,1104,9.7241911,cell_9_4
-Oog in Al,s06,priv_vehicle_152,1,Tu,491,1088,9.7241911,cell_9_4
-Oog in Al,s06,priv_vehicle_152,2,We,429,1074,11.892407,cell_9_4
-Oog in Al,s06,priv_vehicle_152,3,Th,519,1168,11.892407,cell_9_4
-Oog in Al,s06,priv_vehicle_152,4,Fr,489,1106,11.892407,cell_9_4
+Oog in Al,s06,priv_vehicle_106,6,Su,581,698,7.164223,cell_5_3
+Oog in Al,s06,priv_vehicle_116,0,Mo,522,1153,12.560972,cell_8_5
+Oog in Al,s06,priv_vehicle_116,2,We,432,1159,12.560972,cell_8_5
+Oog in Al,s06,priv_vehicle_152,1,Tu,489,1122,11.892407,cell_9_4
+Oog in Al,s06,priv_vehicle_152,2,We,461,1101,12.129815,cell_9_4
 Oog in Al,s06,priv_vehicle_152,5,Sa,517,657,9.1069101,cell_9_4
-Oog in Al,s06,priv_vehicle_152,6,Su,521,628,7.2168732,cell_9_4
 Oog in Al,s06,priv_vehicle_16,0,Mo,462,981,13.873463,cell_9_3
-Oog in Al,s06,priv_vehicle_16,1,Tu,522,967,13.873463,cell_9_3
-Oog in Al,s06,priv_vehicle_16,2,We,492,993,13.873463,cell_9_3
-Oog in Al,s06,priv_vehicle_16,3,Th,522,1001,13.873463,cell_9_3
+Oog in Al,s06,priv_vehicle_16,1,Tu,465,965,12.553939,cell_9_3
+Oog in Al,s06,priv_vehicle_16,4,Fr,495,1031,12.553939,cell_9_3
 Oog in Al,s06,priv_vehicle_16,5,Sa,607,750,10.942188,cell_9_3
-Oog in Al,s06,priv_vehicle_16,6,Su,584,687,7.6115016,cell_9_3
-Oog in Al,s06,priv_vehicle_178,0,Mo,433,833,14.873435,cell_4_2
-Oog in Al,s06,priv_vehicle_178,1,Tu,493,851,14.873435,cell_4_2
 Oog in Al,s06,priv_vehicle_178,2,We,463,887,14.873435,cell_4_2
+Oog in Al,s06,priv_vehicle_178,3,Th,493,883,14.873435,cell_4_2
 Oog in Al,s06,priv_vehicle_178,4,Fr,523,891,14.873435,cell_4_2
+Oog in Al,s06,priv_vehicle_178,5,Sa,518,673,11.919455,cell_4_2
+Oog in Al,s06,priv_vehicle_258,4,Fr,466,922,11.099226,cell_8_5
 Oog in Al,s06,priv_vehicle_26,0,Mo,446,1237,9.2155835,cell_5_3
-Oog in Al,s06,priv_vehicle_26,1,Tu,464,1075,14.725541,cell_5_3
-Oog in Al,s06,priv_vehicle_26,2,We,446,1181,6.7629803,cell_5_3
-Oog in Al,s06,priv_vehicle_26,4,Fr,446,1108,8.0759381,cell_5_3
+Oog in Al,s06,priv_vehicle_26,1,Tu,446,1199,9.6234811,cell_5_3
+Oog in Al,s06,priv_vehicle_26,2,We,524,1135,14.725541,cell_5_3
+Oog in Al,s06,priv_vehicle_26,3,Th,446,1294,9.6234811,cell_5_3
 Oog in Al,s06,priv_vehicle_26,5,Sa,491,611,11.444386,cell_5_3
-Oog in Al,s06,priv_vehicle_26,6,Su,586,684,10.812832,cell_5_3
+Oog in Al,s06,priv_vehicle_276,0,Mo,463,1053,11.309266,cell_4_2
+Oog in Al,s06,priv_vehicle_276,1,Tu,403,978,11.309266,cell_4_2
 Oog in Al,s06,priv_vehicle_276,2,We,523,1084,9.0537806,cell_4_2
-Oog in Al,s06,priv_vehicle_276,6,Su,523,603,6.7664564,cell_4_2
-Oog in Al,s06,priv_vehicle_296,2,We,493,1158,9.5971811,cell_7_4
-Oog in Al,s06,priv_vehicle_296,3,Th,493,1082,9.5971811,cell_7_4
+Oog in Al,s06,priv_vehicle_296,0,Mo,493,1108,9.5971811,cell_7_4
+Oog in Al,s06,priv_vehicle_296,1,Tu,463,1084,11.980721,cell_7_4
+Oog in Al,s06,priv_vehicle_296,3,Th,519,1182,14.206347,cell_7_4
+Oog in Al,s06,priv_vehicle_296,4,Fr,459,1074,11.416986,cell_7_4
+Oog in Al,s06,priv_vehicle_317,0,Mo,490,1080,11.337298,cell_8_4
+Oog in Al,s06,priv_vehicle_317,1,Tu,490,1100,11.337298,cell_8_4
+Oog in Al,s06,priv_vehicle_317,3,Th,490,1150,11.337298,cell_8_4
 Oog in Al,s06,priv_vehicle_319,0,Mo,524,1205,11.929697,cell_5_3
-Oog in Al,s06,priv_vehicle_319,1,Tu,494,1136,11.929697,cell_5_3
-Oog in Al,s06,priv_vehicle_319,4,Fr,494,1100,11.929697,cell_5_3
-Oog in Al,s06,priv_vehicle_322,0,Mo,465,1084,11.245937,cell_5_0
-Oog in Al,s06,priv_vehicle_322,1,Tu,462,1058,12.597831,cell_5_0
+Oog in Al,s06,priv_vehicle_319,2,We,464,1078,9.5180207,cell_5_3
+Oog in Al,s06,priv_vehicle_319,5,Sa,548,672,9.4821819,cell_5_3
+Oog in Al,s06,priv_vehicle_319,6,Su,433,590,7.2350292,cell_5_3
+Oog in Al,s06,priv_vehicle_322,0,Mo,492,1110,12.597831,cell_5_0
 Oog in Al,s06,priv_vehicle_322,2,We,495,1064,8.9988949,cell_5_0
 Oog in Al,s06,priv_vehicle_322,3,Th,465,1080,8.9988949,cell_5_0
-Oog in Al,s06,priv_vehicle_322,4,Fr,522,1076,12.597831,cell_5_0
-Oog in Al,s06,priv_vehicle_322,5,Sa,615,689,6.7411267,cell_5_0
+Oog in Al,s06,priv_vehicle_322,4,Fr,495,1064,8.9988949,cell_5_0
+Oog in Al,s06,priv_vehicle_322,5,Sa,548,672,9.8551426,cell_5_0
 Oog in Al,s06,priv_vehicle_322,6,Su,555,629,6.7411267,cell_5_0
 Oog in Al,s06,priv_vehicle_362,0,Mo,492,927,13.162934,cell_7_3
-Oog in Al,s06,priv_vehicle_362,3,Th,522,931,13.162934,cell_7_3
 Oog in Al,s06,priv_vehicle_362,5,Sa,397,499,6.9373842,cell_7_3
 Oog in Al,s06,priv_vehicle_362,6,Su,517,600,6.9373842,cell_7_3
-Oog in Al,s07,priv_vehicle_127,0,Mo,522,897,13.132164,cell_6_2
-Oog in Al,s07,priv_vehicle_127,1,Tu,525,1160,13.329139,cell_6_2
-Oog in Al,s07,priv_vehicle_127,2,We,465,1110,10.613228,cell_6_2
-Oog in Al,s07,priv_vehicle_127,3,Th,495,1100,13.329139,cell_6_2
+Oog in Al,s07,priv_vehicle_127,3,Th,522,887,13.132164,cell_6_2
 Oog in Al,s07,priv_vehicle_127,4,Fr,525,1157,13.329139,cell_6_2
-Oog in Al,s07,priv_vehicle_127,5,Sa,583,693,10.863645,cell_6_2
 Oog in Al,s07,priv_vehicle_127,6,Su,493,786,10.863645,cell_6_2
+Oog in Al,s07,priv_vehicle_139,1,Tu,450,991,11.750148,cell_5_1
 Oog in Al,s07,priv_vehicle_139,2,We,480,1045,11.750148,cell_5_1
-Oog in Al,s07,priv_vehicle_153,1,Tu,493,1161,11.419725,cell_3_2
+Oog in Al,s07,priv_vehicle_139,4,Fr,480,1082,14.720575,cell_5_1
+Oog in Al,s07,priv_vehicle_139,5,Sa,599,769,8.9112814,cell_5_1
+Oog in Al,s07,priv_vehicle_139,6,Su,539,677,8.9112814,cell_5_1
+Oog in Al,s07,priv_vehicle_153,0,Mo,460,880,12.370636,cell_3_2
+Oog in Al,s07,priv_vehicle_153,1,Tu,520,880,12.370636,cell_3_2
 Oog in Al,s07,priv_vehicle_153,2,We,520,900,12.370636,cell_3_2
-Oog in Al,s07,priv_vehicle_153,6,Su,426,577,12.874128,cell_3_2
-Oog in Al,s07,priv_vehicle_164,0,Mo,432,1043,11.975314,cell_8_2
-Oog in Al,s07,priv_vehicle_164,2,We,587,709,6.2826031,cell_8_2
-Oog in Al,s07,priv_vehicle_200,1,Tu,464,1118,10.326411,cell_6_3
+Oog in Al,s07,priv_vehicle_153,4,Fr,490,914,12.370636,cell_3_2
+Oog in Al,s07,priv_vehicle_153,6,Su,523,668,9.1578867,cell_3_2
+Oog in Al,s07,priv_vehicle_200,0,Mo,494,1103,10.326411,cell_6_3
+Oog in Al,s07,priv_vehicle_200,5,Sa,388,656,6.5915613,cell_6_3
 Oog in Al,s07,priv_vehicle_223,0,Mo,489,1054,14.396158,cell_7_2
 Oog in Al,s07,priv_vehicle_223,1,Tu,519,1039,11.424526,cell_7_2
-Oog in Al,s07,priv_vehicle_223,2,We,459,949,11.424526,cell_7_2
+Oog in Al,s07,priv_vehicle_223,2,We,454,922,19.167654,cell_7_2
 Oog in Al,s07,priv_vehicle_223,3,Th,459,973,11.424526,cell_7_2
-Oog in Al,s07,priv_vehicle_223,4,Fr,454,905,15.17031,cell_7_2
+Oog in Al,s07,priv_vehicle_223,4,Fr,489,941,11.424526,cell_7_2
 Oog in Al,s07,priv_vehicle_223,5,Sa,546,731,11.886526,cell_7_2
-Oog in Al,s07,priv_vehicle_223,6,Su,418,591,11.992032,cell_7_2
-Oog in Al,s07,priv_vehicle_229,0,Mo,463,1048,12.608044,cell_9_4
+Oog in Al,s07,priv_vehicle_223,6,Su,546,709,8.9148943,cell_7_2
+Oog in Al,s07,priv_vehicle_229,0,Mo,465,1043,13.27759,cell_9_4
+Oog in Al,s07,priv_vehicle_229,1,Tu,525,1205,13.27759,cell_9_4
 Oog in Al,s07,priv_vehicle_229,2,We,493,1078,12.608044,cell_9_4
-Oog in Al,s07,priv_vehicle_229,3,Th,465,1103,13.27759,cell_9_4
+Oog in Al,s07,priv_vehicle_229,3,Th,463,1084,12.608044,cell_9_4
 Oog in Al,s07,priv_vehicle_229,4,Fr,495,1142,13.27759,cell_9_4
-Oog in Al,s07,priv_vehicle_229,6,Su,553,672,10.910296,cell_9_4
-Oog in Al,s07,priv_vehicle_239,0,Mo,442,1075,7.7698366,cell_2_1
-Oog in Al,s07,priv_vehicle_239,3,Th,442,1069,6.3050355,cell_2_1
-Oog in Al,s07,priv_vehicle_239,5,Sa,519,622,8.2328594,cell_2_1
-Oog in Al,s07,priv_vehicle_239,6,Su,519,674,8.2328594,cell_2_1
-Oog in Al,s07,priv_vehicle_270,1,Tu,490,1164,10.465426,cell_4_1
-Oog in Al,s07,priv_vehicle_270,2,We,430,1092,13.369909,cell_4_1
-Oog in Al,s07,priv_vehicle_270,3,Th,492,1136,12.548799,cell_4_1
-Oog in Al,s07,priv_vehicle_270,4,Fr,520,1112,13.369909,cell_4_1
+Oog in Al,s07,priv_vehicle_229,5,Sa,463,568,8.1827217,cell_9_4
+Oog in Al,s07,priv_vehicle_239,2,We,442,1082,9.5793497,cell_2_1
+Oog in Al,s07,priv_vehicle_239,4,Fr,442,1061,10.1189,cell_2_1
+Oog in Al,s07,priv_vehicle_270,1,Tu,492,1156,12.548799,cell_4_1
+Oog in Al,s07,priv_vehicle_270,2,We,490,1190,10.465426,cell_4_1
+Oog in Al,s07,priv_vehicle_270,3,Th,460,1134,10.465426,cell_4_1
+Oog in Al,s07,priv_vehicle_270,4,Fr,522,1244,12.548799,cell_4_1
 Oog in Al,s07,priv_vehicle_270,5,Sa,486,718,10.419952,cell_4_1
-Oog in Al,s07,priv_vehicle_270,6,Su,546,661,6.9466346,cell_4_1
-Oog in Al,s07,priv_vehicle_291,0,Mo,489,1053,12.323442,cell_9_4
-Oog in Al,s07,priv_vehicle_291,1,Tu,457,1103,11.941684,cell_9_4
-Oog in Al,s07,priv_vehicle_291,2,We,457,1091,11.941684,cell_9_4
-Oog in Al,s07,priv_vehicle_291,3,Th,457,1169,11.941684,cell_9_4
-Oog in Al,s07,priv_vehicle_291,4,Fr,517,1185,11.941684,cell_9_4
+Oog in Al,s07,priv_vehicle_270,6,Su,577,732,9.9182778,cell_4_1
+Oog in Al,s07,priv_vehicle_291,1,Tu,429,1029,12.323442,cell_9_4
+Oog in Al,s07,priv_vehicle_291,3,Th,459,1002,9.8724354,cell_9_4
+Oog in Al,s07,priv_vehicle_291,4,Fr,429,1020,12.323442,cell_9_4
 Oog in Al,s07,priv_vehicle_291,5,Sa,550,682,9.8040266,cell_9_4
+Oog in Al,s07,priv_vehicle_291,6,Su,515,691,12.198629,cell_9_4
+Oog in Al,s07,priv_vehicle_309,1,Tu,494,1146,9.9720794,cell_5_3
+Oog in Al,s07,priv_vehicle_309,2,We,488,895,13.458106,cell_5_3
 Oog in Al,s07,priv_vehicle_309,3,Th,464,1122,9.9720794,cell_5_3
 Oog in Al,s07,priv_vehicle_309,5,Sa,518,911,13.458106,cell_5_3
+Oog in Al,s07,priv_vehicle_309,6,Su,512,692,10.669914,cell_5_3
 Oog in Al,s07,priv_vehicle_323,0,Mo,457,1069,15.59768,cell_3_3
 Oog in Al,s07,priv_vehicle_323,1,Tu,487,1099,15.59768,cell_3_3
-Oog in Al,s07,priv_vehicle_323,3,Th,457,1091,15.59768,cell_3_3
-Oog in Al,s07,priv_vehicle_323,6,Su,453,590,12.185683,cell_3_3
-Oog in Al,s07,priv_vehicle_331,1,Tu,463,1212,14.675517,cell_1_1
-Oog in Al,s07,priv_vehicle_331,2,We,413,1082,8.6982839,cell_1_1
+Oog in Al,s07,priv_vehicle_323,2,We,487,1147,15.59768,cell_3_3
+Oog in Al,s07,priv_vehicle_323,4,Fr,427,1039,15.59768,cell_3_3
 Oog in Al,s07,priv_vehicle_331,3,Th,413,1141,13.15368,cell_1_1
-Oog in Al,s07,priv_vehicle_331,5,Sa,493,588,8.8765581,cell_1_1
+Oog in Al,s07,priv_vehicle_331,4,Fr,413,1146,8.6676696,cell_1_1
+Oog in Al,s07,priv_vehicle_331,5,Sa,464,596,11.611859,cell_1_1
 Oog in Al,s07,priv_vehicle_331,6,Su,553,765,11.835411,cell_1_1
+Oog in Al,s07,priv_vehicle_335,0,Mo,515,1143,15.079418,cell_3_0
 Oog in Al,s07,priv_vehicle_335,1,Tu,485,1163,15.079418,cell_3_0
+Oog in Al,s07,priv_vehicle_335,2,We,455,1107,15.079418,cell_3_0
 Oog in Al,s07,priv_vehicle_335,3,Th,515,1151,15.079418,cell_3_0
-Oog in Al,s07,priv_vehicle_335,4,Fr,485,1107,15.079418,cell_3_0
-Oog in Al,s07,priv_vehicle_335,5,Sa,420,590,11.763751,cell_3_0
 Oog in Al,s07,priv_vehicle_335,6,Su,450,624,11.763751,cell_3_0
 Oog in Al,s07,priv_vehicle_337,0,Mo,525,1002,13.913522,cell_3_0
+Oog in Al,s07,priv_vehicle_337,1,Tu,495,976,13.913522,cell_3_0
 Oog in Al,s07,priv_vehicle_337,2,We,495,1000,13.913522,cell_3_0
-Oog in Al,s07,priv_vehicle_337,4,Fr,405,862,13.913522,cell_3_0
-Oog in Al,s07,priv_vehicle_337,5,Sa,488,673,11.377315,cell_3_0
 Oog in Al,s07,priv_vehicle_337,6,Su,578,743,11.377315,cell_3_0
-Oog in Al,s07,priv_vehicle_341,2,We,462,1022,11.569628,cell_9_2
-Oog in Al,s07,priv_vehicle_341,3,Th,525,986,11.596617,cell_9_2
-Oog in Al,s07,priv_vehicle_341,5,Sa,495,623,9.3386005,cell_9_2
-Oog in Al,s07,priv_vehicle_341,6,Su,581,737,8.8309477,cell_9_2
-Oog in Al,s07,priv_vehicle_38,0,Mo,525,635,8.4011745,cell_7_3
+Oog in Al,s07,priv_vehicle_341,2,We,465,896,11.596617,cell_9_2
+Oog in Al,s07,priv_vehicle_341,3,Th,522,1048,11.569628,cell_9_2
+Oog in Al,s07,priv_vehicle_38,0,Mo,437,617,7.0619921,cell_7_3
 Oog in Al,s07,priv_vehicle_38,1,Tu,495,675,8.4011745,cell_7_3
-Oog in Al,s07,priv_vehicle_38,2,We,465,651,8.4011745,cell_7_3
+Oog in Al,s07,priv_vehicle_38,2,We,527,709,7.0619921,cell_7_3
 Oog in Al,s07,priv_vehicle_38,3,Th,527,631,7.0619921,cell_7_3
-Oog in Al,s07,priv_vehicle_38,4,Fr,497,597,7.0619921,cell_7_3
-Oog in Al,s07,priv_vehicle_38,5,Sa,557,745,7.0619921,cell_7_3
 Oog in Al,s07,priv_vehicle_38,6,Su,525,703,8.4011745,cell_7_3
-Oog in Al,s07,priv_vehicle_7,1,Tu,426,1161,12.279074,cell_5_2
-Oog in Al,s07,priv_vehicle_7,2,We,485,1122,8.5700304,cell_5_2
+Oog in Al,s07,priv_vehicle_7,3,Th,455,1141,11.357062,cell_5_2
 Oog in Al,s07,priv_vehicle_7,4,Fr,455,1083,8.5700304,cell_5_2
-Oog in Al,s07,priv_vehicle_7,6,Su,424,623,9.3860095,cell_5_2
-Oog in Al,s07,priv_vehicle_72,0,Mo,492,1047,9.1926209,cell_6_4
-Oog in Al,s07,priv_vehicle_72,3,Th,492,1033,9.1926209,cell_6_4
-Oog in Al,s07,priv_vehicle_72,4,Fr,462,1009,9.1926209,cell_6_4
+Oog in Al,s07,priv_vehicle_7,5,Sa,546,786,8.361096,cell_5_2
+Oog in Al,s07,priv_vehicle_72,1,Tu,462,1016,11.499766,cell_6_4
 Oog in Al,s07,priv_vehicle_72,5,Sa,582,794,9.2285791,cell_6_4
-Oog in Al,s07,priv_vehicle_72,6,Su,520,609,7.6313153,cell_6_4
-Oog in Al,s07,priv_vehicle_78,1,Tu,492,1030,10.786916,cell_8_1
+Oog in Al,s07,priv_vehicle_72,6,Su,552,680,9.2285791,cell_6_4
 Oog in Al,s07,priv_vehicle_78,4,Fr,492,1022,10.786916,cell_8_1
-Oog in Al,s08,priv_vehicle_149,1,Tu,462,574,8.3934582,cell_10_2
-Oog in Al,s08,priv_vehicle_149,2,We,582,670,8.3934582,cell_10_2
-Oog in Al,s08,priv_vehicle_149,3,Th,524,1109,13.423495,cell_10_2
-Oog in Al,s08,priv_vehicle_149,4,Fr,524,1021,10.690506,cell_10_2
+Oog in Al,s08,priv_vehicle_149,0,Mo,524,1046,13.423495,cell_10_2
+Oog in Al,s08,priv_vehicle_149,1,Tu,494,1016,13.423495,cell_10_2
+Oog in Al,s08,priv_vehicle_149,2,We,464,945,10.690506,cell_10_2
 Oog in Al,s08,priv_vehicle_149,5,Sa,522,693,10.931956,cell_10_2
-Oog in Al,s08,priv_vehicle_149,6,Su,552,729,10.931956,cell_10_2
-Oog in Al,s08,priv_vehicle_151,1,Tu,524,617,7.3522953,cell_4_2
-Oog in Al,s08,priv_vehicle_151,5,Sa,494,643,7.3522953,cell_4_2
-Oog in Al,s08,priv_vehicle_168,0,Mo,510,1171,14.188341,cell_5_1
+Oog in Al,s08,priv_vehicle_149,6,Su,492,586,8.3934582,cell_10_2
+Oog in Al,s08,priv_vehicle_151,0,Mo,524,635,9.8030603,cell_4_2
+Oog in Al,s08,priv_vehicle_151,6,Su,554,662,9.8030603,cell_4_2
+Oog in Al,s08,priv_vehicle_168,0,Mo,518,1135,9.5387418,cell_5_1
 Oog in Al,s08,priv_vehicle_168,1,Tu,488,1184,11.941521,cell_5_1
 Oog in Al,s08,priv_vehicle_168,2,We,450,1121,14.188341,cell_5_1
-Oog in Al,s08,priv_vehicle_168,3,Th,488,1109,11.941521,cell_5_1
-Oog in Al,s08,priv_vehicle_168,4,Fr,450,1181,14.188341,cell_5_1
-Oog in Al,s08,priv_vehicle_168,6,Su,565,760,11.063248,cell_5_1
+Oog in Al,s08,priv_vehicle_168,3,Th,510,1153,14.188341,cell_5_1
+Oog in Al,s08,priv_vehicle_168,5,Sa,475,624,11.063248,cell_5_1
+Oog in Al,s08,priv_vehicle_168,6,Su,517,673,9.6111156,cell_5_1
 Oog in Al,s08,priv_vehicle_172,0,Mo,522,1223,11.988532,cell_8_4
-Oog in Al,s08,priv_vehicle_172,1,Tu,492,1127,9.6283524,cell_8_4
-Oog in Al,s08,priv_vehicle_172,2,We,432,1031,9.6283524,cell_8_4
-Oog in Al,s08,priv_vehicle_172,3,Th,432,1061,9.6283524,cell_8_4
+Oog in Al,s08,priv_vehicle_172,1,Tu,399,952,13.378631,cell_8_4
+Oog in Al,s08,priv_vehicle_172,2,We,459,1056,13.378631,cell_8_4
 Oog in Al,s08,priv_vehicle_172,4,Fr,519,1100,13.378631,cell_8_4
-Oog in Al,s08,priv_vehicle_172,5,Sa,403,547,9.4407169,cell_8_4
-Oog in Al,s08,priv_vehicle_172,6,Su,463,598,9.4407169,cell_8_4
+Oog in Al,s08,priv_vehicle_172,6,Su,575,678,10.415632,cell_8_4
 Oog in Al,s08,priv_vehicle_176,0,Mo,546,723,8.3414507,cell_8_1
+Oog in Al,s08,priv_vehicle_176,2,We,486,740,11.121934,cell_8_1
 Oog in Al,s08,priv_vehicle_176,3,Th,576,773,8.3414507,cell_8_1
-Oog in Al,s08,priv_vehicle_176,4,Fr,456,651,8.3414507,cell_8_1
-Oog in Al,s08,priv_vehicle_18,0,Mo,495,921,10.042169,cell_8_4
-Oog in Al,s08,priv_vehicle_18,1,Tu,491,1132,12.370667,cell_8_4
-Oog in Al,s08,priv_vehicle_18,3,Th,435,918,10.042169,cell_8_4
+Oog in Al,s08,priv_vehicle_18,0,Mo,461,1092,12.370667,cell_8_4
+Oog in Al,s08,priv_vehicle_18,2,We,461,1060,12.370667,cell_8_4
 Oog in Al,s08,priv_vehicle_18,4,Fr,461,1094,12.370667,cell_8_4
-Oog in Al,s08,priv_vehicle_18,5,Sa,456,623,9.8099731,cell_8_4
 Oog in Al,s08,priv_vehicle_207,0,Mo,582,796,13.239613,cell_4_2
 Oog in Al,s08,priv_vehicle_207,1,Tu,552,787,13.239613,cell_4_2
 Oog in Al,s08,priv_vehicle_207,2,We,552,754,9.9297098,cell_4_2
 Oog in Al,s08,priv_vehicle_207,3,Th,612,784,9.9297098,cell_4_2
 Oog in Al,s08,priv_vehicle_207,4,Fr,492,694,9.9297098,cell_4_2
+Oog in Al,s08,priv_vehicle_207,5,Sa,432,748,13.239613,cell_4_2
+Oog in Al,s08,priv_vehicle_207,6,Su,462,622,9.9297098,cell_4_2
+Oog in Al,s08,priv_vehicle_255,0,Mo,464,1019,10.982363,cell_11_3
 Oog in Al,s08,priv_vehicle_255,2,We,460,903,11.218776,cell_11_3
-Oog in Al,s08,priv_vehicle_255,4,Fr,460,943,11.218776,cell_11_3
-Oog in Al,s08,priv_vehicle_255,5,Sa,522,605,8.2952631,cell_11_3
+Oog in Al,s08,priv_vehicle_255,3,Th,430,891,11.218776,cell_11_3
 Oog in Al,s08,priv_vehicle_255,6,Su,462,557,8.2952631,cell_11_3
-Oog in Al,s08,priv_vehicle_259,0,Mo,429,1021,8.9940904,cell_4_2
+Oog in Al,s08,priv_vehicle_259,0,Mo,484,1108,12.85814,cell_4_2
 Oog in Al,s08,priv_vehicle_259,1,Tu,454,1148,12.85814,cell_4_2
-Oog in Al,s08,priv_vehicle_259,2,We,454,1106,12.85814,cell_4_2
-Oog in Al,s08,priv_vehicle_259,4,Fr,429,1067,8.9940904,cell_4_2
+Oog in Al,s08,priv_vehicle_259,2,We,429,1045,8.9940904,cell_4_2
+Oog in Al,s08,priv_vehicle_259,4,Fr,454,1170,16.178117,cell_4_2
 Oog in Al,s08,priv_vehicle_259,5,Sa,450,664,13.279907,cell_4_2
 Oog in Al,s08,priv_vehicle_259,6,Su,490,614,8.8944439,cell_4_2
 Oog in Al,s08,priv_vehicle_267,0,Mo,498,1072,11.272905,cell_6_1
-Oog in Al,s08,priv_vehicle_267,1,Tu,464,1046,12.339341,cell_6_1
+Oog in Al,s08,priv_vehicle_267,2,We,494,1076,12.339341,cell_6_1
 Oog in Al,s08,priv_vehicle_267,3,Th,464,1088,12.339341,cell_6_1
-Oog in Al,s08,priv_vehicle_267,4,Fr,464,1122,12.339341,cell_6_1
 Oog in Al,s08,priv_vehicle_267,5,Sa,526,635,9.386814,cell_6_1
-Oog in Al,s08,priv_vehicle_267,6,Su,586,737,9.386814,cell_6_1
-Oog in Al,s08,priv_vehicle_27,0,Mo,515,1164,13.763018,cell_2_3
-Oog in Al,s08,priv_vehicle_27,1,Tu,425,1064,13.763018,cell_2_3
+Oog in Al,s08,priv_vehicle_267,6,Su,551,651,9.6470457,cell_6_1
 Oog in Al,s08,priv_vehicle_27,3,Th,485,1142,13.763018,cell_2_3
 Oog in Al,s08,priv_vehicle_27,4,Fr,455,1080,13.763018,cell_2_3
-Oog in Al,s08,priv_vehicle_277,0,Mo,458,1183,12.728482,cell_7_4
+Oog in Al,s08,priv_vehicle_27,5,Sa,449,600,10.807222,cell_2_3
+Oog in Al,s08,priv_vehicle_27,6,Su,509,723,14.40963,cell_2_3
+Oog in Al,s08,priv_vehicle_277,0,Mo,480,1129,13.005507,cell_7_4
+Oog in Al,s08,priv_vehicle_277,1,Tu,450,1139,13.005507,cell_7_4
 Oog in Al,s08,priv_vehicle_277,2,We,458,1169,12.728482,cell_7_4
-Oog in Al,s08,priv_vehicle_277,3,Th,420,1105,13.005507,cell_7_4
+Oog in Al,s08,priv_vehicle_277,3,Th,488,1217,12.728482,cell_7_4
 Oog in Al,s08,priv_vehicle_277,4,Fr,458,1195,12.728482,cell_7_4
-Oog in Al,s08,priv_vehicle_277,5,Sa,569,789,9.6961906,cell_7_4
-Oog in Al,s08,priv_vehicle_277,6,Su,508,756,9.9152379,cell_7_4
-Oog in Al,s08,priv_vehicle_297,0,Mo,458,910,10.484561,cell_8_4
-Oog in Al,s08,priv_vehicle_297,5,Sa,491,1110,8.0324633,cell_8_4
+Oog in Al,s08,priv_vehicle_277,5,Sa,446,597,6.9951798,cell_7_4
+Oog in Al,s08,priv_vehicle_277,6,Su,566,800,10.49277,cell_7_4
+Oog in Al,s08,priv_vehicle_297,0,Mo,491,1128,8.0324633,cell_8_4
+Oog in Al,s08,priv_vehicle_297,1,Tu,488,920,10.484561,cell_8_4
+Oog in Al,s08,priv_vehicle_297,3,Th,458,942,10.484561,cell_8_4
+Oog in Al,s08,priv_vehicle_297,5,Sa,487,653,10.691297,cell_8_4
 Oog in Al,s08,priv_vehicle_297,6,Su,547,675,8.0184727,cell_8_4
-Oog in Al,s08,priv_vehicle_300,0,Mo,467,1049,9.3518453,cell_5_1
-Oog in Al,s08,priv_vehicle_300,1,Tu,467,1117,11.71393,cell_5_1
-Oog in Al,s08,priv_vehicle_300,3,Th,467,1144,11.71393,cell_5_1
-Oog in Al,s08,priv_vehicle_300,5,Sa,586,684,9.4483404,cell_5_1
-Oog in Al,s08,priv_vehicle_324,0,Mo,528,1198,13.082879,cell_5_2
+Oog in Al,s08,priv_vehicle_300,0,Mo,493,1132,11.46014,cell_5_1
+Oog in Al,s08,priv_vehicle_300,1,Tu,493,1142,11.46014,cell_5_1
+Oog in Al,s08,priv_vehicle_300,2,We,493,1096,11.46014,cell_5_1
+Oog in Al,s08,priv_vehicle_324,1,Tu,528,1192,13.082879,cell_5_2
+Oog in Al,s08,priv_vehicle_324,2,We,466,828,11.038803,cell_5_2
 Oog in Al,s08,priv_vehicle_324,3,Th,526,852,11.038803,cell_5_2
-Oog in Al,s08,priv_vehicle_324,4,Fr,468,1085,10.437325,cell_5_2
+Oog in Al,s08,priv_vehicle_324,5,Sa,557,658,10.582218,cell_5_2
 Oog in Al,s08,priv_vehicle_324,6,Su,527,790,10.582218,cell_5_2
-Oog in Al,s08,priv_vehicle_33,1,Tu,490,1097,13.989373,cell_6_3
-Oog in Al,s08,priv_vehicle_33,4,Fr,520,1137,13.989373,cell_6_3
+Oog in Al,s08,priv_vehicle_33,2,We,490,1093,13.989373,cell_6_3
 Oog in Al,s08,priv_vehicle_33,5,Sa,488,722,14.342795,cell_6_3
-Oog in Al,s08,priv_vehicle_33,6,Su,548,710,14.342795,cell_6_3
 Oog in Al,s08,priv_vehicle_44,0,Mo,461,1047,10.75657,cell_7_3
-Oog in Al,s08,priv_vehicle_44,1,Tu,521,1130,13.572419,cell_7_3
-Oog in Al,s08,priv_vehicle_44,2,We,487,1108,13.290606,cell_7_3
-Oog in Al,s08,priv_vehicle_44,3,Th,457,1078,13.290606,cell_7_3
+Oog in Al,s08,priv_vehicle_44,1,Tu,487,1154,13.290606,cell_7_3
+Oog in Al,s08,priv_vehicle_44,3,Th,521,1097,13.572419,cell_7_3
 Oog in Al,s08,priv_vehicle_44,5,Sa,486,666,11.263396,cell_7_3
-Oog in Al,s08,priv_vehicle_44,6,Su,541,695,10.513098,cell_7_3
+Oog in Al,s08,priv_vehicle_44,6,Su,486,630,11.263396,cell_7_3
 Oog in Al,s08,priv_vehicle_54,0,Mo,436,1015,9.8276167,cell_9_1
+Oog in Al,s08,priv_vehicle_54,1,Tu,464,1072,11.091974,cell_9_1
 Oog in Al,s08,priv_vehicle_54,3,Th,524,1100,11.091974,cell_9_1
 Oog in Al,s08,priv_vehicle_54,5,Sa,464,582,10.198456,cell_9_1
-Oog in Al,s08,priv_vehicle_54,6,Su,553,633,8.4528498,cell_9_1
-Oog in Al,s08,priv_vehicle_97,0,Mo,466,890,12.062639,cell_7_4
+Oog in Al,s08,priv_vehicle_54,6,Su,524,632,7.6488422,cell_9_1
+Oog in Al,s08,priv_vehicle_97,0,Mo,431,978,13.119457,cell_7_4
 Oog in Al,s08,priv_vehicle_97,1,Tu,496,908,12.062639,cell_7_4
-Oog in Al,s08,priv_vehicle_97,2,We,436,848,12.062639,cell_7_4
+Oog in Al,s08,priv_vehicle_97,2,We,461,974,13.119457,cell_7_4
+Oog in Al,s08,priv_vehicle_97,3,Th,466,929,12.062639,cell_7_4
 Oog in Al,s08,priv_vehicle_97,4,Fr,491,1014,13.119457,cell_7_4
-Oog in Al,s08,priv_vehicle_97,6,Su,551,656,9.8092288,cell_7_4
+Oog in Al,s08,priv_vehicle_97,5,Sa,526,620,7.2337688,cell_7_4
 Oog in Al,s09,priv_vehicle_113,0,Mo,526,1108,10.467269,cell_4_4
 Oog in Al,s09,priv_vehicle_113,1,Tu,432,1064,12.444216,cell_4_4
 Oog in Al,s09,priv_vehicle_113,2,We,496,1097,13.179629,cell_4_4
-Oog in Al,s09,priv_vehicle_113,3,Th,462,1112,12.444216,cell_4_4
-Oog in Al,s09,priv_vehicle_113,4,Fr,462,1086,12.444216,cell_4_4
+Oog in Al,s09,priv_vehicle_113,3,Th,406,1006,10.467269,cell_4_4
+Oog in Al,s09,priv_vehicle_113,4,Fr,496,1072,10.467269,cell_4_4
 Oog in Al,s09,priv_vehicle_113,5,Sa,584,736,10.849437,cell_4_4
-Oog in Al,s09,priv_vehicle_113,6,Su,431,580,9.4598348,cell_4_4
-Oog in Al,s09,priv_vehicle_131,4,Fr,491,653,7.2937768,cell_4_2
+Oog in Al,s09,priv_vehicle_113,6,Su,464,577,8.1370778,cell_4_4
+Oog in Al,s09,priv_vehicle_131,0,Mo,461,790,9.7250357,cell_4_2
+Oog in Al,s09,priv_vehicle_131,1,Tu,521,787,9.7250357,cell_4_2
+Oog in Al,s09,priv_vehicle_149,0,Mo,436,773,9.8124909,cell_8_4
+Oog in Al,s09,priv_vehicle_149,1,Tu,496,847,9.8124909,cell_8_4
+Oog in Al,s09,priv_vehicle_149,4,Fr,436,799,9.8124909,cell_8_4
+Oog in Al,s09,priv_vehicle_149,5,Sa,498,695,9.5623831,cell_8_4
+Oog in Al,s09,priv_vehicle_149,6,Su,528,611,7.1717873,cell_8_4
 Oog in Al,s09,priv_vehicle_188,1,Tu,494,1270,15.402596,cell_6_2
-Oog in Al,s09,priv_vehicle_188,2,We,524,1204,15.402596,cell_6_2
+Oog in Al,s09,priv_vehicle_188,3,Th,434,1114,15.402596,cell_6_2
+Oog in Al,s09,priv_vehicle_188,5,Sa,426,627,12.650405,cell_6_2
 Oog in Al,s09,priv_vehicle_188,6,Su,396,517,12.650405,cell_6_2
-Oog in Al,s09,priv_vehicle_214,1,Tu,462,1023,10.965853,cell_8_1
-Oog in Al,s09,priv_vehicle_214,4,Fr,432,987,10.965853,cell_8_1
-Oog in Al,s09,priv_vehicle_214,6,Su,552,664,8.1397375,cell_8_1
-Oog in Al,s09,priv_vehicle_216,1,Tu,550,698,6.8140707,cell_8_1
+Oog in Al,s09,priv_vehicle_214,0,Mo,462,1037,10.965853,cell_8_1
+Oog in Al,s09,priv_vehicle_214,2,We,462,1017,10.965853,cell_8_1
+Oog in Al,s09,priv_vehicle_214,3,Th,432,993,10.965853,cell_8_1
+Oog in Al,s09,priv_vehicle_216,0,Mo,430,644,6.8140707,cell_8_1
+Oog in Al,s09,priv_vehicle_216,2,We,460,658,6.8140707,cell_8_1
+Oog in Al,s09,priv_vehicle_216,5,Sa,610,879,9.0854276,cell_8_1
 Oog in Al,s09,priv_vehicle_216,6,Su,460,644,6.8140707,cell_8_1
 Oog in Al,s09,priv_vehicle_225,1,Tu,466,1088,9.4860369,cell_5_1
-Oog in Al,s09,priv_vehicle_225,2,We,523,1012,11.308382,cell_5_1
 Oog in Al,s09,priv_vehicle_225,4,Fr,403,892,11.308382,cell_5_1
-Oog in Al,s09,priv_vehicle_225,6,Su,582,665,8.6735687,cell_5_1
+Oog in Al,s09,priv_vehicle_225,5,Sa,522,665,8.6735687,cell_5_1
 Oog in Al,s09,priv_vehicle_258,0,Mo,489,1001,13.487246,cell_5_3
-Oog in Al,s09,priv_vehicle_258,2,We,489,1001,13.487246,cell_5_3
-Oog in Al,s09,priv_vehicle_258,4,Fr,461,1080,9.4724516,cell_5_3
-Oog in Al,s09,priv_vehicle_258,6,Su,554,640,6.7631026,cell_5_3
+Oog in Al,s09,priv_vehicle_258,1,Tu,519,1123,13.487246,cell_5_3
+Oog in Al,s09,priv_vehicle_258,4,Fr,429,965,13.487246,cell_5_3
+Oog in Al,s09,priv_vehicle_258,5,Sa,491,1080,9.4724516,cell_5_3
 Oog in Al,s09,priv_vehicle_273,0,Mo,461,1056,9.1457664,cell_9_2
 Oog in Al,s09,priv_vehicle_273,1,Tu,491,1162,12.200383,cell_9_2
-Oog in Al,s09,priv_vehicle_273,3,Th,461,1050,9.1457664,cell_9_2
+Oog in Al,s09,priv_vehicle_273,2,We,491,1146,12.200383,cell_9_2
+Oog in Al,s09,priv_vehicle_273,4,Fr,491,1238,12.200383,cell_9_2
 Oog in Al,s09,priv_vehicle_273,5,Sa,581,793,9.1638493,cell_9_2
-Oog in Al,s09,priv_vehicle_273,6,Su,461,528,6.1092329,cell_9_2
-Oog in Al,s09,priv_vehicle_277,2,We,435,1053,13.673363,cell_7_3
-Oog in Al,s09,priv_vehicle_277,4,Fr,495,1099,13.673363,cell_7_3
-Oog in Al,s09,priv_vehicle_277,5,Sa,612,798,10.605402,cell_7_3
-Oog in Al,s09,priv_vehicle_281,0,Mo,433,840,15.288133,cell_2_3
-Oog in Al,s09,priv_vehicle_281,1,Tu,463,924,15.288133,cell_2_3
 Oog in Al,s09,priv_vehicle_281,2,We,493,936,15.288133,cell_2_3
 Oog in Al,s09,priv_vehicle_281,5,Sa,459,635,12.130352,cell_2_3
 Oog in Al,s09,priv_vehicle_281,6,Su,579,679,12.130352,cell_2_3
-Oog in Al,s09,priv_vehicle_289,1,Tu,486,1023,12.714003,cell_8_2
-Oog in Al,s09,priv_vehicle_289,5,Sa,490,680,8.9643438,cell_8_2
+Oog in Al,s09,priv_vehicle_289,4,Fr,486,1005,12.714003,cell_8_2
+Oog in Al,s09,priv_vehicle_289,6,Su,460,626,8.9643438,cell_8_2
 Oog in Al,s09,priv_vehicle_291,0,Mo,515,1175,10.624438,cell_7_2
-Oog in Al,s09,priv_vehicle_291,1,Tu,455,1073,10.624438,cell_7_2
+Oog in Al,s09,priv_vehicle_291,1,Tu,479,913,12.172759,cell_7_2
 Oog in Al,s09,priv_vehicle_291,2,We,425,1086,13.352092,cell_7_2
 Oog in Al,s09,priv_vehicle_291,3,Th,485,1135,10.624438,cell_7_2
-Oog in Al,s09,priv_vehicle_291,4,Fr,515,1201,10.624438,cell_7_2
-Oog in Al,s09,priv_vehicle_291,5,Sa,542,655,8.1829633,cell_7_2
+Oog in Al,s09,priv_vehicle_291,4,Fr,479,873,12.172759,cell_7_2
 Oog in Al,s09,priv_vehicle_291,6,Su,452,722,10.910618,cell_7_2
-Oog in Al,s09,priv_vehicle_295,0,Mo,462,1046,13.169569,cell_3_1
+Oog in Al,s09,priv_vehicle_295,0,Mo,465,1112,11.713874,cell_3_1
+Oog in Al,s09,priv_vehicle_295,1,Tu,492,1086,13.169569,cell_3_1
 Oog in Al,s09,priv_vehicle_295,2,We,435,1070,11.713874,cell_3_1
-Oog in Al,s09,priv_vehicle_295,3,Th,522,1120,13.169569,cell_3_1
+Oog in Al,s09,priv_vehicle_295,5,Sa,581,711,10.067046,cell_3_1
 Oog in Al,s09,priv_vehicle_295,6,Su,581,761,10.067046,cell_3_1
-Oog in Al,s09,priv_vehicle_302,0,Mo,490,881,9.0920736,cell_6_1
-Oog in Al,s09,priv_vehicle_302,1,Tu,460,839,9.0920736,cell_6_1
-Oog in Al,s09,priv_vehicle_302,3,Th,490,831,9.0920736,cell_6_1
-Oog in Al,s09,priv_vehicle_302,4,Fr,490,841,9.0920736,cell_6_1
-Oog in Al,s09,priv_vehicle_308,1,Tu,464,820,11.152009,cell_7_5
-Oog in Al,s09,priv_vehicle_308,4,Fr,521,1127,11.625076,cell_7_5
-Oog in Al,s09,priv_vehicle_308,5,Sa,551,671,8.7773056,cell_7_5
+Oog in Al,s09,priv_vehicle_302,5,Sa,432,600,8.8173614,cell_6_1
+Oog in Al,s09,priv_vehicle_302,6,Su,522,672,8.8173614,cell_6_1
+Oog in Al,s09,priv_vehicle_308,0,Mo,521,1139,11.625076,cell_7_5
+Oog in Al,s09,priv_vehicle_308,2,We,494,955,11.152009,cell_7_5
+Oog in Al,s09,priv_vehicle_308,6,Su,491,609,8.7773056,cell_7_5
 Oog in Al,s09,priv_vehicle_315,0,Mo,463,1069,10.652246,cell_9_2
-Oog in Al,s09,priv_vehicle_315,2,We,493,1083,10.652246,cell_9_2
 Oog in Al,s09,priv_vehicle_315,3,Th,433,1107,10.652246,cell_9_2
-Oog in Al,s09,priv_vehicle_315,4,Fr,463,1073,10.652246,cell_9_2
-Oog in Al,s09,priv_vehicle_338,1,Tu,525,1055,12.607483,cell_4_4
+Oog in Al,s09,priv_vehicle_315,5,Sa,493,1169,13.340323,cell_9_2
+Oog in Al,s09,priv_vehicle_315,6,Su,552,717,10.752306,cell_9_2
+Oog in Al,s09,priv_vehicle_338,0,Mo,465,985,12.607483,cell_4_4
+Oog in Al,s09,priv_vehicle_338,5,Sa,552,648,9.7566684,cell_4_4
 Oog in Al,s09,priv_vehicle_338,6,Su,492,644,9.7566684,cell_4_4
 Oog in Al,s09,priv_vehicle_374,1,Tu,513,1160,11.517268,cell_9_2
 Oog in Al,s09,priv_vehicle_374,2,We,453,989,8.5569445,cell_9_2
-Oog in Al,s09,priv_vehicle_374,4,Fr,483,1090,11.517268,cell_9_2
 Oog in Al,s09,priv_vehicle_374,5,Sa,480,721,8.8809701,cell_9_2
 Oog in Al,s09,priv_vehicle_374,6,Su,510,703,8.8809701,cell_9_2
 Oog in Al,s09,priv_vehicle_38,2,We,526,1209,9.702574,cell_3_1
+Oog in Al,s09,priv_vehicle_38,4,Fr,466,1031,9.702574,cell_3_1
 Oog in Al,s09,priv_vehicle_38,5,Sa,586,723,7.3453034,cell_3_1
-Oog in Al,s09,priv_vehicle_38,6,Su,556,637,7.3453034,cell_3_1
 Oog in Al,s09,priv_vehicle_45,0,Mo,462,1080,14.049229,cell_5_2
-Oog in Al,s09,priv_vehicle_45,1,Tu,522,1173,14.049229,cell_5_2
+Oog in Al,s09,priv_vehicle_45,2,We,492,1140,14.049229,cell_5_2
+Oog in Al,s09,priv_vehicle_45,3,Th,522,1308,14.049229,cell_5_2
 Oog in Al,s09,priv_vehicle_45,4,Fr,492,1140,11.199767,cell_5_2
 Oog in Al,s09,priv_vehicle_45,5,Sa,521,707,11.397845,cell_5_2
-Oog in Al,s09,priv_vehicle_45,6,Su,431,659,11.397845,cell_5_2

@@ -222,6 +222,17 @@ class TestModelo(unittest.TestCase):
             error = 4 * np.sqrt(0.25 / (5 * people[archetype]))
             self.assertAlmostEqual(done[archetype], target[archetype], delta=error)
 
+    def test_el_modo_no_depende_del_sorteo_de_recados(self):
+        """Los recados y el modo usan números al azar distintos, también para el primer miembro del hogar."""
+        import random
+        from subcodes.tools_stats import seed_everything
+        errands, mode = [], []
+        for i in range(3000):
+            seed_everything(1, 'Mo', f'family_{i}'); errands.append(random.random())
+            seed_everything(1, 'Mo', f'family_{i}', 'mode'); mode.append(random.random())
+        self.assertLess(abs(np.corrcoef(errands, mode)[0, 1]), 0.08)
+        self.assertIn("family_name, 'mode')", (ROOT / 'codes/subcodes/vehicle_choice_model.py').read_text(encoding='utf-8'))
+
     def test_carnet_segun_la_tabla(self):
         """La parte de cada grupo que puede conducir es la de la tabla."""
         people = pd.concat([pd.read_parquet(ROOT / 'data' / f's0{i}' / AREA / 'population/pop_citizen.parquet') for i in range(1, 11)])

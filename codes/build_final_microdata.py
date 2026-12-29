@@ -47,12 +47,12 @@ def district(case, name):
     save(pd.DataFrame(dict(population_part=z.population_part, citizen_id=z.name, household_id=z.family, archetype_code=z.archetype, archetype=z.archetype.map(ARCH),
          household_type=z.family_archetype.map(FAM), social_class=z.s_class, home_building=z.Home, work_or_study_place=z.WoS, place_type=z.WoS_subgroup,
          activity_min_per_day=z.WoS_time, activity_hours_per_week=z.weekly_hours, in_survey_comparison=z.in_survey_comparison, prob_staying_home=z.homestay,
-         walk_speed_km_min=z.walk_speed, dist_work_or_study_m=z.dist_wos, dist_errands_m=z.dist_poi)), base + "citizens.csv")
+         can_drive=z.independent_type == 1, walk_speed_km_min=z.walk_speed, dist_work_or_study_m=z.dist_wos, dist_errands_m=z.dist_poi)), base + "citizens.csv")
     save(pd.DataFrame(dict(population_part=h.population_part, household_id=h.name, household_type_code=h.archetype, household_type=h.archetype.map(FAM),
          n_members=h.members.map(len), social_class=h.s_class, home_building=h.Home, building_type=h.Home_type)), base + "households.csv")
     car = t[t.archetype.isin(["PC_petrol", "PC_electric"])]
     save(pd.DataFrame(dict(population_part=car.population_part, vehicle_id=car.name, household_id=car.family, type=car.archetype.map({"PC_petrol": "petrol", "PC_electric": "electric"}),
-         home_building=car.ubication, speed_km_min=car.v, price_per_km=car.price, energy_mj_km=car.mjkm, co2_g_km=car.CO2km)), base + "cars.csv")
+         home_building=car.ubication, speed_km_min=car.v, price_eur_mj=car.price, energy_mj_km=car.mjkm, co2_g_km=car.CO2km)), base + "cars.csv")
     # mode of each person-day: the vehicle schedule records the user
     m = v[v.user.notna()].drop_duplicates(["population_part", "user", "day"])[["population_part", "user", "day", "agent", "archetype"]]
     m.columns = ["population_part", "agent", "day", "vehicle_id", "va"]
@@ -70,12 +70,12 @@ def district(case, name):
     save(pd.DataFrame(dict(population_part=g.population_part, citizen_id=g.agent, day=g.day, archetype_code=g.archetype, archetype=g.archetype.map(ARCH), household_id=g.household,
          household_type=g.ha.map(FAM), social_class=g.cls, in_survey_comparison=g.in_survey_comparison, mode=g["mode"], car_id=g.vehicle.where(g["mode"].str.endswith("car")),
          trips=g.trips, distance_km=g.dist, travel_time_min=g.tt, walking_min=g.walk, in_vehicle_min=g.veh, cost_eur=g.cost, co2_g=g.co2)), base + "citizen_days.csv")
-    save(pd.DataFrame(dict(population_part=c.population_part, citizen_id=c.agent, day=c.day, step=c.leg, activity=c.todo.replace(ACT), place=c.osm_id, arrival_min=c["in"], departure_min=c["out"],
+    save(pd.DataFrame(dict(population_part=c.population_part, citizen_id=c.agent, day=c.day, step=c.leg, activity=c.todo.replace(ACT), place=c.osm_id.astype(str).str.replace("Dutties", "Duties"), arrival_min=c["in"], departure_min=c["out"],
          mode=c["mode"], trip_distance_km=c.dist_real, trip_walking_min=c.walk_time, trip_in_vehicle_min=c.travel_time, trip_cost_eur=c.cost, trip_co2_g=c.emissions)), base + "citizen_schedule.csv", True)
     x = v[v.archetype.isin(["PC_petrol", "PC_electric"])].sort_values(["population_part", "agent", "day", "in", "out"], kind="stable")
     x["step"] = x.groupby(["population_part", "agent", "day"], observed=True).cumcount()
     save(pd.DataFrame(dict(population_part=x.population_part, car_id=x.agent, day=x.day, step=x.step, type=x.archetype.map({"PC_petrol": "petrol", "PC_electric": "electric"}), household_id=x.family,
-         driver_id=x.user, activity=x.todo.replace(ACT), place=x.osm_id, arrival_min=x["in"], departure_min=x["out"], trip_distance_km=x.dist_real, trip_in_vehicle_min=x.travel_time,
+         driver_id=x.user, activity=x.todo.replace(ACT), place=x.osm_id.astype(str).str.replace("Dutties", "Duties"), arrival_min=x["in"], departure_min=x["out"], trip_distance_km=x.dist_real, trip_in_vehicle_min=x.travel_time,
          cumulative_energy_kwh=x["TEA [kWh]"], trip_co2_g=x.emissions)), base + "car_schedule.csv", True)
 
 

@@ -1,466 +1,467 @@
 district,population_part,car_id,battery_kwh,initial_soc
-Kanaleneiland,s010,priv_vehicle_1031,56.298527,0.6993886
-Kanaleneiland,s010,priv_vehicle_1059,61.643801,0.67088025
-Kanaleneiland,s010,priv_vehicle_1101,68.598812,0.65730585
-Kanaleneiland,s010,priv_vehicle_1122,77.616612,0.52502493
-Kanaleneiland,s010,priv_vehicle_1294,69.933238,0.52723464
-Kanaleneiland,s010,priv_vehicle_1317,57.084786,0.70719354
-Kanaleneiland,s010,priv_vehicle_1363,67.281276,0.7873903
-Kanaleneiland,s010,priv_vehicle_1473,47.383997,0.65307478
-Kanaleneiland,s010,priv_vehicle_1478,74.299385,0.50030553
-Kanaleneiland,s010,priv_vehicle_1514,58.435247,0.74865258
-Kanaleneiland,s010,priv_vehicle_1634,53.262409,0.74915813
-Kanaleneiland,s010,priv_vehicle_1680,53.609399,0.60095357
-Kanaleneiland,s010,priv_vehicle_206,59.386387,0.70394559
-Kanaleneiland,s010,priv_vehicle_253,56.072151,0.54247509
-Kanaleneiland,s010,priv_vehicle_29,82.899099,0.54897139
-Kanaleneiland,s010,priv_vehicle_349,52.818189,0.71342976
-Kanaleneiland,s010,priv_vehicle_357,60.326077,0.65297817
-Kanaleneiland,s010,priv_vehicle_385,60.280499,0.67667768
-Kanaleneiland,s010,priv_vehicle_543,60.282721,0.65711175
-Kanaleneiland,s010,priv_vehicle_57,60.553459,0.78214029
-Kanaleneiland,s010,priv_vehicle_605,55.184371,0.73660765
-Kanaleneiland,s010,priv_vehicle_680,54.165925,0.76973701
-Kanaleneiland,s010,priv_vehicle_760,51.378395,0.58748407
-Kanaleneiland,s010,priv_vehicle_9,45.118254,0.79388319
-Kanaleneiland,s010,priv_vehicle_942,62.163068,0.74563333
-Kanaleneiland,s010,priv_vehicle_945,69.843764,0.52986987
-Kanaleneiland,s01,priv_vehicle_1062,50.108786,0.52981565
-Kanaleneiland,s01,priv_vehicle_1118,56.322133,0.55440485
-Kanaleneiland,s01,priv_vehicle_1127,72.879253,0.58117045
-Kanaleneiland,s01,priv_vehicle_1129,61.939744,0.52261353
-Kanaleneiland,s01,priv_vehicle_1148,69.202309,0.76367762
-Kanaleneiland,s01,priv_vehicle_120,65.771038,0.70198784
-Kanaleneiland,s01,priv_vehicle_1345,53.635364,0.6331932
-Kanaleneiland,s01,priv_vehicle_1352,65.419522,0.76961399
-Kanaleneiland,s01,priv_vehicle_1437,56.834045,0.68350032
-Kanaleneiland,s01,priv_vehicle_1493,56.776109,0.70451653
-Kanaleneiland,s01,priv_vehicle_1525,60.971673,0.71379367
-Kanaleneiland,s01,priv_vehicle_1527,44.740696,0.6318392
-Kanaleneiland,s01,priv_vehicle_1560,71.921661,0.58794927
-Kanaleneiland,s01,priv_vehicle_1580,53.289103,0.76602757
-Kanaleneiland,s01,priv_vehicle_1635,70.002694,0.6107259
-Kanaleneiland,s01,priv_vehicle_1641,61.363211,0.63103826
-Kanaleneiland,s01,priv_vehicle_1691,75.320331,0.58288204
-Kanaleneiland,s01,priv_vehicle_1701,53.400306,0.66609338
-Kanaleneiland,s01,priv_vehicle_1716,56.882051,0.66144289
-Kanaleneiland,s01,priv_vehicle_1723,63.377691,0.62952014
-Kanaleneiland,s01,priv_vehicle_1778,37.925289,0.60598356
-Kanaleneiland,s01,priv_vehicle_228,68.279214,0.66252292
-Kanaleneiland,s01,priv_vehicle_299,75.416304,0.61461738
-Kanaleneiland,s01,priv_vehicle_338,71.268068,0.7337297
-Kanaleneiland,s01,priv_vehicle_412,67.547696,0.54602366
-Kanaleneiland,s01,priv_vehicle_54,58.540221,0.71613854
-Kanaleneiland,s01,priv_vehicle_562,72.819022,0.5626004
-Kanaleneiland,s01,priv_vehicle_654,70.740306,0.77960744
-Kanaleneiland,s01,priv_vehicle_721,63.926208,0.61549751
-Kanaleneiland,s01,priv_vehicle_75,60.051143,0.59713404
-Kanaleneiland,s01,priv_vehicle_752,56.382331,0.7702929
-Kanaleneiland,s01,priv_vehicle_771,47.697678,0.51421283
-Kanaleneiland,s01,priv_vehicle_895,72.262293,0.79329048
-Kanaleneiland,s01,priv_vehicle_981,38.279561,0.7786061
-Kanaleneiland,s02,priv_vehicle_1087,54.569159,0.52613208
-Kanaleneiland,s02,priv_vehicle_1100,54.41385,0.55745631
-Kanaleneiland,s02,priv_vehicle_112,56.835172,0.60091239
-Kanaleneiland,s02,priv_vehicle_1256,55.393603,0.56583132
-Kanaleneiland,s02,priv_vehicle_1317,45.637303,0.51555204
-Kanaleneiland,s02,priv_vehicle_1356,73.65108,0.63350394
-Kanaleneiland,s02,priv_vehicle_1403,64.389999,0.57875356
-Kanaleneiland,s02,priv_vehicle_1664,52.88305,0.63880098
-Kanaleneiland,s02,priv_vehicle_1668,62.971718,0.73504624
-Kanaleneiland,s02,priv_vehicle_248,55.615427,0.5965318
-Kanaleneiland,s02,priv_vehicle_308,57.883626,0.5120909
-Kanaleneiland,s02,priv_vehicle_316,63.639638,0.75036139
-Kanaleneiland,s02,priv_vehicle_324,69.529645,0.64709555
-Kanaleneiland,s02,priv_vehicle_391,75.195241,0.57324466
-Kanaleneiland,s02,priv_vehicle_435,77.039094,0.77847719
-Kanaleneiland,s02,priv_vehicle_477,57.511413,0.72055852
-Kanaleneiland,s02,priv_vehicle_543,55.002514,0.62651119
-Kanaleneiland,s02,priv_vehicle_547,60.995975,0.60413712
-Kanaleneiland,s02,priv_vehicle_560,61.283432,0.52131554
-Kanaleneiland,s02,priv_vehicle_626,52.657781,0.58569569
-Kanaleneiland,s02,priv_vehicle_722,53.795247,0.71474883
-Kanaleneiland,s02,priv_vehicle_786,68.132737,0.52269046
-Kanaleneiland,s02,priv_vehicle_804,76.41801,0.61294338
-Kanaleneiland,s02,priv_vehicle_874,57.734992,0.67747146
-Kanaleneiland,s03,priv_vehicle_1014,53.520348,0.72198696
-Kanaleneiland,s03,priv_vehicle_1028,57.166288,0.72284675
-Kanaleneiland,s03,priv_vehicle_1070,50.048686,0.58778236
-Kanaleneiland,s03,priv_vehicle_1075,57.271282,0.59877272
-Kanaleneiland,s03,priv_vehicle_1219,64.224441,0.54720452
-Kanaleneiland,s03,priv_vehicle_1224,59.18657,0.71878635
-Kanaleneiland,s03,priv_vehicle_1230,72.345776,0.57964087
-Kanaleneiland,s03,priv_vehicle_1251,61.50888,0.644127
-Kanaleneiland,s03,priv_vehicle_130,64.811195,0.76991775
-Kanaleneiland,s03,priv_vehicle_134,58.512425,0.50192869
-Kanaleneiland,s03,priv_vehicle_1355,73.156657,0.75700804
-Kanaleneiland,s03,priv_vehicle_1374,47.776544,0.72195465
-Kanaleneiland,s03,priv_vehicle_1574,56.964087,0.69354571
-Kanaleneiland,s03,priv_vehicle_1620,48.263113,0.62212317
-Kanaleneiland,s03,priv_vehicle_190,68.262735,0.68720553
-Kanaleneiland,s03,priv_vehicle_198,68.503223,0.78457907
-Kanaleneiland,s03,priv_vehicle_243,54.842324,0.52858484
-Kanaleneiland,s03,priv_vehicle_25,76.581133,0.52033158
-Kanaleneiland,s03,priv_vehicle_293,57.027374,0.60214911
-Kanaleneiland,s03,priv_vehicle_305,46.166229,0.53091697
-Kanaleneiland,s03,priv_vehicle_470,57.187955,0.77532699
-Kanaleneiland,s03,priv_vehicle_52,63.600205,0.73621346
-Kanaleneiland,s03,priv_vehicle_535,57.65608,0.54752549
-Kanaleneiland,s03,priv_vehicle_576,82.655206,0.61208807
-Kanaleneiland,s03,priv_vehicle_580,68.553867,0.62461739
-Kanaleneiland,s03,priv_vehicle_598,77.312794,0.78632687
-Kanaleneiland,s03,priv_vehicle_668,73.858854,0.59876593
-Kanaleneiland,s03,priv_vehicle_715,43.142153,0.64406256
-Kanaleneiland,s03,priv_vehicle_731,56.222414,0.65868865
-Kanaleneiland,s03,priv_vehicle_772,32.715143,0.73454098
-Kanaleneiland,s03,priv_vehicle_807,53.536033,0.76041339
-Kanaleneiland,s03,priv_vehicle_826,71.151043,0.70123235
-Kanaleneiland,s03,priv_vehicle_870,51.567889,0.60899877
-Kanaleneiland,s03,priv_vehicle_873,53.633116,0.5687138
-Kanaleneiland,s03,priv_vehicle_891,63.261342,0.61942266
-Kanaleneiland,s03,priv_vehicle_9,67.873165,0.67275132
-Kanaleneiland,s03,priv_vehicle_900,56.436866,0.73007663
-Kanaleneiland,s03,priv_vehicle_92,57.441878,0.7878491
-Kanaleneiland,s03,priv_vehicle_991,68.089817,0.76202071
-Kanaleneiland,s04,priv_vehicle_1019,62.540587,0.73633275
-Kanaleneiland,s04,priv_vehicle_1057,57.147132,0.77019793
-Kanaleneiland,s04,priv_vehicle_1139,63.145035,0.7088151
-Kanaleneiland,s04,priv_vehicle_1171,60.761215,0.78364707
-Kanaleneiland,s04,priv_vehicle_1306,62.546329,0.65406454
-Kanaleneiland,s04,priv_vehicle_1350,80.012312,0.52732271
-Kanaleneiland,s04,priv_vehicle_1455,56.947921,0.71885657
-Kanaleneiland,s04,priv_vehicle_1488,54.602371,0.78454336
-Kanaleneiland,s04,priv_vehicle_177,74.136308,0.50931208
-Kanaleneiland,s04,priv_vehicle_1775,52.942994,0.68662784
-Kanaleneiland,s04,priv_vehicle_206,77.198895,0.59143055
-Kanaleneiland,s04,priv_vehicle_216,58.058022,0.62125474
-Kanaleneiland,s04,priv_vehicle_314,60.738395,0.77542965
-Kanaleneiland,s04,priv_vehicle_355,67.336283,0.60031686
-Kanaleneiland,s04,priv_vehicle_378,72.131097,0.68774389
-Kanaleneiland,s04,priv_vehicle_412,69.969987,0.62701962
-Kanaleneiland,s04,priv_vehicle_473,57.963646,0.77804964
-Kanaleneiland,s04,priv_vehicle_511,56.335712,0.61060285
-Kanaleneiland,s04,priv_vehicle_546,63.474726,0.52981387
-Kanaleneiland,s04,priv_vehicle_626,61.347191,0.62569962
-Kanaleneiland,s04,priv_vehicle_645,53.577269,0.62153572
-Kanaleneiland,s04,priv_vehicle_698,64.107281,0.76561365
-Kanaleneiland,s04,priv_vehicle_75,69.941196,0.59942431
-Kanaleneiland,s04,priv_vehicle_781,61.665067,0.58820133
-Kanaleneiland,s04,priv_vehicle_829,75.639997,0.62210944
-Kanaleneiland,s04,priv_vehicle_999,64.103021,0.70730292
-Kanaleneiland,s05,priv_vehicle_1001,58.44187,0.62669397
-Kanaleneiland,s05,priv_vehicle_1045,61.002149,0.65661593
-Kanaleneiland,s05,priv_vehicle_1268,54.398901,0.71306528
-Kanaleneiland,s05,priv_vehicle_1379,49.68702,0.50803941
-Kanaleneiland,s05,priv_vehicle_1436,64.765285,0.53994777
-Kanaleneiland,s05,priv_vehicle_1508,51.467497,0.71753464
-Kanaleneiland,s05,priv_vehicle_1577,56.41708,0.77215264
-Kanaleneiland,s05,priv_vehicle_1587,59.107999,0.76010815
-Kanaleneiland,s05,priv_vehicle_1630,63.851042,0.71216082
-Kanaleneiland,s05,priv_vehicle_1645,64.61162,0.7945564
-Kanaleneiland,s05,priv_vehicle_1686,60.542235,0.75587165
-Kanaleneiland,s05,priv_vehicle_230,40.686923,0.7081258
-Kanaleneiland,s05,priv_vehicle_245,57.934073,0.69203651
-Kanaleneiland,s05,priv_vehicle_290,52.244606,0.75593949
-Kanaleneiland,s05,priv_vehicle_366,58.886524,0.76404685
-Kanaleneiland,s05,priv_vehicle_391,69.913262,0.58221139
-Kanaleneiland,s05,priv_vehicle_456,68.048243,0.75620574
-Kanaleneiland,s05,priv_vehicle_475,62.203303,0.67646204
-Kanaleneiland,s05,priv_vehicle_495,65.057598,0.50005591
-Kanaleneiland,s05,priv_vehicle_56,45.115918,0.55912983
-Kanaleneiland,s05,priv_vehicle_565,61.948675,0.73387945
-Kanaleneiland,s05,priv_vehicle_58,66.245108,0.60265715
-Kanaleneiland,s05,priv_vehicle_6,52.938727,0.75291829
-Kanaleneiland,s05,priv_vehicle_761,64.049876,0.68080176
-Kanaleneiland,s05,priv_vehicle_981,56.191737,0.79599648
-Kanaleneiland,s06,priv_vehicle_1012,70.005068,0.72915627
-Kanaleneiland,s06,priv_vehicle_1228,71.084188,0.52791333
-Kanaleneiland,s06,priv_vehicle_1258,54.652169,0.75133637
-Kanaleneiland,s06,priv_vehicle_1299,74.629226,0.69917365
-Kanaleneiland,s06,priv_vehicle_1320,58.099197,0.56603683
-Kanaleneiland,s06,priv_vehicle_133,80.619446,0.65504132
-Kanaleneiland,s06,priv_vehicle_1350,55.084458,0.54810554
-Kanaleneiland,s06,priv_vehicle_1392,60.637563,0.61191382
-Kanaleneiland,s06,priv_vehicle_1431,62.131894,0.72343654
-Kanaleneiland,s06,priv_vehicle_1440,52.49204,0.63600992
-Kanaleneiland,s06,priv_vehicle_1654,42.746205,0.69843744
-Kanaleneiland,s06,priv_vehicle_1671,52.003961,0.76980354
-Kanaleneiland,s06,priv_vehicle_168,70.796057,0.71045753
-Kanaleneiland,s06,priv_vehicle_1708,56.713334,0.52761701
-Kanaleneiland,s06,priv_vehicle_287,56.732934,0.62374204
-Kanaleneiland,s06,priv_vehicle_393,75.168019,0.59483985
-Kanaleneiland,s06,priv_vehicle_479,64.935378,0.6435356
-Kanaleneiland,s06,priv_vehicle_533,67.023084,0.76905435
-Kanaleneiland,s06,priv_vehicle_591,68.494487,0.60287009
-Kanaleneiland,s06,priv_vehicle_60,50.92582,0.72242894
-Kanaleneiland,s06,priv_vehicle_721,61.247262,0.640483
-Kanaleneiland,s06,priv_vehicle_732,61.502169,0.75131558
-Kanaleneiland,s06,priv_vehicle_804,58.411334,0.57071012
-Kanaleneiland,s06,priv_vehicle_899,49.069682,0.65703668
-Kanaleneiland,s06,priv_vehicle_908,64.637798,0.68954352
-Kanaleneiland,s06,priv_vehicle_927,43.415372,0.61300992
-Kanaleneiland,s06,priv_vehicle_948,50.629332,0.6690508
-Kanaleneiland,s06,priv_vehicle_98,51.906619,0.58902159
-Kanaleneiland,s07,priv_vehicle_110,55.878683,0.79622773
-Kanaleneiland,s07,priv_vehicle_1200,68.410926,0.70617821
-Kanaleneiland,s07,priv_vehicle_1247,76.566804,0.68883802
-Kanaleneiland,s07,priv_vehicle_1348,77.222953,0.78036426
-Kanaleneiland,s07,priv_vehicle_1352,68.062594,0.6322019
-Kanaleneiland,s07,priv_vehicle_1373,64.396939,0.79438081
-Kanaleneiland,s07,priv_vehicle_1438,36.634511,0.52700419
-Kanaleneiland,s07,priv_vehicle_1539,71.301196,0.79646346
-Kanaleneiland,s07,priv_vehicle_1675,86.289466,0.71590763
-Kanaleneiland,s07,priv_vehicle_1738,64.528764,0.67398196
-Kanaleneiland,s07,priv_vehicle_272,62.340393,0.60694596
-Kanaleneiland,s07,priv_vehicle_348,66.986958,0.56092601
-Kanaleneiland,s07,priv_vehicle_382,67.286286,0.79476736
-Kanaleneiland,s07,priv_vehicle_408,61.349163,0.5705665
-Kanaleneiland,s07,priv_vehicle_424,56.261841,0.76403231
-Kanaleneiland,s07,priv_vehicle_610,63.617592,0.51711423
-Kanaleneiland,s07,priv_vehicle_617,46.282108,0.74037929
-Kanaleneiland,s07,priv_vehicle_763,41.175735,0.76087535
-Kanaleneiland,s07,priv_vehicle_816,73.609386,0.57347373
-Kanaleneiland,s07,priv_vehicle_9,55.419387,0.79308595
-Kanaleneiland,s07,priv_vehicle_946,67.159555,0.61154933
-Kanaleneiland,s07,priv_vehicle_955,75.54594,0.54750677
-Kanaleneiland,s07,priv_vehicle_970,72.202803,0.62584705
-Kanaleneiland,s08,priv_vehicle_1001,54.466073,0.79169769
-Kanaleneiland,s08,priv_vehicle_1033,63.24754,0.53404737
-Kanaleneiland,s08,priv_vehicle_1037,48.33913,0.70789169
-Kanaleneiland,s08,priv_vehicle_1041,58.954269,0.54082761
-Kanaleneiland,s08,priv_vehicle_1055,70.46017,0.70558915
-Kanaleneiland,s08,priv_vehicle_1099,60.320262,0.54626598
-Kanaleneiland,s08,priv_vehicle_1167,31.486307,0.78312495
-Kanaleneiland,s08,priv_vehicle_118,37.487366,0.77411335
-Kanaleneiland,s08,priv_vehicle_1268,51.984144,0.79532402
-Kanaleneiland,s08,priv_vehicle_1352,73.332417,0.76352467
-Kanaleneiland,s08,priv_vehicle_1522,61.990853,0.61577597
-Kanaleneiland,s08,priv_vehicle_1546,61.412731,0.6397408
-Kanaleneiland,s08,priv_vehicle_172,46.840328,0.59416702
-Kanaleneiland,s08,priv_vehicle_36,61.464317,0.6476498
-Kanaleneiland,s08,priv_vehicle_383,37.248277,0.57137016
-Kanaleneiland,s08,priv_vehicle_465,63.418322,0.78801762
-Kanaleneiland,s08,priv_vehicle_517,71.792404,0.62535611
-Kanaleneiland,s08,priv_vehicle_556,51.824127,0.60080631
-Kanaleneiland,s08,priv_vehicle_59,70.843961,0.78058254
-Kanaleneiland,s08,priv_vehicle_600,52.801046,0.60425927
-Kanaleneiland,s08,priv_vehicle_655,61.473748,0.62644957
-Kanaleneiland,s08,priv_vehicle_678,58.640638,0.68837852
-Kanaleneiland,s08,priv_vehicle_73,60.938675,0.71916697
-Kanaleneiland,s08,priv_vehicle_746,75.269537,0.62770035
-Kanaleneiland,s08,priv_vehicle_754,68.81216,0.56667736
-Kanaleneiland,s08,priv_vehicle_76,53.222786,0.68656823
-Kanaleneiland,s08,priv_vehicle_760,32.350378,0.55104068
-Kanaleneiland,s08,priv_vehicle_78,68.948034,0.68566485
-Kanaleneiland,s08,priv_vehicle_914,67.639095,0.69276955
-Kanaleneiland,s09,priv_vehicle_1034,61.655115,0.69166851
-Kanaleneiland,s09,priv_vehicle_1158,54.418092,0.60559477
-Kanaleneiland,s09,priv_vehicle_1162,75.984078,0.61889624
-Kanaleneiland,s09,priv_vehicle_1257,42.127881,0.57950464
-Kanaleneiland,s09,priv_vehicle_1259,52.156217,0.73681025
-Kanaleneiland,s09,priv_vehicle_1330,45.336547,0.71487176
-Kanaleneiland,s09,priv_vehicle_1343,63.713071,0.70743127
-Kanaleneiland,s09,priv_vehicle_1377,55.334575,0.79139448
-Kanaleneiland,s09,priv_vehicle_1416,81.111904,0.76604547
-Kanaleneiland,s09,priv_vehicle_1439,60.178064,0.62874816
-Kanaleneiland,s09,priv_vehicle_1651,57.61193,0.72737145
-Kanaleneiland,s09,priv_vehicle_1725,65.727004,0.69321509
-Kanaleneiland,s09,priv_vehicle_187,52.678032,0.66110911
-Kanaleneiland,s09,priv_vehicle_236,49.160908,0.54201207
-Kanaleneiland,s09,priv_vehicle_291,65.35006,0.64809459
-Kanaleneiland,s09,priv_vehicle_364,55.109816,0.56508709
-Kanaleneiland,s09,priv_vehicle_451,69.759745,0.74253745
-Kanaleneiland,s09,priv_vehicle_464,63.3478,0.7217887
-Kanaleneiland,s09,priv_vehicle_513,61.16421,0.55372739
-Kanaleneiland,s09,priv_vehicle_571,60.684504,0.52709856
-Kanaleneiland,s09,priv_vehicle_575,59.136897,0.53257592
-Kanaleneiland,s09,priv_vehicle_603,64.075285,0.73507609
-Kanaleneiland,s09,priv_vehicle_68,56.02774,0.78245481
-Kanaleneiland,s09,priv_vehicle_859,40.422953,0.58691808
-Kanaleneiland,s09,priv_vehicle_903,60.778001,0.5327735
-Kanaleneiland,s09,priv_vehicle_911,55.394029,0.71231603
-Oog in Al,s010,priv_vehicle_105,58.540221,0.72059789
-Oog in Al,s010,priv_vehicle_124,72.819022,0.59511128
-Oog in Al,s010,priv_vehicle_2,70.740306,0.54350603
-Oog in Al,s010,priv_vehicle_20,63.926208,0.7122578
-Oog in Al,s010,priv_vehicle_224,60.051143,0.6318173
-Oog in Al,s010,priv_vehicle_230,56.382331,0.77488858
-Oog in Al,s010,priv_vehicle_236,47.697678,0.62280023
-Oog in Al,s010,priv_vehicle_244,72.262293,0.5083145
-Oog in Al,s010,priv_vehicle_246,38.279561,0.71784159
-Oog in Al,s010,priv_vehicle_260,56.298527,0.79573457
-Oog in Al,s010,priv_vehicle_266,61.643801,0.63990855
-Oog in Al,s010,priv_vehicle_276,68.598812,0.78579482
-Oog in Al,s010,priv_vehicle_308,77.616612,0.54877691
-Oog in Al,s010,priv_vehicle_331,69.933238,0.56385791
-Oog in Al,s010,priv_vehicle_57,57.084786,0.60245361
-Oog in Al,s010,priv_vehicle_6,67.281276,0.62178381
-Oog in Al,s010,priv_vehicle_77,47.383997,0.76983746
-Oog in Al,s01,priv_vehicle_111,50.108786,0.62016735
-Oog in Al,s01,priv_vehicle_115,56.322133,0.63239363
-Oog in Al,s01,priv_vehicle_141,72.879253,0.77617962
-Oog in Al,s01,priv_vehicle_154,61.939744,0.73701991
-Oog in Al,s01,priv_vehicle_159,69.202309,0.75784463
-Oog in Al,s01,priv_vehicle_161,65.771038,0.64050701
-Oog in Al,s01,priv_vehicle_17,53.635364,0.56375107
-Oog in Al,s01,priv_vehicle_173,65.419522,0.51969164
-Oog in Al,s01,priv_vehicle_191,56.834045,0.52394421
-Oog in Al,s01,priv_vehicle_208,56.776109,0.54109687
-Oog in Al,s01,priv_vehicle_210,60.971673,0.58080468
-Oog in Al,s01,priv_vehicle_237,44.740696,0.73321219
-Oog in Al,s01,priv_vehicle_248,71.921661,0.5688578
-Oog in Al,s01,priv_vehicle_258,53.289103,0.62653807
-Oog in Al,s01,priv_vehicle_266,70.002694,0.63744096
-Oog in Al,s01,priv_vehicle_268,61.363211,0.5929058
-Oog in Al,s01,priv_vehicle_274,75.320331,0.55310327
-Oog in Al,s01,priv_vehicle_277,53.400306,0.58040924
-Oog in Al,s01,priv_vehicle_287,56.882051,0.75570631
-Oog in Al,s01,priv_vehicle_301,63.377691,0.79822168
-Oog in Al,s01,priv_vehicle_309,37.925289,0.61120227
-Oog in Al,s01,priv_vehicle_319,68.279214,0.63852527
-Oog in Al,s01,priv_vehicle_37,75.416304,0.60049657
-Oog in Al,s01,priv_vehicle_5,71.268068,0.60963161
-Oog in Al,s01,priv_vehicle_62,67.547696,0.70615205
-Oog in Al,s02,priv_vehicle_104,74.299385,0.79175293
-Oog in Al,s02,priv_vehicle_174,58.435247,0.65306367
-Oog in Al,s02,priv_vehicle_180,53.262409,0.70902328
-Oog in Al,s02,priv_vehicle_182,53.609399,0.68828569
-Oog in Al,s02,priv_vehicle_213,59.386387,0.75815983
-Oog in Al,s02,priv_vehicle_217,56.072151,0.53233446
-Oog in Al,s02,priv_vehicle_236,82.899099,0.66850245
-Oog in Al,s02,priv_vehicle_241,52.818189,0.74249882
-Oog in Al,s02,priv_vehicle_254,60.326077,0.73226814
-Oog in Al,s02,priv_vehicle_258,60.280499,0.73023859
-Oog in Al,s02,priv_vehicle_275,60.282721,0.79436001
-Oog in Al,s02,priv_vehicle_277,60.553459,0.50849114
-Oog in Al,s02,priv_vehicle_282,55.184371,0.53182932
-Oog in Al,s02,priv_vehicle_296,54.165925,0.54599877
-Oog in Al,s02,priv_vehicle_310,51.378395,0.67426454
-Oog in Al,s02,priv_vehicle_314,45.118254,0.62925118
-Oog in Al,s02,priv_vehicle_325,62.163068,0.51923882
-Oog in Al,s02,priv_vehicle_355,69.843764,0.58375494
-Oog in Al,s02,priv_vehicle_385,54.569159,0.61722808
-Oog in Al,s02,priv_vehicle_41,54.41385,0.65176137
-Oog in Al,s02,priv_vehicle_64,56.835172,0.72672167
-Oog in Al,s02,priv_vehicle_78,55.393603,0.64670711
-Oog in Al,s03,priv_vehicle_101,45.637303,0.74771828
-Oog in Al,s03,priv_vehicle_111,73.65108,0.66214044
-Oog in Al,s03,priv_vehicle_125,64.389999,0.60715496
-Oog in Al,s03,priv_vehicle_151,52.88305,0.74179324
-Oog in Al,s03,priv_vehicle_164,62.971718,0.55591356
-Oog in Al,s03,priv_vehicle_17,55.615427,0.76678671
-Oog in Al,s03,priv_vehicle_233,57.883626,0.70202411
-Oog in Al,s03,priv_vehicle_256,63.639638,0.78601318
-Oog in Al,s03,priv_vehicle_265,69.529645,0.5629529
-Oog in Al,s03,priv_vehicle_274,75.195241,0.56982371
-Oog in Al,s03,priv_vehicle_281,77.039094,0.63696763
-Oog in Al,s03,priv_vehicle_289,57.511413,0.54462674
-Oog in Al,s03,priv_vehicle_297,55.002514,0.51191798
-Oog in Al,s03,priv_vehicle_300,60.995975,0.60557243
-Oog in Al,s03,priv_vehicle_321,61.283432,0.72532203
-Oog in Al,s03,priv_vehicle_325,52.657781,0.76669551
-Oog in Al,s03,priv_vehicle_335,53.795247,0.56999929
-Oog in Al,s03,priv_vehicle_348,68.132737,0.78329111
-Oog in Al,s03,priv_vehicle_50,76.41801,0.52377147
-Oog in Al,s03,priv_vehicle_52,57.734992,0.52348745
-Oog in Al,s03,priv_vehicle_6,53.520348,0.71161418
-Oog in Al,s03,priv_vehicle_69,57.166288,0.52034085
-Oog in Al,s03,priv_vehicle_74,50.048686,0.79119422
-Oog in Al,s03,priv_vehicle_92,57.271282,0.58226294
-Oog in Al,s04,priv_vehicle_193,64.224441,0.53861714
-Oog in Al,s04,priv_vehicle_2,59.18657,0.73053634
-Oog in Al,s04,priv_vehicle_211,72.345776,0.62673526
-Oog in Al,s04,priv_vehicle_219,61.50888,0.77002262
-Oog in Al,s04,priv_vehicle_225,64.811195,0.64773756
-Oog in Al,s04,priv_vehicle_316,58.512425,0.50239509
-Oog in Al,s04,priv_vehicle_330,73.156657,0.54900294
-Oog in Al,s04,priv_vehicle_351,47.776544,0.52981565
-Oog in Al,s04,priv_vehicle_355,56.964087,0.55440485
-Oog in Al,s04,priv_vehicle_362,48.263113,0.58117045
-Oog in Al,s04,priv_vehicle_98,68.262735,0.52261353
-Oog in Al,s05,priv_vehicle_103,68.503223,0.76367762
-Oog in Al,s05,priv_vehicle_154,54.842324,0.70198784
-Oog in Al,s05,priv_vehicle_178,76.581133,0.6331932
-Oog in Al,s05,priv_vehicle_21,57.027374,0.76961399
-Oog in Al,s05,priv_vehicle_215,46.166229,0.68350032
-Oog in Al,s05,priv_vehicle_231,57.187955,0.70451653
-Oog in Al,s05,priv_vehicle_267,63.600205,0.71379367
-Oog in Al,s05,priv_vehicle_277,57.65608,0.6318392
-Oog in Al,s05,priv_vehicle_280,82.655206,0.58794927
-Oog in Al,s05,priv_vehicle_299,68.553867,0.76602757
-Oog in Al,s05,priv_vehicle_303,77.312794,0.6107259
-Oog in Al,s05,priv_vehicle_313,73.858854,0.63103826
-Oog in Al,s05,priv_vehicle_315,43.142153,0.58288204
-Oog in Al,s05,priv_vehicle_71,56.222414,0.66609338
-Oog in Al,s05,priv_vehicle_85,32.715143,0.66144289
-Oog in Al,s06,priv_vehicle_0,53.536033,0.62952014
-Oog in Al,s06,priv_vehicle_106,71.151043,0.60598356
-Oog in Al,s06,priv_vehicle_116,51.567889,0.66252292
-Oog in Al,s06,priv_vehicle_152,53.633116,0.61461738
-Oog in Al,s06,priv_vehicle_16,63.261342,0.7337297
-Oog in Al,s06,priv_vehicle_178,67.873165,0.54602366
-Oog in Al,s06,priv_vehicle_26,56.436866,0.71613854
-Oog in Al,s06,priv_vehicle_276,57.441878,0.5626004
-Oog in Al,s06,priv_vehicle_296,68.089817,0.77960744
-Oog in Al,s06,priv_vehicle_319,62.540587,0.61549751
-Oog in Al,s06,priv_vehicle_322,57.147132,0.59713404
-Oog in Al,s06,priv_vehicle_362,63.145035,0.7702929
-Oog in Al,s07,priv_vehicle_127,60.761215,0.51421283
-Oog in Al,s07,priv_vehicle_139,62.546329,0.79329048
-Oog in Al,s07,priv_vehicle_153,80.012312,0.7786061
-Oog in Al,s07,priv_vehicle_164,56.947921,0.6993886
-Oog in Al,s07,priv_vehicle_200,54.602371,0.67088025
-Oog in Al,s07,priv_vehicle_223,74.136308,0.65730585
-Oog in Al,s07,priv_vehicle_229,52.942994,0.52502493
-Oog in Al,s07,priv_vehicle_239,77.198895,0.52723464
-Oog in Al,s07,priv_vehicle_270,58.058022,0.70719354
-Oog in Al,s07,priv_vehicle_291,60.738395,0.7873903
-Oog in Al,s07,priv_vehicle_309,67.336283,0.65307478
-Oog in Al,s07,priv_vehicle_323,72.131097,0.50030553
-Oog in Al,s07,priv_vehicle_331,69.969987,0.74865258
-Oog in Al,s07,priv_vehicle_335,57.963646,0.74915813
-Oog in Al,s07,priv_vehicle_337,56.335712,0.60095357
-Oog in Al,s07,priv_vehicle_341,63.474726,0.70394559
-Oog in Al,s07,priv_vehicle_38,61.347191,0.54247509
-Oog in Al,s07,priv_vehicle_7,53.577269,0.54897139
-Oog in Al,s07,priv_vehicle_72,64.107281,0.71342976
-Oog in Al,s07,priv_vehicle_78,69.941196,0.65297817
-Oog in Al,s08,priv_vehicle_149,61.665067,0.67667768
-Oog in Al,s08,priv_vehicle_151,75.639997,0.65711175
-Oog in Al,s08,priv_vehicle_168,64.103021,0.78214029
-Oog in Al,s08,priv_vehicle_172,58.44187,0.73660765
-Oog in Al,s08,priv_vehicle_176,61.002149,0.76973701
-Oog in Al,s08,priv_vehicle_18,54.398901,0.58748407
-Oog in Al,s08,priv_vehicle_207,49.68702,0.79388319
-Oog in Al,s08,priv_vehicle_255,64.765285,0.74563333
-Oog in Al,s08,priv_vehicle_259,51.467497,0.52986987
-Oog in Al,s08,priv_vehicle_267,56.41708,0.52613208
-Oog in Al,s08,priv_vehicle_27,59.107999,0.55745631
-Oog in Al,s08,priv_vehicle_277,63.851042,0.60091239
-Oog in Al,s08,priv_vehicle_297,64.61162,0.56583132
-Oog in Al,s08,priv_vehicle_300,60.542235,0.51555204
-Oog in Al,s08,priv_vehicle_324,40.686923,0.63350394
-Oog in Al,s08,priv_vehicle_33,57.934073,0.57875356
-Oog in Al,s08,priv_vehicle_44,52.244606,0.63880098
-Oog in Al,s08,priv_vehicle_54,58.886524,0.73504624
-Oog in Al,s08,priv_vehicle_97,69.913262,0.5965318
-Oog in Al,s09,priv_vehicle_113,68.048243,0.5120909
-Oog in Al,s09,priv_vehicle_131,62.203303,0.75036139
-Oog in Al,s09,priv_vehicle_188,65.057598,0.64709555
-Oog in Al,s09,priv_vehicle_214,45.115918,0.57324466
-Oog in Al,s09,priv_vehicle_216,61.948675,0.77847719
-Oog in Al,s09,priv_vehicle_225,66.245108,0.72055852
-Oog in Al,s09,priv_vehicle_258,52.938727,0.62651119
-Oog in Al,s09,priv_vehicle_273,64.049876,0.60413712
-Oog in Al,s09,priv_vehicle_277,56.191737,0.52131554
-Oog in Al,s09,priv_vehicle_281,70.005068,0.58569569
-Oog in Al,s09,priv_vehicle_289,71.084188,0.71474883
-Oog in Al,s09,priv_vehicle_291,54.652169,0.52269046
-Oog in Al,s09,priv_vehicle_295,74.629226,0.61294338
-Oog in Al,s09,priv_vehicle_302,58.099197,0.67747146
-Oog in Al,s09,priv_vehicle_308,80.619446,0.72198696
-Oog in Al,s09,priv_vehicle_315,55.084458,0.72284675
-Oog in Al,s09,priv_vehicle_338,60.637563,0.58778236
-Oog in Al,s09,priv_vehicle_374,62.131894,0.59877272
-Oog in Al,s09,priv_vehicle_38,52.49204,0.54720452
-Oog in Al,s09,priv_vehicle_45,42.746205,0.71878635
+Kanaleneiland,s010,priv_vehicle_1031,56.298527,0.52502493
+Kanaleneiland,s010,priv_vehicle_1059,61.643801,0.52723464
+Kanaleneiland,s010,priv_vehicle_1101,68.598812,0.70719354
+Kanaleneiland,s010,priv_vehicle_1122,77.616612,0.7873903
+Kanaleneiland,s010,priv_vehicle_1294,69.933238,0.65307478
+Kanaleneiland,s010,priv_vehicle_1317,57.084786,0.50030553
+Kanaleneiland,s010,priv_vehicle_1363,67.281276,0.74865258
+Kanaleneiland,s010,priv_vehicle_1473,47.383997,0.74915813
+Kanaleneiland,s010,priv_vehicle_1478,74.299385,0.60095357
+Kanaleneiland,s010,priv_vehicle_1514,58.435247,0.70394559
+Kanaleneiland,s010,priv_vehicle_1634,53.262409,0.54247509
+Kanaleneiland,s010,priv_vehicle_1680,53.609399,0.54897139
+Kanaleneiland,s010,priv_vehicle_206,59.386387,0.71342976
+Kanaleneiland,s010,priv_vehicle_253,56.072151,0.65297817
+Kanaleneiland,s010,priv_vehicle_29,82.899099,0.67667768
+Kanaleneiland,s010,priv_vehicle_349,52.818189,0.65711175
+Kanaleneiland,s010,priv_vehicle_357,60.326077,0.78214029
+Kanaleneiland,s010,priv_vehicle_385,60.280499,0.73660765
+Kanaleneiland,s010,priv_vehicle_543,60.282721,0.76973701
+Kanaleneiland,s010,priv_vehicle_57,60.553459,0.58748407
+Kanaleneiland,s010,priv_vehicle_605,55.184371,0.79388319
+Kanaleneiland,s010,priv_vehicle_680,54.165925,0.74563333
+Kanaleneiland,s010,priv_vehicle_760,51.378395,0.52986987
+Kanaleneiland,s010,priv_vehicle_9,45.118254,0.52613208
+Kanaleneiland,s010,priv_vehicle_942,62.163068,0.55745631
+Kanaleneiland,s010,priv_vehicle_945,69.843764,0.60091239
+Kanaleneiland,s01,priv_vehicle_1062,50.108786,0.52261353
+Kanaleneiland,s01,priv_vehicle_1118,56.322133,0.76367762
+Kanaleneiland,s01,priv_vehicle_1127,72.879253,0.70198784
+Kanaleneiland,s01,priv_vehicle_1129,61.939744,0.6331932
+Kanaleneiland,s01,priv_vehicle_1148,69.202309,0.76961399
+Kanaleneiland,s01,priv_vehicle_120,65.771038,0.68350032
+Kanaleneiland,s01,priv_vehicle_1345,53.635364,0.70451653
+Kanaleneiland,s01,priv_vehicle_1352,65.419522,0.71379367
+Kanaleneiland,s01,priv_vehicle_1437,56.834045,0.6318392
+Kanaleneiland,s01,priv_vehicle_1493,56.776109,0.58794927
+Kanaleneiland,s01,priv_vehicle_1525,60.971673,0.76602757
+Kanaleneiland,s01,priv_vehicle_1527,44.740696,0.6107259
+Kanaleneiland,s01,priv_vehicle_1560,71.921661,0.63103826
+Kanaleneiland,s01,priv_vehicle_1580,53.289103,0.58288204
+Kanaleneiland,s01,priv_vehicle_1635,70.002694,0.66609338
+Kanaleneiland,s01,priv_vehicle_1641,61.363211,0.66144289
+Kanaleneiland,s01,priv_vehicle_1691,75.320331,0.62952014
+Kanaleneiland,s01,priv_vehicle_1701,53.400306,0.60598356
+Kanaleneiland,s01,priv_vehicle_1716,56.882051,0.66252292
+Kanaleneiland,s01,priv_vehicle_1723,63.377691,0.61461738
+Kanaleneiland,s01,priv_vehicle_1778,37.925289,0.7337297
+Kanaleneiland,s01,priv_vehicle_228,68.279214,0.54602366
+Kanaleneiland,s01,priv_vehicle_299,75.416304,0.71613854
+Kanaleneiland,s01,priv_vehicle_338,71.268068,0.5626004
+Kanaleneiland,s01,priv_vehicle_412,67.547696,0.77960744
+Kanaleneiland,s01,priv_vehicle_54,58.540221,0.61549751
+Kanaleneiland,s01,priv_vehicle_562,72.819022,0.59713404
+Kanaleneiland,s01,priv_vehicle_654,70.740306,0.7702929
+Kanaleneiland,s01,priv_vehicle_721,63.926208,0.51421283
+Kanaleneiland,s01,priv_vehicle_75,60.051143,0.79329048
+Kanaleneiland,s01,priv_vehicle_752,56.382331,0.7786061
+Kanaleneiland,s01,priv_vehicle_771,47.697678,0.6993886
+Kanaleneiland,s01,priv_vehicle_895,72.262293,0.67088025
+Kanaleneiland,s01,priv_vehicle_981,38.279561,0.65730585
+Kanaleneiland,s02,priv_vehicle_1087,54.569159,0.56583132
+Kanaleneiland,s02,priv_vehicle_1100,54.41385,0.51555204
+Kanaleneiland,s02,priv_vehicle_112,56.835172,0.63350394
+Kanaleneiland,s02,priv_vehicle_1256,55.393603,0.57875356
+Kanaleneiland,s02,priv_vehicle_1317,45.637303,0.63880098
+Kanaleneiland,s02,priv_vehicle_1343,73.65108,0.73504624
+Kanaleneiland,s02,priv_vehicle_1356,64.389999,0.5965318
+Kanaleneiland,s02,priv_vehicle_1403,52.88305,0.5120909
+Kanaleneiland,s02,priv_vehicle_1664,62.971718,0.75036139
+Kanaleneiland,s02,priv_vehicle_1668,55.615427,0.64709555
+Kanaleneiland,s02,priv_vehicle_248,57.883626,0.57324466
+Kanaleneiland,s02,priv_vehicle_308,63.639638,0.77847719
+Kanaleneiland,s02,priv_vehicle_316,69.529645,0.72055852
+Kanaleneiland,s02,priv_vehicle_361,75.195241,0.62651119
+Kanaleneiland,s02,priv_vehicle_391,77.039094,0.60413712
+Kanaleneiland,s02,priv_vehicle_435,57.511413,0.52131554
+Kanaleneiland,s02,priv_vehicle_477,55.002514,0.58569569
+Kanaleneiland,s02,priv_vehicle_543,60.995975,0.71474883
+Kanaleneiland,s02,priv_vehicle_547,61.283432,0.52269046
+Kanaleneiland,s02,priv_vehicle_560,52.657781,0.61294338
+Kanaleneiland,s02,priv_vehicle_626,53.795247,0.67747146
+Kanaleneiland,s02,priv_vehicle_722,68.132737,0.72198696
+Kanaleneiland,s02,priv_vehicle_786,76.41801,0.72284675
+Kanaleneiland,s02,priv_vehicle_804,57.734992,0.58778236
+Kanaleneiland,s02,priv_vehicle_874,53.520348,0.59877272
+Kanaleneiland,s03,priv_vehicle_1014,57.166288,0.54720452
+Kanaleneiland,s03,priv_vehicle_1028,50.048686,0.71878635
+Kanaleneiland,s03,priv_vehicle_1070,57.271282,0.57964087
+Kanaleneiland,s03,priv_vehicle_1075,64.224441,0.644127
+Kanaleneiland,s03,priv_vehicle_1219,59.18657,0.76991775
+Kanaleneiland,s03,priv_vehicle_1224,72.345776,0.50192869
+Kanaleneiland,s03,priv_vehicle_1230,61.50888,0.75700804
+Kanaleneiland,s03,priv_vehicle_1251,64.811195,0.72195465
+Kanaleneiland,s03,priv_vehicle_130,58.512425,0.69354571
+Kanaleneiland,s03,priv_vehicle_134,73.156657,0.62212317
+Kanaleneiland,s03,priv_vehicle_1355,47.776544,0.68720553
+Kanaleneiland,s03,priv_vehicle_1374,56.964087,0.78457907
+Kanaleneiland,s03,priv_vehicle_1574,48.263113,0.52858484
+Kanaleneiland,s03,priv_vehicle_1620,68.262735,0.52033158
+Kanaleneiland,s03,priv_vehicle_190,68.503223,0.60214911
+Kanaleneiland,s03,priv_vehicle_198,54.842324,0.53091697
+Kanaleneiland,s03,priv_vehicle_243,76.581133,0.77532699
+Kanaleneiland,s03,priv_vehicle_25,57.027374,0.73621346
+Kanaleneiland,s03,priv_vehicle_293,46.166229,0.54752549
+Kanaleneiland,s03,priv_vehicle_305,57.187955,0.61208807
+Kanaleneiland,s03,priv_vehicle_470,63.600205,0.62461739
+Kanaleneiland,s03,priv_vehicle_477,57.65608,0.78632687
+Kanaleneiland,s03,priv_vehicle_52,68.553867,0.64406256
+Kanaleneiland,s03,priv_vehicle_535,77.312794,0.65868865
+Kanaleneiland,s03,priv_vehicle_576,73.858854,0.73454098
+Kanaleneiland,s03,priv_vehicle_580,43.142153,0.76041339
+Kanaleneiland,s03,priv_vehicle_598,56.222414,0.70123235
+Kanaleneiland,s03,priv_vehicle_668,32.715143,0.60899877
+Kanaleneiland,s03,priv_vehicle_715,53.536033,0.5687138
+Kanaleneiland,s03,priv_vehicle_731,71.151043,0.61942266
+Kanaleneiland,s03,priv_vehicle_772,51.567889,0.67275132
+Kanaleneiland,s03,priv_vehicle_807,53.633116,0.73007663
+Kanaleneiland,s03,priv_vehicle_826,63.261342,0.7878491
+Kanaleneiland,s03,priv_vehicle_870,67.873165,0.76202071
+Kanaleneiland,s03,priv_vehicle_873,56.436866,0.73633275
+Kanaleneiland,s03,priv_vehicle_891,57.441878,0.77019793
+Kanaleneiland,s03,priv_vehicle_9,68.089817,0.7088151
+Kanaleneiland,s03,priv_vehicle_900,62.540587,0.78364707
+Kanaleneiland,s03,priv_vehicle_92,57.147132,0.65406454
+Kanaleneiland,s04,priv_vehicle_1019,63.145035,0.52732271
+Kanaleneiland,s04,priv_vehicle_1057,60.761215,0.71885657
+Kanaleneiland,s04,priv_vehicle_1139,62.546329,0.78454336
+Kanaleneiland,s04,priv_vehicle_1171,80.012312,0.50931208
+Kanaleneiland,s04,priv_vehicle_1306,56.947921,0.68662784
+Kanaleneiland,s04,priv_vehicle_1350,54.602371,0.59143055
+Kanaleneiland,s04,priv_vehicle_1455,74.136308,0.62125474
+Kanaleneiland,s04,priv_vehicle_1488,52.942994,0.77542965
+Kanaleneiland,s04,priv_vehicle_177,77.198895,0.60031686
+Kanaleneiland,s04,priv_vehicle_1775,58.058022,0.68774389
+Kanaleneiland,s04,priv_vehicle_206,60.738395,0.62701962
+Kanaleneiland,s04,priv_vehicle_216,67.336283,0.77804964
+Kanaleneiland,s04,priv_vehicle_314,72.131097,0.61060285
+Kanaleneiland,s04,priv_vehicle_348,69.969987,0.52981387
+Kanaleneiland,s04,priv_vehicle_355,57.963646,0.62569962
+Kanaleneiland,s04,priv_vehicle_378,56.335712,0.62153572
+Kanaleneiland,s04,priv_vehicle_412,63.474726,0.76561365
+Kanaleneiland,s04,priv_vehicle_473,61.347191,0.59942431
+Kanaleneiland,s04,priv_vehicle_511,53.577269,0.58820133
+Kanaleneiland,s04,priv_vehicle_546,64.107281,0.62210944
+Kanaleneiland,s04,priv_vehicle_626,69.941196,0.70730292
+Kanaleneiland,s04,priv_vehicle_645,61.665067,0.62669397
+Kanaleneiland,s04,priv_vehicle_698,75.639997,0.65661593
+Kanaleneiland,s04,priv_vehicle_75,64.103021,0.71306528
+Kanaleneiland,s04,priv_vehicle_781,58.44187,0.50803941
+Kanaleneiland,s04,priv_vehicle_829,61.002149,0.53994777
+Kanaleneiland,s04,priv_vehicle_999,54.398901,0.71753464
+Kanaleneiland,s05,priv_vehicle_1001,49.68702,0.77215264
+Kanaleneiland,s05,priv_vehicle_1045,64.765285,0.76010815
+Kanaleneiland,s05,priv_vehicle_1268,51.467497,0.71216082
+Kanaleneiland,s05,priv_vehicle_1379,56.41708,0.7945564
+Kanaleneiland,s05,priv_vehicle_1436,59.107999,0.75587165
+Kanaleneiland,s05,priv_vehicle_1508,63.851042,0.7081258
+Kanaleneiland,s05,priv_vehicle_1577,64.61162,0.69203651
+Kanaleneiland,s05,priv_vehicle_1587,60.542235,0.75593949
+Kanaleneiland,s05,priv_vehicle_1630,40.686923,0.76404685
+Kanaleneiland,s05,priv_vehicle_1645,57.934073,0.58221139
+Kanaleneiland,s05,priv_vehicle_1686,52.244606,0.75620574
+Kanaleneiland,s05,priv_vehicle_230,58.886524,0.67646204
+Kanaleneiland,s05,priv_vehicle_245,69.913262,0.50005591
+Kanaleneiland,s05,priv_vehicle_290,68.048243,0.55912983
+Kanaleneiland,s05,priv_vehicle_366,62.203303,0.73387945
+Kanaleneiland,s05,priv_vehicle_391,65.057598,0.60265715
+Kanaleneiland,s05,priv_vehicle_456,45.115918,0.75291829
+Kanaleneiland,s05,priv_vehicle_475,61.948675,0.68080176
+Kanaleneiland,s05,priv_vehicle_495,66.245108,0.79599648
+Kanaleneiland,s05,priv_vehicle_56,52.938727,0.72915627
+Kanaleneiland,s05,priv_vehicle_565,64.049876,0.52791333
+Kanaleneiland,s05,priv_vehicle_58,56.191737,0.75133637
+Kanaleneiland,s05,priv_vehicle_6,70.005068,0.69917365
+Kanaleneiland,s05,priv_vehicle_761,71.084188,0.56603683
+Kanaleneiland,s05,priv_vehicle_981,54.652169,0.65504132
+Kanaleneiland,s06,priv_vehicle_1012,74.629226,0.54810554
+Kanaleneiland,s06,priv_vehicle_1228,58.099197,0.61191382
+Kanaleneiland,s06,priv_vehicle_1258,80.619446,0.72343654
+Kanaleneiland,s06,priv_vehicle_1263,55.084458,0.63600992
+Kanaleneiland,s06,priv_vehicle_1299,60.637563,0.69843744
+Kanaleneiland,s06,priv_vehicle_1320,62.131894,0.76980354
+Kanaleneiland,s06,priv_vehicle_133,52.49204,0.71045753
+Kanaleneiland,s06,priv_vehicle_1350,42.746205,0.52761701
+Kanaleneiland,s06,priv_vehicle_1392,52.003961,0.62374204
+Kanaleneiland,s06,priv_vehicle_1431,70.796057,0.59483985
+Kanaleneiland,s06,priv_vehicle_1440,56.713334,0.6435356
+Kanaleneiland,s06,priv_vehicle_1654,56.732934,0.76905435
+Kanaleneiland,s06,priv_vehicle_1671,75.168019,0.60287009
+Kanaleneiland,s06,priv_vehicle_168,64.935378,0.72242894
+Kanaleneiland,s06,priv_vehicle_1708,67.023084,0.640483
+Kanaleneiland,s06,priv_vehicle_287,68.494487,0.75131558
+Kanaleneiland,s06,priv_vehicle_393,50.92582,0.57071012
+Kanaleneiland,s06,priv_vehicle_479,61.247262,0.65703668
+Kanaleneiland,s06,priv_vehicle_533,61.502169,0.68954352
+Kanaleneiland,s06,priv_vehicle_591,58.411334,0.61300992
+Kanaleneiland,s06,priv_vehicle_60,49.069682,0.6690508
+Kanaleneiland,s06,priv_vehicle_721,64.637798,0.58902159
+Kanaleneiland,s06,priv_vehicle_732,43.415372,0.79622773
+Kanaleneiland,s06,priv_vehicle_804,50.629332,0.70617821
+Kanaleneiland,s06,priv_vehicle_899,51.906619,0.68883802
+Kanaleneiland,s06,priv_vehicle_908,55.878683,0.78036426
+Kanaleneiland,s06,priv_vehicle_927,68.410926,0.6322019
+Kanaleneiland,s06,priv_vehicle_948,76.566804,0.79438081
+Kanaleneiland,s06,priv_vehicle_98,77.222953,0.52700419
+Kanaleneiland,s07,priv_vehicle_110,68.062594,0.79646346
+Kanaleneiland,s07,priv_vehicle_1200,64.396939,0.71590763
+Kanaleneiland,s07,priv_vehicle_1247,36.634511,0.67398196
+Kanaleneiland,s07,priv_vehicle_1348,71.301196,0.60694596
+Kanaleneiland,s07,priv_vehicle_1352,86.289466,0.56092601
+Kanaleneiland,s07,priv_vehicle_1373,64.528764,0.79476736
+Kanaleneiland,s07,priv_vehicle_1438,62.340393,0.5705665
+Kanaleneiland,s07,priv_vehicle_1539,66.986958,0.76403231
+Kanaleneiland,s07,priv_vehicle_1675,67.286286,0.51711423
+Kanaleneiland,s07,priv_vehicle_1738,61.349163,0.74037929
+Kanaleneiland,s07,priv_vehicle_272,56.261841,0.76087535
+Kanaleneiland,s07,priv_vehicle_348,63.617592,0.57347373
+Kanaleneiland,s07,priv_vehicle_382,46.282108,0.79308595
+Kanaleneiland,s07,priv_vehicle_408,41.175735,0.61154933
+Kanaleneiland,s07,priv_vehicle_424,73.609386,0.54750677
+Kanaleneiland,s07,priv_vehicle_610,55.419387,0.62584705
+Kanaleneiland,s07,priv_vehicle_617,67.159555,0.79169769
+Kanaleneiland,s07,priv_vehicle_763,75.54594,0.53404737
+Kanaleneiland,s07,priv_vehicle_816,72.202803,0.70789169
+Kanaleneiland,s07,priv_vehicle_9,54.466073,0.54082761
+Kanaleneiland,s07,priv_vehicle_946,63.24754,0.70558915
+Kanaleneiland,s07,priv_vehicle_955,48.33913,0.54626598
+Kanaleneiland,s07,priv_vehicle_970,58.954269,0.78312495
+Kanaleneiland,s08,priv_vehicle_1001,70.46017,0.77411335
+Kanaleneiland,s08,priv_vehicle_1033,60.320262,0.79532402
+Kanaleneiland,s08,priv_vehicle_1037,31.486307,0.76352467
+Kanaleneiland,s08,priv_vehicle_1041,37.487366,0.61577597
+Kanaleneiland,s08,priv_vehicle_1055,51.984144,0.6397408
+Kanaleneiland,s08,priv_vehicle_1099,73.332417,0.59416702
+Kanaleneiland,s08,priv_vehicle_1167,61.990853,0.6476498
+Kanaleneiland,s08,priv_vehicle_118,61.412731,0.57137016
+Kanaleneiland,s08,priv_vehicle_1268,46.840328,0.78801762
+Kanaleneiland,s08,priv_vehicle_1352,61.464317,0.62535611
+Kanaleneiland,s08,priv_vehicle_1522,37.248277,0.60080631
+Kanaleneiland,s08,priv_vehicle_1546,63.418322,0.78058254
+Kanaleneiland,s08,priv_vehicle_172,71.792404,0.60425927
+Kanaleneiland,s08,priv_vehicle_36,51.824127,0.62644957
+Kanaleneiland,s08,priv_vehicle_383,70.843961,0.68837852
+Kanaleneiland,s08,priv_vehicle_465,52.801046,0.71916697
+Kanaleneiland,s08,priv_vehicle_517,61.473748,0.62770035
+Kanaleneiland,s08,priv_vehicle_556,58.640638,0.56667736
+Kanaleneiland,s08,priv_vehicle_59,60.938675,0.68656823
+Kanaleneiland,s08,priv_vehicle_600,75.269537,0.55104068
+Kanaleneiland,s08,priv_vehicle_655,68.81216,0.68566485
+Kanaleneiland,s08,priv_vehicle_678,53.222786,0.69276955
+Kanaleneiland,s08,priv_vehicle_73,32.350378,0.69166851
+Kanaleneiland,s08,priv_vehicle_746,68.948034,0.60559477
+Kanaleneiland,s08,priv_vehicle_754,67.639095,0.61889624
+Kanaleneiland,s08,priv_vehicle_76,61.655115,0.57950464
+Kanaleneiland,s08,priv_vehicle_760,54.418092,0.73681025
+Kanaleneiland,s08,priv_vehicle_914,75.984078,0.71487176
+Kanaleneiland,s09,priv_vehicle_1034,42.127881,0.70743127
+Kanaleneiland,s09,priv_vehicle_1158,52.156217,0.79139448
+Kanaleneiland,s09,priv_vehicle_1162,45.336547,0.76604547
+Kanaleneiland,s09,priv_vehicle_1257,63.713071,0.62874816
+Kanaleneiland,s09,priv_vehicle_1259,55.334575,0.72737145
+Kanaleneiland,s09,priv_vehicle_1330,81.111904,0.69321509
+Kanaleneiland,s09,priv_vehicle_1343,60.178064,0.66110911
+Kanaleneiland,s09,priv_vehicle_1377,57.61193,0.54201207
+Kanaleneiland,s09,priv_vehicle_1416,65.727004,0.64809459
+Kanaleneiland,s09,priv_vehicle_1439,52.678032,0.56508709
+Kanaleneiland,s09,priv_vehicle_1651,49.160908,0.74253745
+Kanaleneiland,s09,priv_vehicle_1725,65.35006,0.7217887
+Kanaleneiland,s09,priv_vehicle_187,55.109816,0.55372739
+Kanaleneiland,s09,priv_vehicle_217,69.759745,0.52709856
+Kanaleneiland,s09,priv_vehicle_236,63.3478,0.53257592
+Kanaleneiland,s09,priv_vehicle_291,61.16421,0.73507609
+Kanaleneiland,s09,priv_vehicle_364,60.684504,0.78245481
+Kanaleneiland,s09,priv_vehicle_451,59.136897,0.58691808
+Kanaleneiland,s09,priv_vehicle_464,64.075285,0.5327735
+Kanaleneiland,s09,priv_vehicle_513,56.02774,0.71231603
+Kanaleneiland,s09,priv_vehicle_571,40.422953,0.65677901
+Kanaleneiland,s09,priv_vehicle_603,60.778001,0.68170114
+Kanaleneiland,s09,priv_vehicle_68,55.394029,0.65054643
+Kanaleneiland,s09,priv_vehicle_859,46.230794,0.74292225
+Kanaleneiland,s09,priv_vehicle_903,67.80685,0.67546909
+Kanaleneiland,s09,priv_vehicle_911,56.197541,0.74066385
+Oog in Al,s010,priv_vehicle_105,58.540221,0.70615205
+Oog in Al,s010,priv_vehicle_124,72.819022,0.72059789
+Oog in Al,s010,priv_vehicle_2,70.740306,0.59511128
+Oog in Al,s010,priv_vehicle_20,63.926208,0.54350603
+Oog in Al,s010,priv_vehicle_224,60.051143,0.7122578
+Oog in Al,s010,priv_vehicle_230,56.382331,0.6318173
+Oog in Al,s010,priv_vehicle_236,47.697678,0.77488858
+Oog in Al,s010,priv_vehicle_244,72.262293,0.62280023
+Oog in Al,s010,priv_vehicle_246,38.279561,0.5083145
+Oog in Al,s010,priv_vehicle_260,56.298527,0.71784159
+Oog in Al,s010,priv_vehicle_266,61.643801,0.79573457
+Oog in Al,s010,priv_vehicle_276,68.598812,0.63990855
+Oog in Al,s010,priv_vehicle_308,77.616612,0.78579482
+Oog in Al,s010,priv_vehicle_331,69.933238,0.54877691
+Oog in Al,s010,priv_vehicle_57,57.084786,0.56385791
+Oog in Al,s010,priv_vehicle_6,67.281276,0.60245361
+Oog in Al,s010,priv_vehicle_77,47.383997,0.62178381
+Oog in Al,s01,priv_vehicle_111,50.108786,0.79650286
+Oog in Al,s01,priv_vehicle_115,56.322133,0.62016735
+Oog in Al,s01,priv_vehicle_141,72.879253,0.63239363
+Oog in Al,s01,priv_vehicle_154,61.939744,0.77617962
+Oog in Al,s01,priv_vehicle_159,69.202309,0.73701991
+Oog in Al,s01,priv_vehicle_161,65.771038,0.75784463
+Oog in Al,s01,priv_vehicle_17,53.635364,0.64050701
+Oog in Al,s01,priv_vehicle_173,65.419522,0.56375107
+Oog in Al,s01,priv_vehicle_191,56.834045,0.51969164
+Oog in Al,s01,priv_vehicle_208,56.776109,0.52394421
+Oog in Al,s01,priv_vehicle_210,60.971673,0.54109687
+Oog in Al,s01,priv_vehicle_237,44.740696,0.58080468
+Oog in Al,s01,priv_vehicle_248,71.921661,0.73321219
+Oog in Al,s01,priv_vehicle_258,53.289103,0.5688578
+Oog in Al,s01,priv_vehicle_266,70.002694,0.62653807
+Oog in Al,s01,priv_vehicle_268,61.363211,0.63744096
+Oog in Al,s01,priv_vehicle_274,75.320331,0.5929058
+Oog in Al,s01,priv_vehicle_277,53.400306,0.55310327
+Oog in Al,s01,priv_vehicle_287,56.882051,0.58040924
+Oog in Al,s01,priv_vehicle_301,63.377691,0.75570631
+Oog in Al,s01,priv_vehicle_309,37.925289,0.79822168
+Oog in Al,s01,priv_vehicle_319,68.279214,0.61120227
+Oog in Al,s01,priv_vehicle_37,75.416304,0.63852527
+Oog in Al,s01,priv_vehicle_5,71.268068,0.60049657
+Oog in Al,s01,priv_vehicle_62,67.547696,0.60963161
+Oog in Al,s02,priv_vehicle_104,74.299385,0.76983746
+Oog in Al,s02,priv_vehicle_174,58.435247,0.79175293
+Oog in Al,s02,priv_vehicle_180,53.262409,0.65306367
+Oog in Al,s02,priv_vehicle_182,53.609399,0.70902328
+Oog in Al,s02,priv_vehicle_213,59.386387,0.68828569
+Oog in Al,s02,priv_vehicle_217,56.072151,0.75815983
+Oog in Al,s02,priv_vehicle_236,82.899099,0.53233446
+Oog in Al,s02,priv_vehicle_241,52.818189,0.66850245
+Oog in Al,s02,priv_vehicle_254,60.326077,0.74249882
+Oog in Al,s02,priv_vehicle_258,60.280499,0.73226814
+Oog in Al,s02,priv_vehicle_275,60.282721,0.73023859
+Oog in Al,s02,priv_vehicle_277,60.553459,0.79436001
+Oog in Al,s02,priv_vehicle_282,55.184371,0.50849114
+Oog in Al,s02,priv_vehicle_310,54.165925,0.53182932
+Oog in Al,s02,priv_vehicle_314,51.378395,0.54599877
+Oog in Al,s02,priv_vehicle_325,45.118254,0.67426454
+Oog in Al,s02,priv_vehicle_355,62.163068,0.62925118
+Oog in Al,s02,priv_vehicle_385,69.843764,0.51923882
+Oog in Al,s02,priv_vehicle_41,54.569159,0.58375494
+Oog in Al,s02,priv_vehicle_64,54.41385,0.61722808
+Oog in Al,s02,priv_vehicle_78,56.835172,0.65176137
+Oog in Al,s03,priv_vehicle_101,55.393603,0.72672167
+Oog in Al,s03,priv_vehicle_111,45.637303,0.64670711
+Oog in Al,s03,priv_vehicle_125,73.65108,0.74771828
+Oog in Al,s03,priv_vehicle_151,64.389999,0.66214044
+Oog in Al,s03,priv_vehicle_164,52.88305,0.60715496
+Oog in Al,s03,priv_vehicle_17,62.971718,0.74179324
+Oog in Al,s03,priv_vehicle_233,55.615427,0.55591356
+Oog in Al,s03,priv_vehicle_256,57.883626,0.76678671
+Oog in Al,s03,priv_vehicle_265,63.639638,0.70202411
+Oog in Al,s03,priv_vehicle_274,69.529645,0.78601318
+Oog in Al,s03,priv_vehicle_281,75.195241,0.5629529
+Oog in Al,s03,priv_vehicle_289,77.039094,0.56982371
+Oog in Al,s03,priv_vehicle_297,57.511413,0.63696763
+Oog in Al,s03,priv_vehicle_300,55.002514,0.54462674
+Oog in Al,s03,priv_vehicle_321,60.995975,0.51191798
+Oog in Al,s03,priv_vehicle_335,61.283432,0.60557243
+Oog in Al,s03,priv_vehicle_348,52.657781,0.72532203
+Oog in Al,s03,priv_vehicle_50,53.795247,0.76669551
+Oog in Al,s03,priv_vehicle_52,68.132737,0.56999929
+Oog in Al,s03,priv_vehicle_6,76.41801,0.78329111
+Oog in Al,s03,priv_vehicle_69,57.734992,0.52377147
+Oog in Al,s03,priv_vehicle_74,53.520348,0.52348745
+Oog in Al,s03,priv_vehicle_92,57.166288,0.71161418
+Oog in Al,s04,priv_vehicle_193,50.048686,0.52034085
+Oog in Al,s04,priv_vehicle_2,57.271282,0.79119422
+Oog in Al,s04,priv_vehicle_211,64.224441,0.58226294
+Oog in Al,s04,priv_vehicle_219,59.18657,0.53861714
+Oog in Al,s04,priv_vehicle_225,72.345776,0.73053634
+Oog in Al,s04,priv_vehicle_316,61.50888,0.62673526
+Oog in Al,s04,priv_vehicle_330,64.811195,0.77002262
+Oog in Al,s04,priv_vehicle_351,58.512425,0.64773756
+Oog in Al,s04,priv_vehicle_355,73.156657,0.50239509
+Oog in Al,s04,priv_vehicle_362,47.776544,0.54900294
+Oog in Al,s04,priv_vehicle_98,56.964087,0.52981565
+Oog in Al,s05,priv_vehicle_103,48.263113,0.55440485
+Oog in Al,s05,priv_vehicle_154,68.262735,0.58117045
+Oog in Al,s05,priv_vehicle_178,68.503223,0.52261353
+Oog in Al,s05,priv_vehicle_21,54.842324,0.76367762
+Oog in Al,s05,priv_vehicle_215,76.581133,0.70198784
+Oog in Al,s05,priv_vehicle_231,57.027374,0.6331932
+Oog in Al,s05,priv_vehicle_267,46.166229,0.76961399
+Oog in Al,s05,priv_vehicle_277,57.187955,0.68350032
+Oog in Al,s05,priv_vehicle_280,63.600205,0.70451653
+Oog in Al,s05,priv_vehicle_299,57.65608,0.71379367
+Oog in Al,s05,priv_vehicle_303,82.655206,0.6318392
+Oog in Al,s05,priv_vehicle_313,68.553867,0.58794927
+Oog in Al,s05,priv_vehicle_315,77.312794,0.76602757
+Oog in Al,s05,priv_vehicle_71,73.858854,0.6107259
+Oog in Al,s05,priv_vehicle_85,43.142153,0.63103826
+Oog in Al,s06,priv_vehicle_0,56.222414,0.58288204
+Oog in Al,s06,priv_vehicle_106,32.715143,0.66609338
+Oog in Al,s06,priv_vehicle_116,53.536033,0.66144289
+Oog in Al,s06,priv_vehicle_152,71.151043,0.62952014
+Oog in Al,s06,priv_vehicle_16,51.567889,0.60598356
+Oog in Al,s06,priv_vehicle_178,53.633116,0.66252292
+Oog in Al,s06,priv_vehicle_258,63.261342,0.61461738
+Oog in Al,s06,priv_vehicle_26,67.873165,0.7337297
+Oog in Al,s06,priv_vehicle_276,56.436866,0.54602366
+Oog in Al,s06,priv_vehicle_296,57.441878,0.71613854
+Oog in Al,s06,priv_vehicle_317,68.089817,0.5626004
+Oog in Al,s06,priv_vehicle_319,62.540587,0.77960744
+Oog in Al,s06,priv_vehicle_322,57.147132,0.61549751
+Oog in Al,s06,priv_vehicle_362,63.145035,0.59713404
+Oog in Al,s07,priv_vehicle_127,60.761215,0.7702929
+Oog in Al,s07,priv_vehicle_139,62.546329,0.51421283
+Oog in Al,s07,priv_vehicle_153,80.012312,0.79329048
+Oog in Al,s07,priv_vehicle_200,56.947921,0.7786061
+Oog in Al,s07,priv_vehicle_223,54.602371,0.6993886
+Oog in Al,s07,priv_vehicle_229,74.136308,0.67088025
+Oog in Al,s07,priv_vehicle_239,52.942994,0.65730585
+Oog in Al,s07,priv_vehicle_270,77.198895,0.52502493
+Oog in Al,s07,priv_vehicle_291,58.058022,0.52723464
+Oog in Al,s07,priv_vehicle_309,60.738395,0.70719354
+Oog in Al,s07,priv_vehicle_323,67.336283,0.7873903
+Oog in Al,s07,priv_vehicle_331,72.131097,0.65307478
+Oog in Al,s07,priv_vehicle_335,69.969987,0.50030553
+Oog in Al,s07,priv_vehicle_337,57.963646,0.74865258
+Oog in Al,s07,priv_vehicle_341,56.335712,0.74915813
+Oog in Al,s07,priv_vehicle_38,63.474726,0.60095357
+Oog in Al,s07,priv_vehicle_7,61.347191,0.70394559
+Oog in Al,s07,priv_vehicle_72,53.577269,0.54247509
+Oog in Al,s07,priv_vehicle_78,64.107281,0.54897139
+Oog in Al,s08,priv_vehicle_149,69.941196,0.71342976
+Oog in Al,s08,priv_vehicle_151,61.665067,0.65297817
+Oog in Al,s08,priv_vehicle_168,75.639997,0.67667768
+Oog in Al,s08,priv_vehicle_172,64.103021,0.65711175
+Oog in Al,s08,priv_vehicle_176,58.44187,0.78214029
+Oog in Al,s08,priv_vehicle_18,61.002149,0.73660765
+Oog in Al,s08,priv_vehicle_207,54.398901,0.76973701
+Oog in Al,s08,priv_vehicle_255,49.68702,0.58748407
+Oog in Al,s08,priv_vehicle_259,64.765285,0.79388319
+Oog in Al,s08,priv_vehicle_267,51.467497,0.74563333
+Oog in Al,s08,priv_vehicle_27,56.41708,0.52986987
+Oog in Al,s08,priv_vehicle_277,59.107999,0.52613208
+Oog in Al,s08,priv_vehicle_297,63.851042,0.55745631
+Oog in Al,s08,priv_vehicle_300,64.61162,0.60091239
+Oog in Al,s08,priv_vehicle_324,60.542235,0.56583132
+Oog in Al,s08,priv_vehicle_33,40.686923,0.51555204
+Oog in Al,s08,priv_vehicle_44,57.934073,0.63350394
+Oog in Al,s08,priv_vehicle_54,52.244606,0.57875356
+Oog in Al,s08,priv_vehicle_97,58.886524,0.63880098
+Oog in Al,s09,priv_vehicle_113,69.913262,0.73504624
+Oog in Al,s09,priv_vehicle_131,68.048243,0.5965318
+Oog in Al,s09,priv_vehicle_149,62.203303,0.5120909
+Oog in Al,s09,priv_vehicle_188,65.057598,0.75036139
+Oog in Al,s09,priv_vehicle_214,45.115918,0.64709555
+Oog in Al,s09,priv_vehicle_216,61.948675,0.57324466
+Oog in Al,s09,priv_vehicle_225,66.245108,0.77847719
+Oog in Al,s09,priv_vehicle_258,52.938727,0.72055852
+Oog in Al,s09,priv_vehicle_273,64.049876,0.62651119
+Oog in Al,s09,priv_vehicle_281,56.191737,0.60413712
+Oog in Al,s09,priv_vehicle_289,70.005068,0.52131554
+Oog in Al,s09,priv_vehicle_291,71.084188,0.58569569
+Oog in Al,s09,priv_vehicle_295,54.652169,0.71474883
+Oog in Al,s09,priv_vehicle_302,74.629226,0.52269046
+Oog in Al,s09,priv_vehicle_308,58.099197,0.61294338
+Oog in Al,s09,priv_vehicle_315,80.619446,0.67747146
+Oog in Al,s09,priv_vehicle_338,55.084458,0.72198696
+Oog in Al,s09,priv_vehicle_374,60.637563,0.72284675
+Oog in Al,s09,priv_vehicle_38,62.131894,0.58778236
+Oog in Al,s09,priv_vehicle_45,52.49204,0.59877272
